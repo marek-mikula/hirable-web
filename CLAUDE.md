@@ -1,0 +1,131 @@
+# CLAUDE.md
+
+This file guides Claude Code when working in this repository.
+
+## Project
+
+Hirable web: the Nuxt frontend of an AI-assisted recruitment SaaS (an ATS) built as a diploma thesis project. It
+covers registration and invitations, company and user profiles, positions (create/edit with AI prefill, an approval
+process, external approval), the candidate pipeline (a kanban with actions, shares, evaluations and AI score),
+candidates, notifications, and the public apply form for applicants.
+
+The backend is a separate Laravel repository (`../api`). Authentication is Laravel Sanctum SPA (session cookie +
+`XSRF-TOKEN`), so the frontend and API must share a top-level domain.
+
+Stack: Nuxt 3 (SSR) + Vue 3 `<script setup lang="ts">`, TypeScript, Tailwind CSS 4 (`@tailwindcss/postcss`,
+`@tailwindcss/forms`), `@headlessui/vue`, `@heroicons/vue`, `@nuxtjs/i18n` (en, cs), `ofetch`, lodash, moment,
+`@popperjs/core`, `vuedraggable`, `@cssninja/nuxt-toaster`. There is no test suite.
+
+## Commands
+
+```bash
+npm run dev        # dev server (localhost:3000), also via `docker compose up` (Dockerfile runs `npm run dev`)
+npm run build      # production build
+npm run lint       # eslint (@nuxt/eslint)
+npm run lint:fix
+```
+
+Env (`.env.example`): `API_BASE_URL` is the API URL from the browser. `API_SERVER_BASE_URL` is the API URL from the
+SSR server (`http://host.docker.internal` when running in Docker). Also `APP_URL`, `APP_ENV`, `APP_LOCALE`,
+`SESSION_COOKIE`. All are exposed through `runtimeConfig` in `nuxt.config.ts`.
+
+## Architecture
+
+Nuxt auto-imports `components/`, `composables/` and `utils/`. Components are named by path
+(`components/position/candidate/ShareModal.vue` → `<PositionCandidateShareModal>`).
+
+### API layer (`repositories/`)
+
+- `repositories/Client.ts` wraps `ofetch` `$fetch.raw`. It picks the server or public base URL depending on
+  `import.meta.server`, and adds `Accept: application/json`, `X-Requested-With` and `Accept-Language` (from the
+  `_locale` cookie). For mutating methods it fetches the CSRF cookie via `/api/auth/csrf` and sends `X-XSRF-TOKEN`. On
+  SSR it forwards `Origin` and the session cookie. `FormData` with PATCH/PUT/DELETE is spoofed as POST + `_method`.
+  The client does not catch errors.
+- One folder per API resource (`repositories/position/`):
+  - `XRepositoryInterface.ts`: the method signatures, returning `Promise<Response<'json', XResponse>>`
+  - `XRepository.ts`: `class XRepository extends Repository implements XRepositoryInterface`, using
+    `this.client.get/post/patch/delete<'json', XResponse>(uri, { query, data })`
+  - `inputs.ts`: request payload types (`StoreData`, `UpdateData`, ...)
+  - `responses.ts`: `JsonResponse<RESPONSE_CODE.SUCCESS, { position: PositionShow }>` types
+- Shared response resource interfaces (the mirror of API Resources: `PositionShow`, `PositionList`,
+  `PositionCandidate`, `PaginatedResource<T>`, ...) live in `repositories/resources.ts`. Generic error responses live
+  in `repositories/responses.ts`.
+- A new repository must be registered in `plugins/api.ts` and in `ApiInterface` (`types/plugins/api.types.ts`).
+- Use it in components through `const api = useApi()` and read data as `response._data!.data.<key>`.
+- The API envelope is `{ code: RESPONSE_CODE, message?, data? }`. `RESPONSE_CODE` and the other enums in
+  `types/enums.ts` mirror the backend PHP enums. Keep them in sync when the API changes.
+- Files are sent as `FormData`. `$dataCollector.collect(obj)` (`plugins/dataCollector.client.ts`) turns nested
+  objects and arrays into `key[0][sub]` fields and booleans into `1`/`0`.
+
+### Error handling
+
+- Wrap API calls in `handle(() => api.x.y(...))` from `utils/helpers.ts`. It returns `{ success, result | error }`,
+  and unhandled errors go to `error/ErrorHandler.ts`, which shows a toast and handles `UNAUTHENTICATED` (redirect to
+  login), `UNAUTHORIZED`, `GUEST_ONLY` and `TOO_MANY_ATTEMPTS`. An optional second callback handles specific errors;
+  return `true` when it handled the error. `handleThrow()` rethrows. Use `isJsonResponseError(e, RESPONSE_CODE.X)` to
+  check API error codes.
+- Forms use `<CommonForm :id :handler v-slot="{ isLoading, firstError }">` with a `FormHandler`
+  (`{ onSubmit(form, event), onError?(response, form, event) }`). `INVALID_CONTENT` responses are mapped to field
+  errors automatically (`useForm`), and inputs get `:error="firstError('field')"`. Pass `firstError('field', true)`
+  for array fields.
+- Page data loads with `await useAsyncData(key, () => api....then(r => r._data!.data.x))`. If `error.value` is set,
+  `throw createError({...error.value, fatal: true})`.
+
+### Auth, middleware, policies
+
+- `useAuth()` keeps the logged-in user in `useState('user')` plus an `_auth` cookie flag. `plugins/auth.server.ts`
+  loads `api.auth.me()` on SSR. `useAuth<true>()` types `user` as non-null.
+- Route middleware is set in `definePageMeta({ layout: 'app', middleware: 'auth' })`. The middlewares are `auth`,
+  `guest`, and `companyRole(ROLE.X)`. The layouts are `app` (authenticated shell with navbar, sidebars and
+  notifications) and `default` (public pages).
+- `policies/*Policy.ts` are client-side copies of the backend Laravel policies, used only for showing and hiding UI.
+  Access them with `usePolicy().position.update(position)`. When a backend policy changes, update the matching
+  frontend policy. Register new ones in `plugins/policy.ts` and `types/plugins/policy.types.ts`.
+
+### Other building blocks
+
+- `components/common/*`: UI primitives (`Button`, `Modal`, `Table`, `Dropdown`, `Badge`, `Alert`, `Spinner`,
+  `AsyncData`, ...). `components/form/*`: inputs (`Input`, `Select`, `SearchSelect`, `MultiSelect`,
+  `SearchMultiSelect`, `FileUpload`, `Tags`, `Slider`, ...). `components/dataGrid/*`: a server-driven grid backed by
+  the API `Grid` module (column settings and pagination). `/components` is a dev-only showcase page (blocked in
+  production by `server/middleware/debug-routes.ts`).
+- Select data sources are factory functions in `functions/`: `createClassifierOptionLoader(CLASSIFIER_TYPE.X)`
+  (classifiers = backend code lists) and `createCompanyUsersSearcher()` / `createPositionUsersSearcher()`
+  (`functions/search.ts`). Domain helpers are in `functions/position.ts`, `functions/action.ts`, and so on.
+- Modals are opened imperatively: the parent holds `useTemplateRef<XModalExpose>('ref')` and calls `.open(item)`.
+  The modal implements `defineExpose<XModalExpose>({ open, close })`, with the `Expose` interface in
+  `types/components/<same path>/<name>.types.ts`. Children report changes with `emit('update', ...)`.
+- Composables: `useApi`, `useAuth`, `useForm`, `usePolicy`, `useToaster` (`success/error/warning({ title: 'i18n.key' })`,
+  `commonError()`), `useFormatter`, `useMoment`, `useModalConfirm`, `usePoll`, `useInfiniteScroll`, `useRouteParam`
+  / `useRouteQuery` (typed, computed route params). Component-specific composables live in
+  `composables/components/...` and are re-exported from `composables/useComponents.ts`.
+- Front-end tunables live in `config/*.ts` (`positionCandidateConfig.maxIdleDays`, ...). App-wide `$api`, `$policy`,
+  `$toaster`, `$formatter`, `$dataCollector` and `$moment` are typed in `index.d.ts`.
+- Nested detail pages (`pages/positions/[id].vue` + `pages/positions/[id]/*.vue`) load the parent entity once and
+  pass it down as a `position` prop to `<NuxtPage>`. Child pages emit `update` with the new entity.
+
+## Conventions
+
+- **Order inside `<script setup>`** (from README): 1. imports, 2. `definePageMeta()`, 3. `defineProps()`,
+  4. `defineEmits()`, 5. composables, 6. `useAsyncData()`, 7. `useHead()`, 8. refs, 9. template refs, 10. computed,
+  11. methods (`function` declarations), 12. watchers, 13. lifecycle hooks, 14. `defineExpose()`.
+- `<template>` comes first, then `<script setup lang="ts">`. Use `import type` for types, typed `defineProps<{...}>()`
+  with `withDefaults`, and typed `defineEmits<{ (e: 'update', x: T): void }>()`.
+- Component prop and type definitions shared outside a component go in `types/components/...`. Composable types go
+  in `types/composables/...` and plugin types in `types/plugins/...`.
+- Enums are TypeScript `enum`s in `types/enums.ts`, named in UPPER_SNAKE_CASE (`POSITION_STATE.OPENED`).
+- Code style: 4-space indent in `.ts`, 2-space in `.vue`, no semicolons, single quotes, `!` non-null assertions on
+  known API data.
+- **i18n**: every UI string goes through `$t('...')` / `useI18n().t`. Update both `i18n/locales/en.ts` and
+  `i18n/locales/cs.ts`. The top-level keys are `common`, `error`, `tooltip`, `model`, `form`, `layout`, `component`,
+  `page`, `toast`, `modal`, `notification`. Toast titles are passed as translation keys. Locale strategy is
+  `no_prefix` with the `_locale` cookie.
+- **Tailwind 4**: the theme is in `assets/css/tailwind.css` (`@theme`, `primary-*` palette). Use utility classes and
+  responsive `lg:` variants, following existing components. Respect the z-index scale in `README.md` (table loader
+  10, table head 20, badges 30, navbar 40, sidebars 50, modals 100, dropdowns/selects/tooltips 125, toasts 150).
+- Icons come from `@heroicons/vue/24/outline`. Tooltips use the `v-tooltip` directive.
+
+## Git
+
+- Branches: `feature/hir-<ticket>-<slug>`, `chore/<slug>`, `mm/<slug>`. Merged into `master` via PRs.
+- Commit messages: Conventional Commits (`feat: ...`, `chore: ...`).
