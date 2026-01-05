@@ -1003,19 +1003,19 @@ export default defineI18nLocale(async () => {
         // NOTIFICATIONS
         notification: {
             candidate: {
-                creation_failed: {
+                creationFailed: {
                     title: 'Přidání kandidáta selhano',
                     message: 'Při přidávání kandidáta ze souboru {fileName} došlo k neočekávané chybě.',
                 },
-                creation_missing_attributes: {
+                creationMissingAttributes: {
                     title: 'Přidání kandidáta selhano - chybějící data',
                     message: 'Při přidávání kandidáta ze souboru {fileName} došlo k chybě. Z nahraného souboru nelze extrahovat potřebná data.',
                 },
-                creation_duplicity: {
+                creationDuplicity: {
                     title: 'Přidání kandidáta selhano - kandidát již existuje',
                     message: 'Při přidávání kandidáta ze souboru {fileName} došlo k chybě. Kandidát již existuje.',
                 },
-                creation_succeeded: {
+                creationSucceeded: {
                     title: 'Přidání kandidáta bylo úspěšné',
                     message: 'Kandidát {candidateName} byl úspěšně přidán.',
                 },
@@ -1027,19 +1027,19 @@ export default defineI18nLocale(async () => {
                 },
             },
             position: {
-                assigned_as_recruiter: {
+                assignedAsRecruiter: {
                     title: 'Přiřazení jako náborář',
                     message: 'Byl/a jste přiřazen/a jako náborář k pozici {positionName}.'
                 },
-                assigned_as_hm: {
+                assignedAsHiringManager: {
                     title: 'Přiřazení jako hiring manažer',
                     message: 'Byl/a jste přiřazen/a jako hiring manager k pozici {positionName}.'
                 },
-                removed_as_recruiter: {
+                removedAsRecruiter: {
                     title: 'Odebrání jako náborář',
                     message: 'Byl/a jste odebrán/a jako náborář z pozice {positionName}.'
                 },
-                removed_as_hm: {
+                removedAsHiringManager: {
                     title: 'Odebrání jako hiring manažer',
                     message: 'Byl/a jste odebrán/a jako hiring manager z pozice {positionName}.'
                 },
@@ -1051,53 +1051,53 @@ export default defineI18nLocale(async () => {
                     title: 'Pozice ke schválení',
                     message: 'Byl/a jste přiřazen/a jako schvalovatel na pozici {positionName}.',
                 },
-                approval_rejected: {
+                approvalRejected: {
                     title: 'Pozice zamítnuta',
                     message: '{rejectedByName} zamítnul/a pozici {positionName}.',
                 },
-                approval_approved: {
+                approvalApproved: {
                     title: 'Pozice schválena',
                     message: 'Pozice {positionName} byla úspěšně schválena.',
                 },
-                approval_expired: {
+                approvalExpired: {
                     title: 'Schvalovací proces vypršel',
                     message: 'Schvalovací proces na pozici {positionName} vypršel.',
                 },
-                approval_canceled: {
+                approvalCanceled: {
                     title: 'Schvalovací proces zrušen',
                     message: 'Schvalovací proces na pozici {positionName} byl zrušen.',
                 },
-                approval_reminder: {
+                approvalReminder: {
                     title: 'Pozice čeká na vyjádření',
                     message: 'Pozice {positionName} čeká na Vaše vyjádření ve schvalovacím procesu.',
                 },
-                new_candidate: {
+                newCandidate: {
                     title: 'Nový kandidát na pozici',
                     message: 'Na pozici {positionName} se přihlásil nový kandidát {candidateName}.'
                 }
             },
-            position_candidate: {
+            positionCandidate: {
                 shared: {
                     title: 'Sdílení kandidáta',
                     message: 'Na pozici {positionName} Vám byl/a nasdílen/a kandidát/ka {candidateName}.',
                 },
-                share_stopped: {
+                shareStopped: {
                     title: 'Sdílení kandidáta zastaveno',
                     message: 'Na pozici {positionName} Vám bylo zastaveno sdílení kandidáta/ky {candidateName}.',
                 },
-                evaluation_requested: {
+                evaluationRequested: {
                     title: 'Žádost o hodnocení',
                     message: 'Uživatel/ka {creatorName} Vás žádá o hodnocení kandidáta/ky {candidateName} na pozici {positionName}.',
                 },
-                evaluation_canceled: {
+                evaluationCanceled: {
                     title: 'Žádost o hodnocení zrušena',
                     message: 'Uživatel/ka {creatorName} zrušil/a žádost o hodnocení kandidáta/ky {candidateName} na pozici {positionName}.',
                 },
-                evaluation_filled: {
+                evaluationFilled: {
                     title: 'Hodnocení kandidáta vyplněno',
                     message: 'Uživatel/ka {userName} vyplnil/a žádost o hodnocení kandidáta/ky {candidateName} na pozici {positionName}.',
                 },
-                evaluation_reminder: {
+                evaluationReminder: {
                     title: 'Žádost o hodnocení - připomínka',
                     message: 'Uživatel/ka {creatorName} Vás žádá o hodnocení kandidáta/ky {candidateName} na pozici {positionName}.',
                 },

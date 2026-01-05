@@ -1004,19 +1004,19 @@ export default defineI18nLocale(async () => {
         // NOTIFICATIONS
         notification: {
             candidate: {
-                creation_failed: {
+                creationFailed: {
                     title: 'Candidate addition failed',
                     message: 'An unexpected error occurred while adding candidate from file {fileName}.',
                 },
-                creation_missing_attributes: {
+                creationMissingAttributes: {
                     title: 'Candidate addition failed - missing data',
                     message: 'An error occurred while adding candidate from file {fileName}. The required data could not be extracted from the uploaded file.',
                 },
-                creation_duplicity: {
+                creationDuplicity: {
                     title: 'Candidate addition failed - candidate already exists',
                     message: 'An error occurred while adding candidate from file {fileName}. Candidate already exists.',
                 },
-                creation_succeeded: {
+                creationSucceeded: {
                     title: 'Candidate addition was successful',
                     message: 'Candidate {candidateName} was successfully added.',
                 },
@@ -1028,19 +1028,19 @@ export default defineI18nLocale(async () => {
                 },
             },
             position: {
-                assigned_as_recruiter: {
+                assignedAsRecruiter: {
                     title: 'Assigned as recruiter',
                     message: 'You have been assigned as a recruiter to the position {positionName}.'
                 },
-                assigned_as_hm: {
+                assignedAsHiringManager: {
                     title: 'Assigned as hiring manager',
                     message: 'You have been assigned as a hiring manager to the position {positionName}.'
                 },
-                removed_as_recruiter: {
+                removedAsRecruiter: {
                     title: 'Removal as recruiter',
                     message: 'You have been removed as a recruiter from position {positionName}.'
                 },
-                removed_as_hm: {
+                removedAsHiringManager: {
                     title: 'Removal as hiring Manager',
                     message: 'You have been removed as a hiring manager from position {positionName}.'
                 },
@@ -1052,53 +1052,53 @@ export default defineI18nLocale(async () => {
                     title: 'Position for Approval',
                     message: 'You have been assigned as an approver for position {positionName}.',
                 },
-                approval_rejected: {
+                approvalRejected: {
                     title: 'Position Rejected',
                     message: '{rejectedByName} has rejected position {positionName}.',
                 },
-                approval_approved: {
+                approvalApproved: {
                     title: 'Position approved',
                     message: 'Position {positionName} has been successfully approved.',
                 },
-                approval_expired: {
+                approvalExpired: {
                     title: 'Approval process expired',
                     message: 'The approval process for position {positionName} has expired.',
                 },
-                approval_canceled: {
+                approvalCanceled: {
                     title: 'Approval process canceled',
                     message: 'The approval process for position {positionName} has been canceled.',
                 },
-                approval_reminder: {
+                approvalReminder: {
                     title: 'Position awaiting comment',
                     message: 'Position {positionName} is awaiting your comment in the approval process.',
                 },
-                new_candidate: {
+                newCandidate: {
                     title: 'New candidate for position',
                     message: 'A new candidate {candidateName} has applied for the position {positionName}.'
                 }
             },
-            position_candidate: {
+            positionCandidate: {
                 shared: {
                     title: 'Sharing a candidate',
                     message: 'Candidate {candidateName} has been shared with you for the position {positionName}.',
                 },
-                share_stopped: {
+                shareStopped: {
                     title: 'Candidate sharing stopped',
                     message: 'Candidate {candidateName} has been stopped for the position {positionName}.',
                 },
-                evaluation_requested: {
+                evaluationRequested: {
                     title: 'Evaluation Request',
                     message: 'User {creatorName} is requesting you to evaluate candidate {candidateName} on the position {positionName}.',
                 },
-                evaluation_canceled: {
+                evaluationCanceled: {
                     title: 'Evaluation Request Canceled',
                     message: 'User {creatorName} has canceled the request to evaluate candidate {candidateName} on the position {positionName}.',
                 },
-                evaluation_filled: {
+                evaluationFilled: {
                     title: 'Candidate Evaluation Filled',
                     message: 'User {userName} has completed the evaluation request for candidate {candidateName} for the position {positionName}.',
                 },
-                evaluation_reminder: {
+                evaluationReminder: {
                     title: 'Evaluation Request - reminder',
                     message: 'User {creatorName} is requesting you to evaluate candidate {candidateName} on the position {positionName}.',
                 },

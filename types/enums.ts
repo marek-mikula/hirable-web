@@ -45,14 +45,17 @@ export enum RESPONSE_CODE {
 }
 
 export enum FILE_TYPE {
-    TEMP = 'temp',
+    POSITION_FILE = 'positionFile',
+    POSITION_GENERATE_FROM_FILE = 'positionGenerateFromFile',
+    CANDIDATE_CV = 'candidateCV',
+    CANDIDATE_OTHER = 'candidateOther',
 }
 
 export enum GRID {
     CANDIDATE = 'candidate',
-    COMPANY_INVITATION = 'company-invitation',
-    COMPANY_CONTACT = 'company-contact',
-    COMPANY_USER = 'company-user',
+    COMPANY_INVITATION = 'companyInvitation',
+    COMPANY_CONTACT = 'companyContact',
+    COMPANY_USER = 'companyUser',
     POSITION = 'position'
 }
 
@@ -134,31 +137,35 @@ export enum POSITION_SECTION {
 export enum NOTIFICATION_TYPE {
     REGISTER_REQUEST = 'register:request',
     REGISTER_REGISTERED = 'register:registered',
-    VERIFICATION_VERIFY_EMAIL = 'verification:verify_email',
-    VERIFICATION_EMAIL_VERIFIED = 'verification:email_verified',
-    PASSWORD_RESET_REQUEST = 'password:reset_request',
+    VERIFICATION_VERIFY_EMAIL = 'verification:verifyEmail',
+    VERIFICATION_EMAIL_VERIFIED = 'verification:emailVerified',
+    PASSWORD_RESET_REQUEST = 'password:resetRequest',
     PASSWORD_CHANGED = 'password:changed',
     INVITATION_SENT = 'invitation:sent',
     INVITATION_ACCEPTED = 'invitation:accepted',
     POSITION_OPENED = 'position:opened',
     POSITION_APPROVAL = 'position:approval',
-    POSITION_APPROVAL_REJECTED = 'position:approval_rejected',
-    POSITION_APPROVAL_APPROVED = 'position:approval_approved',
-    POSITION_APPROVAL_EXPIRED = 'position:approval_expired',
-    POSITION_APPROVAL_CANCELED = 'position:approval_canceled',
-    POSITION_APPROVAL_REMINDER = 'position:approval_reminder',
-    POSITION_ASSIGNED_AS_RECRUITER = 'position:assigned_as_recruiter',
-    POSITION_ASSIGNED_AS_HM = 'position:assigned_as_hm',
-    POSITION_REMOVED_AS_RECRUITER = 'position:removed_as_recruiter',
-    POSITION_REMOVED_AS_HM = 'position:removed_as_hm',
-    POSITION_NEW_CANDIDATE = 'position:new_candidate',
-    POSITION_CANDIDATE_SHARED = 'position_candidate:shared',
-    POSITION_CANDIDATE_SHARE_STOPPED = 'position_candidate:share_stopped',
-    POSITION_CANDIDATE_EVALUATION_REQUESTED = 'position_candidate:evaluation_requested',
-    POSITION_CANDIDATE_EVALUATION_CANCELED = 'position_candidate:evaluation_canceled',
-    POSITION_CANDIDATE_EVALUATION_FILLED = 'position_candidate:evaluation_filled',
-    POSITION_CANDIDATE_EVALUATION_REMINDER = 'position_candidate:evaluation_reminder',
+    POSITION_APPROVAL_REJECTED = 'position:approvalRejected',
+    POSITION_APPROVAL_APPROVED = 'position:approvalApproved',
+    POSITION_APPROVAL_EXPIRED = 'position:approvalExpired',
+    POSITION_APPROVAL_CANCELED = 'position:approvalCanceled',
+    POSITION_APPROVAL_REMINDER = 'position:approvalReminder',
+    POSITION_ASSIGNED_AS_RECRUITER = 'position:assignedAsRecruiter',
+    POSITION_ASSIGNED_AS_HIRING_MANAGER = 'position:assignedAsHiringManager',
+    POSITION_REMOVED_AS_RECRUITER = 'position:removedAsRecruiter',
+    POSITION_REMOVED_AS_HIRING_MANAGER = 'position:removedAsHiringManager',
+    POSITION_NEW_CANDIDATE = 'position:newCandidate',
+    POSITION_CANDIDATE_SHARED = 'positionCandidate:shared',
+    POSITION_CANDIDATE_SHARE_STOPPED = 'positionCandidate:shareStopped',
+    POSITION_CANDIDATE_EVALUATION_REQUESTED = 'positionCandidate:evaluationRequested',
+    POSITION_CANDIDATE_EVALUATION_CANCELED = 'positionCandidate:evaluationCanceled',
+    POSITION_CANDIDATE_EVALUATION_FILLED = 'positionCandidate:evaluationFilled',
+    POSITION_CANDIDATE_EVALUATION_REMINDER = 'positionCandidate:evaluationReminder',
     APPLICATION_ACCEPTED = 'application:accepted',
+    CANDIDATE_CREATION_FAILED = 'candidate:creationFailed',
+    CANDIDATE_CREATION_MISSING_ATTRIBUTES = 'candidate:creationMissingAttributes',
+    CANDIDATE_CREATION_DUPLICITY = 'candidate:creationDuplicity',
+    CANDIDATE_CREATION_SUCCEEDED = 'candidate:creationSucceeded',
 }
 
 export enum PROCESS_STEP {

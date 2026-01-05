@@ -97,7 +97,7 @@ export const useLayoutNotificationCard = () => {
             NOTIFICATION_TYPE.POSITION_OPENED,
             NOTIFICATION_TYPE.POSITION_APPROVAL_APPROVED,
             NOTIFICATION_TYPE.POSITION_ASSIGNED_AS_RECRUITER,
-            NOTIFICATION_TYPE.POSITION_ASSIGNED_AS_HM,
+            NOTIFICATION_TYPE.POSITION_ASSIGNED_AS_HIRING_MANAGER,
         ].includes(notification.type)) {
             const {
                 positionId,
