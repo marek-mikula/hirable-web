@@ -104,6 +104,19 @@ Nuxt auto-imports `components/`, `composables/` and `utils/`. Components are nam
 - Nested detail pages (`pages/positions/[id].vue` + `pages/positions/[id]/*.vue`) load the parent entity once and
   pass it down as a `position` prop to `<NuxtPage>`. Child pages emit `update` with the new entity.
 
+## Coding principles
+
+- Before writing new code, read the surrounding code and reuse what exists: `components/common/*` and
+  `components/form/*`, composables, `utils/helpers.ts`, `functions/*`, repositories and types in
+  `repositories/resources.ts` / `types/`. Do not create a new component, helper or type when an existing one fits.
+- Follow DRY, KISS, SOLID and YAGNI: no duplicated logic, the simplest solution that works, small single-purpose
+  components and functions, nothing built "for the future".
+- Code must be self-descriptive. Comments are forbidden, except in edge cases where the reason cannot be read from the
+  code itself (a framework bug workaround, a non-obvious business rule). Directives for tools (`// @ts-expect-error`
+  with a reason, `eslint-disable` with a reason) are allowed.
+- Use descriptive names for variables, refs, functions and parameters (`positionCandidate`, not `pc`;
+  `isDeleting`, not `flag`).
+
 ## Conventions
 
 - **Order inside `<script setup>`** (from README): 1. imports, 2. `definePageMeta()`, 3. `defineProps()`,
