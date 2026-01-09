@@ -21,7 +21,9 @@
         </p>
 
         <!-- notification text -->
-        <p class="text-sm text-gray-500" v-html="$t(`notification.${key}.message`, notification.data)"/>
+        <p class="text-sm text-gray-500">
+          {{ $t(`notification.${key}.message`, notification.data) }}
+        </p>
 
         <!-- notification time -->
         <div class="flex items-center justify-between space-x-2">
