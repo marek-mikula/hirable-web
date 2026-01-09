@@ -1,6 +1,5 @@
-import type {NinjaToasterInstance} from "@cssninja/nuxt-toaster";
+import type {NinjaToasterInstance, NinjaToasterShow} from "@cssninja/nuxt-toaster";
 import CommonToast from '~/components/common/Toast.vue'
-import type {NinjaToasterShow} from "@cssninja/nuxt-toaster/dist/module";
 import type {ToasterInterface, ToastOptions} from "~/types/plugins/toaster.types";
 import _ from 'lodash'
 

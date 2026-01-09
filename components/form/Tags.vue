@@ -144,7 +144,7 @@ const tag = ref<string|null>(null)
 const buttonElement = ref<HTMLButtonElement|null>(null)
 const inputElement = ref<HTMLInputElement|null>(null)
 
-const model = defineModel<string[]>({default: [], required: false})
+const model = defineModel<string[]>({default: () => []})
 const inputId = computed<string>(() => props.id || _.kebabCase(props.name))
 
 const isInputDisabled = computed<boolean>(() => {
@@ -152,7 +152,7 @@ const isInputDisabled = computed<boolean>(() => {
 })
 
 const underlyingValue = computed<null | string>(() => {
-  return model.value.length > 0 ? model.value[0] : null
+  return model.value[0] ?? null
 })
 
 function onEnter(): void {

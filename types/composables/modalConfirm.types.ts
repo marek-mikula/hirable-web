@@ -1,5 +1,4 @@
-import type {Ref} from "vue/dist/vue";
-import type {VNode} from "vue";
+import type {Ref, VNode} from "vue";
 import type {AnyComponent} from "~/types/common";
 
 export type ConfirmModalData = {

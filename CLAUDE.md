@@ -12,18 +12,27 @@ candidates, notifications, and the public apply form for applicants.
 The backend is a separate Laravel repository (`../api`). Authentication is Laravel Sanctum SPA (session cookie +
 `XSRF-TOKEN`), so the frontend and API must share a top-level domain.
 
-Stack: Nuxt 3 (SSR) + Vue 3 `<script setup lang="ts">`, TypeScript, Tailwind CSS 4 (`@tailwindcss/postcss`,
-`@tailwindcss/forms`), `@headlessui/vue`, `@heroicons/vue`, `@nuxtjs/i18n` (en, cs), `ofetch`, lodash, moment,
-`@popperjs/core`, `vuedraggable`, `@cssninja/nuxt-toaster`. There is no test suite.
+Stack: Nuxt 4 (SSR, Vite) + Vue 3 `<script setup lang="ts">`, TypeScript 6, Tailwind CSS 4 (`@tailwindcss/vite`,
+`@tailwindcss/forms`), `@headlessui/vue`, `@heroicons/vue`, `@nuxtjs/i18n` 10 (en, cs), `ofetch`, lodash, moment,
+`@popperjs/core`, `vuedraggable`, `@cssninja/nuxt-toaster`. Node 26 LTS (Docker; Nuxt requires
+`^22.22 || ^24.15 || >=26`). There is no test suite.
+
+The project keeps the Nuxt 3 root directory structure (no `app/` directory), which Nuxt 4 detects automatically.
+`useAsyncData` keeps deep reactivity project-wide (`experimental.defaults.useAsyncData.deep`) because components mutate
+fetched data in place. TypeScript is pinned to `~6.0` because `typescript-eslint` does not support TypeScript 7 yet.
 
 ## Commands
 
 ```bash
-npm run dev        # dev server (localhost:3000), also via `docker compose up` (Dockerfile runs `npm run dev`)
-npm run build      # production build
-npm run lint       # eslint (@nuxt/eslint)
+npm run dev          # dev server (localhost:3000), also via `docker compose up` (Dockerfile runs `npm run dev`)
+npm run build        # production build
+npm run lint         # eslint (@nuxt/eslint)
 npm run lint:fix
+npx nuxt typecheck   # vue-tsc type check (has pre-existing errors, do not add new ones)
 ```
+
+Runtime config of a production build is overridden at runtime only by `NUXT_`-prefixed env variables
+(e.g. `NUXT_API_SERVER_BASE_URL`, `NUXT_PUBLIC_API_BASE_URL`).
 
 Env (`.env.example`): `API_BASE_URL` is the API URL from the browser. `API_SERVER_BASE_URL` is the API URL from the
 SSR server (`http://host.docker.internal` when running in Docker). Also `APP_URL`, `APP_ENV`, `APP_LOCALE`,
@@ -100,7 +109,7 @@ Nuxt auto-imports `components/`, `composables/` and `utils/`. Components are nam
   / `useRouteQuery` (typed, computed route params). Component-specific composables live in
   `composables/components/...` and are re-exported from `composables/useComponents.ts`.
 - Front-end tunables live in `config/*.ts` (`positionCandidateConfig.maxIdleDays`, ...). App-wide `$api`, `$policy`,
-  `$toaster`, `$formatter`, `$dataCollector` and `$moment` are typed in `index.d.ts`.
+  `$toaster`, `$formatter`, `$dataCollector` and `$moment` are typed in `types/nuxt-app.d.ts`.
 - Nested detail pages (`pages/positions/[id].vue` + `pages/positions/[id]/*.vue`) load the parent entity once and
   pass it down as a `position` prop to `<NuxtPage>`. Child pages emit `update` with the new entity.
 

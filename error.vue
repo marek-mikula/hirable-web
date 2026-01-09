@@ -79,29 +79,19 @@ const code = ((): number => {
     503,
   ]
 
-  return handledErrors.includes(props.error.statusCode)
-      ? props.error.statusCode
-      : 500
+  const status = props.error.status ?? 500
+
+  return handledErrors.includes(status) ? status : 500
 })()
 
 const responseCode = ((): RESPONSE_CODE | null => {
-  if (typeof props.error.data !== 'string') {
+  const data = props.error.data
+
+  if (typeof data !== 'object' || data === null || !('code' in data)) {
     return null
   }
 
-  let json
-
-  try {
-    json = JSON.parse(props.error.data)
-  } catch (e) {
-    return null
-  }
-
-  if (!('code' in json)) {
-    return null
-  }
-
-  return json['code'] as RESPONSE_CODE
+  return data.code as RESPONSE_CODE
 })()
 
 const rule = ((): ErrorRule|null => {

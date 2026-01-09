@@ -48,7 +48,7 @@
 import {
   FunnelIcon,
 } from "@heroicons/vue/24/outline";
-import {Grid} from "~/repositories/resources";
+import type {Grid} from "~/repositories/resources";
 
 const props = defineProps<{
   grid: Grid

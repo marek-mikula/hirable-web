@@ -137,7 +137,7 @@ const toaster = useToaster()
 const input = ref<HTMLInputElement | null>(null)
 const dragging = ref<boolean>(false)
 
-const model = defineModel<File[]>({default: [], required: false})
+const model = defineModel<File[]>({default: () => []})
 const inputId = computed<string>(() => props.id || _.kebabCase(props.name))
 
 function onClick(): void {

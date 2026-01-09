@@ -1,6 +1,5 @@
 import _ from 'lodash'
 import type {HandleResult, Translation, Promisable, SelectOption} from "~/types/common";
-import type {VueI18n} from "vue-i18n";
 import type {RouteLocationNormalized} from "vue-router";
 import {errorHandler} from "~/error/ErrorHandler";
 import {FetchError} from "ofetch";
@@ -23,12 +22,12 @@ export const isRoute = (name: string, options?: {
     return options?.startsWith ? routeName.startsWith(name) : routeName === name
 }
 
-export const getI18n = (): VueI18n => {
+export const getI18n = (): ReturnType<typeof useNuxtApp>['$i18n'] => {
     // we need to get i18n instance like this
     // instead of useI18n() composable, otherwise
     // it does not work, because that composable
     // must be called only in setup
-    return useNuxtApp().$i18n as VueI18n
+    return useNuxtApp().$i18n
 }
 
 export const searchInString = (haystack: string, needle: string): boolean => {

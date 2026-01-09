@@ -23,7 +23,7 @@ export const useForm = (): UseForm => {
         if (startsWith) {
             for (const key in errors.value) {
                 if (_.startsWith(key, field)) {
-                    return errors.value[key][0]
+                    return errors.value[key]?.[0] ?? null
                 }
             }
         } else {

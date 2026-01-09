@@ -599,7 +599,7 @@ function open(type: ACTION_TYPE, positionCandidates: PositionCandidate[]): void 
   loadClassifiers(type)
 
   // set needed refs
-  positionCandidate.value = positionCandidates[0]
+  positionCandidate.value = positionCandidates[0]!
   nextPositionCandidates.value = positionCandidates.slice(1)
 
   // open the modal

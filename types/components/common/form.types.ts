@@ -1,5 +1,5 @@
 import type {UseForm} from "~/types/composables/form.types";
-import type {FetchResponse} from "ofetch/dist/node";
+import type {FetchResponse} from "ofetch";
 import type {JsonResponse} from "~/types/request";
 import type {Promisable} from "~/types/common";
 

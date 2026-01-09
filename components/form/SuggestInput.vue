@@ -182,7 +182,7 @@ function initPopper(): Instance {
         enabled: true,
         phase: 'beforeWrite',
         fn({state}) {
-          state.styles.popper.width = `${state.rects.reference.width}px`;
+          state.styles.popper!.width = `${state.rects.reference.width}px`;
         },
         effect({state}) {
           state.elements.popper.style.width = `${inputElement.value!.clientWidth}px`;

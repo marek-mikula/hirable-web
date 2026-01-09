@@ -244,7 +244,7 @@ async function onAdd(event: AddEvent): Promise<void> {
   // if request fails, revert back the action
   if (!result.success) {
     // first push the object into the old array
-    fromStep.positionCandidates.splice(oldIndex, 0, toStep.positionCandidates[newIndex])
+    fromStep.positionCandidates.splice(oldIndex, 0, toStep.positionCandidates[newIndex]!)
 
     // now remove the object from the new array
     toStep.positionCandidates.splice(newIndex, 1)

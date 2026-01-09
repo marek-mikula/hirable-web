@@ -1,5 +1,5 @@
 import type {Translation} from "~/types/common";
-import type {NinjaToasterShow} from "@cssninja/nuxt-toaster/dist/module";
+import type {NinjaToasterShow} from "@cssninja/nuxt-toaster";
 
 export type ToastOptions = {
     // component props

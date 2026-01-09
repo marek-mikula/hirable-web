@@ -49,7 +49,7 @@ const emit = defineEmits<{
 }>()
 
 const spinnerVariant = computed<SpinnerVariant>(() => {
-  const map: Record<string, SpinnerVariant> = {
+  const map: Record<ButtonVariant, SpinnerVariant> = {
     'primary': 'primary',
     'secondary': 'secondary',
     'danger': 'danger',

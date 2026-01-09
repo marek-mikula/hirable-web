@@ -1,4 +1,4 @@
-import type {ComputedRef, Ref} from "vue/dist/vue";
+import type {ComputedRef, Ref} from "vue";
 import type {AuthUser} from "~/repositories/resources";
 import type {ROLE} from "~/types/enums";
 

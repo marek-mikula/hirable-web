@@ -1,4 +1,16 @@
+import tailwindcss from '@tailwindcss/vite'
+
 export default defineNuxtConfig({
+
+    compatibilityDate: '2026-11-09',
+
+    experimental: {
+        defaults: {
+            useAsyncData: {
+                deep: true,
+            },
+        },
+    },
 
     // @ts-expect-error some weird bug with Nuxt typings
     app: {
@@ -40,7 +52,6 @@ export default defineNuxtConfig({
             installPlugin: false, // disable the default plugin
         }],
         ['@nuxtjs/i18n', {
-            restructureDir: 'i18n',
             langDir: 'locales',
             locales: [
                 {
@@ -63,7 +74,6 @@ export default defineNuxtConfig({
                 }
             ],
             strategy: 'no_prefix',
-            lazy: true,
             defaultLocale: process.env.APP_LOCALE || 'en',
             detectBrowserLanguage: {
                 fallbackLocale: process.env.APP_LOCALE || 'en',
@@ -93,10 +103,10 @@ export default defineNuxtConfig({
         '~/assets/css/main.css',
     ],
 
-    postcss: {
-        plugins: {
-            "@tailwindcss/postcss": {},
-        },
+    vite: {
+        plugins: [
+            tailwindcss(),
+        ],
     },
 
     runtimeConfig: {

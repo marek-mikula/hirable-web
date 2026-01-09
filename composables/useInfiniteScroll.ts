@@ -5,7 +5,7 @@ export const useInfiniteScroll = (): UseInfiniteScroll => {
 
     const startInfiniteScroll = (parent: Element, el: Element, fn: InfiniteScrollFn) => {
         observer.value = new IntersectionObserver((entries) => {
-            if (entries[0].isIntersecting) {
+            if (entries[0]?.isIntersecting) {
                 fn()
             }
         }, {

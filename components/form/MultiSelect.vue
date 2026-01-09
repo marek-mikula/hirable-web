@@ -195,7 +195,7 @@ const loading = ref<boolean>(false)
 const options = ref<SelectOption[]>(props.options ?? [])
 const optionsLoaded = ref<boolean>(false)
 
-const model = defineModel<MultiSelectValue>({default: [], required: false})
+const model = defineModel<MultiSelectValue>({default: () => []})
 
 const inputId = computed<string>(() => props.id || _.kebabCase(props.name))
 
@@ -223,7 +223,7 @@ const visibleOptions = computed<SelectOption[]>(() => {
 })
 
 const underlyingValue = computed<null | string | number>(() => {
-  return model.value.length > 0 ? model.value[0] : null
+  return model.value[0] ?? null
 })
 
 function handleClickOutside(e: MouseEvent): void {
@@ -283,7 +283,7 @@ function initPopper(): Instance {
         enabled: true,
         phase: 'beforeWrite',
         fn({state}) {
-          state.styles.popper.width = `${state.rects.reference.width}px`;
+          state.styles.popper!.width = `${state.rects.reference.width}px`;
         },
         effect({state}) {
           state.elements.popper.style.width = `${buttonElement.value!.clientWidth}px`;

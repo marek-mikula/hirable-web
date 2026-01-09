@@ -371,7 +371,6 @@ import type {
   DataGridTableExpose,
   GridQueryString
 } from "~/types/components/dataGrid/table.types";
-import type {NavigateToOptions} from "nuxt/dist/app/composables/router";
 
 const props = defineProps<{
   identifier: GRID
@@ -570,7 +569,7 @@ async function onRowClick(event: PointerEvent, item: object): Promise<void> {
     return
   }
 
-  const options: NavigateToOptions = { external: false }
+  const options: NonNullable<Parameters<typeof navigateTo>[1]> = { external: false }
   const shouldOpenNewTab = event.shiftKey || event.ctrlKey || event.metaKey
 
   if (shouldOpenNewTab) {
@@ -795,8 +794,8 @@ function hasQueryChanged(a: GridQuery, b: GridQuery): boolean {
  * Updates query and changes the URL.
  */
 async function updateQuery(setKeys: Record<string, string>, unsetKeys: string[], replace: boolean = false): Promise<void> {
-  for (const key in setKeys) {
-    route.query[key] = setKeys[key]
+  for (const [key, value] of Object.entries(setKeys)) {
+    route.query[key] = value
   }
 
   for (const key of unsetKeys) {
