@@ -6,5 +6,5 @@ import type moment from 'moment'
 
 export const useMoment = (): typeof moment => {
   const { $moment } = useNuxtApp()
-  return $moment as typeof moment
+  return $moment
 }

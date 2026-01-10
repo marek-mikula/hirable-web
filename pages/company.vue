@@ -50,7 +50,7 @@ useHead({
   templateParams: {
     subPage: () => t('page.company.title'),
     separator: '·',
-    siteName: appName as string,
+    siteName: appName,
   },
 })
 

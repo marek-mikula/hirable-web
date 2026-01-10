@@ -34,8 +34,8 @@
           </h2>
           <PositionCandidateScoreBadge :position-candidate="positionCandidate" />
           <SparklesIcon
-            class="shrink-0 size-5"
             v-tooltip="$t('common.ai.use')"
+            class="shrink-0 size-5"
           />
         </div>
         <div class="p-3">

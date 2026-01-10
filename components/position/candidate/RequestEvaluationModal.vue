@@ -30,8 +30,8 @@
           />
 
           <FormSearchMultiSelect
-            v-model="data.users"
             ref="usersSelect"
+            v-model="data.users"
             name="users"
             :label="$t('model.positionCandidateEvaluation.users')"
             :error="firstError('users', true)"

@@ -93,7 +93,7 @@ const handler: FormHandler = {
       title: 'toast.processStep.store',
     })
 
-    emit('store', response._data!.data!.processStep)
+    emit('store', response._data!.data.processStep)
   },
 }
 

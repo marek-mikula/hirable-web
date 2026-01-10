@@ -1,5 +1,6 @@
 import type { AuthUser, PositionShow, PositionSalary } from '~/repositories/resources'
-import { POSITION_APPROVAL_STATE, POSITION_ROLE, POSITION_STATE } from '~/types/enums'
+import type { POSITION_APPROVAL_STATE } from '~/types/enums'
+import { POSITION_ROLE, POSITION_STATE } from '~/types/enums'
 import type { FormButton } from '~/types/components/position/form.types'
 import { formatNumberToK } from '~/functions/common'
 

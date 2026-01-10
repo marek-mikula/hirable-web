@@ -2,9 +2,9 @@
   <CommonDropdown>
     <template #button="{ open }">
       <CommonButton
+        v-tooltip="$t('common.ai.functions')"
         variant="secondary"
         :icon="SparklesIcon"
-        v-tooltip="$t('common.ai.functions')"
         @click="open"
       />
     </template>

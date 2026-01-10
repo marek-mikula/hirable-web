@@ -5,5 +5,5 @@ import type { ToasterInterface } from '~/types/plugins/toaster.types'
 // props
 export const useToaster = (): ToasterInterface => {
   const { $toaster } = useNuxtApp()
-  return $toaster as ToasterInterface
+  return $toaster
 }

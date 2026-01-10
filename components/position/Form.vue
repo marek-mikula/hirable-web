@@ -127,10 +127,10 @@
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
       <FormSearchMultiSelect
+        ref="hiringManagersSelect"
         v-model="data.hiringManagers"
         class="col-span-6 md:col-span-3"
         name="hiringManagers"
-        ref="hiringManagersSelect"
         :options="hiringManagersDefaultOptions"
         :label="$t('model.position.hiringManagers')"
         :error="firstError('hiringManagers', true)"
@@ -139,10 +139,10 @@
       />
 
       <FormSearchMultiSelect
+        ref="recruitersSelect"
         v-model="data.recruiters"
         class="col-span-6 md:col-span-3"
         name="recruiters"
-        ref="recruitersSelect"
         :options="recruitersDefaultOptions"
         :label="$t('model.position.recruiters')"
         :error="firstError('recruiters', true)"
@@ -159,10 +159,10 @@
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
       <FormSearchMultiSelect
+        ref="approversSelect"
         v-model="data.approvers"
         class="col-span-6 md:col-span-3"
         name="approvers"
-        ref="approversSelect"
         :options="approversDefaultOptions"
         :label="$t('model.position.approvers')"
         :error="firstError('approvers', true)"
@@ -171,10 +171,10 @@
       />
 
       <FormSearchMultiSelect
+        ref="externalApproversSelect"
         v-model="data.externalApprovers"
         class="col-span-6 md:col-span-3"
         name="externalApprovers"
-        ref="externalApproversSelect"
         :options="externalApproversDefaultOptions"
         :label="$t('model.position.externalApprovers')"
         :hint="$t('form.hint.position.externalApprovers')"
@@ -483,8 +483,8 @@
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
       <FormSelect
-        v-model="language"
         ref="languageSelect"
+        v-model="language"
         class="col-span-6 md:col-span-3"
         name="language"
         :label="$t('model.common.language')"
@@ -493,8 +493,8 @@
       />
 
       <FormSelect
-        v-model="languageLevel"
         ref="languageLevelSelect"
+        v-model="languageLevel"
         class="col-span-6 md:col-span-3"
         name="languageLevel"
         :label="$t('model.common.languageLevel')"
@@ -712,41 +712,41 @@
       <!-- save button -->
       <CommonButton
         v-if="formButtons.includes('save')"
+        v-tooltip="{ content: position ? $t('tooltip.position.save') : $t('tooltip.position.create'), placement: 'top' }"
         value="save"
         type="submit"
         variant="secondary"
         :label="position ? $t('common.action.save') : $t('common.action.create')"
         :loading="isLoading"
-        v-tooltip="{ content: position ? $t('tooltip.position.save') : $t('tooltip.position.create'), placement: 'top' }"
       />
 
       <!-- send for approval button -->
       <CommonButton
         v-if="formButtons.includes('sendForApproval') && shouldShowSendForApprovalButton"
+        v-tooltip="{ content: $t('tooltip.position.sendForApproval'), placement: 'top' }"
         value="sendForApproval"
         type="submit"
         :label="$t('page.position.create.sendForApproval')"
         :loading="isLoading"
-        v-tooltip="{ content: $t('tooltip.position.sendForApproval'), placement: 'top' }"
       />
 
       <!-- open button -->
       <CommonButton
         v-if="formButtons.includes('open') && shouldShowOpenButton"
+        v-tooltip="{ content: $t('tooltip.position.open'), placement: 'top' }"
         value="open"
         type="submit"
         :label="$t('common.action.open')"
         :loading="isLoading"
-        v-tooltip="{ content: $t('tooltip.position.open'), placement: 'top' }"
       />
 
       <!-- cancel approval button -->
       <CommonButton
         v-if="formButtons.includes('cancelApproval')"
+        v-tooltip="{ content: $t('tooltip.position.cancelApproval'), placement: 'top' }"
         variant="secondary"
         :label="$t('page.position.create.cancelApproval')"
         :loading="isLoading"
-        v-tooltip="{ content: $t('tooltip.position.cancelApproval'), placement: 'top' }"
         @click="cancelApproval"
       />
     </div>
@@ -982,7 +982,7 @@ const handler: FormHandler = {
     })
 
     const response = props.position
-      ? await api.position.update(props.position!.id, formData)
+      ? await api.position.update(props.position.id, formData)
       : await api.position.store(formData)
 
     await toaster.success({

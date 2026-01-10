@@ -5,5 +5,5 @@ import type { PolicyInterface } from '~/types/plugins/policy.types'
 // props
 export const usePolicy = (): PolicyInterface => {
   const { $policy } = useNuxtApp()
-  return $policy as PolicyInterface
+  return $policy
 }

@@ -65,10 +65,10 @@
                   </span>
 
                   <button
+                    v-tooltip="$t('tooltip.layout.markAllAsRead')"
                     type="button"
                     class="text-gray-500 hover:text-primary-600 shrink-0 disabled:opacity-75 disabled:cursor-not-allowed"
                     :disabled="isLoading || markingAllAsRead || !canMarkAllRead"
-                    v-tooltip="$t('tooltip.layout.markAllAsRead')"
                     @click="markAllRead"
                   >
                     <CommonSpinner

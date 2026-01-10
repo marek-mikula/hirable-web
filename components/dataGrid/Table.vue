@@ -157,11 +157,11 @@
                       <!-- default state: sort asc -->
                       <template v-if="_.get(query.sort, column.key) === undefined">
                         <CommonButton
+                          v-tooltip="{ placement: 'top', content: $t('tooltip.table.sort.asc') }"
                           variant="secondary"
                           :disabled="dataLoading"
                           :size="1"
                           :icon="MinusIcon"
-                          v-tooltip="{ placement: 'top', content: $t('tooltip.table.sort.asc') }"
                           @click="onSort(column)"
                         />
                       </template>
@@ -169,11 +169,11 @@
                       <!-- asc sorted: sort desc -->
                       <template v-else-if="_.get(query.sort, column.key) === ORDER.ASC">
                         <CommonButton
+                          v-tooltip="{ placement: 'top', content: $t('tooltip.table.sort.desc') }"
                           variant="primary"
                           :disabled="dataLoading"
                           :size="1"
                           :icon="ArrowUpIcon"
-                          v-tooltip="{ placement: 'top', content: $t('tooltip.table.sort.desc') }"
                           @click="onSort(column)"
                         />
                       </template>
@@ -181,11 +181,11 @@
                       <!-- desc sorted: cancel sorting -->
                       <template v-else>
                         <CommonButton
+                          v-tooltip="{ placement: 'top', content: $t('tooltip.table.sort.default') }"
                           variant="primary"
                           :disabled="dataLoading"
                           :size="1"
                           :icon="ArrowDownIcon"
-                          v-tooltip="{ placement: 'top', content: $t('tooltip.table.sort.default') }"
                           @click="onSort(column)"
                         />
                       </template>
@@ -329,19 +329,19 @@
           <div class="flex items-center space-x-2 truncate">
             <CommonButton
               v-if="grid.allowSettings"
+              v-tooltip="$t('tooltip.table.settings')"
               variant="secondary"
               :icon="Cog6ToothIcon"
               :disabled="dataLoading"
               @click="settingsModalOpened = true"
-              v-tooltip="$t('tooltip.table.settings')"
             />
 
             <CommonButton
+              v-tooltip="$t('tooltip.table.refresh')"
               variant="secondary"
               :icon="ArrowPathIcon"
               :disabled="dataLoading"
               @click="loadData"
-              v-tooltip="$t('tooltip.table.refresh')"
             />
 
             <div
@@ -383,7 +383,7 @@
           <LazyDataGridPagination
             v-if="pagination"
             :pagination="pagination"
-            @changePage="onChangePage"
+            @change-page="onChangePage"
           />
         </div>
       </div>
@@ -573,7 +573,7 @@ async function onAction(): Promise<void> {
   const handler = props.handlers[definition.key]
 
   if (typeof handler === 'undefined') {
-    throw new Error(`Missing action handler for action ${definition.key!}.`)
+    throw new Error(`Missing action handler for action ${definition.key}.`)
   }
 
   await handle(async () => {

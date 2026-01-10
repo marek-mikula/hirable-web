@@ -31,12 +31,12 @@
       <!-- drag handle button -->
       <CommonButton
         v-if="policy.positionCandidate.update(positionCandidate, position)"
+        v-tooltip="$t('common.action.move')"
         :icon="ArrowsPointingOutIcon"
         :size="1"
         :disabled="disabled"
         variant="secondary"
         class="cursor-move candidate-drag-handle"
-        v-tooltip="$t('common.action.move')"
       />
     </div>
 
@@ -93,8 +93,8 @@
           class="inline-block bg-red-500 size-2 rounded-full shrink-0 animate-ping"
         />
         <span
-          class="truncate text-xs text-gray-400"
           v-tooltip="$t('model.common.updatedAt') + ': ' + $formatter.datetime(positionCandidate.updatedAt)"
+          class="truncate text-xs text-gray-400"
         >
           {{ $formatter.fromNow(positionCandidate.updatedAt) }}
         </span>
@@ -111,23 +111,23 @@
 
         <CommonButton
           v-if="policy.positionCandidateEvaluation.index(positionCandidate, position) && positionCandidate.evaluations.length > 0"
+          v-tooltip="$t('tooltip.position.candidate.evaluations')"
           variant="secondary"
           :size="1"
           :icon="StarIcon"
           :label="evaluationsLabel"
           :disabled="disabled"
-          v-tooltip="$t('tooltip.position.candidate.evaluations')"
           @click="onShowEvaluations"
         />
 
         <CommonButton
           v-if="policy.positionCandidateShare.store(positionCandidate, position) && positionCandidate.sharesCount > 0"
+          v-tooltip="$t('tooltip.position.candidate.share')"
           variant="secondary"
           :size="1"
           :icon="ShareIcon"
           :label="positionCandidate.sharesCount"
           :disabled="disabled"
-          v-tooltip="$t('tooltip.position.candidate.share')"
           @click="onShare"
         />
 
@@ -175,16 +175,16 @@
 
       <LazyPositionCandidateEvaluateModal
         v-if="policy.positionCandidateEvaluation.store(positionCandidate, position)"
-        :position="position"
         ref="positionCandidateEvaluateModal"
+        :position="position"
         @evaluate="onPositionCandidateUpdated"
       />
 
       <LazyPositionCandidateEvaluationsModal
         v-if="policy.positionCandidateEvaluation.index(positionCandidate, position)"
+        ref="positionCandidateEvaluationsModal"
         :position="position"
         :position-candidate="positionCandidate"
-        ref="positionCandidateEvaluationsModal"
         @evaluate="onEvaluationEvaluate"
         @delete="onPositionCandidateUpdated"
       />

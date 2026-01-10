@@ -2,10 +2,10 @@
   <CommonDropdown>
     <template #button="{ open }">
       <CommonButton
+        v-tooltip="$t('page.position.detail.candidates.kanban.settings')"
         variant="secondary"
         :icon="Cog6ToothIcon"
         :disabled="disabled"
-        v-tooltip="$t('page.position.detail.candidates.kanban.settings')"
         @click="open"
       />
     </template>

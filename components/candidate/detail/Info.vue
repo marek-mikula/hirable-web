@@ -8,11 +8,11 @@
           </h2>
           <CommonButton
             v-if="policy.candidate.update(candidate) && !disableEdit"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = CANDIDATE_SECTION.INFO"
           />
         </div>
@@ -141,11 +141,11 @@
           </h2>
           <CommonButton
             v-if="policy.candidate.update(candidate) && !disableEdit"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = CANDIDATE_SECTION.LINKS"
           />
         </div>
@@ -210,11 +210,11 @@
           </h2>
           <CommonButton
             v-if="policy.candidate.update(candidate) && !disableEdit"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = CANDIDATE_SECTION.OTHER"
           />
         </div>
@@ -230,8 +230,8 @@
               >
                 <CommonBadge
                   v-for="(tag, index) in candidate.tags"
-                  class="ml-1 mt-1"
                   :key="index"
+                  class="ml-1 mt-1"
                   variant="secondary"
                   :label="tag"
                 />
@@ -300,10 +300,9 @@
 </template>
 
 <script lang="ts" setup>
-import type { CandidateShow } from '~/repositories/resources'
+import type { CandidateShow, File as FileResource } from '~/repositories/resources'
 import { PencilIcon } from '@heroicons/vue/24/outline'
 import { CANDIDATE_SECTION } from '~/types/enums'
-import type { File as FileResource } from '~/repositories/resources'
 
 const props = defineProps<{
   candidate: CandidateShow
@@ -329,11 +328,11 @@ async function onDeleteFile(file: FileResource, key: 'cvs' | 'otherFiles'): Prom
     return
   }
 
-  const index = props.candidate[key]!.findIndex(item => item.id === file.id)
+  const index = props.candidate[key].findIndex(item => item.id === file.id)
 
   // remove file from existing files array
   if (index > -1) {
-    props.candidate[key]!.splice(index, 1)
+    props.candidate[key].splice(index, 1)
   }
 
   await toaster.success({

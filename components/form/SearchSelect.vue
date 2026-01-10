@@ -263,7 +263,7 @@ async function handleSearch(q: string | null): Promise<void> {
   // the start of the list and filter duplicates
   // out of the API results
   if (selectedOption.value) {
-    newOptions = [selectedOption.value!, ...newOptions.filter(item => item.value !== selectedOption.value!.value)]
+    newOptions = [selectedOption.value, ...newOptions.filter(item => item.value !== selectedOption.value!.value)]
   }
 
   // prepend created options, so they

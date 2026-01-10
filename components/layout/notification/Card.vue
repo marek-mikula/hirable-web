@@ -41,8 +41,8 @@
         <!-- notification time -->
         <div class="flex items-center justify-between space-x-2">
           <span
-            class="text-xs text-gray-500"
             v-tooltip="$formatter.datetime(notification.createdAt)"
+            class="text-xs text-gray-500"
           >
             {{ $formatter.fromNow(notification.createdAt) }}
           </span>
@@ -51,9 +51,9 @@
             <!-- button to mark notification as read -->
             <button
               v-if="route"
+              v-tooltip="$t('common.action.show')"
               type="button"
               class="group-hover:visible invisible inline-flex rounded-md bg-white text-gray-500 hover:text-primary-600 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:outline-hidden"
-              v-tooltip="$t('common.action.show')"
               @click="navigateToRoute"
             >
               <ArrowTopRightOnSquareIcon class="size-5" />
@@ -62,9 +62,9 @@
             <!-- button to mark notification as read -->
             <button
               v-if="!notification.readAt"
+              v-tooltip="$t('tooltip.layout.markAsRead')"
               type="button"
               class="group-hover:visible invisible inline-flex rounded-md bg-white text-gray-500 hover:text-primary-600 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:outline-hidden"
-              v-tooltip="$t('tooltip.layout.markAsRead')"
               :disabled="isLoading"
               @click="markNotificationAsRead"
             >
@@ -125,7 +125,7 @@ async function markNotificationAsRead(): Promise<void> {
 }
 
 async function navigateToRoute(): Promise<void> {
-  await navigateTo(route.value!)
+  await navigateTo(route.value)
   toggleNotificationPanel(false)
 }
 </script>

@@ -2,9 +2,9 @@
   <CommonDropdown>
     <template #button="{ open }">
       <CommonButton
+        v-tooltip="$t('common.action.share')"
         variant="secondary"
         :icon="ShareIcon"
-        v-tooltip="$t('common.action.share')"
         @click="open"
       />
     </template>

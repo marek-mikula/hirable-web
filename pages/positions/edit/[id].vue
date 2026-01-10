@@ -24,18 +24,18 @@
         <template #actions>
           <CommonButton
             v-if="policy.position.delete(data.position)"
+            v-tooltip="$t('common.action.delete')"
             variant="danger"
             :icon="TrashIcon"
             :loading="deleting"
-            v-tooltip="$t('common.action.delete')"
             @click="deletePosition"
           />
           <CommonButton
             v-if="policy.position.duplicate(data.position)"
+            v-tooltip="$t('common.action.delete')"
             variant="secondary"
             :icon="DocumentDuplicateIcon"
             :loading="duplicating"
-            v-tooltip="$t('common.action.delete')"
             @click="duplicate"
           />
         </template>

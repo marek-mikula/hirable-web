@@ -5,5 +5,5 @@ import type { DataCollectorInterface } from '~/types/plugins/dataCollector.types
 // props
 export const useDataCollector = (): DataCollectorInterface => {
   const { $dataCollector } = useNuxtApp()
-  return $dataCollector as DataCollectorInterface
+  return $dataCollector
 }

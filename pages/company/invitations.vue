@@ -19,10 +19,10 @@
 
       <template #actionsSlot="{ item }">
         <CommonButton
+          v-tooltip="$t('common.action.delete')"
           variant="danger"
           :size="2"
           :icon="TrashIcon"
-          v-tooltip="$t('common.action.delete')"
           @click="onDelete(item)"
         />
       </template>

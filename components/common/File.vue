@@ -166,7 +166,7 @@ async function downloadFile(file: File): Promise<void> {
   document.body.removeChild(a)
 
   // release memory after some time
-  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000)
+  setTimeout(() => { URL.revokeObjectURL(blobUrl) }, 10000)
 }
 
 async function previewFile(file: File): Promise<void> {
@@ -191,7 +191,7 @@ async function showFile(file: File): Promise<void> {
   window.open(blobUrl, '_blank')
 
   // release memory after some time
-  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000)
+  setTimeout(() => { URL.revokeObjectURL(blobUrl) }, 10000)
 }
 
 async function deleteFile(file: File): Promise<void> {

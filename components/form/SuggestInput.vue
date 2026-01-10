@@ -24,6 +24,7 @@
       <!-- main input element -->
       <input
         :id="inputId"
+        ref="inputElement"
         v-model="model"
         :name="name"
         :placeholder="placeholder"
@@ -37,7 +38,6 @@
           icon ? 'pl-10' : '',
         ]"
         type="text"
-        ref="inputElement"
         @change="onChange"
         @input="onInput"
         @focus="onFocus"

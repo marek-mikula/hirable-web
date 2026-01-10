@@ -113,10 +113,10 @@
           </div>
         </div>
         <button
+          v-tooltip="$t('common.action.remove')"
           type="button"
           class="ml-4 shrink-0 font-medium text-gray-900 hover:text-primary-600"
           @click="removeFile(index)"
-          v-tooltip="$t('common.action.remove')"
         >
           <XMarkIcon class="size-4" />
         </button>

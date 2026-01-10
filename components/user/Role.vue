@@ -6,7 +6,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ROLE } from '~/types/enums'
+import type { ROLE } from '~/types/enums'
 
 const props = defineProps<{
   role: ROLE

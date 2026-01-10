@@ -30,8 +30,8 @@
           class="p-3 lg:p-4"
         >
           <FormSearchMultiSelect
-            v-model="data.hiringManagers"
             ref="hiringManagersSelect"
+            v-model="data.hiringManagers"
             name="hiringManagers"
             :error="firstError('hiringManagers', true)"
             :searcher="createPositionUsersSearcher(positionCandidate.positionId, true, [POSITION_ROLE.HIRING_MANAGER])"

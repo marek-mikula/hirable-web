@@ -1,7 +1,7 @@
 <template>
   <component
-    ref="element"
     :is="tag"
+    ref="element"
     @mouseenter="onMouseEnter"
     @mouseleave="onMouseLeave"
   >
@@ -17,8 +17,8 @@
         @after-leave="onPopoverHidden"
       >
         <div
-          ref="popover"
           v-if="shown"
+          ref="popover"
           class="z-[125]"
         >
           <slot name="popover" />

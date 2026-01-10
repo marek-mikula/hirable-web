@@ -10,13 +10,13 @@
       </span>
       <QuestionMarkCircleIcon
         v-if="help"
-        class="size-5"
         v-tooltip="help"
+        class="size-5"
       />
       <span
         v-if="required"
-        class="font-bold text-red-500"
         v-tooltip="$t('form.required')"
+        class="font-bold text-red-500"
       >*</span>
     </span>
   </label>

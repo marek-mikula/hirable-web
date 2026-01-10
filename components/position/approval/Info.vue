@@ -449,8 +449,8 @@
             >
               <CommonBadge
                 v-for="(tag, index) in position.tags"
-                class="ml-1 mt-1"
                 :key="index"
+                class="ml-1 mt-1"
                 variant="secondary"
                 :label="tag"
               />

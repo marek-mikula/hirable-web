@@ -91,7 +91,7 @@ class Toaster implements ToasterInterface {
   }
 
   public async commonError(options?: Omit<ToastOptions, 'title' | 'html'>): Promise<NinjaToasterShow> {
-    const email = useRuntimeConfig().public.contactEmail as string
+    const email = useRuntimeConfig().public.contactEmail
     return this.error({
       title: { key: 'toast.common.error', values: { email } },
       html: true,

@@ -5,5 +5,5 @@ import type { ApiInterface } from '~/types/plugins/api.types'
 // props
 export const useApi = (): ApiInterface => {
   const { $api } = useNuxtApp()
-  return $api as ApiInterface
+  return $api
 }

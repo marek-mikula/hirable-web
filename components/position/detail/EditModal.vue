@@ -118,9 +118,9 @@
 
           <template v-else-if="internalSection === POSITION_SECTION.ROLES">
             <FormSearchMultiSelect
+              ref="hiringManagersSelect"
               v-model="data.hiringManagers"
               name="hiringManagers"
-              ref="hiringManagersSelect"
               :options="hiringManagersDefaultOptions"
               :label="$t('model.position.hiringManagers')"
               :error="firstError('hiringManagers', true)"
@@ -128,9 +128,9 @@
             />
 
             <FormSearchMultiSelect
+              ref="recruitersSelect"
               v-model="data.recruiters"
               name="recruiters"
-              ref="recruitersSelect"
               :options="recruitersDefaultOptions"
               :label="$t('model.position.recruiters')"
               :error="firstError('recruiters', true)"
@@ -337,16 +337,16 @@
 
           <template v-else-if="internalSection === POSITION_SECTION.LANGUAGE_SKILLS">
             <FormSelect
-              v-model="language"
               ref="languageSelect"
+              v-model="language"
               name="language"
               :label="$t('model.common.language')"
               :options="classifiers[CLASSIFIER_TYPE.LANGUAGE] ?? []"
             />
 
             <FormSelect
-              v-model="languageLevel"
               ref="languageLevelSelect"
+              v-model="languageLevel"
               name="languageLevel"
               :label="$t('model.common.languageLevel')"
               :disabled="!language"
@@ -612,7 +612,7 @@ const data = ref<UpdateData>({
 const handler: FormHandler = {
   async onSubmit(): Promise<void> {
     const response = await api.position.update(props.position.id, dataCollector.collect(data.value, {
-      operation: 'save' as Operation,
+      operation: 'save',
     }, {
       languageRequirements: languageRequirements.value.map(item => ({
         language: item.language.value,

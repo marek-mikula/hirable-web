@@ -6,5 +6,5 @@ import type { FormatterInterface } from '~/types/plugins/formatter.types'
 
 export const useFormatter = (): FormatterInterface => {
   const { $formatter } = useNuxtApp()
-  return $formatter as FormatterInterface
+  return $formatter
 }

@@ -19,7 +19,7 @@ useHead({
   titleTemplate: '%s %separator %siteName',
   templateParams: {
     separator: '·',
-    siteName: appName as string,
+    siteName: appName,
   },
 })
 </script>

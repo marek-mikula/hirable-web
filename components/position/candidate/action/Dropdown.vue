@@ -2,11 +2,11 @@
   <CommonDropdown>
     <template #button="{ open }">
       <CommonButton
+        v-tooltip="$t('model.positionCandidate.actions')"
         variant="secondary"
         :size="1"
         :icon="BoltIcon"
         :disabled="disabled"
-        v-tooltip="$t('model.positionCandidate.actions')"
         @click="open"
       />
     </template>
@@ -14,8 +14,8 @@
     <template #list="{ close }">
       <CommonDropdownMenu>
         <template
-          #menu1
           v-if="showMenu1"
+          #menu1
         >
           <CommonDropdownButton
             v-for="action in allowedActions"
@@ -26,8 +26,8 @@
           </CommonDropdownButton>
         </template>
         <template
-          #menu2
           v-if="showMenu2"
+          #menu2
         >
           <CommonDropdownButton
             v-if="policy.positionCandidateShare.store(props.positionCandidate, props.position)"

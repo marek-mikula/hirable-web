@@ -6,21 +6,21 @@
   >
     <img
       v-if="type === 'linkedin'"
+      v-tooltip="$t('model.common.linkedin')"
       src="assets/images/icons/linkedin.svg"
       alt="LinkedIn icon"
-      v-tooltip="$t('model.common.linkedin')"
     >
     <img
       v-else-if="type === 'instagram'"
+      v-tooltip="$t('model.common.instagram')"
       src="assets/images/icons/instagram.svg"
       alt="Instagram icon"
-      v-tooltip="$t('model.common.instagram')"
     >
     <img
       v-else-if="type === 'github'"
+      v-tooltip="$t('model.common.github')"
       src="assets/images/icons/github.svg"
       alt="Github icon"
-      v-tooltip="$t('model.common.github')"
     >
     <GlobeAltIcon
       v-else-if="type === 'portfolio'"

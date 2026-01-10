@@ -49,7 +49,7 @@ useHead({
   templateParams: {
     subPage: () => t('page.profile.title'),
     separator: '·',
-    siteName: appName as string,
+    siteName: appName,
   },
 })
 </script>

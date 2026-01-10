@@ -8,11 +8,11 @@
           </h2>
           <CommonButton
             v-if="policy.position.update(position)"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = POSITION_SECTION.INFO"
           />
         </div>
@@ -47,8 +47,8 @@
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
               <ul
-                class="pl-3 list-disc"
                 v-if="position.workloads.length > 0"
+                class="pl-3 list-disc"
               >
                 <li
                   v-for="workload in position.workloads"
@@ -66,8 +66,8 @@
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
               <ul
-                class="pl-3 list-disc"
                 v-if="position.employmentRelationships.length > 0"
+                class="pl-3 list-disc"
               >
                 <li
                   v-for="relationship in position.employmentRelationships"
@@ -85,8 +85,8 @@
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
               <ul
-                class="pl-3 list-disc"
                 v-if="position.employmentForms.length > 0"
+                class="pl-3 list-disc"
               >
                 <li
                   v-for="form in position.employmentForms"
@@ -138,11 +138,11 @@
           </h2>
           <CommonButton
             v-if="policy.position.update(position)"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = POSITION_SECTION.ROLES"
           />
         </div>
@@ -161,8 +161,8 @@
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
               <ul
-                class="pl-3 list-disc"
                 v-if="position.hiringManagers.length > 0"
+                class="pl-3 list-disc"
               >
                 <li
                   v-for="hm in position.hiringManagers"
@@ -180,8 +180,8 @@
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
               <ul
-                class="pl-3 list-disc"
                 v-if="position.recruiters.length > 0"
+                class="pl-3 list-disc"
               >
                 <li
                   v-for="recruiter in position.recruiters"
@@ -206,11 +206,11 @@
           <div class="flex items-center space-x-2">
             <CommonButton
               v-if="position.approvals.length > 0"
+              v-tooltip="$t('modal.position.approvalHistory.title')"
               variant="blank"
               class="shrink-0"
               :size="1"
               :icon="UsersIcon"
-              v-tooltip="$t('modal.position.approvalHistory.title')"
               @click="approvalHistoryModal = true"
             />
           </div>
@@ -222,8 +222,8 @@
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
               <ul
-                class="pl-3 list-disc"
                 v-if="position.approvers.length > 0"
+                class="pl-3 list-disc"
               >
                 <li
                   v-for="approver in position.approvers"
@@ -241,8 +241,8 @@
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
               <ul
-                class="pl-3 list-disc"
                 v-if="position.externalApprovers.length > 0"
+                class="pl-3 list-disc"
               >
                 <li
                   v-for="externalApprover in position.externalApprovers"
@@ -266,11 +266,11 @@
           </h2>
           <CommonButton
             v-if="policy.position.update(position)"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = POSITION_SECTION.OFFER"
           />
         </div>
@@ -321,8 +321,8 @@
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
               <ul
-                class="pl-3 list-disc"
                 v-if="position.benefits.length > 0"
+                class="pl-3 list-disc"
               >
                 <li
                   v-for="benefit in position.benefits"
@@ -346,11 +346,11 @@
           </h2>
           <CommonButton
             v-if="policy.position.update(position)"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = POSITION_SECTION.HARD_SKILLS"
           />
         </div>
@@ -377,8 +377,8 @@
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
               <ul
-                class="pl-3 list-disc"
                 v-if="position.seniority.length > 0"
+                class="pl-3 list-disc"
               >
                 <li
                   v-for="seniority in position.seniority"
@@ -419,11 +419,11 @@
           </h2>
           <CommonButton
             v-if="policy.position.update(position)"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = POSITION_SECTION.SOFT_SKILLS"
           />
         </div>
@@ -495,11 +495,11 @@
           </h2>
           <CommonButton
             v-if="policy.position.update(position)"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = POSITION_SECTION.LANGUAGE_SKILLS"
           />
         </div>
@@ -510,8 +510,8 @@
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
               <ul
-                class="pl-3 list-disc"
                 v-if="position.languageRequirements.length > 0"
+                class="pl-3 list-disc"
               >
                 <li
                   v-for="requirement in position.languageRequirements"
@@ -535,11 +535,11 @@
           </h2>
           <CommonButton
             v-if="policy.position.update(position)"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = POSITION_SECTION.RECRUITMENT"
           />
         </div>
@@ -611,11 +611,11 @@
           </h2>
           <CommonButton
             v-if="policy.position.update(position)"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = POSITION_SECTION.SHARE"
           />
         </div>
@@ -656,11 +656,11 @@
           </h2>
           <CommonButton
             v-if="policy.position.update(position)"
+            v-tooltip="$t('common.action.edit')"
             variant="blank"
             class="shrink-0"
             :size="1"
             :icon="PencilIcon"
-            v-tooltip="$t('common.action.edit')"
             @click="editSectionModal = POSITION_SECTION.OTHER"
           />
         </div>
@@ -676,8 +676,8 @@
               >
                 <CommonBadge
                   v-for="(tag, index) in position.tags"
-                  class="ml-1 mt-1"
                   :key="index"
+                  class="ml-1 mt-1"
                   variant="secondary"
                   :label="tag"
                 />
@@ -739,8 +739,7 @@
 
 <script lang="ts" setup>
 import _ from 'lodash'
-import type { PositionShow } from '~/repositories/resources'
-import type { File as FileResource } from '~/repositories/resources'
+import type { PositionShow, File as FileResource } from '~/repositories/resources'
 import { PencilIcon, UsersIcon } from '@heroicons/vue/24/outline'
 import { POSITION_SECTION } from '~/types/enums'
 

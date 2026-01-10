@@ -1,9 +1,9 @@
 <template>
   <CommonBadge
+    v-tooltip="$t('tooltip.position.candidate.evaluationByUsers')"
     :icon="StarIcon"
     :variant="variant"
     :label="score.toFixed(1)"
-    v-tooltip="$t('tooltip.position.candidate.evaluationByUsers')"
   />
 </template>
 
@@ -30,13 +30,13 @@ const score = computed<number>(() => {
 })
 
 const variant = computed<BadgeVariant>(() => {
-  if (score.value! <= 1.25) { // <0,00;1,25>
+  if (score.value <= 1.25) { // <0,00;1,25>
     return 'danger'
   }
-  else if (score.value! <= 2.5) { // <1,26;2,50>
+  else if (score.value <= 2.5) { // <1,26;2,50>
     return 'warning'
   }
-  else if (score.value! <= 3.75) { // <2,51;3,75>
+  else if (score.value <= 3.75) { // <2,51;3,75>
     return 'info'
   }
   else { // <3,76;5>

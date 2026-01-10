@@ -27,10 +27,10 @@
           <PositionDetailShareDropdown :position="position" />
           <CommonButton
             v-if="policy.position.duplicate(position)"
+            v-tooltip="$t('common.action.duplicate')"
             variant="secondary"
             :icon="DocumentDuplicateIcon"
             :loading="duplicating"
-            v-tooltip="$t('common.action.duplicate')"
             @click="duplicate"
           />
         </template>
@@ -77,7 +77,7 @@ useHead({
   templateParams: {
     separator: '·',
     position: position.value!.name,
-    siteName: appName as string,
+    siteName: appName,
   },
 })
 

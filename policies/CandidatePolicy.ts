@@ -9,7 +9,7 @@ export class CandidatePolicy {
       return false
     }
 
-    return user.value!.companyId === candidate.companyId
+    return user.value.companyId === candidate.companyId
   }
 
   public update(candidate: Candidate): boolean {
@@ -22,7 +22,7 @@ export class CandidatePolicy {
     return this.show(candidate) && [
       ROLE.ADMIN,
       ROLE.RECRUITER,
-    ].includes(user.value!.companyRole)
+    ].includes(user.value.companyRole)
   }
 
   public store(): boolean {
@@ -35,6 +35,6 @@ export class CandidatePolicy {
     return [
       ROLE.ADMIN,
       ROLE.RECRUITER,
-    ].includes(user.value!.companyRole)
+    ].includes(user.value.companyRole)
   }
 }

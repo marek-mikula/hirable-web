@@ -8,8 +8,8 @@
   >
     <template #body>
       <component
-        v-if="modalConfirmData.html"
         :is="modalConfirmData.text"
+        v-if="modalConfirmData.html"
       />
       <p v-else>
         {{ modalConfirmData.text }}

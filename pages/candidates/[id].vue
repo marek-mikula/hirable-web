@@ -78,7 +78,7 @@ useHead({
   templateParams: {
     separator: '·',
     candidate: candidate.value!.fullName,
-    siteName: appName as string,
+    siteName: appName,
   },
 })
 

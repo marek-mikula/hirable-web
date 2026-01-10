@@ -53,8 +53,8 @@
                 class="p-4 text-lg font-medium text-gray-900 flex items-start space-x-2"
               >
                 <component
-                  v-if="titleIcon"
                   :is="titleIcon"
+                  v-if="titleIcon"
                   class="size-6 mt-0.5 shrink-0"
                 />
                 <span class="flex-1">

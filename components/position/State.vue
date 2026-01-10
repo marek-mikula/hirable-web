@@ -1,9 +1,9 @@
 <template>
   <CommonBadge
+    v-tooltip="$t(`tooltip.position.states.${state}`)"
     :variant="variant"
     :label="$t(`model.position.states.${state}`)"
     :icon="icon"
-    v-tooltip="$t(`tooltip.position.states.${state}`)"
   />
 </template>
 

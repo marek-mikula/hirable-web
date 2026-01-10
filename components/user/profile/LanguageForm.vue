@@ -79,7 +79,7 @@ const handler: FormHandler = {
 // somewhere else
 watch(() => currentLocale.value, (val) => {
   if (val) {
-    data.value.language = val as LANGUAGE
+    data.value.language = val
   }
 })
 </script>

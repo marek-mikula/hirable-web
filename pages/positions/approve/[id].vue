@@ -70,7 +70,7 @@ useHead({
   templateParams: {
     separator: '·',
     position: position.value!.name,
-    siteName: appName as string,
+    siteName: appName,
   },
   title: () => t('page.position.approve.title'),
 })

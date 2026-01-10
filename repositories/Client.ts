@@ -50,8 +50,8 @@ export class Client {
     // run in docker (in this case, the
     // base url will be different)
     const baseUrl = import.meta.server
-      ? config.apiServerBaseUrl as string
-      : config.public.apiBaseUrl as string
+      ? config.apiServerBaseUrl
+      : config.public.apiBaseUrl
 
     const locale = useCookie('_locale')
 
@@ -118,7 +118,7 @@ export class Client {
     // attach origin header on server side,
     // otherwise Sanctum won't work
     const headers: Record<string, string> = {
-      Origin: config.url as string,
+      Origin: config.url,
     }
 
     const sessionCookie = useCookie(config.sessionCookie).value

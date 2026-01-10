@@ -4,11 +4,11 @@
     <div class="flex items-center justify-between space-x-2">
       <div class="flex-1 min-w-0 flex items-center space-x-2">
         <CommonButton
+          v-tooltip="$t('common.action.refresh')"
           variant="secondary"
           :icon="ArrowPathIcon"
           :loading="loading || dataLoading"
           @click="refresh"
-          v-tooltip="$t('common.action.refresh')"
         />
         <FormInput
           v-model="search"
@@ -29,14 +29,14 @@
 
       <div class="flex items-center space-x-2">
         <QuestionMarkCircleIcon
-          class="size-5"
           v-tooltip="$t('tooltip.position.kanban.order')"
+          class="size-5"
         />
         <CommonButton
           v-if="showAddCandidatesButton"
+          v-tooltip="$t('modal.candidate.store.title')"
           variant="secondary"
           :icon="UserPlusIcon"
-          v-tooltip="$t('modal.candidate.store.title')"
           @click="candidateStoreModalOpened = true"
         />
         <LazyPositionKanbanSettingsDropdown
@@ -116,8 +116,8 @@
     />
 
     <PositionCandidateActionStoreModal
-      :position="position"
       ref="actionStoreModal"
+      :position="position"
       @create="refresh"
     />
   </div>
@@ -200,7 +200,7 @@ async function fetchKanbanSteps(): Promise<KanbanStep[]> {
   const positionProcessSteps = await nuxtApp.runWithContext(() => api.positionProcessStep.index(props.position.id).then(res => res._data!.data.positionProcessSteps))
   const positionCandidates = await nuxtApp.runWithContext(() => api.positionCandidate.index(props.position.id).then(res => res._data!.data.positionCandidates))
 
-  let kanbanSteps: KanbanStep[] = []
+  const kanbanSteps: KanbanStep[] = []
 
   for (const positionProcessStep of positionProcessSteps) {
     const stepPositionCandidates = sortPositionCandidates(positionCandidates.filter(item => item.step.id === positionProcessStep.id))
@@ -313,7 +313,7 @@ function onCreateAction(action: ACTION_TYPE, positionCandidate: PositionCandidat
 }
 
 function onPositionProcessStepSetOrder(): void {
-  positionProcessStepSetOrderModal.value!.open(_.map(kanbanSteps.value!, 'step'))
+  positionProcessStepSetOrderModal.value!.open(_.map(kanbanSteps.value, 'step'))
 }
 
 function onPositionProcessStepOrderSet(newOrder: Record<number, number>): void {

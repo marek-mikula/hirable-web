@@ -12,7 +12,7 @@ export class PositionPolicy {
       return false
     }
 
-    return [ROLE.ADMIN, ROLE.RECRUITER].includes(user.value!.companyRole)
+    return [ROLE.ADMIN, ROLE.RECRUITER].includes(user.value.companyRole)
   }
 
   public show(position: PositionShow): boolean {
@@ -22,12 +22,12 @@ export class PositionPolicy {
       return false
     }
 
-    if (user.value!.companyId !== position.companyId) {
+    if (user.value.companyId !== position.companyId) {
       return false
     }
 
     // user is the owner
-    if (user.value!.id === position.user.id) {
+    if (user.value.id === position.user.id) {
       return true
     }
 
@@ -51,7 +51,7 @@ export class PositionPolicy {
     // and position is in approval pending state
     if (
       position.state === POSITION_STATE.APPROVAL_PENDING
-      && isApproverInState(user.value!, position, POSITION_APPROVAL_STATE.PENDING)
+      && isApproverInState(user.value, position, POSITION_APPROVAL_STATE.PENDING)
     ) {
       return true
     }
@@ -66,7 +66,7 @@ export class PositionPolicy {
       return false
     }
 
-    if (user.value!.companyId !== position.companyId) {
+    if (user.value.companyId !== position.companyId) {
       return false
     }
 
@@ -81,10 +81,10 @@ export class PositionPolicy {
     // when opened, used needs to be the owner
     // or recruiter on position
     if (position.state === POSITION_STATE.OPENED) {
-      return position.user.id === user.value!.id || position.recruiters.some(hm => hm.id === user.value!.id)
+      return position.user.id === user.value.id || position.recruiters.some(hm => hm.id === user.value!.id)
     }
 
-    return position.user.id === user.value!.id
+    return position.user.id === user.value.id
   }
 
   public delete(position: PositionShow): boolean {
@@ -94,7 +94,7 @@ export class PositionPolicy {
       return false
     }
 
-    return user.value!.companyId === position.companyId && user.value!.id === position.user.id && ![
+    return user.value.companyId === position.companyId && user.value.id === position.user.id && ![
       POSITION_STATE.OPENED,
       POSITION_STATE.CLOSED,
       POSITION_STATE.CANCELED,
@@ -116,7 +116,7 @@ export class PositionPolicy {
       return false
     }
 
-    return isApproverInState(user.value!, position, POSITION_APPROVAL_STATE.PENDING)
+    return isApproverInState(user.value, position, POSITION_APPROVAL_STATE.PENDING)
   }
 
   public showForm(position: PositionShow): boolean {
@@ -130,7 +130,7 @@ export class PositionPolicy {
       return false
     }
 
-    return position.user.id === user.value!.id
+    return position.user.id === user.value.id
   }
 
   public setProcessStepOrder(position: PositionShow): boolean {
@@ -140,7 +140,7 @@ export class PositionPolicy {
       return false
     }
 
-    if (user.value!.companyId !== position.companyId) {
+    if (user.value.companyId !== position.companyId) {
       return false
     }
 
@@ -148,6 +148,6 @@ export class PositionPolicy {
       return false
     }
 
-    return position.user.id === user.value!.id || position.recruiters.some(hm => hm.id === user.value!.id)
+    return position.user.id === user.value.id || position.recruiters.some(hm => hm.id === user.value!.id)
   }
 }

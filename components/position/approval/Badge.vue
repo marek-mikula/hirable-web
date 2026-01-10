@@ -1,8 +1,8 @@
 <template>
   <CommonBadge
+    v-tooltip="$t('tooltip.position.approval')"
     variant="info"
     :label="label"
-    v-tooltip="$t('tooltip.position.approval')"
   />
 </template>
 

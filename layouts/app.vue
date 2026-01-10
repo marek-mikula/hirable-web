@@ -341,10 +341,10 @@
               :number="notificationsCount"
             >
               <button
+                v-tooltip="$t('tooltip.layout.notifications')"
                 type="button"
                 class="relative p-2 text-gray-700 ring-1 ring-inset ring-gray-200 hover:text-primary-600 hover:bg-gray-50 rounded-md"
                 @click="toggleNotificationPanel(true)"
-                v-tooltip="$t('tooltip.layout.notifications')"
               >
                 <BellIcon class="size-5" />
               </button>

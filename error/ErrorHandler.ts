@@ -1,7 +1,6 @@
 import type { JsonResponse } from '~/types/request'
 import type { GuestOnlyResponse, ThrottleResponse, UnauthenticatedResponse, UnauthorizedResponse } from '~/repositories/responses'
-import type { FetchResponse } from 'ofetch'
-import type { FetchError } from 'ofetch'
+import type { FetchResponse, FetchError } from 'ofetch'
 import { RESPONSE_CODE } from '~/types/enums'
 
 class ErrorHandler {
@@ -27,16 +26,16 @@ class ErrorHandler {
       return
     }
 
-    if (e.response!._data!.code === RESPONSE_CODE.TOO_MANY_ATTEMPTS) {
+    if (e.response._data.code === RESPONSE_CODE.TOO_MANY_ATTEMPTS) {
       await this.handleTooManyAttempts(e.response as FetchResponse<ThrottleResponse>)
     }
-    else if (e.response!._data!.code === RESPONSE_CODE.GUEST_ONLY) {
+    else if (e.response._data.code === RESPONSE_CODE.GUEST_ONLY) {
       await this.handleGuestOnly(e.response as FetchResponse<GuestOnlyResponse>)
     }
-    else if (e.response!._data!.code === RESPONSE_CODE.UNAUTHORIZED) {
+    else if (e.response._data.code === RESPONSE_CODE.UNAUTHORIZED) {
       await this.handleUnauthorized(e.response as FetchResponse<UnauthorizedResponse>)
     }
-    else if (e.response!._data!.code === RESPONSE_CODE.UNAUTHENTICATED) {
+    else if (e.response._data.code === RESPONSE_CODE.UNAUTHENTICATED) {
       await this.handleUnauthenticated(e.response as FetchResponse<UnauthenticatedResponse>)
     }
     else {

@@ -16,7 +16,7 @@ export class PositionCandidateActionPolicy {
       return false
     }
 
-    if (positionCandidateAction.userId !== user.value!.id) {
+    if (positionCandidateAction.userId !== user.value.id) {
       return false
     }
 

@@ -2,11 +2,11 @@
   <CommonDropdown>
     <template #button="{ open }">
       <CommonButton
+        v-tooltip="$t('model.positionCandidate.priority')"
         variant="secondary"
         :size="1"
         :icon="FireIcon"
         :loading="loading"
-        v-tooltip="$t('model.positionCandidate.priority')"
         @click="open"
       />
     </template>

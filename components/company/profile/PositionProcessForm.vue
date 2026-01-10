@@ -46,10 +46,10 @@
 
           <template #actionsSlot="{ item }">
             <CommonButton
+              v-tooltip="$t('common.action.delete')"
               variant="danger"
               :size="3"
               :icon="TrashIcon"
-              v-tooltip="$t('common.action.delete')"
               @click="deleteProcessStep(item)"
             />
           </template>
@@ -108,7 +108,7 @@ async function loadProcessSteps(): Promise<void> {
   loading.value = true
 
   const result = await handle<ProcessStep[]>(
-    async () => api.processStep.index().then(res => res._data!.data!.processSteps),
+    async () => api.processStep.index().then(res => res._data!.data.processSteps),
   )
 
   loading.value = false

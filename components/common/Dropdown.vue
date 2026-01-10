@@ -1,7 +1,7 @@
 <template>
   <component
-    ref="element"
     :is="tag"
+    ref="element"
   >
     <slot
       name="button"
@@ -18,8 +18,8 @@
         @after-leave="onDropdownHidden"
       >
         <div
-          ref="dropdown"
           v-if="opened"
+          ref="dropdown"
           class="z-[125]"
         >
           <slot

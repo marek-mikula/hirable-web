@@ -43,10 +43,10 @@
               {{ formatBytes(model.size) }}
             </span>
             <button
+              v-tooltip="$t('common.action.remove')"
               type="button"
               class="ml-3 shrink-0 font-medium text-gray-900 hover:text-primary-600"
               @click="removeFile"
-              v-tooltip="$t('common.action.remove')"
             >
               <XMarkIcon class="size-4" />
             </button>

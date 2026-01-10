@@ -18,8 +18,8 @@
 
       <!-- main input model -->
       <input
-        v-model="model"
         :id="inputId"
+        v-model="model"
         :name="name"
         :required="required"
         :disabled="disabled"

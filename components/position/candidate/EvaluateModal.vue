@@ -128,7 +128,7 @@ const handler: FormHandler = {
       const response = await api.positionCandidateEvaluation.update(
         positionCandidate.value!.positionId,
         positionCandidate.value!.id,
-        positionCandidateEvaluation.value!.id,
+        positionCandidateEvaluation.value.id,
         data.value,
       )
 

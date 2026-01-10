@@ -520,7 +520,7 @@ const data = ref<ActionUpdateData>({
 
 const isFormDisabled = computed<boolean>(() => {
   return !!action.value && !policy.positionCandidateAction.update(
-    action.value!,
+    action.value,
     props.positionCandidate,
     props.position,
   )

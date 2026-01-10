@@ -12,8 +12,8 @@
         :size="iconSize"
       />
       <component
-        v-else
         :is="icon"
+        v-else
         :class="iconSize"
       />
       <span>{{ label }}</span>
@@ -36,8 +36,8 @@
         :size="iconSize"
       />
       <component
-        v-else
         :is="icon"
+        v-else
         :class="iconSize"
       />
     </template>

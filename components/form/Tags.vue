@@ -44,10 +44,10 @@
             >
               {{ item }}
               <button
+                v-tooltip="$t('common.action.remove')"
                 type="button"
                 class="group relative -mr-1 size-3.5 rounded-xs hover:bg-gray-500/20"
                 @click.prevent="onRemove(index)"
-                v-tooltip="$t('common.action.remove')"
               >
                 <XMarkIcon class="size-3.5 stroke-gray-600/50 group-hover:stroke-gray-600/75" />
                 <span class="absolute -inset-1" />
@@ -55,9 +55,9 @@
             </span>
 
             <input
+              ref="inputElement"
               v-model="tag"
               name="tag-input"
-              ref="inputElement"
               type="text"
               class="mt-1 ml-1 p-0 border-0 ring-0 text-sm disabled:opacity-75 disabled:cursor-not-allowed"
               :placeholder="$t('form.tags.placeholder')"
@@ -97,8 +97,8 @@
           <!-- selected tags counter -->
           <span
             v-if="model.length > 1"
-            class="px-1.5 rounded-md bg-gray-50 font-medium text-gray-600 ring-1 ring-gray-500/10 ring-inset"
             v-tooltip="model.join(', ')"
+            class="px-1.5 rounded-md bg-gray-50 font-medium text-gray-600 ring-1 ring-gray-500/10 ring-inset"
           >
             {{ model.length }}
           </span>
