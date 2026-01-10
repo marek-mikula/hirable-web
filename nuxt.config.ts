@@ -85,7 +85,14 @@ export default defineNuxtConfig({
             // routesNameSeparator: '___', // not using prefix strategy
             debug: false,
         }],
-        ['@nuxt/eslint', {}]
+        ['@nuxt/eslint', {
+            config: {
+                stylistic: true,
+                typescript: {
+                    tsconfigPath: './.nuxt/tsconfig.app.json',
+                },
+            },
+        }]
     ],
 
     telemetry: false, // disable telemetry data collecting
