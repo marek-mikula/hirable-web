@@ -51,7 +51,7 @@ import type {
 } from '~/repositories/resources'
 import type { PositionCandidateDetailModalExpose } from '~/types/components/position/candidate/detailModal.types'
 
-const props = defineProps<{
+defineProps<{
   position: PositionShow
 }>()
 
@@ -112,7 +112,7 @@ async function fetchData(): Promise<void> {
 
 function open(pc: PositionCandidate): void {
   positionCandidate.value = pc
-  fetchData()
+  void fetchData()
   opened.value = true
 }
 

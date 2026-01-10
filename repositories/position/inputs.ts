@@ -1,5 +1,3 @@
-import type { PROCESS_STEP } from '~/types/enums'
-
 export type UpdateKey
   = 'name'
     | 'externName'

@@ -106,7 +106,7 @@ class Toaster implements ToasterInterface {
 
 export default defineNuxtPlugin({
   name: 'toaster',
-  async setup() {
+  setup() {
     const instance = createNinjaToaster({
       duration: 5000,
       dismissible: false,
@@ -139,7 +139,7 @@ export default defineNuxtPlugin({
           leaveToClass: 'opacity-0 sm:translate-x-1 translate-y-1 sm:translate-y-0',
         },
       },
-    })
+    }) as NinjaToasterInstance
 
     const toaster = new Toaster(instance)
 

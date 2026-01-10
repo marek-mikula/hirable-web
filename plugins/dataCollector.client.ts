@@ -50,7 +50,7 @@ class DataCollector implements DataCollectorInterface {
 
 export default defineNuxtPlugin({
   name: 'dataCollector',
-  async setup() {
+  setup() {
     const dataCollector = new DataCollector()
 
     return {

@@ -5,8 +5,8 @@ export type RequestMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
 
 export interface BaseRequestOptions {
   headers?: Record<string, string>
-  query?: Record<string, any>
-  data?: Record<string, any> | FormData
+  query?: Record<string, unknown>
+  data?: object | FormData
   signal?: AbortSignal
 }
 

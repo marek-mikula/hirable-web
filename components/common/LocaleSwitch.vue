@@ -21,7 +21,7 @@ const options = locales.value.map((locale: Locale) => ({
 const locale = ref<string>(currentLocale.value)
 
 watch(() => locale.value, (val) => {
-  setLocale(val)
+  void setLocale(val)
   moment.locale(val)
 })
 </script>

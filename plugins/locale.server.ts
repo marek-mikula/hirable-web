@@ -1,7 +1,7 @@
 export default defineNuxtPlugin({
   name: 'locale',
   dependsOn: ['auth'],
-  async setup() {
+  setup() {
     const { user } = useAuth()
 
     // user is not logged in => ignore this plugin

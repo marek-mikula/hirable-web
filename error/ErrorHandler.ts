@@ -1,10 +1,10 @@
 import type { JsonResponse } from '~/types/request'
-import type { GuestOnlyResponse, ThrottleResponse, UnauthenticatedResponse, UnauthorizedResponse } from '~/repositories/responses'
+import type { GuestOnlyResponse } from '~/repositories/responses'
 import type { FetchResponse, FetchError } from 'ofetch'
 import { RESPONSE_CODE } from '~/types/enums'
 
 class ErrorHandler {
-  public async handle(e: any): Promise<void> {
+  public async handle(e: unknown): Promise<void> {
     // always log error into the console
     console.error(e)
 
@@ -27,23 +27,23 @@ class ErrorHandler {
     }
 
     if (e.response._data.code === RESPONSE_CODE.TOO_MANY_ATTEMPTS) {
-      await this.handleTooManyAttempts(e.response as FetchResponse<ThrottleResponse>)
+      await this.handleTooManyAttempts()
     }
     else if (e.response._data.code === RESPONSE_CODE.GUEST_ONLY) {
       await this.handleGuestOnly(e.response as FetchResponse<GuestOnlyResponse>)
     }
     else if (e.response._data.code === RESPONSE_CODE.UNAUTHORIZED) {
-      await this.handleUnauthorized(e.response as FetchResponse<UnauthorizedResponse>)
+      await this.handleUnauthorized()
     }
     else if (e.response._data.code === RESPONSE_CODE.UNAUTHENTICATED) {
-      await this.handleUnauthenticated(e.response as FetchResponse<UnauthenticatedResponse>)
+      await this.handleUnauthenticated()
     }
     else {
       await this.handleOtherError()
     }
   }
 
-  private async handleUnauthenticated(response: FetchResponse<UnauthenticatedResponse>): Promise<void> {
+  private async handleUnauthenticated(): Promise<void> {
     const { logoutUser } = useAuth()
 
     await useToaster().error({
@@ -69,7 +69,7 @@ class ErrorHandler {
     window.setInterval(logoutUser, 200)
   }
 
-  private async handleUnauthorized(response: FetchResponse<UnauthorizedResponse>): Promise<void> {
+  private async handleUnauthorized(): Promise<void> {
     await useToaster().error({
       title: 'toast.common.unauthorized',
     })
@@ -89,7 +89,7 @@ class ErrorHandler {
     await useToaster().commonError()
   }
 
-  private async handleTooManyAttempts(response: FetchResponse<ThrottleResponse>): Promise<void> {
+  private async handleTooManyAttempts(): Promise<void> {
     await useToaster().error({
       title: 'toast.common.tooManyRequests',
     })

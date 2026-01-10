@@ -62,8 +62,8 @@
             </div>
             <div class="p-2 relative flex flex-col flex-1 min-h-0 space-y-2">
               <div
-                v-for="n in 7"
-                :key="n"
+                v-for="placeholderIndex in 7"
+                :key="placeholderIndex"
                 class="border border-gray-200 bg-white rounded-md flex flex-col p-2 space-y-2"
               >
                 <div class="flex items-center space-x-2">
@@ -338,9 +338,7 @@ function onPositionProcessStepCreated(positionProcessStep: PositionProcessStep):
 }
 
 function onEvent(event: KanbanEvent): void {
-  if (event.event === 'positionCandidateUpdated') {
-    refreshPositionCandidate(event.id)
-  }
+  void refreshPositionCandidate(event.id)
 }
 
 async function refreshPositionCandidate(id: number): Promise<void> {

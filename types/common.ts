@@ -20,7 +20,7 @@ export type SelectOption<V extends (string | number) = string | number> = { valu
 export type SelectOptionLoader = () => Promisable<SelectOption[]>
 export type SelectSearcher = (q: string | null) => Promisable<SelectOption[]>
 
-export type Translation = string | { key: string, values?: any[] | Record<string, any> }
+export type Translation = string | { key: string, values?: unknown[] | Record<string, unknown> }
 
 export type HandleResult<T> = { success: true, result: T } | { success: false, error: unknown }
 

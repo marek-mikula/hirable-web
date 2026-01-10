@@ -171,7 +171,7 @@ function clear(): void {
 }
 
 function open(): void {
-  fetchData()
+  void fetchData()
   opened.value = true
 }
 

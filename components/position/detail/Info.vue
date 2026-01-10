@@ -763,12 +763,10 @@ const shouldShowAddress = computed<boolean>(() => {
 })
 
 async function onDeleteFile(file: FileResource): Promise<void> {
-  const index = props.position.files.findIndex(item => item.id === file.id)
-
-  // remove file from existing files array
-  if (index > -1) {
-    props.position.files.splice(index, 1)
-  }
+  emit('update', {
+    ...props.position,
+    files: props.position.files.filter(item => item.id !== file.id),
+  })
 
   await toaster.success({
     title: 'toast.file.delete',

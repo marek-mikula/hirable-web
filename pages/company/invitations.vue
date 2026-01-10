@@ -107,7 +107,7 @@ async function getInvitations(query: GridQueryString) {
 
 function onInvited(): void {
   modalOpened.value = false
-  dataGrid.value!.refresh()
+  void dataGrid.value!.refresh()
 }
 
 async function onDelete(invitation: TokenInvitation): Promise<void> {
@@ -136,6 +136,6 @@ async function onDelete(invitation: TokenInvitation): Promise<void> {
     title: 'toast.company.invitation.delete',
   })
 
-  dataGrid.value!.refresh()
+  await dataGrid.value!.refresh()
 }
 </script>

@@ -520,7 +520,7 @@
 import _ from 'lodash'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { PositionShow } from '~/repositories/resources'
-import type { Operation, UpdateData } from '~/repositories/position/inputs'
+import type { UpdateData } from '~/repositories/position/inputs'
 import type { ClassifiersMap } from '~/repositories/classifier/responses'
 import type { SelectOption } from '~/types/common'
 import type { SearchMultiSelectExpose } from '~/types/components/form/searchMultiSelect.types'
@@ -715,7 +715,7 @@ function prepareForm(section: POSITION_SECTION): void {
       'recruiters',
     ]
 
-    nextTick(() => { // preload hiring managers & recruiters once the select is rendered
+    void nextTick(() => { // preload hiring managers & recruiters once the select is rendered
       hiringManagersDefaultOptions.value = props.position.hiringManagers.map(item => ({
         value: item.id,
         label: item.fullName,
@@ -756,7 +756,7 @@ function prepareForm(section: POSITION_SECTION): void {
   else if (section === POSITION_SECTION.HARD_SKILLS) {
     data.value.minEducationLevel = props.position.minEducationLevel?.value ?? null
     data.value.educationField = props.position.educationField
-    data.value.seniority = _.map(props.position?.seniority, 'value')
+    data.value.seniority = _.map(props.position.seniority, 'value')
     data.value.experience = props.position.experience
     data.value.hardSkills = props.position.hardSkills
     data.value.keys = [
@@ -932,7 +932,7 @@ function onHidden(): void {
 
 watch(() => props.section, (section) => {
   if (section) {
-    initSection(section)
+    void initSection(section)
     internalSection.value = section
   }
 })

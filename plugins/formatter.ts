@@ -32,7 +32,7 @@ class Formatter implements FormatterInterface {
 export default defineNuxtPlugin({
   name: 'formatter',
   dependsOn: ['moment'],
-  async setup() {
+  setup() {
     const formatter = new Formatter()
 
     return {

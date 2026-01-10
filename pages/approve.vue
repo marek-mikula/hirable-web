@@ -26,7 +26,7 @@ import type { PositionShow } from '~/repositories/resources'
 definePageMeta({
   layout: 'default',
   middleware: 'guest',
-  async validate(route) {
+  validate(route) {
     return typeof route.query.token === 'string'
   },
 })

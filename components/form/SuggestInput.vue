@@ -215,7 +215,7 @@ function open(): void {
   // create popper instance and focus
   // search field if needed and scroll
   // to view
-  nextTick(() => {
+  void nextTick(() => {
     popper.value = initPopper()
 
     // scroll into view
@@ -268,7 +268,7 @@ function handleSuggestion(): void {
   // will end when debounced fn ends
   loading.value = true
 
-  debouncedHandleSearch()
+  void debouncedHandleSearch()
 }
 
 function onFocus(): void {

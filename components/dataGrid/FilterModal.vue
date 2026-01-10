@@ -14,7 +14,8 @@
             Přednastavené filtry
           </li>
           <li
-            v-for="n in 10"
+            v-for="index in 10"
+            :key="index"
             class="text-sm py-2 px-4 border-b border-gray-200 bg-gray-50 hover:bg-gray-100"
           >
             Jméno
@@ -59,7 +60,7 @@ import {
 } from '@heroicons/vue/24/outline'
 import type { Grid } from '~/repositories/resources'
 
-const props = defineProps<{
+defineProps<{
   grid: Grid
   open: boolean
 }>()
@@ -67,6 +68,4 @@ const props = defineProps<{
 const emit = defineEmits<{
   (e: 'close'): void
 }>()
-const api = useApi()
-const toaster = useToaster()
 </script>

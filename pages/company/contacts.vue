@@ -104,12 +104,12 @@ function onRowClick(contact: CompanyContact): void {
 
 function onStored(): void {
   modalOpened.value = false
-  dataGrid.value!.refresh()
+  void dataGrid.value!.refresh()
 }
 
-function onUpdated(contact: CompanyContact): void {
+function onUpdated(): void {
   updateModal.value = null
-  dataGrid.value!.refresh()
+  void dataGrid.value!.refresh()
 }
 
 async function onDelete(contact: CompanyContact): Promise<void> {
@@ -152,6 +152,6 @@ async function onDelete(contact: CompanyContact): Promise<void> {
     title: 'toast.company.contact.delete.success',
   })
 
-  dataGrid.value!.refresh()
+  await dataGrid.value!.refresh()
 }
 </script>

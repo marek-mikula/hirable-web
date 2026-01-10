@@ -104,17 +104,6 @@ const createTooltipElement = (id: string, options: TooltipOptions) => {
 }
 
 export default <Directive<HTMLElement, TooltipBinding>>{
-  // called before bound element's attributes
-  // or event listeners are applied
-  created(el, binding) {
-    //
-  },
-
-  // called right before the element is inserted into the DOM.
-  beforeMount(el, binding) {
-    //
-  },
-
   // called when the bound element's parent component
   // and all its children are mounted.
   mounted(el, binding) {
@@ -168,11 +157,6 @@ export default <Directive<HTMLElement, TooltipBinding>>{
     })
   },
 
-  // called before the parent component is updated
-  beforeUpdate(el, binding) {
-    //
-  },
-
   // called after the parent component and
   // all of its children have updated
   updated(el, binding) {
@@ -192,13 +176,8 @@ export default <Directive<HTMLElement, TooltipBinding>>{
     container.setOptions(id, _.isString(binding.value) ? { content: binding.value } : binding.value)
   },
 
-  // called before the parent component is unmounted
-  beforeUnmount(el, binding) {
-    //
-  },
-
   // called when the parent component is unmounted
-  unmounted(el, binding) {
+  unmounted(el) {
     const id = el.getAttribute('data-tooltip')
 
     if (!id) {

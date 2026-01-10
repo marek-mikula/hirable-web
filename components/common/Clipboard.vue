@@ -17,8 +17,6 @@ const props = defineProps<{
 
 const toaster = useToaster()
 
-const state = ref<boolean>(false)
-
 async function handleClick(): Promise<void> {
   await navigator.clipboard.writeText(props.value)
   await toaster.success({ title: 'toast.common.copiedToClipboard' })

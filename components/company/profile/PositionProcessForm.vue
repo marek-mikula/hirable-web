@@ -84,18 +84,17 @@
 import { TrashIcon } from '@heroicons/vue/24/outline'
 import type { Company, ProcessStep } from '~/repositories/resources'
 
-const props = defineProps<{
+defineProps<{
   company: Company
 }>()
 
-const emit = defineEmits<{
+defineEmits<{
   (e: 'update', company: Company): void
 }>()
 
 const modalConfirm = useModalConfirm()
 const toaster = useToaster()
 const api = useApi()
-const { user } = useAuth<true>()
 const { t } = useI18n()
 
 const loading = ref<boolean>(false)

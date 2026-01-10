@@ -76,7 +76,7 @@ function open(): void {
   document.addEventListener('keydown', handleEscape, true)
 
   // initialize Popper instance once the dropdown is rendered
-  nextTick(() => {
+  void nextTick(() => {
     popper.value = initPopper()
   })
 }

@@ -74,7 +74,7 @@ async function switchLocale(locale: string) {
     // update user model reference
     setUser(newUser)
 
-    setLocale(locale)
+    await setLocale(locale)
     moment.locale(locale)
 
     await toaster.success({

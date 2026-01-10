@@ -96,7 +96,7 @@ import type { StoreData } from '~/repositories/companyContact/inputs'
 import type { Locale } from '~/types/common'
 import { createCompanyContactCompaniesSuggester } from '~/functions/suggest'
 
-const props = defineProps<{
+defineProps<{
   open: boolean
 }>()
 

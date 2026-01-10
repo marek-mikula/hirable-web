@@ -64,7 +64,7 @@ import type { StoreData } from '~/repositories/processStep/inputs'
 import type { ProcessStep } from '~/repositories/resources'
 import { getTriggerableActionOptions } from '~/functions/select'
 
-const props = defineProps<{
+defineProps<{
   open: boolean
 }>()
 

@@ -218,7 +218,7 @@ const visibleOptions = computed<SelectOption[]>(() => {
   }
 
   return options.value.filter((option) => {
-    return props.searchIn.some(attr => searchInString(_.get(option, attr), search.value!))
+    return props.searchIn.some(attr => searchInString(_.toString(_.get(option, attr)), search.value!))
   })
 })
 
@@ -294,7 +294,12 @@ function toggle(): void {
     return
   }
 
-  opened.value ? close() : open()
+  if (opened.value) {
+    close()
+  }
+  else {
+    open()
+  }
 }
 
 async function loadOptions(loader: SelectOptionLoader): Promise<void> {
@@ -331,7 +336,7 @@ function open(): void {
   // create popper instance and focus
   // search field if needed and scroll
   // to view
-  nextTick(() => {
+  void nextTick(() => {
     popper.value = initPopper()
 
     // focus search element if needed
@@ -351,7 +356,7 @@ function open(): void {
   // if async getter is passed as options, try
   // to load the options
   if (props.optionLoader && !optionsLoaded.value) {
-    loadOptions(props.optionLoader)
+    void loadOptions(props.optionLoader)
   }
 }
 

@@ -178,7 +178,7 @@ function clear(): void {
 
 function open(pc: PositionCandidate): void {
   positionCandidate.value = pc
-  loadShares()
+  void loadShares()
   opened.value = true
 }
 

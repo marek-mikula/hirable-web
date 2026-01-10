@@ -116,10 +116,10 @@ const message = ((): string => t(rule?.translations.message ?? `error.message.${
 
 function handleError(): void {
   if (isLoggedIn.value) {
-    clearError({ redirect: '/' })
+    void clearError({ redirect: '/' })
   }
   else {
-    clearError({ redirect: '/login' })
+    void clearError({ redirect: '/login' })
   }
 }
 </script>

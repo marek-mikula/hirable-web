@@ -1,47 +1,49 @@
 <template>
-  <PositionForm
-    :classifiers="data.classifiers"
-    :position="data.position"
-    @update="refresh"
-  />
+  <div>
+    <PositionForm
+      :classifiers="data.classifiers"
+      :position="data.position"
+      @update="refresh"
+    />
 
-  <ClientOnly>
-    <teleport to="#page-title">
-      <LayoutPageTitle
-        :title="data.position.name"
-        :icon="BriefcaseIcon"
-        :subtitle="$t('page.position.create.subtitle')"
-      >
-        <template #afterTitle>
-          <PositionState :state="data.position.state" />
-          <PositionApprovalBadge
-            v-if="data.position.state === POSITION_STATE.APPROVAL_PENDING"
-            :approvals="data.position.approvals"
-            :round="data.position.approveRound"
-          />
-        </template>
+    <ClientOnly>
+      <teleport to="#page-title">
+        <LayoutPageTitle
+          :title="data.position.name"
+          :icon="BriefcaseIcon"
+          :subtitle="$t('page.position.create.subtitle')"
+        >
+          <template #afterTitle>
+            <PositionState :state="data.position.state" />
+            <PositionApprovalBadge
+              v-if="data.position.state === POSITION_STATE.APPROVAL_PENDING"
+              :approvals="data.position.approvals"
+              :round="data.position.approveRound"
+            />
+          </template>
 
-        <template #actions>
-          <CommonButton
-            v-if="policy.position.delete(data.position)"
-            v-tooltip="$t('common.action.delete')"
-            variant="danger"
-            :icon="TrashIcon"
-            :loading="deleting"
-            @click="deletePosition"
-          />
-          <CommonButton
-            v-if="policy.position.duplicate(data.position)"
-            v-tooltip="$t('common.action.delete')"
-            variant="secondary"
-            :icon="DocumentDuplicateIcon"
-            :loading="duplicating"
-            @click="duplicate"
-          />
-        </template>
-      </LayoutPageTitle>
-    </teleport>
-  </ClientOnly>
+          <template #actions>
+            <CommonButton
+              v-if="policy.position.delete(data.position)"
+              v-tooltip="$t('common.action.delete')"
+              variant="danger"
+              :icon="TrashIcon"
+              :loading="deleting"
+              @click="deletePosition"
+            />
+            <CommonButton
+              v-if="policy.position.duplicate(data.position)"
+              v-tooltip="$t('common.action.delete')"
+              variant="secondary"
+              :icon="DocumentDuplicateIcon"
+              :loading="duplicating"
+              @click="duplicate"
+            />
+          </template>
+        </LayoutPageTitle>
+      </teleport>
+    </ClientOnly>
+  </div>
 </template>
 
 <script setup lang="ts">

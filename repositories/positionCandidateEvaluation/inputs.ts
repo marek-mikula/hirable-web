@@ -3,7 +3,7 @@ export interface StoreData {
   stars: number | null
 }
 
-export interface UpdateData extends StoreData {}
+export type UpdateData = StoreData
 
 export interface RequestData {
   users: number[]

@@ -8,7 +8,7 @@
 <script lang="ts" setup>
 import type { ROLE } from '~/types/enums'
 
-const props = defineProps<{
+defineProps<{
   role: ROLE
 }>()
 </script>

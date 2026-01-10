@@ -99,7 +99,7 @@ import type { StoreData } from '~/repositories/positionCandidateEvaluation/input
 import type { PositionCandidateEvaluateModalExpose } from '~/types/components/position/candidate/evaluateModal.types'
 import { getStarsOptions } from '~/functions/select'
 
-const props = defineProps<{
+defineProps<{
   position: Position
 }>()
 
@@ -191,7 +191,7 @@ function open(pc: PositionCandidate, evaluation?: PositionCandidateEvaluation): 
     initForm(evaluation)
   }
 
-  fetchData()
+  void fetchData()
 
   opened.value = true
 }

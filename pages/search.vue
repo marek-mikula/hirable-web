@@ -8,7 +8,7 @@
 definePageMeta({
   layout: 'app',
   middleware: 'auth',
-  async validate(route) {
+  validate(route) {
     return typeof route.query.q === 'string'
   },
 })

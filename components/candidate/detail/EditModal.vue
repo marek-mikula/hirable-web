@@ -363,7 +363,7 @@ function onHidden(): void {
 
 watch(() => props.section, (section) => {
   if (section) {
-    initSection(section)
+    void initSection(section)
     internalSection.value = section
   }
 })

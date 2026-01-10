@@ -221,7 +221,7 @@ function open(): void {
   document.addEventListener('click', handleClickOutside, true)
 
   // focus input element once the input is opened
-  nextTick(() => {
+  void nextTick(() => {
     inputElement.value!.focus()
   })
 }

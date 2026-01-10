@@ -476,7 +476,7 @@ import type { PositionShow } from '~/repositories/resources'
 
 withDefaults(defineProps<{
   position: PositionShow
-  excludeHeader: boolean
+  excludeHeader?: boolean
 }>(), {
   excludeHeader: false,
 })

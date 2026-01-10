@@ -112,7 +112,7 @@ export const czechMomentSpecification: LocaleSpecification = {
   isPM: function (input) {
     return input === 'MD'
   },
-  meridiem: function (hours, minutes, isLower) {
+  meridiem: function (hours) {
     return hours < 12 ? 'PD' : 'MD' // PD = dopoledne, MD = odpoledne
   },
   week: {

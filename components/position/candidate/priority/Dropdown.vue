@@ -46,7 +46,6 @@ const emit = defineEmits<{
 
 const toaster = useToaster()
 const api = useApi()
-const policy = usePolicy()
 
 const loading = ref<boolean>(false)
 

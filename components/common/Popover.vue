@@ -61,7 +61,7 @@ function initPopper(): Instance {
 function onMouseEnter(): void {
   shown.value = true
 
-  nextTick(() => {
+  void nextTick(() => {
     popper.value = initPopper()
   })
 }

@@ -14,8 +14,6 @@ declare module '#app' {
     $dataCollector: DataCollectorInterface
     $moment: typeof moment
   }
-
-  interface PageMeta {}
 }
 
 declare module 'vue' {

@@ -102,7 +102,7 @@ const mergedActions = computed<FileAction[]>(() => {
     })
   }
 
-  return [...result, ...(props.actions ?? [])]
+  return [...result, ...props.actions]
 })
 const supportPreview = computed<boolean>(() => {
   return [
@@ -166,32 +166,13 @@ async function downloadFile(file: File): Promise<void> {
   document.body.removeChild(a)
 
   // release memory after some time
-  setTimeout(() => { URL.revokeObjectURL(blobUrl) }, 10000)
+  setTimeout(() => {
+    URL.revokeObjectURL(blobUrl)
+  }, 10000)
 }
 
-async function previewFile(file: File): Promise<void> {
+function previewFile(file: File): void {
   preview.value = file
-
-  return
-}
-
-async function showFile(file: File): Promise<void> {
-  const result = await handle(async () => api.file.show(file.id))
-
-  if (!result.success) {
-    return
-  }
-
-  const response = result.result
-  const blob = response._data!
-
-  const blobUrl = URL.createObjectURL(blob)
-
-  // Open in a new tab
-  window.open(blobUrl, '_blank')
-
-  // release memory after some time
-  setTimeout(() => { URL.revokeObjectURL(blobUrl) }, 10000)
 }
 
 async function deleteFile(file: File): Promise<void> {

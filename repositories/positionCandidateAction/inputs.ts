@@ -35,4 +35,4 @@ export interface ActionStoreData extends ActionBaseData {
   type: ACTION_TYPE | null
 }
 
-export interface ActionUpdateData extends ActionBaseData {}
+export type ActionUpdateData = ActionBaseData

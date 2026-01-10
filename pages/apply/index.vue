@@ -194,7 +194,7 @@ import { ChevronDownIcon, ChevronUpIcon } from '@heroicons/vue/24/outline'
 
 definePageMeta({
   layout: 'default',
-  async validate(route) {
+  validate(route) {
     return typeof route.query.token === 'string'
   },
 })

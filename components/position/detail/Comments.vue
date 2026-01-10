@@ -13,7 +13,8 @@
 
     <div class="space-y-2">
       <div
-        v-for="n in 3"
+        v-for="index in 3"
+        :key="index"
         class="bg-gray-50 p-2 rounded-md border border-gray-200 space-y-1 shadow-xs"
       >
         <div class="text-xs flex items-center justify-start space-x-2">
@@ -32,7 +33,7 @@
 <script lang="ts" setup>
 import type { PositionShow } from '~/repositories/resources'
 
-const props = defineProps<{
+defineProps<{
   position: PositionShow
 }>()
 </script>

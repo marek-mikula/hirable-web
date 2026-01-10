@@ -32,7 +32,7 @@
 import type { PositionCandidate } from '~/repositories/resources'
 import { InformationCircleIcon, SparklesIcon } from '@heroicons/vue/24/outline'
 
-const props = defineProps<{
+defineProps<{
   positionCandidate: PositionCandidate
 }>()
 </script>

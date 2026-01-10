@@ -12,7 +12,6 @@ export function getEnumValues<T extends object>(enumObj: T): (T[keyof T])[] {
     .map(key => enumObj[key as keyof T])
 }
 
-function getEnumKeys<T extends object>(enumObj: T): (keyof T)[] {
-  return Object.keys(enumObj)
-    .filter(key => isNaN(Number(key))) as (keyof T)[]
+export function isEnumValue<T extends object>(enumObj: T, value: unknown): value is T[keyof T] {
+  return (getEnumValues(enumObj) as unknown[]).includes(value)
 }

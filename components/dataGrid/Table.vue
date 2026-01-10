@@ -248,7 +248,7 @@
                   }]"
                 >
                   <FormCheckbox
-                    :model-value="selected.includes(_.get(item, grid.keyAttribute))"
+                    :model-value="selected.includes(getItemKey(item))"
                     :name="`grid-${identifier}-select-${_.get(item, grid.keyAttribute)}`"
                     @change="(value, event) => onSelect(item, value, event)"
                   />
@@ -425,10 +425,12 @@ import type { GRID } from '~/types/enums'
 import type { Grid, GridColumn, GridQuery, PaginationMeta } from '~/repositories/resources'
 import type { LocationQuery } from 'vue-router'
 import { ORDER } from '~/types/enums'
+import { isEnumValue } from '~/functions/common'
 import type {
   DataGridActionHandler,
   DataGridCallee,
   DataGridClicker,
+  DataGridItemKey,
   DataGridTableExpose,
   GridQueryString,
 } from '~/types/components/dataGrid/table.types'
@@ -458,9 +460,9 @@ const dataLoading = ref<boolean>(false)
 const columnLoading = ref<string | null>(null) // column key
 
 // mass actions and row selections
-const lastChecked = ref<any | null>(null)
+const lastChecked = ref<DataGridItemKey | null>(null)
 const selectAll = ref<boolean>(false)
-const selected = ref<any[]>([])
+const selected = ref<DataGridItemKey[]>([])
 const action = ref<string | null>(null)
 
 // modal windows
@@ -475,7 +477,7 @@ function onSelectAll(value: boolean): void {
 
   if (value) {
     for (const item of data.value) {
-      selected.value.push(_.get(item, grid.value!.keyAttribute))
+      selected.value.push(getItemKey(item))
     }
   }
 
@@ -483,8 +485,12 @@ function onSelectAll(value: boolean): void {
   lastChecked.value = null
 }
 
-function onSelect(item: any, value: boolean, event: KeyboardEvent, ignoreShift: boolean = false): void {
-  const key = _.get(item, grid.value!.keyAttribute)
+function getItemKey(item: object): DataGridItemKey {
+  return _.get(item, grid.value!.keyAttribute) as DataGridItemKey
+}
+
+function onSelect(item: object, value: boolean, event: KeyboardEvent, ignoreShift: boolean = false): void {
+  const key = getItemKey(item)
   const index = selected.value.indexOf(key)
   const isShiftKey = event.shiftKey
   const previouslyChecked = lastChecked.value
@@ -551,7 +557,7 @@ function onSelect(item: any, value: boolean, event: KeyboardEvent, ignoreShift: 
 
   // check firstly toggled item if it
   // is toggled on or off
-  const newValue = selected.value.includes(_.get(data.value[startIndex]!, grid.value!.keyAttribute))
+  const newValue = selected.value.includes(getItemKey(data.value[startIndex]!))
 
   for (let x = startIndex; x <= endIndex; x++) {
     onSelect(data.value[x]!, newValue, event, true)
@@ -682,7 +688,7 @@ function onResizeColumn(event: MouseEvent, column: GridColumn): void {
     document.removeEventListener('mousemove', mouseMoveHandler)
     document.removeEventListener('mouseup', mouseUpHandler)
 
-    onColumnResized(column, w)
+    void onColumnResized(column, w)
   }
 
   // attach listeners for document's events
@@ -702,7 +708,7 @@ async function onColumnResized(column: GridColumn, previousWidth: number): Promi
     await toaster.success({
       title: 'toast.grid.updateColumnWidth',
     })
-  }, (e: any) => {
+  }, () => {
     // set column width to the previous one
     // because saving od the width failed
     column.width = previousWidth
@@ -765,20 +771,12 @@ async function onSearch(value: string | null): Promise<void> {
 
 const debouncedOnSearch = _.debounce(onSearch, 500)
 
-function onFilter(): void {
-  // todo
-}
-
-function onFilterClear(): void {
-  // todo
-}
-
 async function onSort(column: GridColumn): Promise<void> {
   if (!column.allowSort) {
     return
   }
 
-  const currentOrder = _.get(query.value.sort, column.key) || null as ORDER | null
+  const currentOrder: ORDER | null = query.value.sort[column.key] ?? null
 
   let nextOrder: ORDER | null = null
 
@@ -961,7 +959,11 @@ function parseQuery(value: LocationQuery): GridQuery {
 
     const column = key.replace('sort[', '').replace(']', '')
 
-    query.sort[column] = value[key]! as ORDER
+    const order = value[key]
+
+    if (isEnumValue(ORDER, order)) {
+      query.sort[column] = order
+    }
   }
 
   return query

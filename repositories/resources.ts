@@ -60,7 +60,7 @@ export interface File {
   name: string
   mime: string
   size: number
-  data: Record<string, any>
+  data: Record<string, unknown>
 }
 
 export interface AuthUser {

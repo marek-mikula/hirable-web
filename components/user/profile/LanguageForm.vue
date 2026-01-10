@@ -35,7 +35,6 @@
 <script setup lang="ts">
 import type { Locale } from '~/types/common'
 import type { FormHandler } from '~/types/components/common/form.types'
-import type { LANGUAGE } from '~/types/enums'
 import type { UpdateData } from '~/repositories/user/inputs'
 
 const toaster = useToaster()
@@ -66,7 +65,7 @@ const handler: FormHandler = {
     // update user model reference
     setUser(newUser)
 
-    setLocale(newUser.language)
+    await setLocale(newUser.language)
     moment.locale(newUser.language)
 
     await toaster.success({
@@ -78,8 +77,6 @@ const handler: FormHandler = {
 // update value in form when user changes the language
 // somewhere else
 watch(() => currentLocale.value, (val) => {
-  if (val) {
-    data.value.language = val
-  }
+  data.value.language = val
 })
 </script>

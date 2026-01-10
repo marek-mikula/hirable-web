@@ -55,7 +55,7 @@ async function onSubmit(event: SubmitEvent): Promise<void> {
       firstError,
       setError,
     }, event)
-  }, async (e: any) => {
+  }, async (e: unknown) => {
     // rethrow error which is not connected
     // to the request
     if (!isJsonResponseError(e)) {

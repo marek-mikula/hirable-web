@@ -31,24 +31,24 @@
           </div>
 
           <div
-            v-for="positionCandidate in [positionCandidate, ...(showAllCandidates ? nextPositionCandidates : [])]"
-            :key="positionCandidate.id"
+            v-for="displayedPositionCandidate in [positionCandidate, ...(showAllCandidates ? nextPositionCandidates : [])]"
+            :key="displayedPositionCandidate.id"
             class="col-span-1 flex rounded-md shadow-xs"
           >
             <div class="flex w-16 shrink-0 items-center justify-center rounded-l-md bg-gray-200 text-sm font-medium text-gray-900">
-              {{ initials(positionCandidate.candidate.fullName) }}
+              {{ initials(displayedPositionCandidate.candidate.fullName) }}
             </div>
             <div class="flex-1 truncate rounded-r-md border-t border-r border-b border-gray-200 bg-white">
               <div class="flex-1 truncate px-4 py-2 text-sm">
                 <NuxtLink
-                  :to="`/candidates/${positionCandidate.candidate.id}`"
+                  :to="`/candidates/${displayedPositionCandidate.candidate.id}`"
                   target="_blank"
                   class="font-medium text-gray-900 hover:text-gray-600"
                 >
-                  {{ positionCandidate.candidate.fullName }}
+                  {{ displayedPositionCandidate.candidate.fullName }}
                 </NuxtLink>
                 <p class="text-gray-400">
-                  <CommonClipboard :value="positionCandidate.candidate.email" /> • <CommonClipboard :value="positionCandidate.candidate.phone" />
+                  <CommonClipboard :value="displayedPositionCandidate.candidate.email" /> • <CommonClipboard :value="displayedPositionCandidate.candidate.phone" />
                 </p>
               </div>
             </div>
@@ -605,7 +605,7 @@ function open(type: ACTION_TYPE, positionCandidates: PositionCandidate[]): void 
   prepareForm(type)
 
   // start loading classifiers
-  loadClassifiers(type)
+  void loadClassifiers(type)
 
   // set needed refs
   positionCandidate.value = positionCandidates[0]!

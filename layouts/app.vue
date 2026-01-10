@@ -387,7 +387,6 @@ import {
   XMarkIcon,
   BriefcaseIcon,
 } from '@heroicons/vue/24/outline'
-import type { Notification } from '~/repositories/resources'
 
 useHead({
   bodyAttrs: {
@@ -398,7 +397,7 @@ useHead({
 const { toggleNotificationPanel } = useLayoutNotificationPanel()
 const { startPoll, endPoll } = usePoll()
 const { appName } = useAppConfig()
-const { user, logoutUser } = useAuth<true>()
+const { logoutUser } = useAuth<true>()
 const api = useApi()
 const toaster = useToaster()
 const route = useRoute()
@@ -519,7 +518,7 @@ async function refreshNotifications(): Promise<void> {
   notificationsCount.value = result.result
 }
 
-function onMarkRead(notification: Notification): void {
+function onMarkRead(): void {
   if (notificationsCount.value > 0) {
     notificationsCount.value -= 1
   }

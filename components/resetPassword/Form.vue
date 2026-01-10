@@ -56,7 +56,6 @@ const props = defineProps<{
 }>()
 const toaster = useToaster()
 const api = useApi()
-const { t } = useI18n()
 
 const data = ref<ResetData>({
   password: null,

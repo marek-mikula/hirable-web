@@ -52,7 +52,8 @@
 
 <script setup lang="ts">
 import type { FormHandler } from '~/types/components/common/form.types'
-import { RESPONSE_CODE } from '~/types/enums'
+import { LANGUAGE, RESPONSE_CODE } from '~/types/enums'
+import { isEnumValue } from '~/functions/common'
 
 const props = defineProps<{
   backlink: string | null
@@ -77,7 +78,7 @@ const handler: FormHandler = {
 
     // user updated language when he was
     // logged out => update language
-    if (user.language !== locale.value) {
+    if (isEnumValue(LANGUAGE, locale.value) && user.language !== locale.value) {
       const response = await api.user.update(user.id, {
         keys: ['language'],
         language: locale.value,

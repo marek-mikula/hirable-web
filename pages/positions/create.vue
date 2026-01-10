@@ -48,7 +48,6 @@ definePageMeta({
   middleware: 'auth',
 })
 
-const { user } = useAuth<true>()
 const { t } = useI18n()
 const api = useApi()
 

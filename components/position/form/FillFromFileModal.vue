@@ -47,7 +47,7 @@ import { DocumentIcon } from '@heroicons/vue/24/outline'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { GeneratedPosition } from '~/repositories/resources'
 
-const props = defineProps<{
+defineProps<{
   open: boolean
 }>()
 

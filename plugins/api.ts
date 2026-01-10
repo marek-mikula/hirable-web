@@ -29,7 +29,7 @@ import { Client } from '~/repositories/Client'
 
 export default defineNuxtPlugin({
   name: 'api',
-  async setup() {
+  setup() {
     const client = new Client()
 
     const api: ApiInterface = {

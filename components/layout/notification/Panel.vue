@@ -224,7 +224,7 @@ async function loadNotifications(): Promise<void> {
 
 function onShow(): void {
   if (!isLoading.value) {
-    loadNotifications().then(() => {
+    void loadNotifications().then(() => {
       startInfiniteScroll(scrollContainer.value!, scrollSentinel.value!, loadNotifications)
     })
   }

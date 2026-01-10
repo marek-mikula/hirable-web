@@ -15,7 +15,7 @@
 <script lang="ts" setup>
 import type { CandidateShow } from '~/repositories/resources'
 
-const props = defineProps<{
+defineProps<{
   candidate: CandidateShow
 }>()
 

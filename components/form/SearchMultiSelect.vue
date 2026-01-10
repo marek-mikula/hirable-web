@@ -241,7 +241,7 @@ const selectedLabel = computed<string | null>(() => {
   }
 
   return selectedOptions.value
-    .map(option => option ? translateOption(option) : '')
+    .map(option => translateOption(option))
     .join(', ')
 })
 
@@ -277,7 +277,7 @@ function performSearch(q: string | null): void {
   // will end when debounced fn ends
   loading.value = true
 
-  debouncedHandleSearch(q)
+  void debouncedHandleSearch(q)
 }
 
 async function handleSearch(q: string | null): Promise<void> {
@@ -374,7 +374,12 @@ function toggle(): void {
     return
   }
 
-  opened.value ? close() : open()
+  if (opened.value) {
+    close()
+  }
+  else {
+    open()
+  }
 }
 
 function open(): void {
@@ -391,7 +396,7 @@ function open(): void {
   // create popper instance and focus
   // search field if needed and scroll
   // to view
-  nextTick(() => {
+  void nextTick(() => {
     popper.value = initPopper()
 
     // focus search element if needed

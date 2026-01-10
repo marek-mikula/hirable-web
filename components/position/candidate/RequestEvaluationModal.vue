@@ -65,7 +65,6 @@ import type { SearchMultiSelectExpose } from '~/types/components/form/searchMult
 import type { PositionCandidateRequestEvaluationModalExpose } from '~/types/components/position/candidate/requestEvaluationModal.types'
 import type { RequestData } from '~/repositories/positionCandidateEvaluation/inputs'
 import { createPositionUsersSearcher } from '~/functions/search'
-import { POSITION_ROLE } from '~/types/enums'
 
 const emit = defineEmits<{
   (e: 'request', evaluations: PositionCandidateEvaluationShow[]): void
@@ -74,7 +73,6 @@ const emit = defineEmits<{
 const toaster = useToaster()
 const api = useApi()
 
-const loading = ref<boolean>(false)
 const opened = ref<boolean>(false)
 const positionCandidate = ref<PositionCandidate | null>(null)
 

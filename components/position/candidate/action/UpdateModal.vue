@@ -622,7 +622,7 @@ function prepareForm(action: PositionCandidateAction): void {
   else if (action.type === ACTION_TYPE.CUSTOM) {
     data.value.name = action.name
   }
-  else if (action.type === ACTION_TYPE.START_OF_WORK) {
+  else {
     data.value.realStartDate = action.realStartDate ? moment(action.realStartDate).format('YYYY-MM-DD') : null
   }
 
@@ -648,7 +648,7 @@ function onRejectedByCandidateChange(): void {
 
 function open(positionCandidateActionId: number): void {
   opened.value = true
-  loadData(positionCandidateActionId)
+  void loadData(positionCandidateActionId)
 }
 
 function close(): void {

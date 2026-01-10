@@ -4,10 +4,12 @@ export const usePoll = (): UsePoll => {
   const pollInterval = ref<number | null>(null)
 
   function startPoll(fn: PollFn, ms: number = 5_000, immediate?: boolean): void {
-    pollInterval.value = window.setInterval(fn, ms)
+    pollInterval.value = window.setInterval(() => {
+      void fn()
+    }, ms)
 
     if (immediate) {
-      fn()
+      void fn()
     }
   }
 

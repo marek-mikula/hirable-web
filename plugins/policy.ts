@@ -9,7 +9,7 @@ import { PositionCandidateEvaluationPolicy } from '~/policies/PositionCandidateE
 
 export default defineNuxtPlugin({
   name: 'policy',
-  async setup() {
+  setup() {
     const policy: PolicyInterface = {
       position: new PositionPolicy(),
       positionCandidate: new PositionCandidatePolicy(),

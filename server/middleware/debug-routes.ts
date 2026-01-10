@@ -1,9 +1,9 @@
-export default defineEventHandler(async (event: any) => {
+export default defineEventHandler((event) => {
   const routes = [
     '/components',
   ]
 
-  const path = getRequestPath(event)
+  const path = event.path
 
   // do not use this middleware on other routes than the components page
   if (!routes.some(route => path.startsWith(route))) {

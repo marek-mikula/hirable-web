@@ -38,7 +38,7 @@ const emit = defineEmits<{
   (e: 'data', data: unknown): void
 }>()
 
-const data = ref<unknown | undefined>(undefined)
+const data = ref<unknown>(undefined)
 const initial = ref<boolean>(false)
 
 const showError = computed<boolean>(() => !!props.asyncData.error.value && !props.asyncData.pending.value)

@@ -80,6 +80,7 @@
           </svg>
         </div>
 
+        <!-- eslint-disable vue/no-v-html -- HTML toasts render only trusted translations (html option) -->
         <div
           v-if="html"
           class="ml-3 w-0 flex-1 pt-0.5"
@@ -94,6 +95,7 @@
             v-html="translate(message)"
           />
         </div>
+        <!-- eslint-enable vue/no-v-html -->
 
         <div
           v-else
@@ -137,6 +139,7 @@
 </template>
 
 <script setup lang="ts">
+import type { NinjaToasterState } from '@cssninja/nuxt-toaster'
 import type { Translation } from '~/types/common'
 import type { ToastVariant } from '~/types/components/common/toast.types'
 
@@ -153,7 +156,7 @@ const props = withDefaults(defineProps<{
   html: false,
 })
 
-const { close } = useNinjaToasterState()
+const { close } = useNinjaToasterState() as NinjaToasterState
 const { percent } = useNinjaToasterProgress()
 
 const toaster = ref<HTMLElement | null>(null)

@@ -1,36 +1,38 @@
 <template>
-  <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-4">
-    <!-- approval info -->
-    <PositionApprovalInfo
-      :position="position"
-      class="col-span-1 lg:col-span-2"
-      exclude-header
-    />
-
-    <!-- approval form -->
-    <div class="col-span-1 sticky bottom-0">
-      <PositionApprovalForm
+  <div>
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-4">
+      <!-- approval info -->
+      <PositionApprovalInfo
         :position="position"
-        class="sticky top-16"
-        @approve="onDecided"
-        @reject="onDecided"
+        class="col-span-1 lg:col-span-2"
+        exclude-header
       />
-    </div>
-  </div>
 
-  <ClientOnly>
-    <teleport to="#page-title">
-      <LayoutPageTitle
-        :title="position.name"
-        :icon="BriefcaseIcon"
-        :subtitle="$t('page.position.approve.title')"
-      >
-        <template #afterTitle>
-          <PositionState :state="position.state" />
-        </template>
-      </LayoutPageTitle>
-    </teleport>
-  </ClientOnly>
+      <!-- approval form -->
+      <div class="col-span-1 sticky bottom-0">
+        <PositionApprovalForm
+          :position="position"
+          class="sticky top-16"
+          @approve="onDecided"
+          @reject="onDecided"
+        />
+      </div>
+    </div>
+
+    <ClientOnly>
+      <teleport to="#page-title">
+        <LayoutPageTitle
+          :title="position.name"
+          :icon="BriefcaseIcon"
+          :subtitle="$t('page.position.approve.title')"
+        >
+          <template #afterTitle>
+            <PositionState :state="position.state" />
+          </template>
+        </LayoutPageTitle>
+      </teleport>
+    </ClientOnly>
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -45,7 +47,6 @@ definePageMeta({
 const policy = usePolicy()
 const { appName } = useAppConfig()
 const { t } = useI18n()
-const { user } = useAuth<true>()
 const api = useApi()
 const id = useRouteParam<number>('id', val => parseInt(val))
 

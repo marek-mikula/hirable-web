@@ -63,12 +63,14 @@ async function showFile(file: File): Promise<void> {
   url.value = blobUrl
 
   // release memory after some time
-  setTimeout(() => { URL.revokeObjectURL(blobUrl) }, 10000)
+  setTimeout(() => {
+    URL.revokeObjectURL(blobUrl)
+  }, 10000)
 }
 
 watch(() => props.file, (value) => {
   if (value) {
-    showFile(value)
+    void showFile(value)
   }
   else {
     url.value = null

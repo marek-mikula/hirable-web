@@ -324,16 +324,10 @@ function onUpdate(candidate: CandidateShow): void {
 }
 
 async function onDeleteFile(file: FileResource, key: 'cvs' | 'otherFiles'): Promise<void> {
-  if (props.candidate[key] === undefined) {
-    return
-  }
-
-  const index = props.candidate[key].findIndex(item => item.id === file.id)
-
-  // remove file from existing files array
-  if (index > -1) {
-    props.candidate[key].splice(index, 1)
-  }
+  emit('update', {
+    ...props.candidate,
+    [key]: props.candidate[key].filter(item => item.id !== file.id),
+  })
 
   await toaster.success({
     title: 'toast.file.delete',

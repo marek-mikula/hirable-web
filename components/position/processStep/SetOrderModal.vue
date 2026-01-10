@@ -9,7 +9,7 @@
     <template #content>
       <CommonForm
         id="position-kanban-set-process-step-order-form"
-        v-slot="{ isLoading, firstError }"
+        v-slot="{ isLoading }"
         :handler="handler"
         class="divide-y divide-gray-200"
       >

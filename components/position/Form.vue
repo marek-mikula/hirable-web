@@ -765,7 +765,7 @@ import type { SelectOption } from '~/types/common'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { ClassifiersMap } from '~/repositories/classifier/responses'
 import type { SelectExpose } from '~/types/components/form/select.types'
-import type { File as FileResource, GeneratedPosition, PositionShow } from '~/repositories/resources'
+import type { GeneratedPosition, PositionShow } from '~/repositories/resources'
 import type { FormButton, PositionFormExpose } from '~/types/components/position/form.types'
 import type { SearchMultiSelectExpose } from '~/types/components/form/searchMultiSelect.types'
 import type { Operation, StoreData, UpdateData } from '~/repositories/position/inputs'
@@ -1074,17 +1074,8 @@ async function cancelApproval(): Promise<void> {
   emit('update')
 }
 
-async function onDeleteFile(file: FileResource): Promise<void> {
-  if (!props.position) {
-    return
-  }
-
-  const index = props.position.files.findIndex(item => item.id === file.id)
-
-  // remove file from existing files array
-  if (index > -1) {
-    props.position.files.splice(index, 1)
-  }
+async function onDeleteFile(): Promise<void> {
+  emit('update')
 
   await toaster.success({
     title: 'toast.file.delete',

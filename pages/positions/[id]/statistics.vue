@@ -7,7 +7,7 @@
 <script lang="ts" setup>
 import type { PositionShow } from '~/repositories/resources'
 
-const props = defineProps<{
+defineProps<{
   position: PositionShow
 }>()
 

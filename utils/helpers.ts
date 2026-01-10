@@ -46,8 +46,8 @@ export const searchInString = (haystack: string, needle: string): boolean => {
   return needles.some(n => haystack.includes(n))
 }
 
-export const goBack = async () => {
-  await useRouter().back()
+export const goBack = (): void => {
+  useRouter().back()
 }
 
 export const translate = (translation: Translation): string => {
@@ -55,7 +55,11 @@ export const translate = (translation: Translation): string => {
     return getI18n().t(translation)
   }
 
-  return getI18n().t(translation.key, translation.values || {})
+  if (_.isArray(translation.values)) {
+    return getI18n().t(translation.key, translation.values)
+  }
+
+  return getI18n().t(translation.key, translation.values ?? {})
 }
 
 export const translateOption = (option: SelectOption): string => {
@@ -73,14 +77,14 @@ export const initials = (text: string, n: number = 2): string => {
 // taken from https://gist.github.com/zentala/1e6f72438796d74531803cc3833c039c
 export const formatBytes = (bytes: number, decimals: number = 2) => {
   if (bytes === 0) {
-    return 'OB'
+    return '0 B'
   }
 
   const k = 1024
   const sizes = ['B', 'KB', 'MB', 'GB', 'TB', 'PB', 'EB', 'ZB', 'YB']
-  const i = Math.floor(Math.log(bytes) / Math.log(k))
+  const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1)
 
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(decimals)) + ' ' + sizes[i]
+  return `${parseFloat((bytes / Math.pow(k, i)).toFixed(decimals))} ${sizes[i]!}`
 }
 
 export const beforeLast = (value: string, delimiter: string) => {
@@ -101,18 +105,18 @@ export const deepCopy = <T>(object: T): T => {
 
 export const getYear = (): number => new Date().getFullYear()
 
-export const isJsonResponseError = <T = JsonResponse>(e: any, code?: RESPONSE_CODE): e is FetchError<T> => {
+export const isJsonResponseError = <T = JsonResponse>(e: unknown, code?: RESPONSE_CODE): e is FetchError<T> => {
   return e instanceof FetchError && (!code || (e as FetchError<JsonResponse>).response!._data!.code === code)
 }
 
 export const handle = async <T>(
   callback: () => Promise<T>,
-  onError?: (e: any) => Promisable<boolean>,
+  onError?: (e: unknown) => Promisable<boolean>,
 ): Promise<HandleResult<T>> => {
   try {
     return { success: true, result: await callback() }
   }
-  catch (e: any) {
+  catch (e) {
     // error has been handled in a
     // custom handler
     if (onError && await onError(e)) {
@@ -129,7 +133,7 @@ export const handle = async <T>(
 
 export const handleThrow = async <T>(
   callback: () => Promise<T>,
-  onError?: (e: any) => Promisable<boolean>,
+  onError?: (e: unknown) => Promisable<boolean>,
 ): Promise<T> => {
   const result = await handle(callback, onError)
 

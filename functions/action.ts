@@ -1,5 +1,6 @@
 import type { PositionCandidateAction, PositionProcessStep } from '~/repositories/resources'
 import { ACTION_TYPE, CLASSIFIER_TYPE, PROCESS_STEP } from '~/types/enums'
+import { isEnumValue } from '~/functions/common'
 
 export function getActionName(action: PositionCandidateAction): string {
   return action.type === ACTION_TYPE.CUSTOM ? String(action.name) : getI18n().t(`model.positionCandidateAction.types.${action.type}`)
@@ -38,13 +39,15 @@ export function getClassifiersForAction(type: ACTION_TYPE): CLASSIFIER_TYPE[] {
 }
 
 export function isActionAllowedInStep(type: ACTION_TYPE, { step }: PositionProcessStep): boolean {
-  if (step === PROCESS_STEP.OFFER) {
+  const processStep = isEnumValue(PROCESS_STEP, step) ? step : null
+
+  if (processStep === PROCESS_STEP.OFFER) {
     return type === ACTION_TYPE.OFFER
   }
-  else if (step === PROCESS_STEP.PLACEMENT) {
+  else if (processStep === PROCESS_STEP.PLACEMENT) {
     return type === ACTION_TYPE.START_OF_WORK
   }
-  else if (step === PROCESS_STEP.REJECTED) {
+  else if (processStep === PROCESS_STEP.REJECTED) {
     return type === ACTION_TYPE.REJECTION
   }
 

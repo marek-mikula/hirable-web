@@ -43,7 +43,7 @@
 <script lang="ts" setup>
 import type { AnyComponent } from '~/types/common'
 
-const props = defineProps<{
+defineProps<{
   icon?: AnyComponent
   title?: string
   subtitle?: string

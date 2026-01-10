@@ -1,42 +1,44 @@
 <template>
   <div>
-    <PositionDetailTabs
-      :position="position"
-      :tab="currentRoute"
-      class="mb-3 lg:mb-4"
-    />
-    <NuxtPage
-      :position="position"
-      keepalive
-      @update="onUpdate"
-    />
+    <div>
+      <PositionDetailTabs
+        :position="position"
+        :tab="currentRoute"
+        class="mb-3 lg:mb-4"
+      />
+      <NuxtPage
+        :position="position"
+        keepalive
+        @update="onUpdate"
+      />
+    </div>
+
+    <ClientOnly>
+      <teleport to="#page-title">
+        <LayoutPageTitle
+          :title="position.name"
+          :icon="BriefcaseIcon"
+          :subtitle="[position.field?.label, position.department].filter(item => !!item).join(' · ')"
+        >
+          <template #afterTitle>
+            <PositionState :state="position.state" />
+          </template>
+
+          <template #actions>
+            <PositionDetailShareDropdown :position="position" />
+            <CommonButton
+              v-if="policy.position.duplicate(position)"
+              v-tooltip="$t('common.action.duplicate')"
+              variant="secondary"
+              :icon="DocumentDuplicateIcon"
+              :loading="duplicating"
+              @click="duplicate"
+            />
+          </template>
+        </LayoutPageTitle>
+      </teleport>
+    </ClientOnly>
   </div>
-
-  <ClientOnly>
-    <teleport to="#page-title">
-      <LayoutPageTitle
-        :title="position.name"
-        :icon="BriefcaseIcon"
-        :subtitle="[position.field?.label, position.department].filter(item => !!item).join(' · ')"
-      >
-        <template #afterTitle>
-          <PositionState :state="position.state" />
-        </template>
-
-        <template #actions>
-          <PositionDetailShareDropdown :position="position" />
-          <CommonButton
-            v-if="policy.position.duplicate(position)"
-            v-tooltip="$t('common.action.duplicate')"
-            variant="secondary"
-            :icon="DocumentDuplicateIcon"
-            :loading="duplicating"
-            @click="duplicate"
-          />
-        </template>
-      </LayoutPageTitle>
-    </teleport>
-  </ClientOnly>
 </template>
 
 <script setup lang="ts">
