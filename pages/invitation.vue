@@ -10,10 +10,13 @@
         </p>
       </div>
 
-      <RegisterForm :token="token" no-company/>
+      <RegisterForm
+        :token="token"
+        no-company
+      />
 
       <div class="flex justify-center">
-        <CommonLocaleSwitch/>
+        <CommonLocaleSwitch />
       </div>
     </div>
   </div>
@@ -25,13 +28,13 @@ definePageMeta({
   middleware: 'guest',
   async validate(route) {
     return typeof route.query.token === 'string'
-  }
+  },
 })
 
 const token = useRouteQuery<string>('token')
 const { t } = useI18n()
 
 useHead({
-  title: () => t('page.invitation.title')
+  title: () => t('page.invitation.title'),
 })
 </script>

@@ -1,10 +1,13 @@
 <template>
-  <CommonBadge :variant="variant" :label="$t(`model.positionCandidateEvaluation.states.${state}`)"/>
+  <CommonBadge
+    :variant="variant"
+    :label="$t(`model.positionCandidateEvaluation.states.${state}`)"
+  />
 </template>
 
 <script lang="ts" setup>
-import type {BadgeVariant} from "~/types/components/common/badge.types";
-import {EVALUATION_STATE} from "~/types/enums";
+import type { BadgeVariant } from '~/types/components/common/badge.types'
+import { EVALUATION_STATE } from '~/types/enums'
 
 const props = defineProps<{
   state: EVALUATION_STATE

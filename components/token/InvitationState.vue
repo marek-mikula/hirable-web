@@ -1,13 +1,13 @@
 <template>
   <CommonBadge
-      :variant="variant"
-      :label="$t(label)"
+    :variant="variant"
+    :label="$t(label)"
   />
 </template>
 
 <script lang="ts" setup>
-import type {BadgeVariant} from "~/types/components/common/badge.types";
-import type {TokenInvitation} from "~/repositories/resources";
+import type { BadgeVariant } from '~/types/components/common/badge.types'
+import type { TokenInvitation } from '~/repositories/resources'
 
 const props = defineProps<{
   invitation: TokenInvitation

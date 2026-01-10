@@ -1,8 +1,8 @@
 export default defineNuxtRouteMiddleware((to) => {
-    const { isLoggedIn } = useAuth()
-    const afterLogout = to.query.afterLogout
+  const { isLoggedIn } = useAuth()
+  const afterLogout = to.query.afterLogout
 
-    if (! afterLogout && isLoggedIn.value) {
-        return navigateTo('/')
-    }
+  if (!afterLogout && isLoggedIn.value) {
+    return navigateTo('/')
+  }
 })

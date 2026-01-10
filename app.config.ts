@@ -1,3 +1,3 @@
 export default defineAppConfig({
-    appName: 'Hirable',
+  appName: 'Hirable',
 })

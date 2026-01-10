@@ -1,6 +1,10 @@
 <template>
-  <CommonForm id="position-form" v-slot="{ isLoading, firstError }" class="divide-y divide-gray-200 border border-gray-200 rounded-md bg-white shadow-xs overflow-hidden" :handler="handler">
-
+  <CommonForm
+    id="position-form"
+    v-slot="{ isLoading, firstError }"
+    class="divide-y divide-gray-200 border border-gray-200 rounded-md bg-white shadow-xs overflow-hidden"
+    :handler="handler"
+  >
     <div class="px-4 py-3 bg-gray-100">
       <h2 class="text-base font-semibold text-gray-900">
         {{ $t('model.position.sections.info') }}
@@ -8,113 +12,111 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-
       <FormInput
-          v-model="data.name"
-          class="col-span-6"
-          name="name"
-          :label="$t('model.position.name')"
-          :maxlength="255"
-          :error="firstError('name')"
-          :disabled="isFormDisabled"
-          required
+        v-model="data.name"
+        class="col-span-6"
+        name="name"
+        :label="$t('model.position.name')"
+        :maxlength="255"
+        :error="firstError('name')"
+        :disabled="isFormDisabled"
+        required
       />
 
       <FormSuggestInput
-          v-model="data.department"
-          class="col-span-6 md:col-span-3"
-          name="department"
-          :suggester="createPositionDepartmentsSuggester()"
-          :label="$t('model.position.department')"
-          :hint="$t('form.hint.common.suggest')"
-          :error="firstError('department')"
-          :disabled="isFormDisabled"
-          :maxlength="255"
+        v-model="data.department"
+        class="col-span-6 md:col-span-3"
+        name="department"
+        :suggester="createPositionDepartmentsSuggester()"
+        :label="$t('model.position.department')"
+        :hint="$t('form.hint.common.suggest')"
+        :error="firstError('department')"
+        :disabled="isFormDisabled"
+        :maxlength="255"
       />
 
       <FormSelect
-          v-model="data.field"
-          class="col-span-6 md:col-span-3"
-          name="field"
-          :options="classifiers[CLASSIFIER_TYPE.FIELD] ?? []"
-          :label="$t('model.position.field')"
-          :error="firstError('field')"
-          :disabled="isFormDisabled"
+        v-model="data.field"
+        class="col-span-6 md:col-span-3"
+        name="field"
+        :options="classifiers[CLASSIFIER_TYPE.FIELD] ?? []"
+        :label="$t('model.position.field')"
+        :error="firstError('field')"
+        :disabled="isFormDisabled"
       />
 
       <FormMultiSelect
-          v-model="data.workloads"
-          class="col-span-6 md:col-span-3"
-          name="workloads"
-          :label="$t('model.position.workload')"
-          :options="classifiers[CLASSIFIER_TYPE.WORKLOAD] ?? []"
-          :error="firstError('workloads', true)"
-          :disabled="isFormDisabled"
-          required
-          hide-search
+        v-model="data.workloads"
+        class="col-span-6 md:col-span-3"
+        name="workloads"
+        :label="$t('model.position.workload')"
+        :options="classifiers[CLASSIFIER_TYPE.WORKLOAD] ?? []"
+        :error="firstError('workloads', true)"
+        :disabled="isFormDisabled"
+        required
+        hide-search
       />
 
       <FormMultiSelect
-          v-model="data.employmentRelationships"
-          class="col-span-6 md:col-span-3"
-          name="employmentRelationships"
-          :label="$t('model.position.employmentRelationship')"
-          :options="classifiers[CLASSIFIER_TYPE.EMPLOYMENT_RELATIONSHIP] ?? []"
-          :error="firstError('employmentRelationships', true)"
-          :disabled="isFormDisabled"
-          required
-          hide-search
+        v-model="data.employmentRelationships"
+        class="col-span-6 md:col-span-3"
+        name="employmentRelationships"
+        :label="$t('model.position.employmentRelationship')"
+        :options="classifiers[CLASSIFIER_TYPE.EMPLOYMENT_RELATIONSHIP] ?? []"
+        :error="firstError('employmentRelationships', true)"
+        :disabled="isFormDisabled"
+        required
+        hide-search
       />
 
       <FormMultiSelect
-          v-model="data.employmentForms"
-          class="col-span-6 md:col-span-3"
-          name="employmentForms"
-          :label="$t('model.position.employmentForm')"
-          :options="classifiers[CLASSIFIER_TYPE.EMPLOYMENT_FORM] ?? []"
-          :error="firstError('employmentForms', true)"
-          :disabled="isFormDisabled"
-          required
-          hide-search
+        v-model="data.employmentForms"
+        class="col-span-6 md:col-span-3"
+        name="employmentForms"
+        :label="$t('model.position.employmentForm')"
+        :options="classifiers[CLASSIFIER_TYPE.EMPLOYMENT_FORM] ?? []"
+        :error="firstError('employmentForms', true)"
+        :disabled="isFormDisabled"
+        required
+        hide-search
       />
 
       <FormInput
-          v-if="shouldShowAddress"
-          v-model="data.address"
-          class="col-span-6 md:col-span-3"
-          name="address"
-          :label="$t('model.position.address')"
-          :error="firstError('address')"
-          :disabled="isFormDisabled"
-          :maxlength="255"
+        v-if="shouldShowAddress"
+        v-model="data.address"
+        class="col-span-6 md:col-span-3"
+        name="address"
+        :label="$t('model.position.address')"
+        :error="firstError('address')"
+        :disabled="isFormDisabled"
+        :maxlength="255"
       />
 
       <FormInput
-          v-model="data.jobSeatsNum"
-          class="col-span-6 md:col-span-3"
-          name="jobSeatsNum"
-          type="number"
-          :label="$t('model.position.jobSeatsNum')"
-          :error="firstError('jobSeatsNum')"
-          :disabled="isFormDisabled"
-          :max="1000"
-          :min="1"
-          required
+        v-model="data.jobSeatsNum"
+        class="col-span-6 md:col-span-3"
+        name="jobSeatsNum"
+        type="number"
+        :label="$t('model.position.jobSeatsNum')"
+        :error="firstError('jobSeatsNum')"
+        :disabled="isFormDisabled"
+        :max="1000"
+        :min="1"
+        required
       />
 
       <FormTextarea
-          v-model="data.description"
-          class="col-span-6"
-          name="description"
-          :label="$t('model.position.description')"
-          :placeholder="$t('page.position.create.placeholder.description')"
-          :hint="$t('form.hint.position.description')"
-          :error="firstError('description')"
-          :disabled="isFormDisabled"
-          :maxlength="2000"
-          required
+        v-model="data.description"
+        class="col-span-6"
+        name="description"
+        :label="$t('model.position.description')"
+        :placeholder="$t('page.position.create.placeholder.description')"
+        :hint="$t('form.hint.position.description')"
+        :error="firstError('description')"
+        :disabled="isFormDisabled"
+        :maxlength="2000"
+        required
       />
-
     </div>
 
     <div class="px-4 py-3 bg-gray-100">
@@ -124,31 +126,29 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-
       <FormSearchMultiSelect
-          v-model="data.hiringManagers"
-          class="col-span-6 md:col-span-3"
-          name="hiringManagers"
-          ref="hiringManagersSelect"
-          :options="hiringManagersDefaultOptions"
-          :label="$t('model.position.hiringManagers')"
-          :error="firstError('hiringManagers', true)"
-          :disabled="isFormDisabled"
-          :searcher="createCompanyUsersSearcher(true, positionConfig.roles[POSITION_ROLE.HIRING_MANAGER])"
+        v-model="data.hiringManagers"
+        class="col-span-6 md:col-span-3"
+        name="hiringManagers"
+        ref="hiringManagersSelect"
+        :options="hiringManagersDefaultOptions"
+        :label="$t('model.position.hiringManagers')"
+        :error="firstError('hiringManagers', true)"
+        :disabled="isFormDisabled"
+        :searcher="createCompanyUsersSearcher(true, positionConfig.roles[POSITION_ROLE.HIRING_MANAGER])"
       />
 
       <FormSearchMultiSelect
-          v-model="data.recruiters"
-          class="col-span-6 md:col-span-3"
-          name="recruiters"
-          ref="recruitersSelect"
-          :options="recruitersDefaultOptions"
-          :label="$t('model.position.recruiters')"
-          :error="firstError('recruiters', true)"
-          :disabled="isFormDisabled"
-          :searcher="createCompanyUsersSearcher(true, positionConfig.roles[POSITION_ROLE.RECRUITER])"
+        v-model="data.recruiters"
+        class="col-span-6 md:col-span-3"
+        name="recruiters"
+        ref="recruitersSelect"
+        :options="recruitersDefaultOptions"
+        :label="$t('model.position.recruiters')"
+        :error="firstError('recruiters', true)"
+        :disabled="isFormDisabled"
+        :searcher="createCompanyUsersSearcher(true, positionConfig.roles[POSITION_ROLE.RECRUITER])"
       />
-
     </div>
 
     <div class="px-4 py-3 bg-gray-100">
@@ -158,38 +158,37 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-
       <FormSearchMultiSelect
-          v-model="data.approvers"
-          class="col-span-6 md:col-span-3"
-          name="approvers"
-          ref="approversSelect"
-          :options="approversDefaultOptions"
-          :label="$t('model.position.approvers')"
-          :error="firstError('approvers', true)"
-          :disabled="isFormDisabled"
-          :searcher="createCompanyUsersSearcher(true, positionConfig.roles[POSITION_ROLE.APPROVER])"
+        v-model="data.approvers"
+        class="col-span-6 md:col-span-3"
+        name="approvers"
+        ref="approversSelect"
+        :options="approversDefaultOptions"
+        :label="$t('model.position.approvers')"
+        :error="firstError('approvers', true)"
+        :disabled="isFormDisabled"
+        :searcher="createCompanyUsersSearcher(true, positionConfig.roles[POSITION_ROLE.APPROVER])"
       />
 
       <FormSearchMultiSelect
-          v-model="data.externalApprovers"
-          class="col-span-6 md:col-span-3"
-          name="externalApprovers"
-          ref="externalApproversSelect"
-          :options="externalApproversDefaultOptions"
-          :label="$t('model.position.externalApprovers')"
-          :hint="$t('form.hint.position.externalApprovers')"
-          :error="firstError('externalApprovers', true)"
-          :disabled="isFormDisabled"
-          :searcher="createCompanyContactsSearcher()"
+        v-model="data.externalApprovers"
+        class="col-span-6 md:col-span-3"
+        name="externalApprovers"
+        ref="externalApproversSelect"
+        :options="externalApproversDefaultOptions"
+        :label="$t('model.position.externalApprovers')"
+        :hint="$t('form.hint.position.externalApprovers')"
+        :error="firstError('externalApprovers', true)"
+        :disabled="isFormDisabled"
+        :searcher="createCompanyContactsSearcher()"
       >
         <template #after>
           <CommonButton
-              class="shrink-0"
-              variant="secondary"
-              :label="$t('modal.company.storeContact.title')"
-              :disabled="isFormDisabled"
-              @click="contactModalOpened = true"
+            class="shrink-0"
+            variant="secondary"
+            :label="$t('modal.company.storeContact.title')"
+            :disabled="isFormDisabled"
+            @click="contactModalOpened = true"
           />
         </template>
       </FormSearchMultiSelect>
@@ -205,24 +204,23 @@
       />
 
       <FormInput
-          v-model="data.approveUntil"
-          type="date"
-          class="col-span-6 md:col-span-3"
-          name="approveUntil"
-          :label="$t('model.position.approveUntil')"
-          :hint="$t('form.hint.position.approveUntil')"
-          :error="firstError('approveUntil', true)"
-          :disabled="isFormDisabled || !isApproveUntilRequired"
-          :required="isApproveUntilRequired"
-          :min="$moment().add(1, 'd').format('YYYY-MM-DD')"
+        v-model="data.approveUntil"
+        type="date"
+        class="col-span-6 md:col-span-3"
+        name="approveUntil"
+        :label="$t('model.position.approveUntil')"
+        :hint="$t('form.hint.position.approveUntil')"
+        :error="firstError('approveUntil', true)"
+        :disabled="isFormDisabled || !isApproveUntilRequired"
+        :required="isApproveUntilRequired"
+        :min="$moment().add(1, 'd').format('YYYY-MM-DD')"
       />
 
       <PositionApprovalTable
-          v-if="position && position.approvals.length > 0"
-          :approvals="position.approvals"
-          class="col-span-6"
+        v-if="position && position.approvals.length > 0"
+        :approvals="position.approvals"
+        class="col-span-6"
       />
-
     </div>
 
     <div class="px-4 py-3 bg-gray-100">
@@ -232,118 +230,116 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-
       <FormCheckbox
-          v-model="salarySpan"
-          class="col-span-6"
-          name="salarySpan"
-          :label="$t('model.position.salarySpan')"
-          :disabled="isFormDisabled"
-          @change="onSalarySpanChange"
+        v-model="salarySpan"
+        class="col-span-6"
+        name="salarySpan"
+        :label="$t('model.position.salarySpan')"
+        :disabled="isFormDisabled"
+        @change="onSalarySpanChange"
       />
 
       <FormInput
-          v-if="salarySpan"
-          v-model="data.salaryFrom"
-          type="number"
-          class="col-span-6 md:col-span-3"
-          name="salaryFrom"
-          :label="$t('model.position.salaryFrom')"
-          :error="firstError('salaryFrom')"
-          :disabled="isFormDisabled"
-          :min="0"
-          :step="1"
-          required
+        v-if="salarySpan"
+        v-model="data.salaryFrom"
+        type="number"
+        class="col-span-6 md:col-span-3"
+        name="salaryFrom"
+        :label="$t('model.position.salaryFrom')"
+        :error="firstError('salaryFrom')"
+        :disabled="isFormDisabled"
+        :min="0"
+        :step="1"
+        required
       />
 
       <FormInput
-          v-if="salarySpan"
-          v-model="data.salaryTo"
-          type="number"
-          class="col-span-6 md:col-span-3"
-          name="salaryTo"
-          :label="$t('model.position.salaryTo')"
-          :min="data.salaryFrom"
-          :step="1"
-          :error="firstError('salaryTo')"
-          :disabled="isFormDisabled"
-          required
+        v-if="salarySpan"
+        v-model="data.salaryTo"
+        type="number"
+        class="col-span-6 md:col-span-3"
+        name="salaryTo"
+        :label="$t('model.position.salaryTo')"
+        :min="data.salaryFrom"
+        :step="1"
+        :error="firstError('salaryTo')"
+        :disabled="isFormDisabled"
+        required
       />
 
       <FormInput
-          v-if="!salarySpan"
-          v-model="data.salary"
-          type="number"
-          class="col-span-6"
-          name="salary"
-          :label="$t('model.position.salary')"
-          :min="0"
-          :step="1"
-          :error="firstError('salary')"
-          :disabled="isFormDisabled"
-          required
+        v-if="!salarySpan"
+        v-model="data.salary"
+        type="number"
+        class="col-span-6"
+        name="salary"
+        :label="$t('model.position.salary')"
+        :min="0"
+        :step="1"
+        :error="firstError('salary')"
+        :disabled="isFormDisabled"
+        required
       />
 
       <FormSelect
-          v-model="data.salaryType"
-          class="col-span-6 md:col-span-3"
-          name="salaryType"
-          :label="$t('model.position.salaryType')"
-          :options="classifiers[CLASSIFIER_TYPE.SALARY_TYPE] ?? []"
-          :error="firstError('salaryType')"
-          :disabled="isFormDisabled"
-          required
-          hide-search
-          disable-empty
+        v-model="data.salaryType"
+        class="col-span-6 md:col-span-3"
+        name="salaryType"
+        :label="$t('model.position.salaryType')"
+        :options="classifiers[CLASSIFIER_TYPE.SALARY_TYPE] ?? []"
+        :error="firstError('salaryType')"
+        :disabled="isFormDisabled"
+        required
+        hide-search
+        disable-empty
       />
 
       <FormSelect
-          v-model="data.salaryFrequency"
-          class="col-span-6 md:col-span-3"
-          name="salaryFrequency"
-          :label="$t('model.position.salaryFrequency')"
-          :options="classifiers[CLASSIFIER_TYPE.SALARY_FREQUENCY] ?? []"
-          :error="firstError('salaryFrequency')"
-          :disabled="isFormDisabled"
-          required
-          hide-search
-          disable-empty
+        v-model="data.salaryFrequency"
+        class="col-span-6 md:col-span-3"
+        name="salaryFrequency"
+        :label="$t('model.position.salaryFrequency')"
+        :options="classifiers[CLASSIFIER_TYPE.SALARY_FREQUENCY] ?? []"
+        :error="firstError('salaryFrequency')"
+        :disabled="isFormDisabled"
+        required
+        hide-search
+        disable-empty
       />
 
       <FormSelect
-          v-model="data.salaryCurrency"
-          class="col-span-6 md:col-span-3"
-          name="salaryCurrency"
-          :label="$t('model.position.salaryCurrency')"
-          :options="classifiers[CLASSIFIER_TYPE.CURRENCY] ?? []"
-          :error="firstError('salaryCurrency')"
-          :disabled="isFormDisabled"
-          required
-          hide-search
-          disable-empty
+        v-model="data.salaryCurrency"
+        class="col-span-6 md:col-span-3"
+        name="salaryCurrency"
+        :label="$t('model.position.salaryCurrency')"
+        :options="classifiers[CLASSIFIER_TYPE.CURRENCY] ?? []"
+        :error="firstError('salaryCurrency')"
+        :disabled="isFormDisabled"
+        required
+        hide-search
+        disable-empty
       />
 
       <FormInput
-          v-model="data.salaryVar"
-          type="text"
-          class="col-span-6 md:col-span-3"
-          name="salaryVar"
-          :label="$t('model.position.salaryVar')"
-          :error="firstError('salaryVar')"
-          :disabled="isFormDisabled"
-          :maxlength="255"
+        v-model="data.salaryVar"
+        type="text"
+        class="col-span-6 md:col-span-3"
+        name="salaryVar"
+        :label="$t('model.position.salaryVar')"
+        :error="firstError('salaryVar')"
+        :disabled="isFormDisabled"
+        :maxlength="255"
       />
 
       <FormMultiSelect
-          v-model="data.benefits"
-          class="col-span-6 md:col-span-3"
-          name="benefits"
-          :label="$t('model.position.benefits')"
-          :options="classifiers[CLASSIFIER_TYPE.BENEFIT] ?? []"
-          :error="firstError('benefits', true)"
-          :disabled="isFormDisabled"
+        v-model="data.benefits"
+        class="col-span-6 md:col-span-3"
+        name="benefits"
+        :label="$t('model.position.benefits')"
+        :options="classifiers[CLASSIFIER_TYPE.BENEFIT] ?? []"
+        :error="firstError('benefits', true)"
+        :disabled="isFormDisabled"
       />
-
     </div>
 
     <div class="px-4 py-3 bg-gray-100">
@@ -353,63 +349,61 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-
       <FormSelect
-          v-model="data.minEducationLevel"
-          class="col-span-6 md:col-span-3"
-          name="minEducationLevel"
-          :label="$t('model.position.minEducationLevel')"
-          :options="classifiers[CLASSIFIER_TYPE.EDUCATION_LEVEL] ?? []"
-          :error="firstError('minEducationLevel')"
-          :disabled="isFormDisabled"
+        v-model="data.minEducationLevel"
+        class="col-span-6 md:col-span-3"
+        name="minEducationLevel"
+        :label="$t('model.position.minEducationLevel')"
+        :options="classifiers[CLASSIFIER_TYPE.EDUCATION_LEVEL] ?? []"
+        :error="firstError('minEducationLevel')"
+        :disabled="isFormDisabled"
       />
 
       <FormInput
-          v-model="data.educationField"
-          type="text"
-          class="col-span-6 md:col-span-3"
-          name="educationField"
-          :label="$t('model.position.educationField')"
-          :error="firstError('educationField')"
-          :disabled="isFormDisabled"
-          :maxlength="255"
+        v-model="data.educationField"
+        type="text"
+        class="col-span-6 md:col-span-3"
+        name="educationField"
+        :label="$t('model.position.educationField')"
+        :error="firstError('educationField')"
+        :disabled="isFormDisabled"
+        :maxlength="255"
       />
 
       <FormMultiSelect
-          v-model="data.seniority"
-          class="col-span-6 md:col-span-3"
-          name="seniority"
-          :label="$t('model.position.seniority')"
-          :options="classifiers[CLASSIFIER_TYPE.SENIORITY] ?? []"
-          :error="firstError('seniority', true)"
-          :disabled="isFormDisabled"
-          hide-search
+        v-model="data.seniority"
+        class="col-span-6 md:col-span-3"
+        name="seniority"
+        :label="$t('model.position.seniority')"
+        :options="classifiers[CLASSIFIER_TYPE.SENIORITY] ?? []"
+        :error="firstError('seniority', true)"
+        :disabled="isFormDisabled"
+        hide-search
       />
 
       <FormInput
-          v-model="data.experience"
-          type="number"
-          class="col-span-6 md:col-span-3"
-          name="experience"
-          :min="0"
-          :max="100"
-          :step="1"
-          :label="$t('model.position.experience')"
-          :error="firstError('experience')"
-          :disabled="isFormDisabled"
+        v-model="data.experience"
+        type="number"
+        class="col-span-6 md:col-span-3"
+        name="experience"
+        :min="0"
+        :max="100"
+        :step="1"
+        :label="$t('model.position.experience')"
+        :error="firstError('experience')"
+        :disabled="isFormDisabled"
       />
 
       <FormTextarea
-          v-model="data.hardSkills"
-          class="col-span-6"
-          name="hardSkills"
-          :maxlength="2000"
-          :label="$t('model.position.hardSkills')"
-          :placeholder="$t('page.position.create.placeholder.hardSkills')"
-          :error="firstError('hardSkills')"
-          :disabled="isFormDisabled"
+        v-model="data.hardSkills"
+        class="col-span-6"
+        name="hardSkills"
+        :maxlength="2000"
+        :label="$t('model.position.hardSkills')"
+        :placeholder="$t('page.position.create.placeholder.hardSkills')"
+        :error="firstError('hardSkills')"
+        :disabled="isFormDisabled"
       />
-
     </div>
 
     <div class="px-4 py-3 bg-gray-100">
@@ -422,62 +416,60 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-
       <FormSlider
-          v-model="data.organisationSkills"
-          class="col-span-6"
-          name="organisationSkills"
-          :label="$t('model.position.organisationSkills')"
-          :step="1"
-          :max="100"
-          :error="firstError('organisationSkills')"
-          :disabled="isFormDisabled"
+        v-model="data.organisationSkills"
+        class="col-span-6"
+        name="organisationSkills"
+        :label="$t('model.position.organisationSkills')"
+        :step="1"
+        :max="100"
+        :error="firstError('organisationSkills')"
+        :disabled="isFormDisabled"
       />
 
       <FormSlider
-          v-model="data.teamSkills"
-          class="col-span-6"
-          name="teamSkills"
-          :label="$t('model.position.teamSkills')"
-          :step="1"
-          :max="100"
-          :error="firstError('teamSkills')"
-          :disabled="isFormDisabled"
+        v-model="data.teamSkills"
+        class="col-span-6"
+        name="teamSkills"
+        :label="$t('model.position.teamSkills')"
+        :step="1"
+        :max="100"
+        :error="firstError('teamSkills')"
+        :disabled="isFormDisabled"
       />
 
       <FormSlider
-          v-model="data.timeManagement"
-          class="col-span-6"
-          name="timeManagement"
-          :label="$t('model.position.timeManagement')"
-          :step="1"
-          :max="100"
-          :error="firstError('timeManagement')"
-          :disabled="isFormDisabled"
+        v-model="data.timeManagement"
+        class="col-span-6"
+        name="timeManagement"
+        :label="$t('model.position.timeManagement')"
+        :step="1"
+        :max="100"
+        :error="firstError('timeManagement')"
+        :disabled="isFormDisabled"
       />
 
       <FormSlider
-          v-model="data.communicationSkills"
-          class="col-span-6"
-          name="communicationSkills"
-          :label="$t('model.position.communicationSkills')"
-          :step="1"
-          :max="100"
-          :error="firstError('communicationSkills')"
-          :disabled="isFormDisabled"
+        v-model="data.communicationSkills"
+        class="col-span-6"
+        name="communicationSkills"
+        :label="$t('model.position.communicationSkills')"
+        :step="1"
+        :max="100"
+        :error="firstError('communicationSkills')"
+        :disabled="isFormDisabled"
       />
 
       <FormSlider
-          v-model="data.leadership"
-          class="col-span-6"
-          name="leadership"
-          :label="$t('model.position.leadership')"
-          :step="1"
-          :max="100"
-          :error="firstError('leadership')"
-          :disabled="isFormDisabled"
+        v-model="data.leadership"
+        class="col-span-6"
+        name="leadership"
+        :label="$t('model.position.leadership')"
+        :step="1"
+        :max="100"
+        :error="firstError('leadership')"
+        :disabled="isFormDisabled"
       />
-
     </div>
 
     <div class="px-4 py-3 bg-gray-100">
@@ -490,51 +482,52 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-
       <FormSelect
-          v-model="language"
-          ref="languageSelect"
-          class="col-span-6 md:col-span-3"
-          name="language"
-          :label="$t('model.common.language')"
-          :options="classifiers[CLASSIFIER_TYPE.LANGUAGE] ?? []"
-          :disabled="isFormDisabled"
+        v-model="language"
+        ref="languageSelect"
+        class="col-span-6 md:col-span-3"
+        name="language"
+        :label="$t('model.common.language')"
+        :options="classifiers[CLASSIFIER_TYPE.LANGUAGE] ?? []"
+        :disabled="isFormDisabled"
       />
 
       <FormSelect
-          v-model="languageLevel"
-          ref="languageLevelSelect"
-          class="col-span-6 md:col-span-3"
-          name="languageLevel"
-          :label="$t('model.common.languageLevel')"
-          :disabled="!language || isFormDisabled"
-          :options="classifiers[CLASSIFIER_TYPE.LANGUAGE_LEVEL] ?? []"
-          hide-search
+        v-model="languageLevel"
+        ref="languageLevelSelect"
+        class="col-span-6 md:col-span-3"
+        name="languageLevel"
+        :label="$t('model.common.languageLevel')"
+        :disabled="!language || isFormDisabled"
+        :options="classifiers[CLASSIFIER_TYPE.LANGUAGE_LEVEL] ?? []"
+        hide-search
       >
         <template #after>
           <CommonButton
-              class="shrink-0"
-              variant="secondary"
-              :label="$t('common.action.add')"
-              :disabled="!language || !languageLevel || isFormDisabled"
-              @click="addLanguageRequirement"
+            class="shrink-0"
+            variant="secondary"
+            :label="$t('common.action.add')"
+            :disabled="!language || !languageLevel || isFormDisabled"
+            @click="addLanguageRequirement"
           />
         </template>
       </FormSelect>
 
       <!-- list of language requirements as tabs -->
-      <div v-if="languageRequirements.length > 0" class="col-span-6 -ml-1 -mb-1">
+      <div
+        v-if="languageRequirements.length > 0"
+        class="col-span-6 -ml-1 -mb-1"
+      >
         <CommonBadge
-            v-for="(requirement, index) in languageRequirements"
-            :key="index"
-            :label="`${ translateOption(requirement.language) } - ${ translateOption(requirement.level) }`"
-            :removable="!isFormDisabled"
-            variant="info"
-            class="ml-1 mb-1"
-            @click="removeLanguageRequirement(requirement.language)"
+          v-for="(requirement, index) in languageRequirements"
+          :key="index"
+          :label="`${translateOption(requirement.language)} - ${translateOption(requirement.level)}`"
+          :removable="!isFormDisabled"
+          variant="info"
+          class="ml-1 mb-1"
+          @click="removeLanguageRequirement(requirement.language)"
         />
       </div>
-
     </div>
 
     <div class="px-4 py-3 bg-gray-100">
@@ -547,67 +540,65 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-
       <FormSlider
-          v-model="data.hardSkillsWeight"
-          class="col-span-6"
-          name="hardSkillsWeight"
-          :step="1"
-          :max="100"
-          :label="$t('model.position.hardSkillsWeight')"
-          :error="firstError('hardSkillsWeight')"
-          :help="$t('form.help.position.hardSkillsWeight')"
-          :disabled="isFormDisabled"
+        v-model="data.hardSkillsWeight"
+        class="col-span-6"
+        name="hardSkillsWeight"
+        :step="1"
+        :max="100"
+        :label="$t('model.position.hardSkillsWeight')"
+        :error="firstError('hardSkillsWeight')"
+        :help="$t('form.help.position.hardSkillsWeight')"
+        :disabled="isFormDisabled"
       />
 
       <FormSlider
-          v-model="data.softSkillsWeight"
-          class="col-span-6"
-          name="softSkillsWeight"
-          :step="1"
-          :max="100"
-          :label="$t('model.position.softSkillsWeight')"
-          :error="firstError('softSkillsWeight')"
-          :help="$t('form.help.position.softSkillsWeight')"
-          :disabled="isFormDisabled"
+        v-model="data.softSkillsWeight"
+        class="col-span-6"
+        name="softSkillsWeight"
+        :step="1"
+        :max="100"
+        :label="$t('model.position.softSkillsWeight')"
+        :error="firstError('softSkillsWeight')"
+        :help="$t('form.help.position.softSkillsWeight')"
+        :disabled="isFormDisabled"
       />
 
       <FormSlider
-          v-model="data.languageSkillsWeight"
-          class="col-span-6"
-          name="languageSkillsWeight"
-          :step="1"
-          :max="100"
-          :label="$t('model.position.languageSkillsWeight')"
-          :error="firstError('languageSkillsWeight')"
-          :help="$t('form.help.position.languageSkillsWeight')"
-          :disabled="isFormDisabled"
+        v-model="data.languageSkillsWeight"
+        class="col-span-6"
+        name="languageSkillsWeight"
+        :step="1"
+        :max="100"
+        :label="$t('model.position.languageSkillsWeight')"
+        :error="firstError('languageSkillsWeight')"
+        :help="$t('form.help.position.languageSkillsWeight')"
+        :disabled="isFormDisabled"
       />
 
       <FormSlider
-          v-model="data.experienceWeight"
-          class="col-span-6"
-          name="experienceWeight"
-          :step="1"
-          :max="100"
-          :label="$t('model.position.experienceWeight')"
-          :error="firstError('experienceWeight')"
-          :help="$t('form.help.position.experienceWeight')"
-          :disabled="isFormDisabled"
+        v-model="data.experienceWeight"
+        class="col-span-6"
+        name="experienceWeight"
+        :step="1"
+        :max="100"
+        :label="$t('model.position.experienceWeight')"
+        :error="firstError('experienceWeight')"
+        :help="$t('form.help.position.experienceWeight')"
+        :disabled="isFormDisabled"
       />
 
       <FormSlider
-          v-model="data.educationWeight"
-          class="col-span-6"
-          name="educationWeight"
-          :step="1"
-          :max="100"
-          :label="$t('model.position.educationWeight')"
-          :error="firstError('educationWeight')"
-          :help="$t('form.help.position.educationWeight')"
-          :disabled="isFormDisabled"
+        v-model="data.educationWeight"
+        class="col-span-6"
+        name="educationWeight"
+        :step="1"
+        :max="100"
+        :label="$t('model.position.educationWeight')"
+        :error="firstError('educationWeight')"
+        :help="$t('form.help.position.educationWeight')"
+        :disabled="isFormDisabled"
       />
-
     </div>
 
     <div class="px-4 py-3 bg-gray-100">
@@ -620,46 +611,44 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-
       <FormInput
-          v-model="data.externName"
-          class="col-span-6"
-          name="externName"
-          :label="$t('model.position.externName')"
-          :hint="$t('form.hint.position.externName')"
-          :maxlength="255"
-          :error="firstError('externName')"
-          :disabled="isFormDisabled"
-          required
+        v-model="data.externName"
+        class="col-span-6"
+        name="externName"
+        :label="$t('model.position.externName')"
+        :hint="$t('form.hint.position.externName')"
+        :maxlength="255"
+        :error="firstError('externName')"
+        :disabled="isFormDisabled"
+        required
       >
         <template #after>
           <CommonButton
-              variant="secondary"
-              :label="$t('page.position.create.usePositionName')"
-              :disabled="isFormDisabled"
-              @click="usePositionName"
+            variant="secondary"
+            :label="$t('page.position.create.usePositionName')"
+            :disabled="isFormDisabled"
+            @click="usePositionName"
           />
         </template>
       </FormInput>
 
       <FormCheckbox
-          v-model="data.shareSalary"
-          class="col-span-6"
-          name="shareSalary"
-          :label="$t('model.position.shareSalary')"
-          :hint="$t('form.hint.position.shareSalary')"
-          :disabled="isFormDisabled"
+        v-model="data.shareSalary"
+        class="col-span-6"
+        name="shareSalary"
+        :label="$t('model.position.shareSalary')"
+        :hint="$t('form.hint.position.shareSalary')"
+        :disabled="isFormDisabled"
       />
 
       <FormCheckbox
-          v-model="data.shareContact"
-          class="col-span-6"
-          name="shareContact"
-          :label="$t('model.position.shareContact')"
-          :hint="$t('form.hint.position.shareContact')"
-          :disabled="isFormDisabled"
+        v-model="data.shareContact"
+        class="col-span-6"
+        name="shareContact"
+        :label="$t('model.position.shareContact')"
+        :hint="$t('form.hint.position.shareContact')"
+        :disabled="isFormDisabled"
       />
-
     </div>
 
     <div class="px-4 py-3 bg-gray-100">
@@ -669,7 +658,6 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-
       <FormTags
         v-model="data.tags"
         class="col-span-6"
@@ -683,110 +671,109 @@
       />
 
       <FormTextarea
-          v-model="data.note"
-          class="col-span-6"
-          name="note"
-          :label="$t('model.position.note')"
-          :maxlength="2000"
-          :error="firstError('note')"
-          :disabled="isFormDisabled"
+        v-model="data.note"
+        class="col-span-6"
+        name="note"
+        :label="$t('model.position.note')"
+        :maxlength="2000"
+        :error="firstError('note')"
+        :disabled="isFormDisabled"
       />
 
       <FormMultiFileUpload
-          v-model="data.files"
-          class="col-span-6"
-          name="files"
-          :label="$t('model.position.files')"
-          :formats="positionConfig.files.extensions"
-          :max-size="positionConfig.files.maxSize"
-          :max-files="positionConfig.files.maxFiles"
-          :error="firstError('files', true)"
-          :disabled="isFormDisabled"
+        v-model="data.files"
+        class="col-span-6"
+        name="files"
+        :label="$t('model.position.files')"
+        :formats="positionConfig.files.extensions"
+        :max-size="positionConfig.files.maxSize"
+        :max-files="positionConfig.files.maxFiles"
+        :error="firstError('files', true)"
+        :disabled="isFormDisabled"
       />
 
       <!-- already uploaded files -->
-      <div v-if="position && position.files.length > 0" class="col-span-6 space-y-2">
+      <div
+        v-if="position && position.files.length > 0"
+        class="col-span-6 space-y-2"
+      >
         <CommonFile
-            v-for="file in position.files"
-            :key="file.id"
-            :file="file"
-            :disable-edit="isFormDisabled"
-            @delete="onDeleteFile"
+          v-for="file in position.files"
+          :key="file.id"
+          :file="file"
+          :disable-edit="isFormDisabled"
+          @delete="onDeleteFile"
         />
       </div>
-
     </div>
 
     <!-- form buttons -->
     <div class="px-4 py-3 flex items-center justify-end space-x-2">
-
       <!-- save button -->
       <CommonButton
-          v-if="formButtons.includes('save')"
-          value="save"
-          type="submit"
-          variant="secondary"
-          :label="position ? $t('common.action.save') : $t('common.action.create')"
-          :loading="isLoading"
-          v-tooltip="{ content: position ? $t('tooltip.position.save') : $t('tooltip.position.create'), placement: 'top' }"
+        v-if="formButtons.includes('save')"
+        value="save"
+        type="submit"
+        variant="secondary"
+        :label="position ? $t('common.action.save') : $t('common.action.create')"
+        :loading="isLoading"
+        v-tooltip="{ content: position ? $t('tooltip.position.save') : $t('tooltip.position.create'), placement: 'top' }"
       />
 
       <!-- send for approval button -->
       <CommonButton
-          v-if="formButtons.includes('sendForApproval') && shouldShowSendForApprovalButton"
-          value="sendForApproval"
-          type="submit"
-          :label="$t('page.position.create.sendForApproval')"
-          :loading="isLoading"
-          v-tooltip="{ content: $t('tooltip.position.sendForApproval'), placement: 'top' }"
+        v-if="formButtons.includes('sendForApproval') && shouldShowSendForApprovalButton"
+        value="sendForApproval"
+        type="submit"
+        :label="$t('page.position.create.sendForApproval')"
+        :loading="isLoading"
+        v-tooltip="{ content: $t('tooltip.position.sendForApproval'), placement: 'top' }"
       />
 
       <!-- open button -->
       <CommonButton
-          v-if="formButtons.includes('open') && shouldShowOpenButton"
-          value="open"
-          type="submit"
-          :label="$t('common.action.open')"
-          :loading="isLoading"
-          v-tooltip="{ content: $t('tooltip.position.open'), placement: 'top' }"
+        v-if="formButtons.includes('open') && shouldShowOpenButton"
+        value="open"
+        type="submit"
+        :label="$t('common.action.open')"
+        :loading="isLoading"
+        v-tooltip="{ content: $t('tooltip.position.open'), placement: 'top' }"
       />
 
       <!-- cancel approval button -->
       <CommonButton
-          v-if="formButtons.includes('cancelApproval')"
-          variant="secondary"
-          :label="$t('page.position.create.cancelApproval')"
-          :loading="isLoading"
-          v-tooltip="{ content: $t('tooltip.position.cancelApproval'), placement: 'top' }"
-          @click="cancelApproval"
+        v-if="formButtons.includes('cancelApproval')"
+        variant="secondary"
+        :label="$t('page.position.create.cancelApproval')"
+        :loading="isLoading"
+        v-tooltip="{ content: $t('tooltip.position.cancelApproval'), placement: 'top' }"
+        @click="cancelApproval"
       />
-
     </div>
 
     <CompanyContactStoreModal
-        :open="contactModalOpened"
-        @store="contactModalOpened = false"
-        @close="contactModalOpened = false"
+      :open="contactModalOpened"
+      @store="contactModalOpened = false"
+      @close="contactModalOpened = false"
     />
-
   </CommonForm>
 </template>
 
 <script setup lang="ts">
 import _ from 'lodash'
-import type {SelectOption} from "~/types/common";
-import type {FormHandler} from "~/types/components/common/form.types";
-import type {ClassifiersMap} from "~/repositories/classifier/responses";
-import type {SelectExpose} from "~/types/components/form/select.types";
-import type {File as FileResource, GeneratedPosition, PositionShow} from "~/repositories/resources";
-import type {FormButton, PositionFormExpose} from "~/types/components/position/form.types";
-import type {SearchMultiSelectExpose} from "~/types/components/form/searchMultiSelect.types";
-import type {Operation, StoreData, UpdateData} from "~/repositories/position/inputs";
-import {CLASSIFIER_TYPE, POSITION_ROLE, POSITION_STATE} from "~/types/enums";
-import {createPositionDepartmentsSuggester} from "~/functions/suggest";
-import {createCompanyContactsSearcher, createCompanyUsersSearcher} from "~/functions/search";
-import {getFormButtons} from "~/functions/position";
-import {positionConfig} from "~/config/position";
+import type { SelectOption } from '~/types/common'
+import type { FormHandler } from '~/types/components/common/form.types'
+import type { ClassifiersMap } from '~/repositories/classifier/responses'
+import type { SelectExpose } from '~/types/components/form/select.types'
+import type { File as FileResource, GeneratedPosition, PositionShow } from '~/repositories/resources'
+import type { FormButton, PositionFormExpose } from '~/types/components/position/form.types'
+import type { SearchMultiSelectExpose } from '~/types/components/form/searchMultiSelect.types'
+import type { Operation, StoreData, UpdateData } from '~/repositories/position/inputs'
+import { CLASSIFIER_TYPE, POSITION_ROLE, POSITION_STATE } from '~/types/enums'
+import { createPositionDepartmentsSuggester } from '~/functions/suggest'
+import { createCompanyContactsSearcher, createCompanyUsersSearcher } from '~/functions/search'
+import { getFormButtons } from '~/functions/position'
+import { positionConfig } from '~/config/position'
 
 const props = defineProps<{
   classifiers: ClassifiersMap
@@ -794,7 +781,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'update'): void,
+  (e: 'update'): void
 }>()
 
 const dataCollector = useDataCollector()
@@ -806,69 +793,69 @@ const api = useApi()
 const modalConfirm = useModalConfirm()
 
 const salarySpan = ref<boolean>(false)
-const languageSelect = ref<SelectExpose|null>(null)
-const languageLevelSelect = ref<SelectExpose|null>(null)
-const language = ref<string|null>(null)
-const languageLevel = ref<string|null>(null)
-const languageRequirements = ref<{language: SelectOption, level: SelectOption}[]>([])
+const languageSelect = ref<SelectExpose | null>(null)
+const languageLevelSelect = ref<SelectExpose | null>(null)
+const language = ref<string | null>(null)
+const languageLevel = ref<string | null>(null)
+const languageRequirements = ref<{ language: SelectOption, level: SelectOption }[]>([])
 
 const contactModalOpened = ref<boolean>(false)
 
-const hiringManagersSelect=ref<SearchMultiSelectExpose|null>(null)
-const recruitersSelect=ref<SearchMultiSelectExpose|null>(null)
-const approversSelect=ref<SearchMultiSelectExpose|null>(null)
-const externalApproversSelect=ref<SearchMultiSelectExpose|null>(null)
+const hiringManagersSelect = ref<SearchMultiSelectExpose | null>(null)
+const recruitersSelect = ref<SearchMultiSelectExpose | null>(null)
+const approversSelect = ref<SearchMultiSelectExpose | null>(null)
+const externalApproversSelect = ref<SearchMultiSelectExpose | null>(null)
 
 const hiringManagersDefaultOptions = ref<SelectOption[]>([])
 const recruitersDefaultOptions = ref<SelectOption[]>([])
 const approversDefaultOptions = ref<SelectOption[]>([])
 const externalApproversDefaultOptions = ref<SelectOption[]>([])
 
-const data = ref<StoreData|UpdateData>({
+const data = ref<StoreData | UpdateData>({
   keys: [
-      'name',
-      'externName',
-      'department',
-      'field',
-      'jobSeatsNum',
-      'description',
-      'address',
-      'salary',
-      'salaryType',
-      'salaryFrequency',
-      'salaryCurrency',
-      'salaryVar',
-      'minEducationLevel',
-      'educationField',
-      'seniority',
-      'experience',
-      'hardSkills',
-      'organisationSkills',
-      'teamSkills',
-      'timeManagement',
-      'communicationSkills',
-      'leadership',
-      'note',
-      'workloads',
-      'employmentRelationships',
-      'employmentForms',
-      'benefits',
-      'files',
-      'languageRequirements',
-      'hiringManagers',
-      'recruiters',
-      'approvers',
-      'externalApprovers',
-      'approveUntil',
-      'approveMessage',
-      'hardSkillsWeight',
-      'softSkillsWeight',
-      'languageSkillsWeight',
-      'experienceWeight',
-      'educationWeight',
-      'shareSalary',
-      'shareContact',
-      'tags'
+    'name',
+    'externName',
+    'department',
+    'field',
+    'jobSeatsNum',
+    'description',
+    'address',
+    'salary',
+    'salaryType',
+    'salaryFrequency',
+    'salaryCurrency',
+    'salaryVar',
+    'minEducationLevel',
+    'educationField',
+    'seniority',
+    'experience',
+    'hardSkills',
+    'organisationSkills',
+    'teamSkills',
+    'timeManagement',
+    'communicationSkills',
+    'leadership',
+    'note',
+    'workloads',
+    'employmentRelationships',
+    'employmentForms',
+    'benefits',
+    'files',
+    'languageRequirements',
+    'hiringManagers',
+    'recruiters',
+    'approvers',
+    'externalApprovers',
+    'approveUntil',
+    'approveMessage',
+    'hardSkillsWeight',
+    'softSkillsWeight',
+    'languageSkillsWeight',
+    'experienceWeight',
+    'educationWeight',
+    'shareSalary',
+    'shareContact',
+    'tags',
   ],
   name: null,
   externName: null,
@@ -913,7 +900,7 @@ const data = ref<StoreData|UpdateData>({
   educationWeight: 0,
   shareSalary: false,
   shareContact: true,
-  tags: []
+  tags: [],
 })
 
 const formButtons = computed<FormButton[]>(() => getFormButtons(props.position ?? null, user.value))
@@ -923,13 +910,13 @@ const isFormDisabled = computed<boolean>(() => {
     return false
   }
 
-  return props.position.state === POSITION_STATE.APPROVAL_PENDING ||
-      props.position.state === POSITION_STATE.APPROVAL_APPROVED
+  return props.position.state === POSITION_STATE.APPROVAL_PENDING
+    || props.position.state === POSITION_STATE.APPROVAL_APPROVED
 })
 
 const isApproveUntilRequired = computed(() => {
-  return data.value.approvers.length > 0 ||
-      data.value.externalApprovers.length > 0
+  return data.value.approvers.length > 0
+    || data.value.externalApprovers.length > 0
 })
 
 const shouldShowAddress = computed<boolean>(() => {
@@ -937,8 +924,8 @@ const shouldShowAddress = computed<boolean>(() => {
 })
 
 const shouldShowSendForApprovalButton = computed<boolean>(() => {
-  return data.value.approvers.length > 0 ||
-      data.value.externalApprovers.length > 0
+  return data.value.approvers.length > 0
+    || data.value.externalApprovers.length > 0
 })
 
 const shouldShowOpenButton = computed<boolean>(() => {
@@ -946,7 +933,7 @@ const shouldShowOpenButton = computed<boolean>(() => {
     return true
   }
 
-  return ! shouldShowSendForApprovalButton.value
+  return !shouldShowSendForApprovalButton.value
 })
 
 async function confirmExternalApprovers(): Promise<boolean> {
@@ -959,12 +946,12 @@ async function confirmExternalApprovers(): Promise<boolean> {
   const confirmed = await modalConfirm.showConfirmModalPromise({
     title: t('modal.position.externalApprovers.title'),
     text: h('div', {
-      class: 'space-y-2'
+      class: 'space-y-2',
     }, [
       h('p', t('modal.position.externalApprovers.text')),
       h('ul', {
-        class: 'list-disc pl-4'
-      }, externalApprovers.map(approver => h('li', translateOption(approver))))
+        class: 'list-disc pl-4',
+      }, externalApprovers.map(approver => h('li', translateOption(approver)))),
     ]),
     html: true,
   })
@@ -981,25 +968,25 @@ const handler: FormHandler = {
     // is user wants to send position for approval,
     // check if there are any external approvers,
     // user needs to confirm them
-    if (operation === 'sendForApproval' && ! await confirmExternalApprovers()) {
+    if (operation === 'sendForApproval' && !await confirmExternalApprovers()) {
       return
     }
 
     const formData = dataCollector.collect(data.value, {
-      operation: operation
+      operation: operation,
     }, {
       languageRequirements: languageRequirements.value.map(item => ({
         language: item.language.value,
         level: item.level.value,
-      }))
+      })),
     })
 
     const response = props.position
-        ? await api.position.update(props.position!.id, formData)
-        : await api.position.store(formData)
+      ? await api.position.update(props.position!.id, formData)
+      : await api.position.store(formData)
 
     await toaster.success({
-      title: `toast.position.${operation}`
+      title: `toast.position.${operation}`,
     })
 
     if (['save', 'sendForApproval'].includes(operation)) {
@@ -1017,7 +1004,7 @@ const handler: FormHandler = {
 }
 
 function addLanguageRequirement(): void {
-  if (! language.value || !languageLevel.value) {
+  if (!language.value || !languageLevel.value) {
     return
   }
 
@@ -1030,7 +1017,7 @@ function addLanguageRequirement(): void {
 
   languageRequirements.value.push({
     language: languageOption,
-    level: languageLevelOption
+    level: languageLevelOption,
   })
 
   language.value = null
@@ -1038,7 +1025,7 @@ function addLanguageRequirement(): void {
 }
 
 function removeLanguageRequirement(language: SelectOption): void {
-  const existsIndex = languageRequirements.value.findIndex((item) => item.language.value === language.value)
+  const existsIndex = languageRequirements.value.findIndex(item => item.language.value === language.value)
 
   if (existsIndex !== -1) {
     languageRequirements.value.splice(existsIndex, 1)
@@ -1054,7 +1041,8 @@ function onSalarySpanChange(value: boolean): void {
     data.value.salaryFrom = data.value.salary
     data.value.salaryTo = data.value.salary
     data.value.salary = null
-  } else {
+  }
+  else {
     data.value.salary = data.value.salaryFrom
     data.value.salaryFrom = null
     data.value.salaryTo = null
@@ -1080,7 +1068,7 @@ async function cancelApproval(): Promise<void> {
   }
 
   await toaster.success({
-    title: 'toast.position.approvalCanceled'
+    title: 'toast.position.approvalCanceled',
   })
 
   emit('update')
@@ -1099,7 +1087,7 @@ async function onDeleteFile(file: FileResource): Promise<void> {
   }
 
   await toaster.success({
-    title: 'toast.file.delete'
+    title: 'toast.file.delete',
   })
 }
 
@@ -1119,7 +1107,8 @@ function setPosition(position: PositionShow): void {
     salarySpan.value = true
     data.value.salaryFrom = position.salary.from
     data.value.salaryTo = position.salary.to
-  } else {
+  }
+  else {
     salarySpan.value = false
     data.value.salary = position.salary.from
   }
@@ -1155,19 +1144,19 @@ function setPosition(position: PositionShow): void {
 
   hiringManagersDefaultOptions.value = position.hiringManagers.map(item => ({
     value: item.id,
-    label: item.label
+    label: item.label,
   }))
   hiringManagersSelect.value!.setValue(hiringManagersDefaultOptions.value)
 
   recruitersDefaultOptions.value = position.recruiters.map(item => ({
     value: item.id,
-    label: item.label
+    label: item.label,
   }))
   recruitersSelect.value!.setValue(recruitersDefaultOptions.value)
 
   approversDefaultOptions.value = position.approvers.map(item => ({
     value: item.id,
-    label: item.label
+    label: item.label,
   }))
   approversSelect.value!.setValue(approversDefaultOptions.value)
 
@@ -1205,7 +1194,8 @@ function setGeneratedPosition(position: GeneratedPosition): void {
     data.value.salaryFrom = position.salaryFrom
     data.value.salaryTo = position.salaryTo
     salarySpan.value = true
-  } else if (position.salaryFrom !== undefined) {
+  }
+  else if (position.salaryFrom !== undefined) {
     data.value.salary = position.salaryFrom
   }
 
@@ -1289,6 +1279,6 @@ watch(() => props.position?.id, (position) => {
 onMounted(init)
 
 defineExpose<PositionFormExpose>({
-  setGeneratedPosition
+  setGeneratedPosition,
 })
 </script>

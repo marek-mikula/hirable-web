@@ -1,5 +1,5 @@
-import type {Client} from "~/repositories/Client";
+import type { Client } from '~/repositories/Client'
 
 export abstract class Repository {
-    constructor(protected client: Client) {}
+  constructor(protected client: Client) {}
 }

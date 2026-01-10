@@ -1,83 +1,87 @@
 <template>
   <CommonModal
-      :open="opened"
-      :title="$t('model.positionCandidate.otherActions.evaluate')"
-      width="full"
-      @close="close"
-      @hidden="clear"
+    :open="opened"
+    :title="$t('model.positionCandidate.otherActions.evaluate')"
+    width="full"
+    @close="close"
+    @hidden="clear"
   >
     <template #content>
-
       <!-- loading spinner -->
-      <div v-if="loading" class="p-4 flex justify-center">
-        <CommonSpinner variant="primary" size="size-8"/>
+      <div
+        v-if="loading"
+        class="p-4 flex justify-center"
+      >
+        <CommonSpinner
+          variant="primary"
+          size="size-8"
+        />
       </div>
 
-      <div v-else-if="candidate && positionCandidate" class=" grid lg:grid-cols-3 p-3 lg:p-4 gap-3 lg:gap-4">
-
+      <div
+        v-else-if="candidate && positionCandidate"
+        class=" grid lg:grid-cols-3 p-3 lg:p-4 gap-3 lg:gap-4"
+      >
         <div class="lg:col-span-2 grid gap-3 lg:gap-4">
-
           <!-- candidate info -->
           <CandidateDetailInfo
-              :candidate="candidate"
-              disable-edit
+            :candidate="candidate"
+            disable-edit
           />
 
           <!-- position candidate detail info -->
           <PositionCandidateDetailInfo
-              :position="position"
-              :position-candidate="positionCandidate"
-              hide-actions
-              disable-edit
+            :position="position"
+            :position-candidate="positionCandidate"
+            hide-actions
+            disable-edit
           />
-
         </div>
 
         <div class="sticky bottom-0">
-          <CommonForm id="position-candidate-evaluate-form" v-slot="{ isLoading, firstError }" :handler="handler" class="sticky top-5 bg-white divide-y divide-gray-200 border border-gray-200 shadow-xs rounded-md">
-
+          <CommonForm
+            id="position-candidate-evaluate-form"
+            v-slot="{ isLoading, firstError }"
+            :handler="handler"
+            class="sticky top-5 bg-white divide-y divide-gray-200 border border-gray-200 shadow-xs rounded-md"
+          >
             <div class="p-4 space-y-3">
-
               <FormTextarea
-                  v-model="data.evaluation"
-                  name="evaluation"
-                  :label="$t('model.positionCandidateEvaluation.evaluation')"
-                  :error="firstError('evaluation')"
-                  :maxlength="500"
-                  required
+                v-model="data.evaluation"
+                name="evaluation"
+                :label="$t('model.positionCandidateEvaluation.evaluation')"
+                :error="firstError('evaluation')"
+                :maxlength="500"
+                required
               />
 
               <FormSelect
-                  v-model="data.stars"
-                  name="stars"
-                  :label="$t('model.positionCandidateEvaluation.stars')"
-                  :error="firstError('stars')"
-                  :options="getStarsOptions()"
-                  required
-                  hide-search
+                v-model="data.stars"
+                name="stars"
+                :label="$t('model.positionCandidateEvaluation.stars')"
+                :error="firstError('stars')"
+                :options="getStarsOptions()"
+                required
+                hide-search
               />
-
             </div>
 
             <div class="p-4 flex items-center justify-between">
               <CommonButton
-                  variant="secondary"
-                  :label="$t('common.action.close')"
-                  @click="close"
+                variant="secondary"
+                :label="$t('common.action.close')"
+                @click="close"
               />
               <CommonButton
-                  type="submit"
-                  variant="primary"
-                  :label="$t('common.action.confirm')"
-                  :loading="isLoading"
+                type="submit"
+                variant="primary"
+                :label="$t('common.action.confirm')"
+                :loading="isLoading"
               />
             </div>
-
           </CommonForm>
         </div>
-
       </div>
-
     </template>
   </CommonModal>
 </template>
@@ -89,11 +93,11 @@ import type {
   PositionCandidate,
   PositionCandidateEvaluation,
   PositionCandidateEvaluationShow,
-} from "~/repositories/resources";
-import type {FormHandler} from "~/types/components/common/form.types";
-import type {StoreData} from "~/repositories/positionCandidateEvaluation/inputs";
-import type {PositionCandidateEvaluateModalExpose} from "~/types/components/position/candidate/evaluateModal.types";
-import {getStarsOptions} from "~/functions/select";
+} from '~/repositories/resources'
+import type { FormHandler } from '~/types/components/common/form.types'
+import type { StoreData } from '~/repositories/positionCandidateEvaluation/inputs'
+import type { PositionCandidateEvaluateModalExpose } from '~/types/components/position/candidate/evaluateModal.types'
+import { getStarsOptions } from '~/functions/select'
 
 const props = defineProps<{
   position: Position
@@ -109,9 +113,9 @@ const api = useApi()
 const loading = ref<boolean>(false)
 const opened = ref<boolean>(false)
 
-const candidate = ref<CandidateShow|null>(null)
-const positionCandidate = ref<PositionCandidate|null>(null)
-const positionCandidateEvaluation = ref<PositionCandidateEvaluation|null>(null)
+const candidate = ref<CandidateShow | null>(null)
+const positionCandidate = ref<PositionCandidate | null>(null)
+const positionCandidateEvaluation = ref<PositionCandidateEvaluation | null>(null)
 
 const data = ref<StoreData>({
   evaluation: null,
@@ -122,25 +126,26 @@ const handler: FormHandler = {
   async onSubmit(): Promise<void> {
     if (positionCandidateEvaluation.value) {
       const response = await api.positionCandidateEvaluation.update(
-          positionCandidate.value!.positionId,
-          positionCandidate.value!.id,
-          positionCandidateEvaluation.value!.id,
-          data.value
+        positionCandidate.value!.positionId,
+        positionCandidate.value!.id,
+        positionCandidateEvaluation.value!.id,
+        data.value,
       )
 
-      await toaster.success({title: 'toast.position.candidate.evaluation.update'})
+      await toaster.success({ title: 'toast.position.candidate.evaluation.update' })
 
       const { positionCandidateEvaluation: newPositionCandidateEvaluation } = response._data!.data
 
       emit('evaluate', newPositionCandidateEvaluation)
-    } else {
+    }
+    else {
       const response = await api.positionCandidateEvaluation.store(
-          positionCandidate.value!.positionId,
-          positionCandidate.value!.id,
-          data.value
+        positionCandidate.value!.positionId,
+        positionCandidate.value!.id,
+        data.value,
       )
 
-      await toaster.success({title: 'toast.position.candidate.evaluation.store'})
+      await toaster.success({ title: 'toast.position.candidate.evaluation.store' })
 
       const { positionCandidateEvaluation: newPositionCandidateEvaluation } = response._data!.data
 
@@ -148,7 +153,7 @@ const handler: FormHandler = {
     }
 
     close()
-  }
+  },
 }
 
 async function fetchData(): Promise<void> {

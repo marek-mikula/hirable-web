@@ -1,13 +1,15 @@
 <template>
   <div>
-
-    <DataGridTable ref="dataGrid" :identifier="GRID.COMPANY_INVITATION" :callee="getInvitations">
-
+    <DataGridTable
+      ref="dataGrid"
+      :identifier="GRID.COMPANY_INVITATION"
+      :callee="getInvitations"
+    >
       <template #actions>
         <CommonButton
-            type="submit"
-            :label="$t('common.action.invite')"
-            @click="modalOpened = true"
+          type="submit"
+          :label="$t('common.action.invite')"
+          @click="modalOpened = true"
         />
       </template>
 
@@ -17,29 +19,35 @@
 
       <template #actionsSlot="{ item }">
         <CommonButton
-            variant="danger"
-            :size="2"
-            :icon="TrashIcon"
-            v-tooltip="$t('common.action.delete')"
-            @click="onDelete(item)"
+          variant="danger"
+          :size="2"
+          :icon="TrashIcon"
+          v-tooltip="$t('common.action.delete')"
+          @click="onDelete(item)"
         />
       </template>
 
       <template #stateSlot="{ item }">
-        <TokenInvitationState :invitation="item"/>
+        <TokenInvitationState :invitation="item" />
       </template>
 
       <template #linkSlot="{ item }">
         <span v-if="item.isUsed || item.isExpired">-</span>
-        <CommonClipboard v-else :value="item.link" :label="$t('model.common.link')"/>
+        <CommonClipboard
+          v-else
+          :value="item.link"
+          :label="$t('model.common.link')"
+        />
       </template>
 
       <template #emailSlot="{ item }">
-        <CommonLink :href="`mailto:${item.email}`">{{ item.email }}</CommonLink>
+        <CommonLink :href="`mailto:${item.email}`">
+          {{ item.email }}
+        </CommonLink>
       </template>
 
       <template #roleSlot="{ item }">
-        <UserRole :role="item.role"/>
+        <UserRole :role="item.role" />
       </template>
 
       <template #usedAtSlot="{ item }">
@@ -53,38 +61,40 @@
       <template #createdAtSlot="{ item }">
         {{ $formatter.datetime(item.createdAt) }}
       </template>
-
     </DataGridTable>
 
-    <CompanyInvitationStoreModal :open="modalOpened" @close="modalOpened = false" @invite="onInvited"/>
-
+    <CompanyInvitationStoreModal
+      :open="modalOpened"
+      @close="modalOpened = false"
+      @invite="onInvited"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import {TrashIcon} from "@heroicons/vue/24/outline";
-import {GRID, ROLE} from "~/types/enums";
-import type {Company, TokenInvitation} from "~/repositories/resources";
-import type {DataGridTableExpose, GridQueryString} from "~/types/components/dataGrid/table.types";
-import companyRole from "~/middleware/companyRole";
-
-definePageMeta({
-  middleware: [
-    companyRole(ROLE.ADMIN)
-  ]
-})
+import { TrashIcon } from '@heroicons/vue/24/outline'
+import { GRID, ROLE } from '~/types/enums'
+import type { Company, TokenInvitation } from '~/repositories/resources'
+import type { DataGridTableExpose, GridQueryString } from '~/types/components/dataGrid/table.types'
+import companyRole from '~/middleware/companyRole'
 
 defineProps<{
   company: Company
 }>()
 
+definePageMeta({
+  middleware: [
+    companyRole(ROLE.ADMIN),
+  ],
+})
+
 const toaster = useToaster()
 const modalConfirm = useModalConfirm()
-const {user} = useAuth<true>()
+const { user } = useAuth<true>()
 const api = useApi()
 const { t } = useI18n()
 
-const dataGrid = ref<DataGridTableExpose|null>(null)
+const dataGrid = ref<DataGridTableExpose | null>(null)
 const modalOpened = ref<boolean>(false)
 
 useHead({
@@ -104,7 +114,7 @@ async function onDelete(invitation: TokenInvitation): Promise<void> {
   const confirmed = await modalConfirm.showConfirmModalPromise({
     title: t('modal.company.deleteInvitation.title'),
     text: t('modal.company.deleteInvitation.text'),
-    manual: true
+    manual: true,
   })
 
   if (!confirmed) {
@@ -123,7 +133,7 @@ async function onDelete(invitation: TokenInvitation): Promise<void> {
   }
 
   await toaster.success({
-    title: 'toast.company.invitation.delete'
+    title: 'toast.company.invitation.delete',
   })
 
   dataGrid.value!.refresh()

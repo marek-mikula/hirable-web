@@ -7,10 +7,10 @@
         </h2>
       </div>
 
-      <ResetPasswordForm :token="token"/>
+      <ResetPasswordForm :token="token" />
 
       <div class="flex justify-center">
-        <CommonLocaleSwitch/>
+        <CommonLocaleSwitch />
       </div>
     </div>
   </div>
@@ -22,13 +22,13 @@ definePageMeta({
   middleware: 'guest',
   async validate(route) {
     return typeof route.query.token === 'string'
-  }
+  },
 })
 
 const { t } = useI18n()
 const token = useRouteQuery<string>('token')
 
 useHead({
-  title: () => t('page.resetPassword.title')
+  title: () => t('page.resetPassword.title'),
 })
 </script>

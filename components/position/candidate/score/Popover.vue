@@ -1,7 +1,7 @@
 <template>
   <CommonPopover tag="span">
     <template #default>
-      <PositionCandidateScoreBadge :position-candidate="positionCandidate"/>
+      <PositionCandidateScoreBadge :position-candidate="positionCandidate" />
     </template>
 
     <template #popover>
@@ -11,11 +11,15 @@
             <span class="flex-1 min-w-0">
               {{ $t('model.positionCandidate.score') }}
             </span>
-            <SparklesIcon class="shrink-0 size-5"/>
+            <SparklesIcon class="shrink-0 size-5" />
           </div>
-          <PositionCandidateScoreInfo :position-candidate="positionCandidate" class="p-3" exclude-comment/>
+          <PositionCandidateScoreInfo
+            :position-candidate="positionCandidate"
+            class="p-3"
+            exclude-comment
+          />
           <div class="p-3 text-sm text-gray-500 flex">
-            <InformationCircleIcon class="shrink-0 size-5 mr-1"/>
+            <InformationCircleIcon class="shrink-0 size-5 mr-1" />
             {{ $t('component.candidate.score.info') }}
           </div>
         </div>
@@ -25,8 +29,8 @@
 </template>
 
 <script lang="ts" setup>
-import type {PositionCandidate} from "~/repositories/resources";
-import {InformationCircleIcon, SparklesIcon} from "@heroicons/vue/24/outline";
+import type { PositionCandidate } from '~/repositories/resources'
+import { InformationCircleIcon, SparklesIcon } from '@heroicons/vue/24/outline'
 
 const props = defineProps<{
   positionCandidate: PositionCandidate

@@ -1,9 +1,9 @@
-import type {ROLE} from "~/types/enums";
+import type { ROLE } from '~/types/enums'
 
 export default (role: ROLE) => defineNuxtRouteMiddleware(() => {
-    const { user } = useAuth()
+  const { user } = useAuth()
 
-    if (user.value?.companyRole !== role) {
-        return abortNavigation({ statusCode: 403 })
-    }
+  if (user.value?.companyRole !== role) {
+    return abortNavigation({ statusCode: 403 })
+  }
 })

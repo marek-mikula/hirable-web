@@ -2,7 +2,6 @@
   <NuxtLayout name="default">
     <main class="grid min-h-screen place-items-center bg-white px-6 py-24 sm:py-32 lg:px-8">
       <div class="text-center">
-
         <p class="text-3xl font-semibold text-primary-600">
           {{ code }}
         </p>
@@ -17,12 +16,11 @@
 
         <div class="mt-10 flex items-center justify-center">
           <CommonButton
-              :size="4"
-              :label="isLoggedIn ? $t('common.action.home') : $t('common.action.backToLogin')"
-              @click="handleError"
+            :size="4"
+            :label="isLoggedIn ? $t('common.action.home') : $t('common.action.backToLogin')"
+            @click="handleError"
           />
         </div>
-
       </div>
     </main>
   </NuxtLayout>
@@ -30,17 +28,16 @@
 
 <script setup lang="ts">
 import _ from 'lodash'
-import type {NuxtError} from "nuxt/app";
-import {RESPONSE_CODE} from "~/types/enums";
-import type {ErrorRule} from "~/types/error.types";
-
-const { isLoggedIn } = useAuth()
-const { t } = useI18n()
-const route = useRoute()
+import type { NuxtError } from 'nuxt/app'
+import { RESPONSE_CODE } from '~/types/enums'
+import type { ErrorRule } from '~/types/error.types'
 
 const props = defineProps<{
   error: NuxtError
 }>()
+const { isLoggedIn } = useAuth()
+const { t } = useI18n()
+const route = useRoute()
 
 const rules: ErrorRule[] = [
   {
@@ -48,7 +45,7 @@ const rules: ErrorRule[] = [
     codes: [RESPONSE_CODE.TOKEN_MISSING, RESPONSE_CODE.TOKEN_CORRUPTED, RESPONSE_CODE.TOKEN_INVALID],
     translations: {
       title: 'error.custom.approve.invalidToken.title',
-      message: 'error.custom.approve.invalidToken.message'
+      message: 'error.custom.approve.invalidToken.message',
     },
   },
   {
@@ -56,7 +53,7 @@ const rules: ErrorRule[] = [
     codes: [RESPONSE_CODE.TOKEN_MISSING, RESPONSE_CODE.TOKEN_INVALID],
     translations: {
       title: 'error.custom.apply.invalidToken.title',
-      message: 'error.custom.apply.invalidToken.message'
+      message: 'error.custom.apply.invalidToken.message',
     },
   },
   {
@@ -64,9 +61,9 @@ const rules: ErrorRule[] = [
     codes: [RESPONSE_CODE.APPLICATION_ENDED],
     translations: {
       title: 'error.custom.apply.applicationEnded.title',
-      message: 'error.custom.apply.applicationEnded.message'
+      message: 'error.custom.apply.applicationEnded.message',
     },
-  }
+  },
 ]
 
 const code = ((): number => {
@@ -94,7 +91,7 @@ const responseCode = ((): RESPONSE_CODE | null => {
   return data.code as RESPONSE_CODE
 })()
 
-const rule = ((): ErrorRule|null => {
+const rule = ((): ErrorRule | null => {
   if (responseCode === null) {
     return null
   }
@@ -120,7 +117,8 @@ const message = ((): string => t(rule?.translations.message ?? `error.message.${
 function handleError(): void {
   if (isLoggedIn.value) {
     clearError({ redirect: '/' })
-  } else {
+  }
+  else {
     clearError({ redirect: '/login' })
   }
 }

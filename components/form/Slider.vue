@@ -1,18 +1,16 @@
 <template>
   <div class="space-y-2">
-
     <!-- label -->
     <FormLabel
-        v-if="label"
-        :input-id="inputId"
-        :label="label"
-        :required="required"
-        :help="help"
-        class="block"
+      v-if="label"
+      :input-id="inputId"
+      :label="label"
+      :required="required"
+      :help="help"
+      class="block"
     />
 
     <div class="flex items-center">
-
       <!-- left label -->
       <span class="mr-2 text-sm text-gray-900">
         {{ unit ? `${model}&nbsp;${unit}` : model }}
@@ -31,31 +29,35 @@
         type="range"
         class="h-1 w-full cursor-pointer appearance-none rounded-md bg-gray-200 accent-primary-600 disabled:cursor-not-allowed disabled:accent-gray-500"
         @input="onInput"
-      />
+      >
 
       <!-- right label -->
       <span class="ml-2 text-sm text-gray-900">
         {{ unit ? `${max}&nbsp;${unit}` : max }}
       </span>
-
     </div>
 
     <!-- error container -->
-    <p v-if="error" class="text-xs text-red-400">
+    <p
+      v-if="error"
+      class="text-xs text-red-400"
+    >
       {{ error }}
     </p>
 
     <!-- hint container -->
-    <p v-else-if="hint" class="text-xs text-gray-400">
+    <p
+      v-else-if="hint"
+      class="text-xs text-gray-400"
+    >
       {{ hint }}
     </p>
-
   </div>
 </template>
 
 <script setup lang="ts">
-import _ from "lodash";
-import type {TooltipOptions} from "~/types/directives/tooltip.types";
+import _ from 'lodash'
+import type { TooltipOptions } from '~/types/directives/tooltip.types'
 
 const props = withDefaults(defineProps<{
   name: string
@@ -86,7 +88,7 @@ const model = defineModel<number>({
   required: false,
   set(value) {
     return _.isNumber(value) ? value : parseInt(value)
-  }
+  },
 })
 const inputId = computed<string>(() => props.id || _.kebabCase(props.name))
 

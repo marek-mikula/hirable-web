@@ -1,7 +1,9 @@
 <template>
   <div class="space-y-3 lg:space-y-4">
-
-    <div v-if="!hideActions" class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200">
+    <div
+      v-if="!hideActions"
+      class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200"
+    >
       <dl class="divide-y divide-gray-200">
         <div class="p-3 bg-gray-100">
           <h2 class="font-semibold text-gray-900">
@@ -9,8 +11,16 @@
           </h2>
         </div>
         <div class="p-3 space-y-3">
-          <CommonWrapperButton v-for="action in positionCandidate.actions" :key="action.id" class="w-full rounded-md" @click="onUpdatePositionCandidateAction(action)">
-            <PositionCandidateActionCard :action="action" class="hover:border-gray-400"/>
+          <CommonWrapperButton
+            v-for="action in positionCandidate.actions"
+            :key="action.id"
+            class="w-full rounded-md"
+            @click="onUpdatePositionCandidateAction(action)"
+          >
+            <PositionCandidateActionCard
+              :action="action"
+              class="hover:border-gray-400"
+            />
           </CommonWrapperButton>
         </div>
       </dl>
@@ -22,31 +32,33 @@
           <h2 class="flex-1 min-w-0 truncate font-semibold text-gray-900">
             {{ $t('model.positionCandidate.score') }}
           </h2>
-          <PositionCandidateScoreBadge :position-candidate="positionCandidate"/>
-          <SparklesIcon class="shrink-0 size-5" v-tooltip="$t('common.ai.use')"/>
+          <PositionCandidateScoreBadge :position-candidate="positionCandidate" />
+          <SparklesIcon
+            class="shrink-0 size-5"
+            v-tooltip="$t('common.ai.use')"
+          />
         </div>
         <div class="p-3">
-          <PositionCandidateScoreInfo :position-candidate="positionCandidate"/>
+          <PositionCandidateScoreInfo :position-candidate="positionCandidate" />
         </div>
       </dl>
     </div>
 
     <LazyPositionCandidateActionUpdateModal
-        v-if="!hideActions"
-        ref="positionCandidateActionUpdateModal"
-        :position="position"
-        :position-candidate="positionCandidate"
-        @update="onPositionCandidateActionUpdated"
-        @delete="onPositionCandidateActionDeleted"
+      v-if="!hideActions"
+      ref="positionCandidateActionUpdateModal"
+      :position="position"
+      :position-candidate="positionCandidate"
+      @update="onPositionCandidateActionUpdated"
+      @delete="onPositionCandidateActionDeleted"
     />
-
   </div>
 </template>
 
 <script setup lang="ts">
-import { SparklesIcon } from "@heroicons/vue/24/outline";
-import type {PositionCandidate, PositionCandidateAction, PositionShow} from "~/repositories/resources";
-import type {PositionCandidateActionUpdateModalExpose} from "~/types/components/position/candidate/action/showModal.types";
+import { SparklesIcon } from '@heroicons/vue/24/outline'
+import type { PositionCandidate, PositionCandidateAction, PositionShow } from '~/repositories/resources'
+import type { PositionCandidateActionUpdateModalExpose } from '~/types/components/position/candidate/action/showModal.types'
 
 defineProps<{
   position: PositionShow
@@ -56,7 +68,7 @@ defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'update-action' | 'delete-action', positionCandidateAction: PositionCandidateAction): void,
+  (e: 'update-action' | 'delete-action', positionCandidateAction: PositionCandidateAction): void
 }>()
 
 const positionCandidateActionUpdateModal = ref<PositionCandidateActionUpdateModalExpose>()

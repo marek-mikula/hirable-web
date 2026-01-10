@@ -1,119 +1,129 @@
 <template>
   <div class="space-y-2">
-
     <!-- label -->
     <FormLabel
-        v-if="label"
-        :input-id="inputId"
-        :label="label"
-        :required="required"
-        class="block"
+      v-if="label"
+      :input-id="inputId"
+      :label="label"
+      :required="required"
+      class="block"
     />
 
     <!-- main input element -->
     <div class="relative">
-
       <!-- select for native input validation -->
       <select
-          v-model="underlyingValue"
-          class="absolute block w-full rounded-md border-0 py-1.5 ring-1 ring-inset ring-gray-300 focus:ring-0 focus:ring-primary-600 text-sm"
-          tabindex="-1"
-          :required="required"
-          :disabled="disabled"
-          @focus="underlyingSelectFocused"
+        v-model="underlyingValue"
+        class="absolute block w-full rounded-md border-0 py-1.5 ring-1 ring-inset ring-gray-300 focus:ring-0 focus:ring-primary-600 text-sm"
+        tabindex="-1"
+        :required="required"
+        :disabled="disabled"
+        @focus="underlyingSelectFocused"
       >
-        <option :value="underlyingValue || 'none'">-</option>
+        <option :value="underlyingValue || 'none'">
+          -
+        </option>
       </select>
 
       <button
-          :id="inputId"
-          ref="buttonElement"
-          :name="name"
-          type="button"
-          :class="[
-              'flex items-center space-x-1 relative w-full cursor-default rounded-md bg-white py-1.5 pl-3 pr-8 text-left text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 focus:outline-hidden focus:ring-2 focus:ring-primary-600 text-sm disabled:opacity-75 disabled:cursor-not-allowed',
-              error ? 'text-red-900 ring-red-300 focus:ring-red-600' : 'text-gray-900 ring-gray-300 focus:ring-primary-600',
-          ]"
-          :disabled="disabled"
-          @click="toggle"
+        :id="inputId"
+        ref="buttonElement"
+        :name="name"
+        type="button"
+        :class="[
+          'flex items-center space-x-1 relative w-full cursor-default rounded-md bg-white py-1.5 pl-3 pr-8 text-left text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 focus:outline-hidden focus:ring-2 focus:ring-primary-600 text-sm disabled:opacity-75 disabled:cursor-not-allowed',
+          error ? 'text-red-900 ring-red-300 focus:ring-red-600' : 'text-gray-900 ring-gray-300 focus:ring-primary-600',
+        ]"
+        :disabled="disabled"
+        @click="toggle"
       >
-
         <!-- selected text -->
         <span class="block truncate flex-1">
           {{ selectedLabel || emptyLabel || $t('form.select.chooseOptions') }}
         </span>
 
         <!-- selected options counter -->
-        <span v-if="model.length > 1" class="px-1.5 rounded-md bg-gray-50 font-medium text-gray-600 ring-1 ring-gray-500/10 ring-inset" v-tooltip="$t('form.select.numSelectedOptions')">
+        <span
+          v-if="model.length > 1"
+          class="px-1.5 rounded-md bg-gray-50 font-medium text-gray-600 ring-1 ring-gray-500/10 ring-inset"
+          v-tooltip="$t('form.select.numSelectedOptions')"
+        >
           {{ model.length }}
         </span>
 
         <!-- select-like icon -->
         <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-          <ChevronUpDownIcon :class="[error ? 'text-red-900' : 'text-gray-400', 'size-5']"/>
+          <ChevronUpDownIcon :class="[error ? 'text-red-900' : 'text-gray-400', 'size-5']" />
         </span>
-
       </button>
     </div>
 
     <!-- error container -->
-    <p v-if="error" class="text-xs text-red-400">
+    <p
+      v-if="error"
+      class="text-xs text-red-400"
+    >
       {{ error }}
     </p>
 
     <!-- hint container -->
-    <p v-else-if="hint" class="text-xs text-gray-400">
+    <p
+      v-else-if="hint"
+      class="text-xs text-gray-400"
+    >
       {{ hint }}
     </p>
 
     <Teleport to="body">
       <ul
-          v-if="opened"
-          ref="listElement"
-          class="absolute z-[125] mt-1 max-h-60 overflow-auto rounded-md bg-white p-1 text-base border border-gray-200 shadow-xs focus:outline-hidden sm:text-sm"
-          tabindex="-1"
-          role="listbox"
+        v-if="opened"
+        ref="listElement"
+        class="absolute z-[125] mt-1 max-h-60 overflow-auto rounded-md bg-white p-1 text-base border border-gray-200 shadow-xs focus:outline-hidden sm:text-sm"
+        tabindex="-1"
+        role="listbox"
       >
-
         <!-- search input element -->
         <li class="sticky -top-1 z-[125]">
           <input
-              v-if="! hideSearch"
-              ref="searchElement"
-              v-model="search"
-              type="text"
-              tabindex="0"
-              name="q"
-              :placeholder="$t('form.select.search')"
-              class="block w-[calc(100%+0.5rem)] focus:ring-0 focus:border-gray-200 text-sm py-1.5 px-3 text-gray-700 bg-white border-0 border-b border-gray-200 sticky -top-1 -mt-1 mb-1 -mx-1 z-[125] placeholder-gray-400 focus:outline-hidden"
+            v-if="! hideSearch"
+            ref="searchElement"
+            v-model="search"
+            type="text"
+            tabindex="0"
+            name="q"
+            :placeholder="$t('form.select.search')"
+            class="block w-[calc(100%+0.5rem)] focus:ring-0 focus:border-gray-200 text-sm py-1.5 px-3 text-gray-700 bg-white border-0 border-b border-gray-200 sticky -top-1 -mt-1 mb-1 -mx-1 z-[125] placeholder-gray-400 focus:outline-hidden"
           >
         </li>
 
         <li
-            v-if="! props.disableEmpty && model.length > 1 && !search"
-            class="text-gray-900 cursor-pointer select-none py-1.5 px-2 pr-7 rounded-md hover:bg-gray-50 text-sm flex items-center space-x-1"
-            @click="unselectAll"
+          v-if="! props.disableEmpty && model.length > 1 && !search"
+          class="text-gray-900 cursor-pointer select-none py-1.5 px-2 pr-7 rounded-md hover:bg-gray-50 text-sm flex items-center space-x-1"
+          @click="unselectAll"
         >
-          <XMarkIcon class="size-4"/>
+          <XMarkIcon class="size-4" />
           <span>{{ $t('form.select.unselectAll') }}</span>
         </li>
 
-        <li v-if="loading" class="text-gray-900 py-1.5 px-2 text-sm">
-          <CommonLoader/>
+        <li
+          v-if="loading"
+          class="text-gray-900 py-1.5 px-2 text-sm"
+        >
+          <CommonLoader />
         </li>
 
         <template v-else-if="visibleOptions.length > 0">
           <li
-              v-for="option in visibleOptions"
-              :key="option.value"
-              class="group/option text-gray-900 relative cursor-pointer select-none py-1.5 px-2 pr-7 rounded-md hover:bg-gray-50"
-              role="option"
-              @click="handleClick(option)"
+            v-for="option in visibleOptions"
+            :key="option.value"
+            class="group/option text-gray-900 relative cursor-pointer select-none py-1.5 px-2 pr-7 rounded-md hover:bg-gray-50"
+            role="option"
+            @click="handleClick(option)"
           >
             <slot
-                name="option"
-                :option="option"
-                :is-selected="isSelected"
+              name="option"
+              :option="option"
+              :is-selected="isSelected"
             >
               <span :class="[isSelected(option) ? 'font-semibold' : '', 'block text-sm']">
                 {{ translateOption(option) }}
@@ -121,35 +131,42 @@
             </slot>
 
             <!-- selected checkmark -->
-            <span v-show="isSelected(option)" class="text-primary-600 absolute inset-y-0 right-0 flex items-center pr-2">
-              <CheckIcon class="size-5"/>
+            <span
+              v-show="isSelected(option)"
+              class="text-primary-600 absolute inset-y-0 right-0 flex items-center pr-2"
+            >
+              <CheckIcon class="size-5" />
             </span>
           </li>
         </template>
 
         <!-- empty states, either for search or options -->
         <template v-else>
-          <li v-if="search" class="text-gray-900 py-1.5 px-2 text-sm">
-            {{ $t('form.select.noOptionsQuery', {q: search}) }}
+          <li
+            v-if="search"
+            class="text-gray-900 py-1.5 px-2 text-sm"
+          >
+            {{ $t('form.select.noOptionsQuery', { q: search }) }}
           </li>
-          <li v-else class="text-gray-900 py-1.5 px-2 text-sm">
+          <li
+            v-else
+            class="text-gray-900 py-1.5 px-2 text-sm"
+          >
             {{ $t('form.select.noOptions') }}
           </li>
         </template>
-
       </ul>
     </Teleport>
-
   </div>
 </template>
 
 <script setup lang="ts">
 import _ from 'lodash'
 import { CheckIcon, ChevronUpDownIcon, XMarkIcon } from '@heroicons/vue/24/outline'
-import type {SelectOption, SelectOptionLoader} from "~/types/common";
-import { createPopper } from "@popperjs/core";
-import type { Instance, Placement } from "@popperjs/core";
-import type {MultiSelectValue} from "~/types/components/form/multiSelect.types";
+import type { SelectOption, SelectOptionLoader } from '~/types/common'
+import { createPopper } from '@popperjs/core'
+import type { Instance, Placement } from '@popperjs/core'
+import type { MultiSelectValue } from '~/types/components/form/multiSelect.types'
 
 const props = withDefaults(defineProps<{
   name: string
@@ -190,12 +207,12 @@ const searchElement = ref<HTMLElement | null>(null)
 
 const opened = ref<boolean>(false)
 const search = ref<null | string>(null)
-const popper = ref<Instance|null>(null)
+const popper = ref<Instance | null>(null)
 const loading = ref<boolean>(false)
 const options = ref<SelectOption[]>(props.options ?? [])
 const optionsLoaded = ref<boolean>(false)
 
-const model = defineModel<MultiSelectValue>({default: () => []})
+const model = defineModel<MultiSelectValue>({ default: () => [] })
 
 const inputId = computed<string>(() => props.id || _.kebabCase(props.name))
 
@@ -205,19 +222,19 @@ const selectedLabel = computed<string | null>(() => {
   }
 
   return model.value
-      .map(val => options.value.find(option => option.value === val)!)
-      .map(option => option ? translateOption(option) : '')
-      .join(', ')
+    .map(val => options.value.find(option => option.value === val)!)
+    .map(option => option ? translateOption(option) : '')
+    .join(', ')
 })
 
 const visibleOptions = computed<SelectOption[]>(() => {
   // searching is not enabled or
   // nothing has been searched
-  if (props.hideSearch || ! search.value) {
+  if (props.hideSearch || !search.value) {
     return options.value
   }
 
-  return options.value.filter(option => {
+  return options.value.filter((option) => {
     return props.searchIn.some(attr => searchInString(_.get(option, attr), search.value!))
   })
 })
@@ -230,10 +247,10 @@ function handleClickOutside(e: MouseEvent): void {
   const target = e.target as HTMLElement
 
   if (
-      target !== listElement.value &&
-      target !== buttonElement.value &&
-      !listElement.value?.contains(target) &&
-      !buttonElement.value?.contains(target)
+    target !== listElement.value
+    && target !== buttonElement.value
+    && !listElement.value?.contains(target)
+    && !buttonElement.value?.contains(target)
   ) {
     close()
   }
@@ -256,9 +273,11 @@ function handleClick(option: SelectOption): void {
 
   if (selected) {
     model.value = model.value.filter(item => item !== option.value)
-  } else if (props.max && model.value.length >= props.max) {
+  }
+  else if (props.max && model.value.length >= props.max) {
     model.value = [...model.value.slice(1), option.value]
-  } else {
+  }
+  else {
     model.value = [...model.value, option.value]
   }
 
@@ -272,8 +291,8 @@ function initPopper(): Instance {
       {
         name: 'offset',
         options: {
-          offset: [0, 5]
-        }
+          offset: [0, 5],
+        },
       },
       {
         // this modifier handles the width
@@ -282,14 +301,14 @@ function initPopper(): Instance {
         name: 'width',
         enabled: true,
         phase: 'beforeWrite',
-        fn({state}) {
-          state.styles.popper!.width = `${state.rects.reference.width}px`;
+        fn({ state }) {
+          state.styles.popper!.width = `${state.rects.reference.width}px`
         },
-        effect({state}) {
-          state.elements.popper.style.width = `${buttonElement.value!.clientWidth}px`;
-        }
-      }
-    ]
+        effect({ state }) {
+          state.elements.popper.style.width = `${buttonElement.value!.clientWidth}px`
+        },
+      },
+    ],
   })
 }
 
@@ -341,15 +360,15 @@ function open(): void {
     popper.value = initPopper()
 
     // focus search element if needed
-    if (! props.disableAutofocus && ! props.hideSearch) {
+    if (!props.disableAutofocus && !props.hideSearch) {
       searchElement.value?.focus()
     }
 
     // scroll into view
-    if (! props.disableScroll) {
+    if (!props.disableScroll) {
       listElement.value?.scrollIntoView({
         behavior: 'smooth',
-        block: 'center'
+        block: 'center',
       })
     }
   })

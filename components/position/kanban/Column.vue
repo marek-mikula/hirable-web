@@ -1,89 +1,89 @@
 <template>
   <div class="shrink-0 w-[350px] flex flex-col border border-gray-200 rounded-md overflow-hidden shadow-xs">
-
     <!-- kanban column header -->
     <div class="flex items-center py-2 px-2.5 bg-gray-100 border-b border-gray-200 space-x-2">
-
       <!-- kanban column title -->
       <h2 class="flex-1 min-w-0 text-base font-medium flex items-center space-x-1">
         <span class="truncate">
           {{ getProcessStepLabel(kanbanStep.step) }}
         </span>
-        <span v-if="kanbanStep.count > 0 && kanbanStep.positionCandidates.length < kanbanStep.count" class="shrink-0">
+        <span
+          v-if="kanbanStep.count > 0 && kanbanStep.positionCandidates.length < kanbanStep.count"
+          class="shrink-0"
+        >
           ({{ kanbanStep.positionCandidates.length }}/{{ kanbanStep.count }})
         </span>
-        <span v-else-if="kanbanStep.positionCandidates.length > 0" class="shrink-0">
+        <span
+          v-else-if="kanbanStep.positionCandidates.length > 0"
+          class="shrink-0"
+        >
           ({{ kanbanStep.positionCandidates.length }})
         </span>
       </h2>
 
       <!-- kanban column settings button -->
       <LazyPositionKanbanColumnSettingsDropdown
-          v-if="showSettingsDropdown"
-          :kanban-step="kanbanStep"
-          :disabled="disabled"
-          @delete-process-step="onDeletePositionProcessStep"
-          @update-process-step="onUpdatePositionProcessStep"
+        v-if="showSettingsDropdown"
+        :kanban-step="kanbanStep"
+        :disabled="disabled"
+        @delete-process-step="onDeletePositionProcessStep"
+        @update-process-step="onUpdatePositionProcessStep"
       />
-
     </div>
 
     <!-- kanban column body -->
     <div class="p-2.5 relative flex flex-col flex-1 min-h-0">
-
       <Draggable
-          class="flex-1 min-h-0 flex-col space-y-2.5"
-          group="positionCandidates"
-          handle=".candidate-drag-handle"
-          item-key="id"
-          :data-id="kanbanStep.step.id"
-          :list="kanbanStep.positionCandidates"
-          :empty-insert-hreshold="50"
-          :sort="false"
-          :disabled="disabled"
-          :scroll="true"
-          :scroll-sensitivity="80"
-          :scroll-speed="20"
-          :force-auto-scroll-fallback="true"
-          @add="onAdd"
+        class="flex-1 min-h-0 flex-col space-y-2.5"
+        group="positionCandidates"
+        handle=".candidate-drag-handle"
+        item-key="id"
+        :data-id="kanbanStep.step.id"
+        :list="kanbanStep.positionCandidates"
+        :empty-insert-hreshold="50"
+        :sort="false"
+        :disabled="disabled"
+        :scroll="true"
+        :scroll-sensitivity="80"
+        :scroll-speed="20"
+        :force-auto-scroll-fallback="true"
+        @add="onAdd"
       >
         <template #item="{ element: positionCandidate }">
           <PositionKanbanCard
-              :position="position"
-              :position-candidate="positionCandidate"
-              :disabled="disabled"
-              @create-action="onCreateAction"
-              @event="event => emit('event', event)"
+            :position="position"
+            :position-candidate="positionCandidate"
+            :disabled="disabled"
+            @create-action="onCreateAction"
+            @event="event => emit('event', event)"
           />
         </template>
       </Draggable>
-
     </div>
 
     <Teleport to="#teleports">
       <LazyPositionProcessStepUpdateModal
-          v-if="policy.positionProcessStep.update(kanbanStep.step, position)"
-          ref="positionProcessStepUpdateModal"
-          :position="position"
-          @update="onPositionProcessStepUpdated"
+        v-if="policy.positionProcessStep.update(kanbanStep.step, position)"
+        ref="positionProcessStepUpdateModal"
+        :position="position"
+        @update="onPositionProcessStepUpdated"
       />
     </Teleport>
-
   </div>
 </template>
 
 <script lang="ts" setup>
-import Draggable from "vuedraggable";
+import Draggable from 'vuedraggable'
 import type {
   PositionCandidate,
   PositionShow,
-  PositionProcessStep
-} from "~/repositories/resources";
-import {getProcessStepLabel} from "~/functions/processStep";
-import type {AddEvent, KanbanEvent, KanbanStep} from "~/types/components/position/kanban/table.types";
-import type {ACTION_TYPE} from "~/types/enums";
-import {TrashIcon} from "@heroicons/vue/24/outline";
-import type {PositionProcessStepUpdateModalExpose} from "~/types/components/position/processStep/updateModal.types";
+  PositionProcessStep,
+} from '~/repositories/resources'
+import { getProcessStepLabel } from '~/functions/processStep'
+import type { AddEvent, KanbanEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
+import type { ACTION_TYPE } from '~/types/enums'
+import { TrashIcon } from '@heroicons/vue/24/outline'
+import type { PositionProcessStepUpdateModalExpose } from '~/types/components/position/processStep/updateModal.types'
 
 const props = defineProps<{
   position: PositionShow
@@ -92,16 +92,16 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'add', event: AddEvent): void,
-  (e: 'createAction', action: ACTION_TYPE, positionCandidate: PositionCandidate): void,
-  (e: 'event', event: KanbanEvent): void,
+  (e: 'add', event: AddEvent): void
+  (e: 'createAction', action: ACTION_TYPE, positionCandidate: PositionCandidate): void
+  (e: 'event', event: KanbanEvent): void
 }>()
 
 const policy = usePolicy()
 const modalConfirm = useModalConfirm()
 const toaster = useToaster()
 const api = useApi()
-const {t} = useI18n()
+const { t } = useI18n()
 
 const positionProcessStepUpdateModal = ref<PositionProcessStepUpdateModalExpose>()
 
@@ -123,13 +123,13 @@ async function onDeletePositionProcessStep(): Promise<void> {
   const confirmed = await modalConfirm.showConfirmModalPromise({
     title: t('modal.position.processStep.delete.title'),
     text: hasCandidates
-        ? t('modal.position.processStep.delete.removeCandidates')
-        : t('modal.position.processStep.delete.text'),
+      ? t('modal.position.processStep.delete.removeCandidates')
+      : t('modal.position.processStep.delete.text'),
     confirmButtonText: hasCandidates
-        ? t('common.action.understand')
-        : undefined,
+      ? t('common.action.understand')
+      : undefined,
     titleIcon: TrashIcon,
-    manual: true
+    manual: true,
   })
 
   if (!confirmed) {
@@ -153,12 +153,12 @@ async function onDeletePositionProcessStep(): Promise<void> {
   }
 
   await toaster.success({
-    title: 'toast.position.processStep.delete'
+    title: 'toast.position.processStep.delete',
   })
 
   emit('event', {
     event: 'positionProcessStepDeleted',
-    positionProcessStepId: props.kanbanStep.step.id
+    positionProcessStepId: props.kanbanStep.step.id,
   })
 }
 

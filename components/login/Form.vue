@@ -1,31 +1,35 @@
 <template>
-  <CommonForm id="login-form" v-slot="{ isLoading, firstError }" class="space-y-5" :handler="handler">
-
+  <CommonForm
+    id="login-form"
+    v-slot="{ isLoading, firstError }"
+    class="space-y-5"
+    :handler="handler"
+  >
     <FormInput
-        v-model="data.email"
-        type="email"
-        name="email"
-        autocomplete="email"
-        :placeholder="$t('model.common.email')"
-        :error="firstError('email')"
-        required
+      v-model="data.email"
+      type="email"
+      name="email"
+      autocomplete="email"
+      :placeholder="$t('model.common.email')"
+      :error="firstError('email')"
+      required
     />
 
     <FormInput
-        v-model="data.password"
-        type="password"
-        name="password"
-        autocomplete="current-password"
-        :placeholder="$t('model.user.password')"
-        :error="firstError('password')"
-        required
+      v-model="data.password"
+      type="password"
+      name="password"
+      autocomplete="current-password"
+      :placeholder="$t('model.user.password')"
+      :error="firstError('password')"
+      required
     />
 
     <div class="flex items-center justify-between">
       <FormCheckbox
-          v-model="data.rememberMe"
-          name="rememberMe"
-          :label="$t('page.login.rememberMe')"
+        v-model="data.rememberMe"
+        name="rememberMe"
+        :label="$t('page.login.rememberMe')"
       />
 
       <div class="text-sm">
@@ -37,25 +41,24 @@
 
     <div>
       <CommonButton
-          class="w-full"
-          type="submit"
-          :label="$t('page.login.signIn')"
-          :loading="isLoading"
+        class="w-full"
+        type="submit"
+        :label="$t('page.login.signIn')"
+        :loading="isLoading"
       />
     </div>
-
   </CommonForm>
 </template>
 
 <script setup lang="ts">
-import type {FormHandler} from "~/types/components/common/form.types";
-import {RESPONSE_CODE} from "~/types/enums";
+import type { FormHandler } from '~/types/components/common/form.types'
+import { RESPONSE_CODE } from '~/types/enums'
 
 const props = defineProps<{
   backlink: string | null
 }>()
 
-const {loginUser} = useAuth()
+const { loginUser } = useAuth()
 const toaster = useToaster()
 const api = useApi()
 const { locale } = useI18n()
@@ -75,9 +78,9 @@ const handler: FormHandler = {
     // user updated language when he was
     // logged out => update language
     if (user.language !== locale.value) {
-      const response = await api.user.update(user.id,{
+      const response = await api.user.update(user.id, {
         keys: ['language'],
-        language: locale.value
+        language: locale.value,
       })
 
       user = response._data!.data.user
@@ -88,13 +91,13 @@ const handler: FormHandler = {
     await navigateTo(props.backlink || '/')
 
     await toaster.success({
-      title: 'toast.login.success'
+      title: 'toast.login.success',
     })
   },
   async onError(response): Promise<boolean> {
     if (response._data!.code === RESPONSE_CODE.INVALID_CREDENTIALS) {
       await toaster.error({
-        title: 'toast.login.invalidCredentials'
+        title: 'toast.login.invalidCredentials',
       })
 
       return true
@@ -102,13 +105,13 @@ const handler: FormHandler = {
 
     if (response._data!.code === RESPONSE_CODE.EMAIL_VERIFICATION_NEEDED) {
       await toaster.error({
-        title: 'toast.login.verificationNeeded'
+        title: 'toast.login.verificationNeeded',
       })
 
       return true
     }
 
     return false
-  }
+  },
 }
 </script>

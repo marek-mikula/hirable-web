@@ -1,11 +1,14 @@
 <template>
   <div class="space-y-3 lg:space-y-4">
-    <CompanyProfileBasicInfoForm :company="company" @update="onUpdated"/>
+    <CompanyProfileBasicInfoForm
+      :company="company"
+      @update="onUpdated"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import type {Company} from "~/repositories/resources";
+import type { Company } from '~/repositories/resources'
 
 defineProps<{
   company: Company

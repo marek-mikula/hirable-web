@@ -1,50 +1,51 @@
 <template>
   <CommonDropdown>
-
     <template #button="{ open }">
       <CommonButton
-          variant="secondary"
-          :icon="ShareIcon"
-          v-tooltip="$t('common.action.share')"
-          @click="open"
+        variant="secondary"
+        :icon="ShareIcon"
+        v-tooltip="$t('common.action.share')"
+        @click="open"
       />
     </template>
 
     <template #list="{ close }">
       <div
-          class="w-44 divide-y divide-gray-100 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-gray-200 focus:outline-hidden"
-          role="menu"
-          tabindex="-1"
+        class="w-44 divide-y divide-gray-100 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-gray-200 focus:outline-hidden"
+        role="menu"
+        tabindex="-1"
       >
-        <div class="p-1 space-y-1" role="none">
+        <div
+          class="p-1 space-y-1"
+          role="none"
+        >
           <button
-              type="button"
-              class="text-gray-700 hover:text-primary-600 hover:bg-gray-50 w-full text-left rounded-md flex gap-x-1 text-gray-700 block p-2 text-sm"
-              role="menuitem"
-              tabindex="-1"
-              @click="close(() => copy(position.commonLink!))"
+            type="button"
+            class="text-gray-700 hover:text-primary-600 hover:bg-gray-50 w-full text-left rounded-md flex gap-x-1 text-gray-700 block p-2 text-sm"
+            role="menuitem"
+            tabindex="-1"
+            @click="close(() => copy(position.commonLink!))"
           >
             {{ $t('model.position.commonLink') }}
           </button>
           <button
-              type="button"
-              class="text-gray-700 hover:text-primary-600 hover:bg-gray-50 w-full text-left rounded-md flex gap-x-1 text-gray-700 block p-2 text-sm"
-              role="menuitem"
-              tabindex="-1"
-              @click="close(() => copy(getDetailLink()))"
+            type="button"
+            class="text-gray-700 hover:text-primary-600 hover:bg-gray-50 w-full text-left rounded-md flex gap-x-1 text-gray-700 block p-2 text-sm"
+            role="menuitem"
+            tabindex="-1"
+            @click="close(() => copy(getDetailLink()))"
           >
             {{ $t('model.common.detailLink') }}
           </button>
         </div>
       </div>
     </template>
-
   </CommonDropdown>
 </template>
 
 <script setup lang="ts">
-import {ShareIcon} from "@heroicons/vue/24/outline";
-import type {PositionShow} from "~/repositories/resources";
+import { ShareIcon } from '@heroicons/vue/24/outline'
+import type { PositionShow } from '~/repositories/resources'
 
 const props = defineProps<{
   position: PositionShow
@@ -58,6 +59,6 @@ function getDetailLink(): string {
 
 async function copy(link: string): Promise<void> {
   await navigator.clipboard.writeText(link)
-  await toaster.success({title: 'toast.common.copiedToClipboard'})
+  await toaster.success({ title: 'toast.common.copiedToClipboard' })
 }
 </script>

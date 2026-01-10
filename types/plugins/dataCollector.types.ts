@@ -1,5 +1,5 @@
-import type {FormObject} from "~/types/common";
+import type { FormObject } from '~/types/common'
 
 export interface DataCollectorInterface {
-    collect(...objects: FormObject[]): FormData
+  collect(...objects: FormObject[]): FormData
 }

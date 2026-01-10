@@ -1,8 +1,14 @@
 <template>
-  <NuxtLoadingIndicator class="bg-primary-500" :color="''" :throttle="100" :height="3" :duration="3000"/>
+  <NuxtLoadingIndicator
+    class="bg-primary-500"
+    :color="''"
+    :throttle="100"
+    :height="3"
+    :duration="3000"
+  />
   <NuxtLayout>
-    <NuxtPage/>
-    <CommonModalConfirm/>
+    <NuxtPage />
+    <CommonModalConfirm />
   </NuxtLayout>
 </template>
 
@@ -13,7 +19,7 @@ useHead({
   titleTemplate: '%s %separator %siteName',
   templateParams: {
     separator: '·',
-    siteName: appName as string
-  }
+    siteName: appName as string,
+  },
 })
 </script>

@@ -1,14 +1,13 @@
 <template>
   <CommonDropdown>
-
     <template #button="{ open }">
       <CommonButton
-          variant="secondary"
-          :size="1"
-          :icon="FireIcon"
-          :loading="loading"
-          v-tooltip="$t('model.positionCandidate.priority')"
-          @click="open"
+        variant="secondary"
+        :size="1"
+        :icon="FireIcon"
+        :loading="loading"
+        v-tooltip="$t('model.positionCandidate.priority')"
+        @click="open"
       />
     </template>
 
@@ -16,25 +15,24 @@
       <CommonDropdownMenu width="w-44">
         <template #menu1>
           <CommonDropdownButton
-              v-for="priority in getEnumValues(POSITION_CANDIDATE_PRIORITY)"
-              :key="priority"
-              :active="positionCandidate.priority === priority"
-              @click="close(() => setPriority(priority))"
+            v-for="priority in getEnumValues(POSITION_CANDIDATE_PRIORITY)"
+            :key="priority"
+            :active="positionCandidate.priority === priority"
+            @click="close(() => setPriority(priority))"
           >
             {{ $t(`model.positionCandidate.priorities.${priority}`) }}
           </CommonDropdownButton>
         </template>
       </CommonDropdownMenu>
     </template>
-
   </CommonDropdown>
 </template>
 
 <script setup lang="ts">
-import {FireIcon} from "@heroicons/vue/24/outline";
-import {POSITION_CANDIDATE_PRIORITY} from "~/types/enums";
-import {getEnumValues} from "~/functions/common";
-import type {PositionCandidate, PositionShow} from "~/repositories/resources";
+import { FireIcon } from '@heroicons/vue/24/outline'
+import { POSITION_CANDIDATE_PRIORITY } from '~/types/enums'
+import { getEnumValues } from '~/functions/common'
+import type { PositionCandidate, PositionShow } from '~/repositories/resources'
 
 const props = defineProps<{
   position: PositionShow
@@ -43,7 +41,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'update', positionCandidate: PositionCandidate): void,
+  (e: 'update', positionCandidate: PositionCandidate): void
 }>()
 
 const toaster = useToaster()
@@ -60,9 +58,9 @@ async function setPriority(priority: POSITION_CANDIDATE_PRIORITY): Promise<void>
   loading.value = true
 
   const result = await handle<PositionCandidate>(() => api.positionCandidate.setPriority(
-      props.position.id,
-      props.positionCandidate.id,
-      priority
+    props.position.id,
+    props.positionCandidate.id,
+    priority,
   ).then(res => res._data!.data.positionCandidate))
 
   loading.value = false
@@ -72,7 +70,7 @@ async function setPriority(priority: POSITION_CANDIDATE_PRIORITY): Promise<void>
   }
 
   await toaster.success({
-    title: 'toast.position.candidate.priority'
+    title: 'toast.position.candidate.priority',
   })
 
   emit('update', result.result)

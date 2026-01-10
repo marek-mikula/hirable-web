@@ -1,4 +1,4 @@
 export interface PositionProcessStepStoreModalExpose {
-    open(): void
-    close(): void
+  open(): void
+  close(): void
 }

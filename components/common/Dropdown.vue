@@ -1,18 +1,31 @@
 <template>
-  <component ref="element" :is="tag">
-    <slot name="button" v-bind="{ open }"/>
+  <component
+    ref="element"
+    :is="tag"
+  >
+    <slot
+      name="button"
+      v-bind="{ open }"
+    />
     <teleport to="body">
       <transition
-          enter-active-class="transition-opacity ease-out duration-100"
-          enter-from-class="opacity-0"
-          enter-to-class="opacity-100"
-          leave-active-class="transition-opacity ease-in duration-75"
-          leave-from-class="opacity-100"
-          leave-to-class="opacity-0"
-          @after-leave="onDropdownHidden"
+        enter-active-class="transition-opacity ease-out duration-100"
+        enter-from-class="opacity-0"
+        enter-to-class="opacity-100"
+        leave-active-class="transition-opacity ease-in duration-75"
+        leave-from-class="opacity-100"
+        leave-to-class="opacity-0"
+        @after-leave="onDropdownHidden"
       >
-        <div ref="dropdown" v-if="opened" class="z-[125]">
-          <slot name="list" v-bind="{ close }"/>
+        <div
+          ref="dropdown"
+          v-if="opened"
+          class="z-[125]"
+        >
+          <slot
+            name="list"
+            v-bind="{ close }"
+          />
         </div>
       </transition>
     </teleport>
@@ -20,23 +33,23 @@
 </template>
 
 <script setup lang="ts">
-import type {Instance, Placement} from "@popperjs/core";
-import type {CallbackFn} from "~/types/common";
-import {createPopper} from "@popperjs/core";
+import type { Instance, Placement } from '@popperjs/core'
+import type { CallbackFn } from '~/types/common'
+import { createPopper } from '@popperjs/core'
 
 const props = withDefaults(defineProps<{
   placement?: Placement
   tag?: string
 }>(), {
   placement: 'bottom-end',
-  tag: 'div'
+  tag: 'div',
 })
 
 const opened = ref<boolean>(false)
-const popper = ref<Instance|null>(null)
+const popper = ref<Instance | null>(null)
 
-const element = ref<HTMLElement|null>(null)
-const dropdown = ref<HTMLElement|null>(null)
+const element = ref<HTMLElement | null>(null)
+const dropdown = ref<HTMLElement | null>(null)
 
 function initPopper(): Instance {
   return createPopper(element.value!, dropdown.value!, {
@@ -45,10 +58,10 @@ function initPopper(): Instance {
       {
         name: 'offset',
         options: {
-          offset: [0, 5]
-        }
-      }
-    ]
+          offset: [0, 5],
+        },
+      },
+    ],
   })
 }
 
@@ -87,8 +100,8 @@ function handleClickOutside(e: MouseEvent): void {
   const target = e.target as HTMLElement
 
   if (
-      target !== dropdown.value &&
-      !dropdown.value?.contains(target)
+    target !== dropdown.value
+    && !dropdown.value?.contains(target)
   ) {
     close()
   }

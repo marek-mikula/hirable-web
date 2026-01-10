@@ -1,6 +1,6 @@
 export const candidateConfig = {
 
-    /*
+  /*
     |--------------------------------------------------------------------------
     | Files
     |--------------------------------------------------------------------------
@@ -9,19 +9,19 @@ export const candidateConfig = {
     |
     */
 
-    files: {
-        cv: {
-            extensions: ['pdf', 'docx'],
-            maxSize: 2 * 1024 * 1024,
-        },
-        other: {
-            extensions: ['pdf', 'docx', 'xlsx', 'jpg', 'jpeg', 'png'],
-            maxSize: 2 * 1024 * 1024,
-            maxFiles: 5
-        }
+  files: {
+    cv: {
+      extensions: ['pdf', 'docx'],
+      maxSize: 2 * 1024 * 1024,
     },
+    other: {
+      extensions: ['pdf', 'docx', 'xlsx', 'jpg', 'jpeg', 'png'],
+      maxSize: 2 * 1024 * 1024,
+      maxFiles: 5,
+    },
+  },
 
-    // maximum number of tags for candidate entity
-    maxTags: 10,
+  // maximum number of tags for candidate entity
+  maxTags: 10,
 
 }

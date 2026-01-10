@@ -1,11 +1,14 @@
 <template>
-  <DataGridTable :identifier="GRID.COMPANY_USER" :callee="getUsers">
+  <DataGridTable
+    :identifier="GRID.COMPANY_USER"
+    :callee="getUsers"
+  >
     <template #idSlot="{ item }">
       {{ item.id }}
     </template>
 
     <template #roleSlot="{ item }">
-      <UserRole :role="item.role"/>
+      <UserRole :role="item.role" />
     </template>
 
     <template #firstnameSlot="{ item }">
@@ -17,7 +20,9 @@
     </template>
 
     <template #emailSlot="{ item }">
-      <CommonLink :href="`mailto:${item.email}`">{{ item.email }}</CommonLink>
+      <CommonLink :href="`mailto:${item.email}`">
+        {{ item.email }}
+      </CommonLink>
     </template>
 
     <template #createdAtSlot="{ item }">
@@ -27,22 +32,22 @@
 </template>
 
 <script setup lang="ts">
-import type {Company} from "~/repositories/resources";
-import type {GridQueryString} from "~/types/components/dataGrid/table.types";
-import {GRID, ROLE} from "~/types/enums";
-import companyRole from "~/middleware/companyRole";
-
-definePageMeta({
-  middleware: [
-    companyRole(ROLE.ADMIN)
-  ]
-})
+import type { Company } from '~/repositories/resources'
+import type { GridQueryString } from '~/types/components/dataGrid/table.types'
+import { GRID, ROLE } from '~/types/enums'
+import companyRole from '~/middleware/companyRole'
 
 defineProps<{
   company: Company
 }>()
 
-const {user} = useAuth<true>()
+definePageMeta({
+  middleware: [
+    companyRole(ROLE.ADMIN),
+  ],
+})
+
+const { user } = useAuth<true>()
 const { t } = useI18n()
 const api = useApi()
 

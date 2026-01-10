@@ -1,62 +1,62 @@
 <template>
-  <CommonForm id="reset-password-form" v-slot="{ isLoading, firstError }" class="space-y-10" :handler="handler">
-
+  <CommonForm
+    id="reset-password-form"
+    v-slot="{ isLoading, firstError }"
+    class="space-y-10"
+    :handler="handler"
+  >
     <div class="space-y-5">
-
       <FormInput
-          v-model="data.password"
-          type="password"
-          name="password"
-          autocomplete="new-password"
-          :placeholder="$t('model.user.newPassword')"
-          :error="firstError('password')"
-          :hint="$t('form.hint.user.password')"
-          required
+        v-model="data.password"
+        type="password"
+        name="password"
+        autocomplete="new-password"
+        :placeholder="$t('model.user.newPassword')"
+        :error="firstError('password')"
+        :hint="$t('form.hint.user.password')"
+        required
       />
 
       <FormInput
-          v-model="data.passwordConfirm"
-          type="password"
-          name="passwordConfirm"
-          autocomplete="new-password"
-          :placeholder="$t('model.user.passwordConfirm')"
-          :error="firstError('passwordConfirm')"
-          required
+        v-model="data.passwordConfirm"
+        type="password"
+        name="passwordConfirm"
+        autocomplete="new-password"
+        :placeholder="$t('model.user.passwordConfirm')"
+        :error="firstError('passwordConfirm')"
+        required
       />
-
     </div>
 
     <div class="space-y-2">
       <CommonButton
-          class="w-full"
-          type="submit"
-          :label="$t('page.resetPassword.submit')"
-          :loading="isLoading"
+        class="w-full"
+        type="submit"
+        :label="$t('page.resetPassword.submit')"
+        :loading="isLoading"
       />
 
       <CommonButton
-          class="w-full"
-          :variant="'secondary'"
-          :label="$t('common.action.backToLogin')"
-          :to="'/login'"
+        class="w-full"
+        :variant="'secondary'"
+        :label="$t('common.action.backToLogin')"
+        :to="'/login'"
       />
     </div>
-
   </CommonForm>
 </template>
 
 <script setup lang="ts">
-import type {FormHandler} from "~/types/components/common/form.types";
-import {RESPONSE_CODE} from "~/types/enums";
-import type {ResetData} from "~/repositories/password/inputs";
-
-const toaster = useToaster()
-const api = useApi()
-const {t} = useI18n()
+import type { FormHandler } from '~/types/components/common/form.types'
+import { RESPONSE_CODE } from '~/types/enums'
+import type { ResetData } from '~/repositories/password/inputs'
 
 const props = defineProps<{
   token: string
 }>()
+const toaster = useToaster()
+const api = useApi()
+const { t } = useI18n()
 
 const data = ref<ResetData>({
   password: null,
@@ -70,7 +70,7 @@ const handler: FormHandler = {
     await navigateTo('/')
 
     await toaster.success({
-      title: 'toast.passwordReset.success'
+      title: 'toast.passwordReset.success',
     })
   },
   async onError(response): Promise<boolean> {
@@ -81,13 +81,13 @@ const handler: FormHandler = {
       RESPONSE_CODE.TOKEN_MISMATCH,
     ].includes(response._data!.code)) {
       await toaster.error({
-        title: 'toast.passwordReset.linkInvalid'
+        title: 'toast.passwordReset.linkInvalid',
       })
 
       return true
     }
 
     return false
-  }
+  },
 }
 </script>

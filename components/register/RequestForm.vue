@@ -1,40 +1,43 @@
 <template>
-  <CommonForm id="register-request-form" v-slot="{ isLoading, firstError }" class="space-y-5" :handler="handler">
-
+  <CommonForm
+    id="register-request-form"
+    v-slot="{ isLoading, firstError }"
+    class="space-y-5"
+    :handler="handler"
+  >
     <FormInput
-        v-model="data.email"
-        type="email"
-        name="email"
-        autocomplete="email"
-        :placeholder="$t('model.common.email')"
-        :error="firstError('email')"
-        :maxlength="255"
-        required
+      v-model="data.email"
+      type="email"
+      name="email"
+      autocomplete="email"
+      :placeholder="$t('model.common.email')"
+      :error="firstError('email')"
+      :maxlength="255"
+      required
     />
 
     <div class="space-y-2">
       <CommonButton
-          class="w-full"
-          type="submit"
-          :label="$t('page.registerRequest.requestRegistration')"
-          :loading="isLoading"
+        class="w-full"
+        type="submit"
+        :label="$t('page.registerRequest.requestRegistration')"
+        :loading="isLoading"
       />
 
       <CommonButton
-          class="w-full"
-          variant="secondary"
-          :label="$t('common.action.backToLogin')"
-          :to="'/login'"
+        class="w-full"
+        variant="secondary"
+        :label="$t('common.action.backToLogin')"
+        :to="'/login'"
       />
     </div>
-
   </CommonForm>
 </template>
 
 <script setup lang="ts">
-import type {FormHandler} from "~/types/components/common/form.types";
-import {RESPONSE_CODE} from "~/types/enums";
-import type {RequestData} from "~/repositories/register/inputs";
+import type { FormHandler } from '~/types/components/common/form.types'
+import { RESPONSE_CODE } from '~/types/enums'
+import type { RequestData } from '~/repositories/register/inputs'
 
 const toaster = useToaster()
 const api = useApi()
@@ -50,14 +53,14 @@ const handler: FormHandler = {
     await navigateTo('/login')
 
     await toaster.success({
-      title: 'toast.registerRequest.success'
+      title: 'toast.registerRequest.success',
     })
   },
   async onError(response): Promise<boolean> {
     // email is not reachable
     if (response._data!.code === RESPONSE_CODE.CLIENT_ERROR) {
       await toaster.error({
-        title: 'toast.registerRequest.notReachable'
+        title: 'toast.registerRequest.notReachable',
       })
 
       return true
@@ -65,13 +68,13 @@ const handler: FormHandler = {
 
     if (response._data!.code === RESPONSE_CODE.REGISTRATION_ALREADY_REQUESTED) {
       await toaster.error({
-        title: 'toast.registerRequest.alreadyRequested'
+        title: 'toast.registerRequest.alreadyRequested',
       })
 
       return true
     }
 
     return false
-  }
+  },
 }
 </script>

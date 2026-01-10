@@ -1,219 +1,261 @@
 <template>
   <div class="space-y-2">
-    <div v-if="gridLoading" class="space-y-2">
-<!--      <div class="flex items-center space-x-2">-->
-<!--        <div class="h-[32px] animate-pulse bg-gray-100 rounded-md w-[10%]"></div>-->
-<!--        <div class="h-[32px] animate-pulse bg-gray-100 rounded-md flex-1"></div>-->
-<!--      </div>-->
-<!--      <div class="h-[300px] animate-pulse bg-gray-100 rounded-md"></div>-->
+    <div
+      v-if="gridLoading"
+      class="space-y-2"
+    >
+      <!--      <div class="flex items-center space-x-2"> -->
+      <!--        <div class="h-[32px] animate-pulse bg-gray-100 rounded-md w-[10%]"></div> -->
+      <!--        <div class="h-[32px] animate-pulse bg-gray-100 rounded-md flex-1"></div> -->
+      <!--      </div> -->
+      <!--      <div class="h-[300px] animate-pulse bg-gray-100 rounded-md"></div> -->
 
       <div class="flex items-center space-x-2">
-        <div class="h-[32px] animate-pulse bg-gray-100 border border-gray-200 rounded-md w-[10%]"></div>
-        <div class="h-[32px] animate-pulse bg-gray-100 border border-gray-200 rounded-md flex-1"></div>
+        <div class="h-[32px] animate-pulse bg-gray-100 border border-gray-200 rounded-md w-[10%]" />
+        <div class="h-[32px] animate-pulse bg-gray-100 border border-gray-200 rounded-md flex-1" />
       </div>
       <div class="border border-gray-300 rounded-md overflow-hidden">
         <div class="max-h-[560px] relative overflow-scroll">
           <table class="min-w-full table-fixed border-spacing-0 border-separate">
             <thead>
-            <tr>
-              <th
+              <tr>
+                <th
                   v-for="n in 10"
                   :key="n"
                   :class="['shadow-xs relative bg-gray-100 border-gray-300 border-b truncate px-4 py-2 text-left text-sm font-semibold text-gray-900', {
-                    'border-r': n < 10
+                    'border-r': n < 10,
                   }]"
-              >
-                <div class="flex items-center space-x-2 w-32 h-6 bg-gray-50 animate-pulse rounded-md"></div>
-              </th>
-            </tr>
+                >
+                  <div class="flex items-center space-x-2 w-32 h-6 bg-gray-50 animate-pulse rounded-md" />
+                </th>
+              </tr>
             </thead>
             <tbody class="relative">
-            <tr>
-              <td v-for="n in 10" :key="n" class="border-gray-300 truncate px-4 py-2 text-sm text-gray-900">
-                <div class="h-6 w-full bg-gray-100 animate-pulse rounded-md"></div>
-              </td>
-            </tr>
+              <tr>
+                <td
+                  v-for="n in 10"
+                  :key="n"
+                  class="border-gray-300 truncate px-4 py-2 text-sm text-gray-900"
+                >
+                  <div class="h-6 w-full bg-gray-100 animate-pulse rounded-md" />
+                </td>
+              </tr>
             </tbody>
           </table>
         </div>
         <div class="p-4 py-3 border-t border-gray-300 flex items-center justify-between space-x-2">
           <div class="flex items-center space-x-2 truncate">
-            <div class="size-8 bg-gray-100 rounded-md border border-gray-200 animate-pulse"></div>
-            <div class="size-8 bg-gray-100 rounded-md border border-gray-200 animate-pulse"></div>
+            <div class="size-8 bg-gray-100 rounded-md border border-gray-200 animate-pulse" />
+            <div class="size-8 bg-gray-100 rounded-md border border-gray-200 animate-pulse" />
           </div>
           <div class="border border-gray-200 rounded-md divide-x divide-gray-200 flex items-center">
-            <div class="size-8 bg-gray-100 animate-pulse"></div>
-            <div class="size-8 bg-gray-100 animate-pulse"></div>
-            <div class="size-8 bg-gray-100 animate-pulse"></div>
-            <div class="size-8 bg-gray-100 animate-pulse"></div>
-            <div class="size-8 bg-gray-100 animate-pulse"></div>
+            <div class="size-8 bg-gray-100 animate-pulse" />
+            <div class="size-8 bg-gray-100 animate-pulse" />
+            <div class="size-8 bg-gray-100 animate-pulse" />
+            <div class="size-8 bg-gray-100 animate-pulse" />
+            <div class="size-8 bg-gray-100 animate-pulse" />
           </div>
         </div>
       </div>
     </div>
 
-    <div v-else-if="grid" class="space-y-2">
-
+    <div
+      v-else-if="grid"
+      class="space-y-2"
+    >
       <!-- filter, search and actions -->
-      <div v-if="grid.allowFilter || grid.allowSearch || $slots.actions" class="flex items-center space-x-2">
-
+      <div
+        v-if="grid.allowFilter || grid.allowSearch || $slots.actions"
+        class="flex items-center space-x-2"
+      >
         <!-- filter button to show modal -->
-        <CommonIndicator v-if="grid.allowFilter" variant="primary" :number="5">
+        <CommonIndicator
+          v-if="grid.allowFilter"
+          variant="primary"
+          :number="5"
+        >
           <CommonButton
-              variant="secondary"
-              class="flex items-center space-x-1"
-              :disabled="dataLoading"
-              :label="$t('modal.grid.filter.title')"
-              :icon="FunnelIcon"
-              @click="filterModalOpened = true"
+            variant="secondary"
+            class="flex items-center space-x-1"
+            :disabled="dataLoading"
+            :label="$t('modal.grid.filter.title')"
+            :icon="FunnelIcon"
+            @click="filterModalOpened = true"
           />
         </CommonIndicator>
 
         <!-- search bar with only one-way binding -->
         <FormInput
-            v-if="grid.allowSearch"
-            type="search"
-            name="name"
-            class="flex-1"
-            :model-value="query.searchQuery"
-            :icon="MagnifyingGlassIcon"
-            :disabled="dataLoading"
-            :placeholder="$t('common.table.search')"
-            @input="debouncedOnSearch"
+          v-if="grid.allowSearch"
+          type="search"
+          name="name"
+          class="flex-1"
+          :model-value="query.searchQuery"
+          :icon="MagnifyingGlassIcon"
+          :disabled="dataLoading"
+          :placeholder="$t('common.table.search')"
+          @input="debouncedOnSearch"
         />
 
         <!-- custom action buttons -->
-        <slot name="actions" v-bind="{ dataLoading }"/>
-
+        <slot
+          name="actions"
+          v-bind="{ dataLoading }"
+        />
       </div>
 
       <div class="border border-gray-300 rounded-md overflow-hidden">
-
         <!-- table -->
         <div class="max-h-[560px] relative overflow-scroll">
           <table class="min-w-full table-fixed border-spacing-0 border-separate">
-
-            <thead :class="{
-              'sticky top-0 z-20': grid.stickyHeader
-            }">
-            <tr>
-              <!-- select all rows checkbox -->
-              <th v-if="grid.actions.length > 0" data-col="select-all" class="shadow-xs bg-gray-100 border-gray-300 border-b border-r truncate px-4 py-2 text-left text-sm font-semibold text-gray-900">
-                <FormCheckbox
+            <thead
+              :class="{
+                'sticky top-0 z-20': grid.stickyHeader,
+              }"
+            >
+              <tr>
+                <!-- select all rows checkbox -->
+                <th
+                  v-if="grid.actions.length > 0"
+                  data-col="select-all"
+                  class="shadow-xs bg-gray-100 border-gray-300 border-b border-r truncate px-4 py-2 text-left text-sm font-semibold text-gray-900"
+                >
+                  <FormCheckbox
                     v-model="selectAll"
                     :name="`grid-${identifier}-select-all`"
                     :disabled="dataLoading"
                     @change="onSelectAll"
-                />
-              </th>
+                  />
+                </th>
 
-              <!-- header columns -->
-              <th
+                <!-- header columns -->
+                <th
                   v-for="(column, index) in visibleColumns"
                   :key="column.key"
                   :data-col="`column-${column.key}`"
                   :class="['shadow-xs relative bg-gray-100 border-gray-300 border-b truncate px-4 py-2 text-left text-sm font-semibold text-gray-900', {
-                    'border-r': index < (visibleColumns.length - 1)
+                    'border-r': index < (visibleColumns.length - 1),
                   }]"
                   :style="grid.allowSettings && column.width !== null ? {
                     width: `${column.width}px`,
                     minWidth: `${column.width}px`,
                     maxWidth: `${column.width}px`,
                   } : {}"
-              >
-                <div class="flex items-center space-x-2">
+                >
+                  <div class="flex items-center space-x-2">
+                    <!-- loading spinner with column label -->
+                    <span>
+                      <CommonSpinner
+                        v-if="columnLoading === column.key"
+                        size="size-5"
+                      />
+                      <span v-else>{{ $t(column.label) }}</span>
+                    </span>
 
-                  <!-- loading spinner with column label -->
-                  <span>
-                    <CommonSpinner v-if="columnLoading === column.key" size="size-5"/>
-                    <span v-else>{{ $t(column.label) }}</span>
-                  </span>
-
-                  <!-- sort button -->
-                  <template v-if="column.allowSort">
-
-                    <!-- default state: sort asc -->
-                    <template v-if="_.get(query.sort, column.key) === undefined">
-                      <CommonButton
+                    <!-- sort button -->
+                    <template v-if="column.allowSort">
+                      <!-- default state: sort asc -->
+                      <template v-if="_.get(query.sort, column.key) === undefined">
+                        <CommonButton
                           variant="secondary"
                           :disabled="dataLoading"
                           :size="1"
                           :icon="MinusIcon"
                           v-tooltip="{ placement: 'top', content: $t('tooltip.table.sort.asc') }"
                           @click="onSort(column)"
-                      />
-                    </template>
+                        />
+                      </template>
 
-                    <!-- asc sorted: sort desc -->
-                    <template v-else-if="_.get(query.sort, column.key) === ORDER.ASC">
-                      <CommonButton
+                      <!-- asc sorted: sort desc -->
+                      <template v-else-if="_.get(query.sort, column.key) === ORDER.ASC">
+                        <CommonButton
                           variant="primary"
                           :disabled="dataLoading"
                           :size="1"
                           :icon="ArrowUpIcon"
                           v-tooltip="{ placement: 'top', content: $t('tooltip.table.sort.desc') }"
                           @click="onSort(column)"
-                      />
-                    </template>
+                        />
+                      </template>
 
-                    <!-- desc sorted: cancel sorting -->
-                    <template v-else>
-                      <CommonButton
+                      <!-- desc sorted: cancel sorting -->
+                      <template v-else>
+                        <CommonButton
                           variant="primary"
                           :disabled="dataLoading"
                           :size="1"
                           :icon="ArrowDownIcon"
                           v-tooltip="{ placement: 'top', content: $t('tooltip.table.sort.default') }"
                           @click="onSort(column)"
-                      />
+                        />
+                      </template>
                     </template>
 
-                  </template>
-
-                  <!-- column width resizer -->
-                  <span v-if="grid.allowSettings" class="absolute rounded-full right-1 top-1 bottom-1 w-[2px] bg-gray-200 hover:bg-gray-500 cursor-col-resize" @mousedown="onResizeColumn($event, column)"/>
-
-                </div>
-              </th>
-            </tr>
+                    <!-- column width resizer -->
+                    <span
+                      v-if="grid.allowSettings"
+                      class="absolute rounded-full right-1 top-1 bottom-1 w-[2px] bg-gray-200 hover:bg-gray-500 cursor-col-resize"
+                      @mousedown="onResizeColumn($event, column)"
+                    />
+                  </div>
+                </th>
+              </tr>
             </thead>
 
             <tbody class="relative">
-            <!-- loading overlay -->
-            <tr v-if="dataLoading && initialized" class="absolute w-full h-full bg-white/80 z-10 animate-pulse"></tr>
+              <!-- loading overlay -->
+              <tr
+                v-if="dataLoading && initialized"
+                class="absolute w-full h-full bg-white/80 z-10 animate-pulse"
+              />
 
-            <!-- initial loading skeleton -->
-            <tr v-if="! initialized">
-              <td v-for="n in (visibleColumns.length + (grid.actions.length > 0 ? 1 : 0))" :key="n" class="border-gray-300 truncate px-4 py-2 text-sm text-gray-900">
-                <div class="h-6 w-full bg-gray-100 animate-pulse rounded-md"></div>
-              </td>
-            </tr>
+              <!-- initial loading skeleton -->
+              <tr v-if="! initialized">
+                <td
+                  v-for="n in (visibleColumns.length + (grid.actions.length > 0 ? 1 : 0))"
+                  :key="n"
+                  class="border-gray-300 truncate px-4 py-2 text-sm text-gray-900"
+                >
+                  <div class="h-6 w-full bg-gray-100 animate-pulse rounded-md" />
+                </td>
+              </tr>
 
-            <!-- empty message -->
-            <tr v-else-if="data.length === 0 && initialized">
-              <td :colspan="visibleColumns.length + (grid.actions.length > 0 ? 1 : 0)" class="truncate px-4 py-2 text-sm text-gray-900">
-                {{ $t('common.table.noData') }}
-              </td>
-            </tr>
+              <!-- empty message -->
+              <tr v-else-if="data.length === 0 && initialized">
+                <td
+                  :colspan="visibleColumns.length + (grid.actions.length > 0 ? 1 : 0)"
+                  class="truncate px-4 py-2 text-sm text-gray-900"
+                >
+                  {{ $t('common.table.noData') }}
+                </td>
+              </tr>
 
-            <!-- table data -->
-            <tr v-for="(item, index) in data" :key="_.get(item, grid.keyAttribute)" :class="['hover:bg-gray-50', {
-              'hover:cursor-pointer': hasRowLinks
-            }]" @click="(event) => onRowClick(event, item)">
-
-              <!-- checkbox to select current row -->
-              <td v-if="grid.actions.length > 0" data-col="select-all" :class="['border-gray-300 truncate px-4 py-2 text-sm text-gray-900', {
-                'border-b': index < (data.length - 1),
-              }]">
-                <FormCheckbox
+              <!-- table data -->
+              <tr
+                v-for="(item, index) in data"
+                :key="_.get(item, grid.keyAttribute)"
+                :class="['hover:bg-gray-50', {
+                  'hover:cursor-pointer': hasRowLinks,
+                }]"
+                @click="(event) => onRowClick(event, item)"
+              >
+                <!-- checkbox to select current row -->
+                <td
+                  v-if="grid.actions.length > 0"
+                  data-col="select-all"
+                  :class="['border-gray-300 truncate px-4 py-2 text-sm text-gray-900', {
+                    'border-b': index < (data.length - 1),
+                  }]"
+                >
+                  <FormCheckbox
                     :model-value="selected.includes(_.get(item, grid.keyAttribute))"
                     :name="`grid-${identifier}-select-${_.get(item, grid.keyAttribute)}`"
                     @change="(value, event) => onSelect(item, value, event)"
-                />
-              </td>
+                  />
+                </td>
 
-              <!-- row column -->
-              <td
+                <!-- row column -->
+                <td
                   v-for="column in visibleColumns"
                   :key="column.key"
                   :data-col="`column-${column.key}`"
@@ -225,114 +267,134 @@
                     minWidth: `${column.width}px`,
                     maxWidth: `${column.width}px`,
                   } : {}"
-              >
-                <slot :name="`${column.key}Slot`" v-bind="{column, item}">
-                  <span>{{ _.get(item, column.key) || '-'}}</span>
-                </slot>
-              </td>
-
-            </tr>
+                >
+                  <slot
+                    :name="`${column.key}Slot`"
+                    v-bind="{ column, item }"
+                  >
+                    <span>{{ _.get(item, column.key) || '-' }}</span>
+                  </slot>
+                </td>
+              </tr>
             </tbody>
 
             <!-- table footer for mass actions -->
-            <tfoot v-if="grid.actions.length > 0 && selected.length > 0" :class="{
-              'sticky bottom-0 z-20': grid.stickyFooter
-            }">
-            <tr>
-              <td colspan="101" class="border-t border-gray-300 px-4 py-2 text-sm bg-gray-100">
-                <div class="flex items-center space-x-2">
-                  <div class="bg-white flex items-center ring-1 ring-inset ring-gray-300 rounded-md divide-x divide-gray-300">
-                    <div class="py-1.5 px-3">
-                      {{ $t('common.table.selected', { n: selected.length }) }}
+            <tfoot
+              v-if="grid.actions.length > 0 && selected.length > 0"
+              :class="{
+                'sticky bottom-0 z-20': grid.stickyFooter,
+              }"
+            >
+              <tr>
+                <td
+                  colspan="101"
+                  class="border-t border-gray-300 px-4 py-2 text-sm bg-gray-100"
+                >
+                  <div class="flex items-center space-x-2">
+                    <div class="bg-white flex items-center ring-1 ring-inset ring-gray-300 rounded-md divide-x divide-gray-300">
+                      <div class="py-1.5 px-3">
+                        {{ $t('common.table.selected', { n: selected.length }) }}
+                      </div>
+                      <div class="py-1.5 px-3 font-semibold">
+                        {{ selected.length }}
+                      </div>
                     </div>
-                    <div class="py-1.5 px-3 font-semibold">
-                      {{ selected.length }}
-                    </div>
-                  </div>
-                  <FormBasicSelect
+                    <FormBasicSelect
                       v-model="action"
                       :name="`grid-${identifier}-action`"
                       class="w-40"
-                      :options="grid.actions.map(item => ({value: item.key, label: item.label}))"
+                      :options="grid.actions.map(item => ({ value: item.key, label: item.label }))"
                       add-empty-option
-                  />
-                  <CommonButton
+                    />
+                    <CommonButton
                       variant="secondary"
                       :disabled="! action"
                       :label="$t('common.action.ok')"
                       @click="onAction"
-                  />
-                  <CommonButton
+                    />
+                    <CommonButton
                       variant="danger"
                       :label="$t('common.action.cancel')"
                       @click="onActionCanceled"
-                  />
-                </div>
-              </td>
-            </tr>
+                    />
+                  </div>
+                </td>
+              </tr>
             </tfoot>
-
           </table>
         </div>
 
         <!-- settings button and pagination -->
         <div class="p-4 py-3 border-t border-gray-300 flex items-center justify-between space-x-2">
-
           <div class="flex items-center space-x-2 truncate">
             <CommonButton
-                v-if="grid.allowSettings"
-                variant="secondary"
-                :icon="Cog6ToothIcon"
-                :disabled="dataLoading"
-                @click="settingsModalOpened = true"
-                v-tooltip="$t('tooltip.table.settings')"
+              v-if="grid.allowSettings"
+              variant="secondary"
+              :icon="Cog6ToothIcon"
+              :disabled="dataLoading"
+              @click="settingsModalOpened = true"
+              v-tooltip="$t('tooltip.table.settings')"
             />
 
             <CommonButton
-                variant="secondary"
-                :icon="ArrowPathIcon"
-                :disabled="dataLoading"
-                @click="loadData"
-                v-tooltip="$t('tooltip.table.refresh')"
+              variant="secondary"
+              :icon="ArrowPathIcon"
+              :disabled="dataLoading"
+              @click="loadData"
+              v-tooltip="$t('tooltip.table.refresh')"
             />
 
-            <div v-if="dataLoading" class="text-sm text-gray-700">
-              <CommonLoader :label="$t('common.table.loadingData')"/>
+            <div
+              v-if="dataLoading"
+              class="text-sm text-gray-700"
+            >
+              <CommonLoader :label="$t('common.table.loadingData')" />
             </div>
 
-            <div v-else-if="pagination && pagination.total > 0" class="truncate">
-              <i18n-t keypath="common.table.resultsNumber" tag="p" scope="global" class="text-sm text-gray-700 truncate">
+            <div
+              v-else-if="pagination && pagination.total > 0"
+              class="truncate"
+            >
+              <i18n-t
+                keypath="common.table.resultsNumber"
+                tag="p"
+                scope="global"
+                class="text-sm text-gray-700 truncate"
+              >
                 <template #from>
-                    <span class="font-semibold">
-                      {{ pagination.from }}
-                    </span>
+                  <span class="font-semibold">
+                    {{ pagination.from }}
+                  </span>
                 </template>
                 <template #to>
-                    <span class="font-semibold">
-                      {{ pagination.to }}
-                    </span>
+                  <span class="font-semibold">
+                    {{ pagination.to }}
+                  </span>
                 </template>
                 <template #total>
-                    <span class="font-semibold">
-                      {{ pagination.total }}
-                    </span>
+                  <span class="font-semibold">
+                    {{ pagination.total }}
+                  </span>
                 </template>
               </i18n-t>
             </div>
           </div>
 
-          <LazyDataGridPagination v-if="pagination" :pagination="pagination" @changePage="onChangePage"/>
+          <LazyDataGridPagination
+            v-if="pagination"
+            :pagination="pagination"
+            @changePage="onChangePage"
+          />
         </div>
-
       </div>
 
       <!-- settings modal -->
       <LazyDataGridSettingsModal
-          v-if="grid.allowSettings"
-          :grid="grid"
-          :open="settingsModalOpened"
-          @close="settingsModalOpened = false"
-          @update="onSettingsUpdated"
+        v-if="grid.allowSettings"
+        :grid="grid"
+        :open="settingsModalOpened"
+        @close="settingsModalOpened = false"
+        @update="onSettingsUpdated"
       />
 
       <!-- filter modal -->
@@ -342,10 +404,9 @@
         :open="filterModalOpened"
         @close="filterModalOpened = false"
       />
-
     </div>
 
-    <CommonError v-else/>
+    <CommonError v-else />
   </div>
 </template>
 
@@ -359,18 +420,18 @@ import {
   FunnelIcon,
   MagnifyingGlassIcon,
   MinusIcon,
-} from "@heroicons/vue/24/outline";
-import type {GRID} from "~/types/enums";
-import type {Grid, GridColumn, GridQuery, PaginationMeta} from "~/repositories/resources";
-import type {LocationQuery} from "vue-router";
-import {ORDER} from "~/types/enums";
+} from '@heroicons/vue/24/outline'
+import type { GRID } from '~/types/enums'
+import type { Grid, GridColumn, GridQuery, PaginationMeta } from '~/repositories/resources'
+import type { LocationQuery } from 'vue-router'
+import { ORDER } from '~/types/enums'
 import type {
   DataGridActionHandler,
   DataGridCallee,
   DataGridClicker,
   DataGridTableExpose,
-  GridQueryString
-} from "~/types/components/dataGrid/table.types";
+  GridQueryString,
+} from '~/types/components/dataGrid/table.types'
 
 const props = defineProps<{
   identifier: GRID
@@ -386,21 +447,21 @@ const route = useRoute()
 const initialized = ref<boolean>(false)
 
 // grid definition, data, pagination and query
-const grid = ref<Grid|null>(null)
+const grid = ref<Grid | null>(null)
 const data = ref<object[]>([])
-const pagination = ref<PaginationMeta|null>(null)
-const query = ref<GridQuery>({page: 1, searchQuery: null, sort: {}})
+const pagination = ref<PaginationMeta | null>(null)
+const query = ref<GridQuery>({ page: 1, searchQuery: null, sort: {} })
 
 // loaders
 const gridLoading = ref<boolean>(true)
 const dataLoading = ref<boolean>(false)
-const columnLoading = ref<string|null>(null) // column key
+const columnLoading = ref<string | null>(null) // column key
 
 // mass actions and row selections
-const lastChecked = ref<any|null>(null)
+const lastChecked = ref<any | null>(null)
 const selectAll = ref<boolean>(false)
 const selected = ref<any[]>([])
-const action = ref<string|null>(null)
+const action = ref<string | null>(null)
 
 // modal windows
 const settingsModalOpened = ref<boolean>(false)
@@ -428,7 +489,7 @@ function onSelect(item: any, value: boolean, event: KeyboardEvent, ignoreShift: 
   const isShiftKey = event.shiftKey
   const previouslyChecked = lastChecked.value
 
-  if (! ignoreShift) {
+  if (!ignoreShift) {
     // save last checked/unchecked key
     lastChecked.value = key
   }
@@ -447,7 +508,8 @@ function onSelect(item: any, value: boolean, event: KeyboardEvent, ignoreShift: 
     if (selected.value.length === data.value.length) {
       selectAll.value = true
     }
-  } else {
+  }
+  else {
     // item is not selected, probably
     // some kind of error => ignore
     if (index === -1) {
@@ -463,7 +525,7 @@ function onSelect(item: any, value: boolean, event: KeyboardEvent, ignoreShift: 
     }
   }
 
-  if (ignoreShift || ! isShiftKey || ! previouslyChecked) {
+  if (ignoreShift || !isShiftKey || !previouslyChecked) {
     return
   }
 
@@ -499,7 +561,7 @@ function onSelect(item: any, value: boolean, event: KeyboardEvent, ignoreShift: 
 }
 
 async function onAction(): Promise<void> {
-  if (selected.value.length === 0 || ! action.value) {
+  if (selected.value.length === 0 || !action.value) {
     return
   }
 
@@ -537,7 +599,7 @@ function onActionCanceled(): void {
 }
 
 async function onRowClick(event: PointerEvent, item: object): Promise<void> {
-  if (! hasRowLinks.value) {
+  if (!hasRowLinks.value) {
     return
   }
 
@@ -578,7 +640,7 @@ async function onRowClick(event: PointerEvent, item: object): Promise<void> {
       windowFeatures: {
         noopener: true,
         noreferrer: true,
-      }
+      },
     }
   }
 
@@ -638,7 +700,7 @@ async function onColumnResized(column: GridColumn, previousWidth: number): Promi
     })
 
     await toaster.success({
-      title: 'toast.grid.updateColumnWidth'
+      title: 'toast.grid.updateColumnWidth',
     })
   }, (e: any) => {
     // set column width to the previous one
@@ -679,13 +741,13 @@ async function onSettingsUpdated(settings: Grid): Promise<void> {
     // - there is no 6th page and
     // user sees blank page
     else {
-      await updateQuery({'page': '1'}, [])
+      await updateQuery({ page: '1' }, [])
     }
   }
 }
 
 async function onChangePage(value: number): Promise<void> {
-  await updateQuery({'page': _.toString(value)}, [])
+  await updateQuery({ page: _.toString(value) }, [])
 }
 
 async function onSearch(value: string | null): Promise<void> {
@@ -694,9 +756,10 @@ async function onSearch(value: string | null): Promise<void> {
   // results or fewer results than he already had,
   // and he would see a blank page
   if (value) {
-    await updateQuery({'searchQuery': value, 'page': '1'}, [])
-  } else {
-    await updateQuery({'page': '1'}, ['searchQuery'])
+    await updateQuery({ searchQuery: value, page: '1' }, [])
+  }
+  else {
+    await updateQuery({ page: '1' }, ['searchQuery'])
   }
 }
 
@@ -711,7 +774,7 @@ function onFilterClear(): void {
 }
 
 async function onSort(column: GridColumn): Promise<void> {
-  if (! column.allowSort) {
+  if (!column.allowSort) {
     return
   }
 
@@ -721,17 +784,19 @@ async function onSort(column: GridColumn): Promise<void> {
 
   if (currentOrder === null) {
     nextOrder = ORDER.ASC
-  } else if (currentOrder === ORDER.ASC) {
+  }
+  else if (currentOrder === ORDER.ASC) {
     nextOrder = ORDER.DESC
   }
 
   if (nextOrder === null) {
     await updateQuery({}, [
-      `sort[${column.key}]`
+      `sort[${column.key}]`,
     ])
-  } else {
+  }
+  else {
     await updateQuery({
-      [`sort[${column.key}]`]: _.toString(nextOrder)
+      [`sort[${column.key}]`]: _.toString(nextOrder),
     }, [])
   }
 }
@@ -757,7 +822,7 @@ async function onUpdateQuery(value: LocationQuery): Promise<void> {
 
   // there were no query changes
   // relevant to the grid
-  if (! hasQueryChanged(newQuery, query.value)) {
+  if (!hasQueryChanged(newQuery, query.value)) {
     return
   }
 
@@ -815,7 +880,7 @@ async function updateQuery(setKeys: Record<string, string>, unsetKeys: string[],
  * for the API call for the data.
  */
 function collectQuery(addPerPage: boolean = true): GridQueryString {
-  if (! grid.value) {
+  if (!grid.value) {
     throw new Error('Cannot collect query when grid is not loaded.')
   }
 
@@ -823,7 +888,8 @@ function collectQuery(addPerPage: boolean = true): GridQueryString {
 
   if (query.value.page !== null && query.value.page >= 1) {
     object['page'] = _.toString(query.value.page)
-  } else {
+  }
+  else {
     object['page'] = '1'
   }
 
@@ -831,7 +897,7 @@ function collectQuery(addPerPage: boolean = true): GridQueryString {
     object['searchQuery'] = _.toString(query.value.searchQuery)
   }
 
-  if (! _.isEmpty(query.value.sort)) {
+  if (!_.isEmpty(query.value.sort)) {
     for (const column in query.value.sort) {
       object[`sort[${column}]`] = _.toString(query.value.sort[column])
     }
@@ -873,7 +939,7 @@ function parseQuery(value: LocationQuery): GridQuery {
   const query: GridQuery = {
     page: 1,
     searchQuery: null,
-    sort: {}
+    sort: {},
   }
 
   const page = value['page'] ? _.toNumber(value['page']) : null
@@ -889,7 +955,7 @@ function parseQuery(value: LocationQuery): GridQuery {
   }
 
   for (const key in value) {
-    if (! /sort\[[a-zA-Z]+]/.test(key)) {
+    if (!/sort\[[a-zA-Z]+]/.test(key)) {
       continue
     }
 
@@ -935,7 +1001,7 @@ async function init(): Promise<void> {
 
   // grid failed to load
   // => error is shown to the user
-  if (! grid.value) {
+  if (!grid.value) {
     return
   }
 
@@ -957,10 +1023,10 @@ async function init(): Promise<void> {
   // from local query object
   const queryString = collectQuery(false)
 
-  const isOnNonExistingPage =
-      data.value.length === 0 &&
-      pagination.value !== null &&
-      pagination.value.currentPage > pagination.value.lastPage
+  const isOnNonExistingPage
+    = data.value.length === 0
+      && pagination.value !== null
+      && pagination.value.currentPage > pagination.value.lastPage
 
   // user somehow change the page
   // to non-existing one, change

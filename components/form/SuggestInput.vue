@@ -1,76 +1,87 @@
 <template>
   <div class="space-y-2">
-
     <!-- label -->
     <FormLabel
-        v-if="label"
-        :input-id="inputId"
-        :label="label"
-        :required="required"
-        class="block"
+      v-if="label"
+      :input-id="inputId"
+      :label="label"
+      :required="required"
+      class="block"
     />
 
     <div :class="[icon ? 'relative rounded-md' : '']">
-
       <!-- icon -->
-      <div v-if="icon" class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3">
-        <component :is="icon" class="size-5 text-gray-400"/>
+      <div
+        v-if="icon"
+        class="pointer-events-none absolute inset-y-0 left-0 flex items-center pl-3"
+      >
+        <component
+          :is="icon"
+          class="size-5 text-gray-400"
+        />
       </div>
 
       <!-- main input element -->
       <input
-          :id="inputId"
-          v-model="model"
-          :name="name"
-          :placeholder="placeholder"
-          :autocomplete="autocomplete"
-          :maxlength="maxlength"
-          :required="required"
-          :disabled="disabled"
-          :class="[
-            'block w-full rounded-md border-0 py-1.5 shadow-xs ring-1 ring-inset focus:ring-2 focus:ring-inset text-sm disabled:opacity-75 disabled:cursor-not-allowed',
-            error ? 'text-red-900 placeholder:text-red-300 ring-red-300 focus:ring-red-600' : 'text-gray-900 placeholder:text-gray-400 ring-gray-300 focus:ring-primary-600',
-            icon ? 'pl-10' : '',
-          ]"
-          type="text"
-          ref="inputElement"
-          @change="onChange"
-          @input="onInput"
-          @focus="onFocus"
+        :id="inputId"
+        v-model="model"
+        :name="name"
+        :placeholder="placeholder"
+        :autocomplete="autocomplete"
+        :maxlength="maxlength"
+        :required="required"
+        :disabled="disabled"
+        :class="[
+          'block w-full rounded-md border-0 py-1.5 shadow-xs ring-1 ring-inset focus:ring-2 focus:ring-inset text-sm disabled:opacity-75 disabled:cursor-not-allowed',
+          error ? 'text-red-900 placeholder:text-red-300 ring-red-300 focus:ring-red-600' : 'text-gray-900 placeholder:text-gray-400 ring-gray-300 focus:ring-primary-600',
+          icon ? 'pl-10' : '',
+        ]"
+        type="text"
+        ref="inputElement"
+        @change="onChange"
+        @input="onInput"
+        @focus="onFocus"
       >
-
     </div>
 
     <!-- error container -->
-    <p v-if="error" class="text-xs text-red-400">
+    <p
+      v-if="error"
+      class="text-xs text-red-400"
+    >
       {{ error }}
     </p>
 
     <!-- hint container -->
-    <p v-else-if="hint" class="text-xs text-gray-400">
+    <p
+      v-else-if="hint"
+      class="text-xs text-gray-400"
+    >
       {{ hint }}
     </p>
 
     <Teleport to="body">
       <ul
-          v-if="opened"
-          ref="listElement"
-          class="absolute z-[125] mt-1 max-h-60 overflow-auto rounded-md bg-white p-1 text-base border border-gray-200 shadow-xs focus:outline-hidden sm:text-sm"
-          tabindex="-1"
-          role="listbox"
+        v-if="opened"
+        ref="listElement"
+        class="absolute z-[125] mt-1 max-h-60 overflow-auto rounded-md bg-white p-1 text-base border border-gray-200 shadow-xs focus:outline-hidden sm:text-sm"
+        tabindex="-1"
+        role="listbox"
       >
-
-        <li v-if="loading" class="text-gray-900 py-1.5 px-2 text-sm">
-          <CommonLoader/>
+        <li
+          v-if="loading"
+          class="text-gray-900 py-1.5 px-2 text-sm"
+        >
+          <CommonLoader />
         </li>
 
         <template v-else-if="options.length > 0">
           <li
-              v-for="(option, index) in options"
-              :key="index"
-              class="group/option block text-sm text-gray-900 relative cursor-pointer select-none py-1.5 px-2 pr-7 rounded-md hover:bg-gray-50"
-              role="option"
-              @click="handleClick(option)"
+            v-for="(option, index) in options"
+            :key="index"
+            class="group/option block text-sm text-gray-900 relative cursor-pointer select-none py-1.5 px-2 pr-7 rounded-md hover:bg-gray-50"
+            role="option"
+            @click="handleClick(option)"
           >
             {{ option }}
           </li>
@@ -82,19 +93,17 @@
             {{ $t('form.suggest.noSuggestions') }}
           </li>
         </template>
-
       </ul>
     </Teleport>
-
   </div>
 </template>
 
 <script setup lang="ts">
 import _ from 'lodash'
-import type {AnyComponent} from "~/types/common";
-import type { Instance, Placement } from "@popperjs/core";
-import {createPopper} from "@popperjs/core";
-import type {InputSuggester} from "~/types/components/form/suggestInput.types";
+import type { AnyComponent } from '~/types/common'
+import type { Instance, Placement } from '@popperjs/core'
+import { createPopper } from '@popperjs/core'
+import type { InputSuggester } from '~/types/components/form/suggestInput.types'
 
 const props = withDefaults(defineProps<{
   name: string
@@ -116,7 +125,7 @@ const props = withDefaults(defineProps<{
   required: false,
   disabled: false,
   disableScroll: false,
-  placement: 'bottom'
+  placement: 'bottom',
 })
 
 const emit = defineEmits<{
@@ -127,7 +136,7 @@ const inputElement = ref<HTMLElement | null>(null)
 const listElement = ref<HTMLElement | null>(null)
 
 const opened = ref<boolean>(false)
-const popper = ref<Instance|null>(null)
+const popper = ref<Instance | null>(null)
 const loading = ref<boolean>(false)
 const options = ref<string[]>([])
 
@@ -136,7 +145,7 @@ const model = defineModel<string | null>({
   required: false,
   set(value) {
     return value === '' ? null : value
-  }
+  },
 })
 const inputId = computed<string>(() => props.id || _.kebabCase(props.name))
 
@@ -144,10 +153,10 @@ function handleClickOutside(e: MouseEvent): void {
   const target = e.target as HTMLElement
 
   if (
-      target !== listElement.value &&
-      target !== inputElement.value &&
-      !listElement.value?.contains(target) &&
-      !inputElement.value?.contains(target)
+    target !== listElement.value
+    && target !== inputElement.value
+    && !listElement.value?.contains(target)
+    && !inputElement.value?.contains(target)
   ) {
     close()
   }
@@ -171,8 +180,8 @@ function initPopper(): Instance {
       {
         name: 'offset',
         options: {
-          offset: [0, 5]
-        }
+          offset: [0, 5],
+        },
       },
       {
         // this modifier handles the width
@@ -181,14 +190,14 @@ function initPopper(): Instance {
         name: 'width',
         enabled: true,
         phase: 'beforeWrite',
-        fn({state}) {
-          state.styles.popper!.width = `${state.rects.reference.width}px`;
+        fn({ state }) {
+          state.styles.popper!.width = `${state.rects.reference.width}px`
         },
-        effect({state}) {
-          state.elements.popper.style.width = `${inputElement.value!.clientWidth}px`;
-        }
-      }
-    ]
+        effect({ state }) {
+          state.elements.popper.style.width = `${inputElement.value!.clientWidth}px`
+        },
+      },
+    ],
   })
 }
 
@@ -210,10 +219,10 @@ function open(): void {
     popper.value = initPopper()
 
     // scroll into view
-    if (! props.disableScroll) {
+    if (!props.disableScroll) {
       listElement.value?.scrollIntoView({
         behavior: 'smooth',
-        block: 'center'
+        block: 'center',
       })
     }
   })

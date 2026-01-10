@@ -2,7 +2,10 @@
   <div class="flex items-center space-x-2">
     <span class="w-[25px] text-sm">{{ value }}</span>
     <div class="flex-1 min-w-0 flex w-full h-3 bg-gray-200 rounded-full overflow-hidden">
-      <div class="flex flex-col justify-center rounded-full overflow-hidden bg-primary-600 text-xs text-white text-center whitespace-nowrap transition duration-500" :style="`width: ${percentage}%`"></div>
+      <div
+        class="flex flex-col justify-center rounded-full overflow-hidden bg-primary-600 text-xs text-white text-center whitespace-nowrap transition duration-500"
+        :style="`width: ${percentage}%`"
+      />
     </div>
     <span class="w-[25px] text-sm">{{ max }}</span>
   </div>

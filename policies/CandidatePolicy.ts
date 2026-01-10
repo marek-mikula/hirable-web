@@ -1,40 +1,40 @@
-import type {Candidate} from "~/repositories/resources";
-import {ROLE} from "~/types/enums";
+import type { Candidate } from '~/repositories/resources'
+import { ROLE } from '~/types/enums'
 
 export class CandidatePolicy {
-    public show(candidate: Candidate): boolean {
-        const { user } = useAuth()
+  public show(candidate: Candidate): boolean {
+    const { user } = useAuth()
 
-        if (!user.value) {
-            return false
-        }
-
-        return user.value!.companyId === candidate.companyId;
+    if (!user.value) {
+      return false
     }
 
-    public update(candidate: Candidate): boolean {
-        const { user } = useAuth()
+    return user.value!.companyId === candidate.companyId
+  }
 
-        if (!user.value) {
-            return false
-        }
+  public update(candidate: Candidate): boolean {
+    const { user } = useAuth()
 
-        return this.show(candidate) && [
-            ROLE.ADMIN,
-            ROLE.RECRUITER,
-        ].includes(user.value!.companyRole);
+    if (!user.value) {
+      return false
     }
 
-    public store(): boolean {
-        const { user } = useAuth()
+    return this.show(candidate) && [
+      ROLE.ADMIN,
+      ROLE.RECRUITER,
+    ].includes(user.value!.companyRole)
+  }
 
-        if (!user.value) {
-            return false
-        }
+  public store(): boolean {
+    const { user } = useAuth()
 
-        return [
-            ROLE.ADMIN,
-            ROLE.RECRUITER,
-        ].includes(user.value!.companyRole);
+    if (!user.value) {
+      return false
     }
+
+    return [
+      ROLE.ADMIN,
+      ROLE.RECRUITER,
+    ].includes(user.value!.companyRole)
+  }
 }

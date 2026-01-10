@@ -1,16 +1,16 @@
 <template>
   <NuxtLink
-      class="text-primary-600 hover:text-primary-500 hover:underline"
-      :to="to"
-      :href="href"
-      :target="target"
+    class="text-primary-600 hover:text-primary-500 hover:underline"
+    :to="to"
+    :href="href"
+    :target="target"
   >
-    <slot/>
+    <slot />
   </NuxtLink>
 </template>
 
 <script setup lang="ts">
-import type {RouteLocationRaw} from "vue-router";
+import type { RouteLocationRaw } from 'vue-router'
 
 defineProps<{
   to?: RouteLocationRaw

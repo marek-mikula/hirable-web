@@ -1,6 +1,5 @@
 <template>
   <div class="space-y-3 lg:space-y-4">
-
     <div class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200">
       <dl class="divide-y divide-gray-200">
         <div class="p-3 flex items-center space-x-2 bg-gray-100">
@@ -8,13 +7,13 @@
             {{ $t('model.position.sections.info') }}
           </h2>
           <CommonButton
-              v-if="policy.position.update(position)"
-              variant="blank"
-              class="shrink-0"
-              :size="1"
-              :icon="PencilIcon"
-              v-tooltip="$t('common.action.edit')"
-              @click="editSectionModal = POSITION_SECTION.INFO"
+            v-if="policy.position.update(position)"
+            variant="blank"
+            class="shrink-0"
+            :size="1"
+            :icon="PencilIcon"
+            v-tooltip="$t('common.action.edit')"
+            @click="editSectionModal = POSITION_SECTION.INFO"
           />
         </div>
         <template v-if="true">
@@ -47,8 +46,14 @@
               {{ $t('model.position.workload') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <ul class="pl-3 list-disc" v-if="position.workloads.length > 0">
-                <li v-for="workload in position.workloads" :key="workload.value">
+              <ul
+                class="pl-3 list-disc"
+                v-if="position.workloads.length > 0"
+              >
+                <li
+                  v-for="workload in position.workloads"
+                  :key="workload.value"
+                >
                   {{ workload.label }}
                 </li>
               </ul>
@@ -60,8 +65,14 @@
               {{ $t('model.position.employmentRelationship') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <ul class="pl-3 list-disc" v-if="position.employmentRelationships.length > 0">
-                <li v-for="relationship in position.employmentRelationships" :key="relationship.value">
+              <ul
+                class="pl-3 list-disc"
+                v-if="position.employmentRelationships.length > 0"
+              >
+                <li
+                  v-for="relationship in position.employmentRelationships"
+                  :key="relationship.value"
+                >
                   {{ relationship.label }}
                 </li>
               </ul>
@@ -73,15 +84,24 @@
               {{ $t('model.position.employmentForm') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <ul class="pl-3 list-disc" v-if="position.employmentForms.length > 0">
-                <li v-for="form in position.employmentForms" :key="form.value">
+              <ul
+                class="pl-3 list-disc"
+                v-if="position.employmentForms.length > 0"
+              >
+                <li
+                  v-for="form in position.employmentForms"
+                  :key="form.value"
+                >
                   {{ form.label }}
                 </li>
               </ul>
               <span v-else>-</span>
             </dd>
           </div>
-          <div v-if="shouldShowAddress" class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
+          <div
+            v-if="shouldShowAddress"
+            class="p-3 sm:grid sm:grid-cols-3 sm:gap-3"
+          >
             <dt class="text-sm font-medium text-gray-900">
               {{ $t('model.position.address') }}
             </dt>
@@ -101,7 +121,10 @@
             <dt class="text-sm font-medium text-gray-900">
               {{ $t('model.position.description') }}
             </dt>
-            <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 whitespace-pre-line" v-text="position.description ?? '-'"/>
+            <dd
+              class="mt-2 text-sm text-gray-700 sm:col-span-2 whitespace-pre-line"
+              v-text="position.description ?? '-'"
+            />
           </div>
         </template>
       </dl>
@@ -114,13 +137,13 @@
             {{ $t('model.position.sections.roles') }}
           </h2>
           <CommonButton
-              v-if="policy.position.update(position)"
-              variant="blank"
-              class="shrink-0"
-              :size="1"
-              :icon="PencilIcon"
-              v-tooltip="$t('common.action.edit')"
-              @click="editSectionModal = POSITION_SECTION.ROLES"
+            v-if="policy.position.update(position)"
+            variant="blank"
+            class="shrink-0"
+            :size="1"
+            :icon="PencilIcon"
+            v-tooltip="$t('common.action.edit')"
+            @click="editSectionModal = POSITION_SECTION.ROLES"
           />
         </div>
         <template v-if="true">
@@ -137,8 +160,14 @@
               {{ $t('model.position.hiringManagers') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <ul class="pl-3 list-disc" v-if="position.hiringManagers.length > 0">
-                <li v-for="hm in position.hiringManagers" :key="hm.id">
+              <ul
+                class="pl-3 list-disc"
+                v-if="position.hiringManagers.length > 0"
+              >
+                <li
+                  v-for="hm in position.hiringManagers"
+                  :key="hm.id"
+                >
                   {{ hm.label }}
                 </li>
               </ul>
@@ -150,8 +179,14 @@
               {{ $t('model.position.recruiters') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <ul class="pl-3 list-disc" v-if="position.recruiters.length > 0">
-                <li v-for="recruiter in position.recruiters" :key="recruiter.id">
+              <ul
+                class="pl-3 list-disc"
+                v-if="position.recruiters.length > 0"
+              >
+                <li
+                  v-for="recruiter in position.recruiters"
+                  :key="recruiter.id"
+                >
                   {{ recruiter.label }}
                 </li>
               </ul>
@@ -170,13 +205,13 @@
           </h2>
           <div class="flex items-center space-x-2">
             <CommonButton
-                v-if="position.approvals.length > 0"
-                variant="blank"
-                class="shrink-0"
-                :size="1"
-                :icon="UsersIcon"
-                v-tooltip="$t('modal.position.approvalHistory.title')"
-                @click="approvalHistoryModal = true"
+              v-if="position.approvals.length > 0"
+              variant="blank"
+              class="shrink-0"
+              :size="1"
+              :icon="UsersIcon"
+              v-tooltip="$t('modal.position.approvalHistory.title')"
+              @click="approvalHistoryModal = true"
             />
           </div>
         </div>
@@ -186,8 +221,14 @@
               {{ $t('model.position.approvers') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <ul class="pl-3 list-disc" v-if="position.approvers.length > 0">
-                <li v-for="approver in position.approvers" :key="approver.id">
+              <ul
+                class="pl-3 list-disc"
+                v-if="position.approvers.length > 0"
+              >
+                <li
+                  v-for="approver in position.approvers"
+                  :key="approver.id"
+                >
                   {{ approver.label }}
                 </li>
               </ul>
@@ -199,8 +240,14 @@
               {{ $t('model.position.externalApprovers') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <ul class="pl-3 list-disc" v-if="position.externalApprovers.length > 0">
-                <li v-for="externalApprover in position.externalApprovers" :key="externalApprover.id">
+              <ul
+                class="pl-3 list-disc"
+                v-if="position.externalApprovers.length > 0"
+              >
+                <li
+                  v-for="externalApprover in position.externalApprovers"
+                  :key="externalApprover.id"
+                >
                   {{ externalApprover.label }}
                 </li>
               </ul>
@@ -218,13 +265,13 @@
             {{ $t('model.position.sections.offer') }}
           </h2>
           <CommonButton
-              v-if="policy.position.update(position)"
-              variant="blank"
-              class="shrink-0"
-              :size="1"
-              :icon="PencilIcon"
-              v-tooltip="$t('common.action.edit')"
-              @click="editSectionModal = POSITION_SECTION.OFFER"
+            v-if="policy.position.update(position)"
+            variant="blank"
+            class="shrink-0"
+            :size="1"
+            :icon="PencilIcon"
+            v-tooltip="$t('common.action.edit')"
+            @click="editSectionModal = POSITION_SECTION.OFFER"
           />
         </div>
         <template v-if="true">
@@ -273,8 +320,14 @@
               {{ $t('model.position.benefits') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <ul class="pl-3 list-disc" v-if="position.benefits.length > 0">
-                <li v-for="benefit in position.benefits" :key="benefit.value">
+              <ul
+                class="pl-3 list-disc"
+                v-if="position.benefits.length > 0"
+              >
+                <li
+                  v-for="benefit in position.benefits"
+                  :key="benefit.value"
+                >
                   {{ benefit.label }}
                 </li>
               </ul>
@@ -292,13 +345,13 @@
             {{ $t('model.position.sections.hardSkills') }}
           </h2>
           <CommonButton
-              v-if="policy.position.update(position)"
-              variant="blank"
-              class="shrink-0"
-              :size="1"
-              :icon="PencilIcon"
-              v-tooltip="$t('common.action.edit')"
-              @click="editSectionModal = POSITION_SECTION.HARD_SKILLS"
+            v-if="policy.position.update(position)"
+            variant="blank"
+            class="shrink-0"
+            :size="1"
+            :icon="PencilIcon"
+            v-tooltip="$t('common.action.edit')"
+            @click="editSectionModal = POSITION_SECTION.HARD_SKILLS"
           />
         </div>
         <template v-if="true">
@@ -323,8 +376,14 @@
               {{ $t('model.position.seniority') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <ul class="pl-3 list-disc" v-if="position.seniority.length > 0">
-                <li v-for="seniority in position.seniority" :key="seniority.value">
+              <ul
+                class="pl-3 list-disc"
+                v-if="position.seniority.length > 0"
+              >
+                <li
+                  v-for="seniority in position.seniority"
+                  :key="seniority.value"
+                >
                   {{ seniority.label }}
                 </li>
               </ul>
@@ -343,7 +402,10 @@
             <dt class="text-sm font-medium text-gray-900">
               {{ $t('model.position.hardSkills') }}
             </dt>
-            <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 whitespace-pre-line" v-text="position.hardSkills ?? '-'"/>
+            <dd
+              class="mt-2 text-sm text-gray-700 sm:col-span-2 whitespace-pre-line"
+              v-text="position.hardSkills ?? '-'"
+            />
           </div>
         </template>
       </dl>
@@ -356,13 +418,13 @@
             {{ $t('model.position.sections.softSkills.title') }}
           </h2>
           <CommonButton
-              v-if="policy.position.update(position)"
-              variant="blank"
-              class="shrink-0"
-              :size="1"
-              :icon="PencilIcon"
-              v-tooltip="$t('common.action.edit')"
-              @click="editSectionModal = POSITION_SECTION.SOFT_SKILLS"
+            v-if="policy.position.update(position)"
+            variant="blank"
+            class="shrink-0"
+            :size="1"
+            :icon="PencilIcon"
+            v-tooltip="$t('common.action.edit')"
+            @click="editSectionModal = POSITION_SECTION.SOFT_SKILLS"
           />
         </div>
         <template v-if="true">
@@ -371,7 +433,10 @@
               {{ $t('model.position.organisationSkills') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale :value="position.organisationSkills" :max="100"/>
+              <CommonScale
+                :value="position.organisationSkills"
+                :max="100"
+              />
             </dd>
           </div>
           <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
@@ -379,7 +444,10 @@
               {{ $t('model.position.teamSkills') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale :value="position.teamSkills" :max="100"/>
+              <CommonScale
+                :value="position.teamSkills"
+                :max="100"
+              />
             </dd>
           </div>
           <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
@@ -387,7 +455,10 @@
               {{ $t('model.position.timeManagement') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale :value="position.timeManagement" :max="100"/>
+              <CommonScale
+                :value="position.timeManagement"
+                :max="100"
+              />
             </dd>
           </div>
           <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
@@ -395,7 +466,10 @@
               {{ $t('model.position.communicationSkills') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale :value="position.communicationSkills" :max="100"/>
+              <CommonScale
+                :value="position.communicationSkills"
+                :max="100"
+              />
             </dd>
           </div>
           <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
@@ -403,7 +477,10 @@
               {{ $t('model.position.leadership') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale :value="position.leadership" :max="100"/>
+              <CommonScale
+                :value="position.leadership"
+                :max="100"
+              />
             </dd>
           </div>
         </template>
@@ -417,13 +494,13 @@
             {{ $t('model.position.sections.languageSkills.title') }}
           </h2>
           <CommonButton
-              v-if="policy.position.update(position)"
-              variant="blank"
-              class="shrink-0"
-              :size="1"
-              :icon="PencilIcon"
-              v-tooltip="$t('common.action.edit')"
-              @click="editSectionModal = POSITION_SECTION.LANGUAGE_SKILLS"
+            v-if="policy.position.update(position)"
+            variant="blank"
+            class="shrink-0"
+            :size="1"
+            :icon="PencilIcon"
+            v-tooltip="$t('common.action.edit')"
+            @click="editSectionModal = POSITION_SECTION.LANGUAGE_SKILLS"
           />
         </div>
         <template v-if="true">
@@ -432,8 +509,14 @@
               {{ $t('model.position.languageSkills') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <ul class="pl-3 list-disc" v-if="position.languageRequirements.length > 0">
-                <li v-for="requirement in position.languageRequirements" :key="requirement.language.value">
+              <ul
+                class="pl-3 list-disc"
+                v-if="position.languageRequirements.length > 0"
+              >
+                <li
+                  v-for="requirement in position.languageRequirements"
+                  :key="requirement.language.value"
+                >
                   {{ requirement.language.label }} ({{ requirement.level.label }})
                 </li>
               </ul>
@@ -451,13 +534,13 @@
             {{ $t('model.position.sections.recruitment.title') }}
           </h2>
           <CommonButton
-              v-if="policy.position.update(position)"
-              variant="blank"
-              class="shrink-0"
-              :size="1"
-              :icon="PencilIcon"
-              v-tooltip="$t('common.action.edit')"
-              @click="editSectionModal = POSITION_SECTION.RECRUITMENT"
+            v-if="policy.position.update(position)"
+            variant="blank"
+            class="shrink-0"
+            :size="1"
+            :icon="PencilIcon"
+            v-tooltip="$t('common.action.edit')"
+            @click="editSectionModal = POSITION_SECTION.RECRUITMENT"
           />
         </div>
         <template v-if="true">
@@ -466,7 +549,10 @@
               {{ $t('model.position.hardSkillsWeight') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale :value="position.hardSkillsWeight" :max="100"/>
+              <CommonScale
+                :value="position.hardSkillsWeight"
+                :max="100"
+              />
             </dd>
           </div>
           <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
@@ -474,7 +560,10 @@
               {{ $t('model.position.softSkillsWeight') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale :value="position.softSkillsWeight" :max="100"/>
+              <CommonScale
+                :value="position.softSkillsWeight"
+                :max="100"
+              />
             </dd>
           </div>
           <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
@@ -482,7 +571,10 @@
               {{ $t('model.position.languageSkillsWeight') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale :value="position.languageSkillsWeight" :max="100"/>
+              <CommonScale
+                :value="position.languageSkillsWeight"
+                :max="100"
+              />
             </dd>
           </div>
           <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
@@ -490,7 +582,10 @@
               {{ $t('model.position.experienceWeight') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale :value="position.experienceWeight" :max="100"/>
+              <CommonScale
+                :value="position.experienceWeight"
+                :max="100"
+              />
             </dd>
           </div>
           <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
@@ -498,7 +593,10 @@
               {{ $t('model.position.educationWeight') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale :value="position.educationWeight" :max="100"/>
+              <CommonScale
+                :value="position.educationWeight"
+                :max="100"
+              />
             </dd>
           </div>
         </template>
@@ -512,13 +610,13 @@
             {{ $t('model.position.sections.share.title') }}
           </h2>
           <CommonButton
-              v-if="policy.position.update(position)"
-              variant="blank"
-              class="shrink-0"
-              :size="1"
-              :icon="PencilIcon"
-              v-tooltip="$t('common.action.edit')"
-              @click="editSectionModal = POSITION_SECTION.SHARE"
+            v-if="policy.position.update(position)"
+            variant="blank"
+            class="shrink-0"
+            :size="1"
+            :icon="PencilIcon"
+            v-tooltip="$t('common.action.edit')"
+            @click="editSectionModal = POSITION_SECTION.SHARE"
           />
         </div>
         <template v-if="true">
@@ -557,13 +655,13 @@
             {{ $t('model.position.sections.other') }}
           </h2>
           <CommonButton
-              v-if="policy.position.update(position)"
-              variant="blank"
-              class="shrink-0"
-              :size="1"
-              :icon="PencilIcon"
-              v-tooltip="$t('common.action.edit')"
-              @click="editSectionModal = POSITION_SECTION.OTHER"
+            v-if="policy.position.update(position)"
+            variant="blank"
+            class="shrink-0"
+            :size="1"
+            :icon="PencilIcon"
+            v-tooltip="$t('common.action.edit')"
+            @click="editSectionModal = POSITION_SECTION.OTHER"
           />
         </div>
         <template v-if="true">
@@ -572,8 +670,17 @@
               {{ $t('model.common.tags') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2">
-              <div v-if="position.tags.length > 0" class="flex flex-wrap items-center -ml-1 -mt-1">
-                <CommonBadge v-for="(tag, index) in position.tags" class="ml-1 mt-1" :key="index" variant="secondary" :label="tag"/>
+              <div
+                v-if="position.tags.length > 0"
+                class="flex flex-wrap items-center -ml-1 -mt-1"
+              >
+                <CommonBadge
+                  v-for="(tag, index) in position.tags"
+                  class="ml-1 mt-1"
+                  :key="index"
+                  variant="secondary"
+                  :label="tag"
+                />
               </div>
               <span v-else>-</span>
             </dd>
@@ -590,16 +697,22 @@
             <dt class="text-sm font-medium text-gray-900">
               {{ $t('model.position.files') }}
             </dt>
-            <dd v-if="position.files.length > 0" class="mt-2 sm:col-span-2 space-y-1">
+            <dd
+              v-if="position.files.length > 0"
+              class="mt-2 sm:col-span-2 space-y-1"
+            >
               <CommonFile
-                  v-for="file in position.files"
-                  :key="file.id"
-                  :file="file"
-                  :disable-edit="!policy.position.update(position)"
-                  @delete="onDeleteFile"
+                v-for="file in position.files"
+                :key="file.id"
+                :file="file"
+                :disable-edit="!policy.position.update(position)"
+                @delete="onDeleteFile"
               />
             </dd>
-            <dd v-else class="mt-2 text-sm text-gray-700 sm:col-span-2">
+            <dd
+              v-else
+              class="mt-2 text-sm text-gray-700 sm:col-span-2"
+            >
               -
             </dd>
           </div>
@@ -608,29 +721,28 @@
     </div>
 
     <LazyPositionDetailEditModal
-        v-if="policy.position.update(position)"
-        :position="position"
-        :section="editSectionModal"
-        @close="editSectionModal = null"
-        @update="onUpdate"
+      v-if="policy.position.update(position)"
+      :position="position"
+      :section="editSectionModal"
+      @close="editSectionModal = null"
+      @update="onUpdate"
     />
 
     <LazyPositionApprovalHistoryModal
-        v-if="position.approvals.length > 0"
-        :position="position"
-        :open="approvalHistoryModal"
-        @close="approvalHistoryModal = false"
+      v-if="position.approvals.length > 0"
+      :position="position"
+      :open="approvalHistoryModal"
+      @close="approvalHistoryModal = false"
     />
-
   </div>
 </template>
 
 <script lang="ts" setup>
 import _ from 'lodash'
-import type {PositionShow} from "~/repositories/resources";
-import type {File as FileResource} from "~/repositories/resources";
-import {PencilIcon, UsersIcon} from "@heroicons/vue/24/outline";
-import {POSITION_SECTION} from "~/types/enums";
+import type { PositionShow } from '~/repositories/resources'
+import type { File as FileResource } from '~/repositories/resources'
+import { PencilIcon, UsersIcon } from '@heroicons/vue/24/outline'
+import { POSITION_SECTION } from '~/types/enums'
 
 const props = defineProps<{
   position: PositionShow
@@ -643,7 +755,7 @@ const emit = defineEmits<{
 const toaster = useToaster()
 const policy = usePolicy()
 
-const editSectionModal = ref<POSITION_SECTION|null>(null)
+const editSectionModal = ref<POSITION_SECTION | null>(null)
 const approvalHistoryModal = ref<boolean>(false)
 
 const shouldShowAddress = computed<boolean>(() => {
@@ -660,7 +772,7 @@ async function onDeleteFile(file: FileResource): Promise<void> {
   }
 
   await toaster.success({
-    title: 'toast.file.delete'
+    title: 'toast.file.delete',
   })
 }
 

@@ -1,16 +1,33 @@
 <template>
-  <CommonModal :open="section !== null" width="xl" :title="$t('modal.candidate.edit.title')" @close="emit('close')" @hidden="onHidden">
+  <CommonModal
+    :open="section !== null"
+    width="xl"
+    :title="$t('modal.candidate.edit.title')"
+    @close="emit('close')"
+    @hidden="onHidden"
+  >
     <template #content>
-      <CommonForm id="candidate-edit-form" v-slot="{ isLoading, firstError }" :handler="handler" class="divide-y divide-gray-200">
-
-        <div v-if="loading" class="p-4 flex justify-center">
-          <CommonSpinner variant="primary" size="size-8"/>
+      <CommonForm
+        id="candidate-edit-form"
+        v-slot="{ isLoading, firstError }"
+        :handler="handler"
+        class="divide-y divide-gray-200"
+      >
+        <div
+          v-if="loading"
+          class="p-4 flex justify-center"
+        >
+          <CommonSpinner
+            variant="primary"
+            size="size-8"
+          />
         </div>
 
-        <div v-else class="p-4 space-y-3">
-
+        <div
+          v-else
+          class="p-4 space-y-3"
+        >
           <template v-if="internalSection === CANDIDATE_SECTION.INFO">
-
             <FormInput
               v-model="data.firstname"
               name="firstname"
@@ -21,50 +38,48 @@
             />
 
             <FormInput
-                v-model="data.lastname"
-                name="lastname"
-                :label="$t('model.common.lastname')"
-                :maxlength="255"
-                :error="firstError('lastname')"
-                required
+              v-model="data.lastname"
+              name="lastname"
+              :label="$t('model.common.lastname')"
+              :maxlength="255"
+              :error="firstError('lastname')"
+              required
             />
 
             <FormInput
-                v-model="data.email"
-                type="email"
-                name="email"
-                :label="$t('model.common.email')"
-                :maxlength="255"
-                :error="firstError('email')"
-                required
+              v-model="data.email"
+              type="email"
+              name="email"
+              :label="$t('model.common.email')"
+              :maxlength="255"
+              :error="firstError('email')"
+              required
             />
 
             <div class="flex flex-col sm:flex-row sm:items-start gap-3 lg:gap-4">
-
               <FormSelect
-                  v-model="data.phonePrefix"
-                  name="phonePrefix"
-                  class="col-span-2 md:col-span-1 sm:w-30"
-                  :label="$t('model.common.phonePrefix')"
-                  :error="firstError('phonePrefix')"
-                  :options="classifiers[CLASSIFIER_TYPE.PHONE_PREFIX] ?? []"
-                  required
-                  disable-empty
+                v-model="data.phonePrefix"
+                name="phonePrefix"
+                class="col-span-2 md:col-span-1 sm:w-30"
+                :label="$t('model.common.phonePrefix')"
+                :error="firstError('phonePrefix')"
+                :options="classifiers[CLASSIFIER_TYPE.PHONE_PREFIX] ?? []"
+                required
+                disable-empty
               />
 
               <FormInput
-                  v-model="data.phoneNumber"
-                  name="phoneNumber"
-                  type="tel"
-                  class="flex-1 min-w-0 col-span-2 md:col-span-1"
-                  autocomplete="tel-national"
-                  :label="$t('model.common.phoneNumber')"
-                  :error="firstError('phoneNumber')"
-                  :hint="$t('form.hint.common.phoneNumber')"
-                  :maxlength="20"
-                  required
+                v-model="data.phoneNumber"
+                name="phoneNumber"
+                type="tel"
+                class="flex-1 min-w-0 col-span-2 md:col-span-1"
+                autocomplete="tel-national"
+                :label="$t('model.common.phoneNumber')"
+                :error="firstError('phoneNumber')"
+                :hint="$t('form.hint.common.phoneNumber')"
+                :maxlength="20"
+                required
               />
-
             </div>
 
             <FormSelect
@@ -78,26 +93,24 @@
             />
 
             <FormSelect
-                v-model="data.gender"
-                name="gender"
-                :label="$t('model.common.gender')"
-                :options="getGenderOptions()"
-                :error="firstError('gender')"
-                hide-search
+              v-model="data.gender"
+              name="gender"
+              :label="$t('model.common.gender')"
+              :options="getGenderOptions()"
+              :error="firstError('gender')"
+              hide-search
             />
 
             <FormInput
-                v-model="data.birthDate"
-                type="date"
-                name="birthDate"
-                :label="$t('model.common.birthDate')"
-                :error="firstError('birthDate')"
+              v-model="data.birthDate"
+              type="date"
+              name="birthDate"
+              :label="$t('model.common.birthDate')"
+              :error="firstError('birthDate')"
             />
-
           </template>
 
           <template v-else-if="internalSection === CANDIDATE_SECTION.LINKS">
-
             <FormInput
               v-model="data.linkedin"
               type="url"
@@ -133,72 +146,66 @@
               :hint="$t('form.hint.common.url')"
               :error="firstError('portfolio')"
             />
-
-
           </template>
 
           <template v-else-if="internalSection === CANDIDATE_SECTION.OTHER">
-
             <FormTags
-                v-model="data.tags"
-                name="tags[]"
-                :label="$t('model.common.tags')"
-                :minlength="2"
-                :maxlength="30"
-                :max="candidateConfig.maxTags"
-                :error="firstError('tags', true)"
+              v-model="data.tags"
+              name="tags[]"
+              :label="$t('model.common.tags')"
+              :minlength="2"
+              :maxlength="30"
+              :max="candidateConfig.maxTags"
+              :error="firstError('tags', true)"
             />
 
             <FormFileUpload
-                v-model="data.cv"
-                name="cv"
-                :label="$t('model.candidate.cv')"
-                :hint="'Pokud nahrajete nový životopis, starý se přesune do ostatních souborů.'"
-                :error="firstError('cv')"
-                :formats="candidateConfig.files.cv.extensions"
-                :max-size="candidateConfig.files.cv.maxSize"
+              v-model="data.cv"
+              name="cv"
+              :label="$t('model.candidate.cv')"
+              :hint="'Pokud nahrajete nový životopis, starý se přesune do ostatních souborů.'"
+              :error="firstError('cv')"
+              :formats="candidateConfig.files.cv.extensions"
+              :max-size="candidateConfig.files.cv.maxSize"
             />
 
             <FormMultiFileUpload
-                v-model="data.otherFiles"
-                name="otherFiles"
-                :label="$t('model.candidate.otherFiles')"
-                :error="firstError('otherFiles', true)"
-                :formats="candidateConfig.files.other.extensions"
-                :max-size="candidateConfig.files.other.maxSize"
+              v-model="data.otherFiles"
+              name="otherFiles"
+              :label="$t('model.candidate.otherFiles')"
+              :error="firstError('otherFiles', true)"
+              :formats="candidateConfig.files.other.extensions"
+              :max-size="candidateConfig.files.other.maxSize"
             />
-
           </template>
-
         </div>
 
         <div class="p-4 flex items-center justify-between">
           <CommonButton
-              variant="secondary"
-              :label="$t('common.action.close')"
-              @click="emit('close')"
+            variant="secondary"
+            :label="$t('common.action.close')"
+            @click="emit('close')"
           />
           <CommonButton
-              type="submit"
-              variant="primary"
-              :label="$t('common.action.confirm')"
-              :loading="isLoading"
+            type="submit"
+            variant="primary"
+            :label="$t('common.action.confirm')"
+            :loading="isLoading"
           />
         </div>
-
       </CommonForm>
     </template>
   </CommonModal>
 </template>
 
 <script setup lang="ts">
-import type {FormHandler} from "~/types/components/common/form.types";
-import type {CandidateShow} from "~/repositories/resources";
-import type {UpdateData} from "~/repositories/candidate/inputs";
-import type {ClassifiersMap} from "~/repositories/classifier/responses";
-import {CANDIDATE_SECTION, CLASSIFIER_TYPE} from "~/types/enums";
-import {getGenderOptions, getLanguageOptions} from "~/functions/select";
-import {candidateConfig} from "~/config/candidate";
+import type { FormHandler } from '~/types/components/common/form.types'
+import type { CandidateShow } from '~/repositories/resources'
+import type { UpdateData } from '~/repositories/candidate/inputs'
+import type { ClassifiersMap } from '~/repositories/classifier/responses'
+import { CANDIDATE_SECTION, CLASSIFIER_TYPE } from '~/types/enums'
+import { getGenderOptions, getLanguageOptions } from '~/functions/select'
+import { candidateConfig } from '~/config/candidate'
 
 const props = defineProps<{
   candidate: CandidateShow
@@ -206,8 +213,8 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'close'): void,
-  (e: 'update', candidate: CandidateShow): void,
+  (e: 'close'): void
+  (e: 'update', candidate: CandidateShow): void
 }>()
 
 const moment = useMoment()
@@ -215,7 +222,7 @@ const dataCollector = useDataCollector()
 const api = useApi()
 const toaster = useToaster()
 
-const internalSection = ref<CANDIDATE_SECTION|null>(null)
+const internalSection = ref<CANDIDATE_SECTION | null>(null)
 const loading = ref<boolean>(false)
 const classifiers = ref<ClassifiersMap>({})
 
@@ -235,7 +242,7 @@ const data = ref<UpdateData>({
   birthDate: null,
   tags: [],
   cv: null,
-  otherFiles: []
+  otherFiles: [],
 })
 
 const handler: FormHandler = {
@@ -243,13 +250,13 @@ const handler: FormHandler = {
     const response = await api.candidate.update(props.candidate.id, dataCollector.collect(data.value))
 
     await toaster.success({
-      title: 'toast.candidate.edit'
+      title: 'toast.candidate.edit',
     })
 
     const { candidate } = response._data!.data
 
     emit('update', candidate)
-  }
+  },
 }
 
 function clearForm(): void {
@@ -280,15 +287,16 @@ function prepareForm(section: CANDIDATE_SECTION): void {
     data.value.gender = props.candidate.gender
     data.value.birthDate = props.candidate.birthDate ? moment(props.candidate.birthDate).format('YYYY-MM-DD') : null
     data.value.keys = [
-        'firstname',
-        'lastname',
-        'email',
-        'phone',
-        'language',
-        'gender',
-        'birthDate',
+      'firstname',
+      'lastname',
+      'email',
+      'phone',
+      'language',
+      'gender',
+      'birthDate',
     ]
-  } else if (section === CANDIDATE_SECTION.LINKS) {
+  }
+  else if (section === CANDIDATE_SECTION.LINKS) {
     data.value.linkedin = props.candidate.linkedin
     data.value.instagram = props.candidate.instagram
     data.value.github = props.candidate.github
@@ -299,7 +307,8 @@ function prepareForm(section: CANDIDATE_SECTION): void {
       'github',
       'portfolio',
     ]
-  } else if (section === CANDIDATE_SECTION.OTHER) {
+  }
+  else if (section === CANDIDATE_SECTION.OTHER) {
     data.value.tags = props.candidate.tags
     data.value.keys = [
       'tags',
@@ -312,7 +321,7 @@ function prepareForm(section: CANDIDATE_SECTION): void {
 function getClassifiersBySection(section: CANDIDATE_SECTION): CLASSIFIER_TYPE[] {
   if (section === CANDIDATE_SECTION.INFO) {
     return [
-      CLASSIFIER_TYPE.PHONE_PREFIX
+      CLASSIFIER_TYPE.PHONE_PREFIX,
     ]
   }
 
@@ -325,7 +334,7 @@ async function initSection(section: CANDIDATE_SECTION): Promise<void> {
 
   const neededClassifiers = getClassifiersBySection(section)
   const loadedClassifiers = Object.keys(classifiers.value)
-  const missingClassifiers = neededClassifiers.filter(classifier => ! loadedClassifiers.includes(classifier))
+  const missingClassifiers = neededClassifiers.filter(classifier => !loadedClassifiers.includes(classifier))
 
   // all classifiers are loaded
   if (missingClassifiers.length === 0) {
@@ -344,7 +353,7 @@ async function initSection(section: CANDIDATE_SECTION): Promise<void> {
   }
 
   // merge in loaded classifiers
-  classifiers.value = {...classifiers.value, ...result.result}
+  classifiers.value = { ...classifiers.value, ...result.result }
 }
 
 function onHidden(): void {

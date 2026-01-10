@@ -1,121 +1,133 @@
 <template>
   <div class="space-y-2">
-
     <!-- label -->
     <FormLabel
-        v-if="label"
-        :input-id="inputId"
-        :label="label"
-        :required="required"
-        :help="help"
-        class="block"
+      v-if="label"
+      :input-id="inputId"
+      :label="label"
+      :required="required"
+      :help="help"
+      class="block"
     />
 
     <div class="relative">
-
       <!-- input for native validation -->
       <input
-          type="text"
-          class="absolute block w-full rounded-md border-0 py-1.5 ring-1 ring-inset ring-gray-300 focus:ring-0 focus:ring-primary-600 text-sm opacity-0"
-          tabindex="-1"
-          :value="underlyingValue"
-          :name="name"
-          :required="required"
-          :disabled="disabled"
-      />
-
-      <button
-          :id="inputId"
-          ref="buttonElement"
-          type="button"
-          :class="[
-              'flex items-center space-x-1 relative w-full cursor-default rounded-md bg-white py-1.5 px-3 text-left text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 focus:outline-hidden focus:ring-2 focus:ring-primary-600 text-sm disabled:opacity-75 disabled:cursor-not-allowed',
-              error ? 'text-red-900 ring-red-300 focus:ring-red-600' : 'text-gray-900 ring-gray-300 focus:ring-primary-600',
-          ]"
-          :disabled="disabled"
-          @click="open"
+        type="text"
+        class="absolute block w-full rounded-md border-0 py-1.5 ring-1 ring-inset ring-gray-300 focus:ring-0 focus:ring-primary-600 text-sm opacity-0"
+        tabindex="-1"
+        :value="underlyingValue"
+        :name="name"
+        :required="required"
+        :disabled="disabled"
       >
 
+      <button
+        :id="inputId"
+        ref="buttonElement"
+        type="button"
+        :class="[
+          'flex items-center space-x-1 relative w-full cursor-default rounded-md bg-white py-1.5 px-3 text-left text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 focus:outline-hidden focus:ring-2 focus:ring-primary-600 text-sm disabled:opacity-75 disabled:cursor-not-allowed',
+          error ? 'text-red-900 ring-red-300 focus:ring-red-600' : 'text-gray-900 ring-gray-300 focus:ring-primary-600',
+        ]"
+        :disabled="disabled"
+        @click="open"
+      >
         <template v-if="opened">
           <span class="inline-flex items-center flex-wrap -ml-1 -mt-1">
 
             <!-- tags as badges -->
-            <span v-for="(item, index) in model" :key="index" class="mt-1 ml-1 inline-flex items-center gap-x-0.5 rounded-md bg-gray-50 px-2 py-0.5 text-xs font-medium text-gray-600 inset-ring inset-ring-gray-500/10 whitespace-nowrap">
+            <span
+              v-for="(item, index) in model"
+              :key="index"
+              class="mt-1 ml-1 inline-flex items-center gap-x-0.5 rounded-md bg-gray-50 px-2 py-0.5 text-xs font-medium text-gray-600 inset-ring inset-ring-gray-500/10 whitespace-nowrap"
+            >
               {{ item }}
               <button
-                  type="button"
-                  class="group relative -mr-1 size-3.5 rounded-xs hover:bg-gray-500/20"
-                  @click.prevent="onRemove(index)"
-                  v-tooltip="$t('common.action.remove')"
+                type="button"
+                class="group relative -mr-1 size-3.5 rounded-xs hover:bg-gray-500/20"
+                @click.prevent="onRemove(index)"
+                v-tooltip="$t('common.action.remove')"
               >
-                <XMarkIcon class="size-3.5 stroke-gray-600/50 group-hover:stroke-gray-600/75"/>
-                <span class="absolute -inset-1"></span>
+                <XMarkIcon class="size-3.5 stroke-gray-600/50 group-hover:stroke-gray-600/75" />
+                <span class="absolute -inset-1" />
               </button>
             </span>
 
             <input
-                v-model="tag"
-                name="tag-input"
-                ref="inputElement"
-                type="text"
-                class="mt-1 ml-1 p-0 border-0 ring-0 text-sm disabled:opacity-75 disabled:cursor-not-allowed"
-                :placeholder="$t('form.tags.placeholder')"
-                :minlength="minlength"
-                :maxlength="maxlength"
-                :disabled="isInputDisabled"
-                required
-                @keydown.enter.prevent="onEnter"
-                @keydown.delete="onBackspace"
+              v-model="tag"
+              name="tag-input"
+              ref="inputElement"
+              type="text"
+              class="mt-1 ml-1 p-0 border-0 ring-0 text-sm disabled:opacity-75 disabled:cursor-not-allowed"
+              :placeholder="$t('form.tags.placeholder')"
+              :minlength="minlength"
+              :maxlength="maxlength"
+              :disabled="isInputDisabled"
+              required
+              @keydown.enter.prevent="onEnter"
+              @keydown.delete="onBackspace"
             >
 
           </span>
         </template>
 
         <template v-else>
-
           <!-- selected text -->
-          <span v-if="model.length === 0" class="block truncate flex-1">
+          <span
+            v-if="model.length === 0"
+            class="block truncate flex-1"
+          >
             {{ $t('form.tags.empty') }}
           </span>
 
-          <span v-else class="block flex-1 flex items-center space-x-1 overflow-x-scroll scrollbar-hidden">
-            <span v-for="(item, index) in model" :key="index" class="inline-flex items-center rounded-md bg-gray-50 px-2 py-0.5 text-xs font-medium text-gray-600 inset-ring inset-ring-gray-500/10 whitespace-nowrap">
+          <span
+            v-else
+            class="block flex-1 flex items-center space-x-1 overflow-x-scroll scrollbar-hidden"
+          >
+            <span
+              v-for="(item, index) in model"
+              :key="index"
+              class="inline-flex items-center rounded-md bg-gray-50 px-2 py-0.5 text-xs font-medium text-gray-600 inset-ring inset-ring-gray-500/10 whitespace-nowrap"
+            >
               {{ item }}
             </span>
           </span>
 
           <!-- selected tags counter -->
           <span
-              v-if="model.length > 1"
-              class="px-1.5 rounded-md bg-gray-50 font-medium text-gray-600 ring-1 ring-gray-500/10 ring-inset"
-              v-tooltip="model.join(', ')"
+            v-if="model.length > 1"
+            class="px-1.5 rounded-md bg-gray-50 font-medium text-gray-600 ring-1 ring-gray-500/10 ring-inset"
+            v-tooltip="model.join(', ')"
           >
             {{ model.length }}
           </span>
-
         </template>
-
       </button>
-
     </div>
 
     <!-- error container -->
-    <p v-if="error" class="text-xs text-red-400">
+    <p
+      v-if="error"
+      class="text-xs text-red-400"
+    >
       {{ error }}
     </p>
 
     <!-- hint container -->
-    <p v-else-if="hint" class="text-xs text-gray-400">
+    <p
+      v-else-if="hint"
+      class="text-xs text-gray-400"
+    >
       {{ hint }}
     </p>
-
   </div>
 </template>
 
 <script setup lang="ts">
 import _ from 'lodash'
-import {XMarkIcon} from "@heroicons/vue/24/outline";
-import type {TooltipOptions} from "~/types/directives/tooltip.types";
+import { XMarkIcon } from '@heroicons/vue/24/outline'
+import type { TooltipOptions } from '~/types/directives/tooltip.types'
 
 const props = withDefaults(defineProps<{
   name: string
@@ -139,12 +151,12 @@ const emit = defineEmits<{
 }>()
 
 const opened = ref<boolean>(false)
-const tag = ref<string|null>(null)
+const tag = ref<string | null>(null)
 
-const buttonElement = ref<HTMLButtonElement|null>(null)
-const inputElement = ref<HTMLInputElement|null>(null)
+const buttonElement = ref<HTMLButtonElement | null>(null)
+const inputElement = ref<HTMLInputElement | null>(null)
 
-const model = defineModel<string[]>({default: () => []})
+const model = defineModel<string[]>({ default: () => [] })
 const inputId = computed<string>(() => props.id || _.kebabCase(props.name))
 
 const isInputDisabled = computed<boolean>(() => {
@@ -229,8 +241,8 @@ function handleClickOutside(e: MouseEvent): void {
   const target = e.target as HTMLElement
 
   if (
-      target !== buttonElement.value &&
-      !buttonElement.value!.contains(target)
+    target !== buttonElement.value
+    && !buttonElement.value!.contains(target)
   ) {
     close()
   }

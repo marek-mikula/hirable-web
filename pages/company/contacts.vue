@@ -1,8 +1,11 @@
 <template>
   <div>
-
-    <DataGridTable ref="dataGrid" :identifier="GRID.COMPANY_CONTACT" :callee="getContacts" :clicker="onRowClick">
-
+    <DataGridTable
+      ref="dataGrid"
+      :identifier="GRID.COMPANY_CONTACT"
+      :callee="getContacts"
+      :clicker="onRowClick"
+    >
       <template #actions>
         <CommonButton
           variant="primary"
@@ -38,42 +41,54 @@
       </template>
 
       <template #emailSlot="{ item }">
-        <CommonLink :href="`mailto:${item.email}`">{{ item.email }}</CommonLink>
+        <CommonLink :href="`mailto:${item.email}`">
+          {{ item.email }}
+        </CommonLink>
       </template>
 
       <template #noteSlot="{ item }">
-        <ChatBubbleBottomCenterIcon v-if="item.note" v-tooltip="item.note" class="size-4"/>
+        <ChatBubbleBottomCenterIcon
+          v-if="item.note"
+          v-tooltip="item.note"
+          class="size-4"
+        />
         <span v-else>-</span>
       </template>
-
     </DataGridTable>
 
-    <CompanyContactStoreModal :open="modalOpened" @close="modalOpened = false" @store="onStored"/>
-    <CompanyContactUpdateModal :contact="updateModal" @close="updateModal = null" @update="onUpdated"/>
-
+    <CompanyContactStoreModal
+      :open="modalOpened"
+      @close="modalOpened = false"
+      @store="onStored"
+    />
+    <CompanyContactUpdateModal
+      :contact="updateModal"
+      @close="updateModal = null"
+      @update="onUpdated"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import {ChatBubbleBottomCenterIcon, TrashIcon} from '@heroicons/vue/24/outline'
-import {GRID, RESPONSE_CODE} from "~/types/enums";
-import type {Company, CompanyContact} from "~/repositories/resources";
-import type {DataGridTableExpose, GridQueryString} from "~/types/components/dataGrid/table.types";
-import type {ContactPendingApprovalsResponse} from "~/repositories/companyContact/responses";
+import { ChatBubbleBottomCenterIcon, TrashIcon } from '@heroicons/vue/24/outline'
+import { GRID, RESPONSE_CODE } from '~/types/enums'
+import type { Company, CompanyContact } from '~/repositories/resources'
+import type { DataGridTableExpose, GridQueryString } from '~/types/components/dataGrid/table.types'
+import type { ContactPendingApprovalsResponse } from '~/repositories/companyContact/responses'
 
 defineProps<{
   company: Company
 }>()
 
-const {user} = useAuth<true>()
+const { user } = useAuth<true>()
 const api = useApi()
-const {t} = useI18n()
+const { t } = useI18n()
 const modalConfirm = useModalConfirm()
 const toaster = useToaster()
 
-const dataGrid = ref<DataGridTableExpose|null>(null)
+const dataGrid = ref<DataGridTableExpose | null>(null)
 const modalOpened = ref<boolean>(false)
-const updateModal = ref<CompanyContact|null>(null)
+const updateModal = ref<CompanyContact | null>(null)
 
 useHead({
   title: () => t('page.company.contacts.title'),
@@ -101,7 +116,7 @@ async function onDelete(contact: CompanyContact): Promise<void> {
   const confirmed = await modalConfirm.showConfirmModalPromise({
     title: t('modal.company.deleteContact.title'),
     text: t('modal.company.deleteContact.text'),
-    manual: true
+    manual: true,
   })
 
   if (!confirmed) {
@@ -118,8 +133,8 @@ async function onDelete(contact: CompanyContact): Promise<void> {
     await toaster.error({
       title: {
         key: 'toast.company.contact.delete.pendingApprovals', values: {
-          positions: e.response!._data!.data.positions.map(p => `"${p.name}"`).join(', ')
-        }
+          positions: e.response!._data!.data.positions.map(p => `"${p.name}"`).join(', '),
+        },
       },
     })
 
@@ -134,7 +149,7 @@ async function onDelete(contact: CompanyContact): Promise<void> {
   }
 
   await toaster.success({
-    title: 'toast.company.contact.delete.success'
+    title: 'toast.company.contact.delete.success',
   })
 
   dataGrid.value!.refresh()

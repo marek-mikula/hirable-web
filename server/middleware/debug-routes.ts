@@ -1,22 +1,22 @@
 export default defineEventHandler(async (event: any) => {
-    const routes = [
-        '/components'
-    ]
+  const routes = [
+    '/components',
+  ]
 
-    const path = getRequestPath(event)
+  const path = getRequestPath(event)
 
-    // do not use this middleware on other routes than the components page
-    if (! routes.some(route => path.startsWith(route))) {
-        return
-    }
+  // do not use this middleware on other routes than the components page
+  if (!routes.some(route => path.startsWith(route))) {
+    return
+  }
 
-    const config = useRuntimeConfig(event) as { env: string }
+  const config = useRuntimeConfig(event) as { env: string }
 
-    // do not allow this page to be visited
-    // on production environment
-    if (config.env !== 'production') {
-        return
-    }
+  // do not allow this page to be visited
+  // on production environment
+  if (config.env !== 'production') {
+    return
+  }
 
-    throw createError({ statusCode: 404 })
+  throw createError({ statusCode: 404 })
 })

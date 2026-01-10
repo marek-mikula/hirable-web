@@ -1,31 +1,54 @@
 <template>
-  <button :class="classList" :type="type" :disabled="disabled || loading" @click="onClick">
-
+  <button
+    :class="classList"
+    :type="type"
+    :disabled="disabled || loading"
+    @click="onClick"
+  >
     <template v-if="label && icon">
-      <CommonSpinner v-if="loading"  :variant="spinnerVariant" :size="iconSize"/>
-      <component v-else :is="icon" :class="iconSize"/>
+      <CommonSpinner
+        v-if="loading"
+        :variant="spinnerVariant"
+        :size="iconSize"
+      />
+      <component
+        v-else
+        :is="icon"
+        :class="iconSize"
+      />
       <span>{{ label }}</span>
     </template>
 
     <template v-else-if="label">
-      <CommonSpinner v-if="loading" :variant="spinnerVariant" :size="iconSize"/>
+      <CommonSpinner
+        v-if="loading"
+        :variant="spinnerVariant"
+        :size="iconSize"
+      />
       <span v-if="loading">{{ $t('common.loading') }}</span>
       <span v-else>{{ label }}</span>
     </template>
 
     <template v-else-if="icon">
-      <CommonSpinner v-if="loading" :variant="spinnerVariant" :size="iconSize"/>
-      <component v-else :is="icon" :class="iconSize"/>
+      <CommonSpinner
+        v-if="loading"
+        :variant="spinnerVariant"
+        :size="iconSize"
+      />
+      <component
+        v-else
+        :is="icon"
+        :class="iconSize"
+      />
     </template>
-
   </button>
 </template>
 
 <script setup lang="ts">
-import type {ButtonSize, ButtonType, ButtonVariant} from "~/types/components/common/button.types";
-import type {AnyComponent} from "~/types/common";
-import type {SpinnerVariant} from "~/types/components/common/spinner.types";
-import type {RouteLocationRaw} from "vue-router";
+import type { ButtonSize, ButtonType, ButtonVariant } from '~/types/components/common/button.types'
+import type { AnyComponent } from '~/types/common'
+import type { SpinnerVariant } from '~/types/components/common/spinner.types'
+import type { RouteLocationRaw } from 'vue-router'
 
 const props = withDefaults(defineProps<{
   label?: string | number
@@ -50,11 +73,11 @@ const emit = defineEmits<{
 
 const spinnerVariant = computed<SpinnerVariant>(() => {
   const map: Record<ButtonVariant, SpinnerVariant> = {
-    'primary': 'primary',
-    'secondary': 'secondary',
-    'danger': 'danger',
-    'success': 'success',
-    'blank': 'secondary',
+    primary: 'primary',
+    secondary: 'secondary',
+    danger: 'danger',
+    success: 'success',
+    blank: 'secondary',
   }
   return map[props.variant]
 })
@@ -73,7 +96,7 @@ const classList = computed<string>(() => {
   const symmetrical = props.icon && !props.label
 
   const items = [
-    'flex items-center justify-center space-x-1 whitespace-nowrap font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-75 disabled:cursor-not-allowed'
+    'flex items-center justify-center space-x-1 whitespace-nowrap font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-75 disabled:cursor-not-allowed',
   ]
 
   switch (props.size) {

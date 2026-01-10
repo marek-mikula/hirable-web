@@ -1,4 +1,4 @@
 export interface PositionCandidateActionUpdateModalExpose {
-    open(positionCandidateActionId: number): void
-    close(): void
+  open(positionCandidateActionId: number): void
+  close(): void
 }

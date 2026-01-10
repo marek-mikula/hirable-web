@@ -1,6 +1,6 @@
-import type {SelectOption} from "~/types/common";
+import type { SelectOption } from '~/types/common'
 
 export type SearchMultiSelectExpose = {
-    setValue: (options: SelectOption[]) => void
-    getValue: () => SelectOption[]
+  setValue: (options: SelectOption[]) => void
+  getValue: () => SelectOption[]
 }

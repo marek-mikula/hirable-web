@@ -1,8 +1,8 @@
 <template>
   <CommonBadge
-      :variant="variant"
-      :label="$t(`model.positionApproval.states.${state}`)"
-      :icon="icon"
+    :variant="variant"
+    :label="$t(`model.positionApproval.states.${state}`)"
+    :icon="icon"
   />
 </template>
 
@@ -14,9 +14,9 @@ import {
   HandThumbUpIcon,
   HandThumbDownIcon,
 } from '@heroicons/vue/24/outline'
-import type {BadgeVariant} from "~/types/components/common/badge.types";
-import type {AnyComponent} from "~/types/common";
-import {POSITION_APPROVAL_STATE} from "~/types/enums";
+import type { BadgeVariant } from '~/types/components/common/badge.types'
+import type { AnyComponent } from '~/types/common'
+import { POSITION_APPROVAL_STATE } from '~/types/enums'
 
 const props = defineProps<{
   state: POSITION_APPROVAL_STATE

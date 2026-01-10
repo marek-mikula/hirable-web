@@ -1,15 +1,23 @@
 <template>
   <div>
-    <DataGridTable :identifier="GRID.POSITION" :callee="getPositions" :clicker="getPositionLink">
+    <DataGridTable
+      :identifier="GRID.POSITION"
+      :callee="getPositions"
+      :clicker="getPositionLink"
+    >
       <template #idSlot="{ item }">
         {{ item.id }}
       </template>
 
       <template #stateSlot="{ item }">
-      <span class="inline-flex items-center space-x-1">
-        <PositionState :state="item.state"/>
-        <PositionApprovalBadge v-if="item.state === POSITION_STATE.APPROVAL_PENDING" :approvals="item.approvals" :round="item.approveRound"/>
-      </span>
+        <span class="inline-flex items-center space-x-1">
+          <PositionState :state="item.state" />
+          <PositionApprovalBadge
+            v-if="item.state === POSITION_STATE.APPROVAL_PENDING"
+            :approvals="item.approvals"
+            :round="item.approveRound"
+          />
+        </span>
       </template>
 
       <template #nameSlot="{ item }">
@@ -28,15 +36,15 @@
     <ClientOnly>
       <teleport to="#page-title">
         <LayoutPageTitle
-            :title="$t('page.position.title')"
-            :icon="BriefcaseIcon"
+          :title="$t('page.position.title')"
+          :icon="BriefcaseIcon"
         >
           <template #actions>
             <CommonButton
-                v-if="policy.position.store()"
-                variant="primary"
-                :label="$t('layout.menu.create.position')"
-                @click="createPosition"
+              v-if="policy.position.store()"
+              variant="primary"
+              :label="$t('layout.menu.create.position')"
+              @click="createPosition"
             />
           </template>
         </LayoutPageTitle>
@@ -46,25 +54,25 @@
 </template>
 
 <script setup lang="ts">
-import {BriefcaseIcon} from '@heroicons/vue/24/outline'
-import type {GridQueryString} from "~/types/components/dataGrid/table.types";
-import {GRID, POSITION_STATE} from "~/types/enums";
-import type {PositionList} from "~/repositories/resources";
-import type {RouteLocationRaw} from "vue-router";
-import {getPositionFormStates} from "~/functions/position";
+import { BriefcaseIcon } from '@heroicons/vue/24/outline'
+import type { GridQueryString } from '~/types/components/dataGrid/table.types'
+import { GRID, POSITION_STATE } from '~/types/enums'
+import type { PositionList } from '~/repositories/resources'
+import type { RouteLocationRaw } from 'vue-router'
+import { getPositionFormStates } from '~/functions/position'
 
 definePageMeta({
   layout: 'app',
   middleware: 'auth',
 })
 
-const {user} = useAuth<true>()
+const { user } = useAuth<true>()
 const { t } = useI18n()
 const api = useApi()
 const policy = usePolicy()
 
 useHead({
-  title: () => t('page.position.title')
+  title: () => t('page.position.title'),
 })
 
 async function createPosition(): Promise<void> {
@@ -78,8 +86,8 @@ async function getPositions(query: GridQueryString) {
 function getPositionLink(item: PositionList): RouteLocationRaw {
   if (item.state === POSITION_STATE.APPROVAL_PENDING) {
     return item.userId === user.value.id
-        ? `/positions/edit/${item.id}`
-        : `/positions/approve/${item.id}`
+      ? `/positions/edit/${item.id}`
+      : `/positions/approve/${item.id}`
   }
 
   if (getPositionFormStates().includes(item.state)) {

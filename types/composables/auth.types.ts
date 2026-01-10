@@ -1,13 +1,13 @@
-import type {ComputedRef, Ref} from "vue";
-import type {AuthUser} from "~/repositories/resources";
-import type {ROLE} from "~/types/enums";
+import type { ComputedRef, Ref } from 'vue'
+import type { AuthUser } from '~/repositories/resources'
+import type { ROLE } from '~/types/enums'
 
 export type UseAuth<LoggedIn = false> = {
-    user: Ref<LoggedIn extends true ? AuthUser : (AuthUser | null)>
-    shouldFetchUser: ComputedRef<boolean>
-    isLoggedIn: ComputedRef<boolean>
-    logoutUser: (setAuthState: boolean) => void
-    loginUser: (user: AuthUser) => void
-    setUser: (user: AuthUser | null) => void
-    hasRole: (role: ROLE) => boolean
+  user: Ref<LoggedIn extends true ? AuthUser : (AuthUser | null)>
+  shouldFetchUser: ComputedRef<boolean>
+  isLoggedIn: ComputedRef<boolean>
+  logoutUser: (setAuthState: boolean) => void
+  loginUser: (user: AuthUser) => void
+  setUser: (user: AuthUser | null) => void
+  hasRole: (role: ROLE) => boolean
 }

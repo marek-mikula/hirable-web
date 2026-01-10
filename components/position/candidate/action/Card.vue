@@ -1,12 +1,20 @@
 <template>
   <div class="text-left w-full py-2 px-2.5 bg-white rounded-md border border-gray-300 space-y-2">
     <div class="flex items-center space-x-2">
-      <FormCheckbox v-if="allowSelect" :name="`action-select-${action.id}`" @click.stop @change="onSelect"/>
+      <FormCheckbox
+        v-if="allowSelect"
+        :name="`action-select-${action.id}`"
+        @click.stop
+        @change="onSelect"
+      />
       <span class="truncate text-sm font-medium flex-1 min-w-0">
         {{ getActionName(action) }}
       </span>
     </div>
-    <p v-if="details.length > 0" class="text-sm">
+    <p
+      v-if="details.length > 0"
+      class="text-sm"
+    >
       {{ details.join(' • ') }}
     </p>
     <p class="text-xs text-gray-400">
@@ -18,9 +26,9 @@
 </template>
 
 <script lang="ts" setup>
-import type {PositionCandidateAction} from "~/repositories/resources";
-import {getActionName} from "~/functions/action";
-import {ACTION_TYPE} from "~/types/enums";
+import type { PositionCandidateAction } from '~/repositories/resources'
+import { getActionName } from '~/functions/action'
+import { ACTION_TYPE } from '~/types/enums'
 
 const props = defineProps<{
   action: PositionCandidateAction
@@ -28,14 +36,14 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'select', value: boolean): void,
+  (e: 'select', value: boolean): void
 }>()
 
-const {t} = useI18n()
+const { t } = useI18n()
 const formatter = useFormatter()
 
 const details = computed<string[]>(() => {
-  let details: (string|null)[] = []
+  let details: (string | null)[] = []
 
   if (props.action.type === ACTION_TYPE.INTERVIEW) {
     details = [
@@ -44,32 +52,37 @@ const details = computed<string[]>(() => {
       props.action.interviewForm!.label,
       props.action.interviewType!.label,
     ]
-  } else if (props.action.type === ACTION_TYPE.TASK) {
+  }
+  else if (props.action.type === ACTION_TYPE.TASK) {
     details = [
       props.action.date && props.action.timeEnd ? `${formatter.date(props.action.date)} ${formatter.time(props.action.timeEnd)}` : null,
       props.action.date && !props.action.timeEnd ? formatter.date(props.action.date) : null,
       props.action.taskType!.label,
     ]
-  } else if (props.action.type === ACTION_TYPE.ASSESSMENT_CENTER) {
+  }
+  else if (props.action.type === ACTION_TYPE.ASSESSMENT_CENTER) {
     details = [
       `${formatter.date(props.action.date!)} ${formatter.time(props.action.timeStart!)} - ${formatter.time(props.action.timeEnd!)}`,
       props.action.place,
     ]
-  } else if (props.action.type === ACTION_TYPE.OFFER) {
+  }
+  else if (props.action.type === ACTION_TYPE.OFFER) {
     details = [
-       `${props.action.offerSalary} ${props.action.offerSalaryCurrency!.label} / ${props.action.offerSalaryFrequency!.label}`,
-        props.action.offerWorkload!.label,
-        props.action.offerEmploymentRelationship!.label,
-        formatter.date(props.action.offerStartDate!),
-        t(`model.positionCandidateAction.offerStates.${props.action.offerState!}`)
+      `${props.action.offerSalary} ${props.action.offerSalaryCurrency!.label} / ${props.action.offerSalaryFrequency!.label}`,
+      props.action.offerWorkload!.label,
+      props.action.offerEmploymentRelationship!.label,
+      formatter.date(props.action.offerStartDate!),
+      t(`model.positionCandidateAction.offerStates.${props.action.offerState!}`),
     ]
-  } else if (props.action.type === ACTION_TYPE.REJECTION) {
+  }
+  else if (props.action.type === ACTION_TYPE.REJECTION) {
     details = [
-        props.action.rejectedByCandidate ? t('model.positionCandidateAction.rejectedByCandidate') : null,
-        props.action.refusalReason?.label ?? null,
-        props.action.rejectionReason?.label ?? null,
+      props.action.rejectedByCandidate ? t('model.positionCandidateAction.rejectedByCandidate') : null,
+      props.action.refusalReason?.label ?? null,
+      props.action.rejectionReason?.label ?? null,
     ]
-  } else if (props.action.type === ACTION_TYPE.START_OF_WORK) {
+  }
+  else if (props.action.type === ACTION_TYPE.START_OF_WORK) {
     details = [
       formatter.date(props.action.realStartDate!),
     ]

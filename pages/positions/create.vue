@@ -1,30 +1,33 @@
 <template>
   <div>
-    <PositionForm ref="form" :classifiers="classifiers"/>
+    <PositionForm
+      ref="form"
+      :classifiers="classifiers"
+    />
 
     <PositionFormFillFromPromptModal
-        :open="fillFromPromptModalOpened"
-        @close="fillFromPromptModalOpened = false"
-        @fill="fillForm"
+      :open="fillFromPromptModalOpened"
+      @close="fillFromPromptModalOpened = false"
+      @fill="fillForm"
     />
 
     <PositionFormFillFromFileModal
-        :open="fillFromFileModalOpened"
-        @close="fillFromFileModalOpened = false"
-        @fill="fillForm"
+      :open="fillFromFileModalOpened"
+      @close="fillFromFileModalOpened = false"
+      @fill="fillForm"
     />
 
     <ClientOnly>
       <teleport to="#page-title">
         <LayoutPageTitle
-            :title="$t('page.position.create.title')"
-            :icon="BriefcaseIcon"
-            :subtitle="$t('page.position.create.subtitle')"
+          :title="$t('page.position.create.title')"
+          :icon="BriefcaseIcon"
+          :subtitle="$t('page.position.create.subtitle')"
         >
           <template #actions>
             <PositionFormAIDropdown
-                @fill-from-prompt="fillFromPromptModalOpened = true"
-                @fill-from-file="fillFromFileModalOpened = true"
+              @fill-from-prompt="fillFromPromptModalOpened = true"
+              @fill-from-file="fillFromFileModalOpened = true"
             />
           </template>
         </LayoutPageTitle>
@@ -34,18 +37,18 @@
 </template>
 
 <script setup lang="ts">
-import {BriefcaseIcon} from '@heroicons/vue/24/outline'
-import type {ClassifiersMap} from "~/repositories/classifier/responses";
-import type {PositionFormExpose} from "~/types/components/position/form.types";
-import type {GeneratedPosition} from "~/repositories/resources";
-import {CLASSIFIER_TYPE} from "~/types/enums";
+import { BriefcaseIcon } from '@heroicons/vue/24/outline'
+import type { ClassifiersMap } from '~/repositories/classifier/responses'
+import type { PositionFormExpose } from '~/types/components/position/form.types'
+import type { GeneratedPosition } from '~/repositories/resources'
+import { CLASSIFIER_TYPE } from '~/types/enums'
 
 definePageMeta({
   layout: 'app',
   middleware: 'auth',
 })
 
-const {user} = useAuth<true>()
+const { user } = useAuth<true>()
 const { t } = useI18n()
 const api = useApi()
 
@@ -70,14 +73,14 @@ const {
 })
 
 if (error.value) {
-  throw createError({...error.value, fatal: true})
+  throw createError({ ...error.value, fatal: true })
 }
 
 useHead({
-  title: () => t('page.position.create.title')
+  title: () => t('page.position.create.title'),
 })
 
-const form = ref<PositionFormExpose|null>(null)
+const form = ref<PositionFormExpose | null>(null)
 const fillFromPromptModalOpened = ref<boolean>(false)
 const fillFromFileModalOpened = ref<boolean>(false)
 

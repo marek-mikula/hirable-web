@@ -6,15 +6,15 @@
   <ClientOnly>
     <teleport to="#page-title">
       <LayoutPageTitle
-          :title="$t('page.dashboard.title')"
-          :icon="HomeIcon"
+        :title="$t('page.dashboard.title')"
+        :icon="HomeIcon"
       />
     </teleport>
   </ClientOnly>
 </template>
 
 <script setup lang="ts">
-import {HomeIcon} from '@heroicons/vue/24/outline'
+import { HomeIcon } from '@heroicons/vue/24/outline'
 
 definePageMeta({
   layout: 'app',
@@ -24,6 +24,6 @@ definePageMeta({
 const { t } = useI18n()
 
 useHead({
-  title: () => t('page.dashboard.title')
+  title: () => t('page.dashboard.title'),
 })
 </script>

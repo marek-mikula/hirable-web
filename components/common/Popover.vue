@@ -1,18 +1,27 @@
 <template>
-  <component ref="element" :is="tag" @mouseenter="onMouseEnter" @mouseleave="onMouseLeave">
-    <slot/>
+  <component
+    ref="element"
+    :is="tag"
+    @mouseenter="onMouseEnter"
+    @mouseleave="onMouseLeave"
+  >
+    <slot />
     <teleport to="body">
       <transition
-          enter-active-class="transition-opacity ease-out duration-100"
-          enter-from-class="opacity-0"
-          enter-to-class="opacity-100"
-          leave-active-class="transition-opacity ease-in duration-75"
-          leave-from-class="opacity-100"
-          leave-to-class="opacity-0"
-          @after-leave="onPopoverHidden"
+        enter-active-class="transition-opacity ease-out duration-100"
+        enter-from-class="opacity-0"
+        enter-to-class="opacity-100"
+        leave-active-class="transition-opacity ease-in duration-75"
+        leave-from-class="opacity-100"
+        leave-to-class="opacity-0"
+        @after-leave="onPopoverHidden"
       >
-        <div ref="popover" v-if="shown" class="z-[125]">
-          <slot name="popover"/>
+        <div
+          ref="popover"
+          v-if="shown"
+          class="z-[125]"
+        >
+          <slot name="popover" />
         </div>
       </transition>
     </teleport>
@@ -20,20 +29,20 @@
 </template>
 
 <script lang="ts" setup>
-import type {Instance} from "@popperjs/core";
-import {createPopper} from "@popperjs/core";
+import type { Instance } from '@popperjs/core'
+import { createPopper } from '@popperjs/core'
 
 withDefaults(defineProps<{
   tag?: string
 }>(), {
-  tag: 'div'
+  tag: 'div',
 })
 
 const shown = ref<boolean>(false)
-const popper = ref<Instance|null>(null)
+const popper = ref<Instance | null>(null)
 
-const element = ref<HTMLElement|null>(null)
-const popover = ref<HTMLElement|null>(null)
+const element = ref<HTMLElement | null>(null)
+const popover = ref<HTMLElement | null>(null)
 
 function initPopper(): Instance {
   return createPopper(element.value!, popover.value!, {
@@ -42,10 +51,10 @@ function initPopper(): Instance {
       {
         name: 'offset',
         options: {
-          offset: [0, 5]
-        }
-      }
-    ]
+          offset: [0, 5],
+        },
+      },
+    ],
   })
 }
 

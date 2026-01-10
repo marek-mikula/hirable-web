@@ -7,7 +7,7 @@
 </template>
 
 <script setup lang="ts">
-import type {Locale} from "~/types/common";
+import type { Locale } from '~/types/common'
 
 // @ts-expect-error wrongly typed composable
 const { locales, locale: currentLocale, setLocale } = useI18n()

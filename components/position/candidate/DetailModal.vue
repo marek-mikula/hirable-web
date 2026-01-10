@@ -1,50 +1,55 @@
 <template>
   <CommonModal
-      :open="opened"
-      :title="positionCandidate ? $t('modal.position.candidate.detail.title', {candidate: positionCandidate.candidate.fullName, position: position.name}) : ''"
-      :title-icon="UserIcon"
-      width="full"
-      @close="close"
-      @hidden="clear"
+    :open="opened"
+    :title="positionCandidate ? $t('modal.position.candidate.detail.title', { candidate: positionCandidate.candidate.fullName, position: position.name }) : ''"
+    :title-icon="UserIcon"
+    width="full"
+    @close="close"
+    @hidden="clear"
   >
     <template #content>
-
       <!-- loading spinner -->
-      <div v-if="loading" class="p-4 flex justify-center">
-        <CommonSpinner variant="primary" size="size-8"/>
+      <div
+        v-if="loading"
+        class="p-4 flex justify-center"
+      >
+        <CommonSpinner
+          variant="primary"
+          size="size-8"
+        />
       </div>
 
-      <div v-else-if="positionCandidate && candidate" class="grid lg:grid-cols-2 p-3 lg:p-4 gap-3 lg:gap-4">
-
+      <div
+        v-else-if="positionCandidate && candidate"
+        class="grid lg:grid-cols-2 p-3 lg:p-4 gap-3 lg:gap-4"
+      >
         <!-- candidate info -->
         <CandidateDetailInfo
-            :candidate="candidate"
-            @update="onCandidateUpdated"
+          :candidate="candidate"
+          @update="onCandidateUpdated"
         />
 
         <!-- position candidate detail info -->
         <PositionCandidateDetailInfo
-            :position="position"
-            :position-candidate="positionCandidate"
-            @update-action="onPositionCandidateActionUpdated"
-            @delete-action="onPositionCandidateActionDeleted"
+          :position="position"
+          :position-candidate="positionCandidate"
+          @update-action="onPositionCandidateActionUpdated"
+          @delete-action="onPositionCandidateActionDeleted"
         />
-
       </div>
-
     </template>
   </CommonModal>
 </template>
 
 <script setup lang="ts">
-import { UserIcon } from "@heroicons/vue/24/outline";
+import { UserIcon } from '@heroicons/vue/24/outline'
 import type {
   PositionShow,
   PositionCandidate,
   PositionCandidateAction,
   CandidateShow,
-} from "~/repositories/resources";
-import type {PositionCandidateDetailModalExpose} from "~/types/components/position/candidate/detailModal.types";
+} from '~/repositories/resources'
+import type { PositionCandidateDetailModalExpose } from '~/types/components/position/candidate/detailModal.types'
 
 const props = defineProps<{
   position: PositionShow
@@ -60,8 +65,8 @@ const api = useApi()
 const loading = ref<boolean>(false)
 const opened = ref<boolean>(false)
 
-const candidate = ref<CandidateShow|null>(null)
-const positionCandidate = ref<PositionCandidate|null>(null)
+const candidate = ref<CandidateShow | null>(null)
+const positionCandidate = ref<PositionCandidate | null>(null)
 
 function onPositionCandidateActionUpdated(positionCandidateAction: PositionCandidateAction): void {
   const actionIndex = positionCandidate.value!.actions.findIndex(item => item.id === positionCandidateAction.id)

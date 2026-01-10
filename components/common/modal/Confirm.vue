@@ -1,27 +1,32 @@
 <template>
   <LazyCommonModal
-      v-if="modalConfirmData"
-      :open="isOpened"
-      :title="modalConfirmData.title"
-      :title-icon="modalConfirmData.titleIcon"
-      @close="close"
+    v-if="modalConfirmData"
+    :open="isOpened"
+    :title="modalConfirmData.title"
+    :title-icon="modalConfirmData.titleIcon"
+    @close="close"
   >
     <template #body>
-      <component v-if="modalConfirmData.html" :is="modalConfirmData.text"/>
-      <p v-else>{{ modalConfirmData.text }}</p>
+      <component
+        v-if="modalConfirmData.html"
+        :is="modalConfirmData.text"
+      />
+      <p v-else>
+        {{ modalConfirmData.text }}
+      </p>
     </template>
     <template #foot>
       <div class="flex items-center justify-between">
         <CommonButton
-            variant="secondary"
-            :label="modalConfirmData.cancelButtonText ?? $t('common.action.close')"
-            @click="cancel"
+          variant="secondary"
+          :label="modalConfirmData.cancelButtonText ?? $t('common.action.close')"
+          @click="cancel"
         />
         <CommonButton
-            variant="primary"
-            :label="modalConfirmData.confirmButtonText ?? $t('common.action.confirm')"
-            :loading="modalConfirmData.loading"
-            @click="confirm"
+          variant="primary"
+          :label="modalConfirmData.confirmButtonText ?? $t('common.action.confirm')"
+          :loading="modalConfirmData.loading"
+          @click="confirm"
         />
       </div>
     </template>
@@ -29,7 +34,7 @@
 </template>
 
 <script setup lang="ts">
-const {modalConfirmData} = useModalConfirm()
+const { modalConfirmData } = useModalConfirm()
 
 const isOpened = ref<boolean>(false)
 

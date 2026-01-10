@@ -1,25 +1,32 @@
 <template>
   <div class="grid grid-cols-1 lg:grid-cols-3 gap-3 lg:gap-4">
-
     <!-- approval info -->
-    <PositionApprovalInfo :position="position" class="col-span-1 lg:col-span-2" exclude-header/>
+    <PositionApprovalInfo
+      :position="position"
+      class="col-span-1 lg:col-span-2"
+      exclude-header
+    />
 
     <!-- approval form -->
     <div class="col-span-1 sticky bottom-0">
-      <PositionApprovalForm :position="position" class="sticky top-16" @approve="onDecided" @reject="onDecided"/>
+      <PositionApprovalForm
+        :position="position"
+        class="sticky top-16"
+        @approve="onDecided"
+        @reject="onDecided"
+      />
     </div>
-
   </div>
 
   <ClientOnly>
     <teleport to="#page-title">
       <LayoutPageTitle
-          :title="position.name"
-          :icon="BriefcaseIcon"
-          :subtitle="$t('page.position.approve.title')"
+        :title="position.name"
+        :icon="BriefcaseIcon"
+        :subtitle="$t('page.position.approve.title')"
       >
         <template #afterTitle>
-          <PositionState :state="position.state"/>
+          <PositionState :state="position.state" />
         </template>
       </LayoutPageTitle>
     </teleport>
@@ -27,8 +34,8 @@
 </template>
 
 <script setup lang="ts">
-import type {PositionShow} from "~/repositories/resources";
-import {BriefcaseIcon} from "@heroicons/vue/24/outline";
+import type { PositionShow } from '~/repositories/resources'
+import { BriefcaseIcon } from '@heroicons/vue/24/outline'
 
 definePageMeta({
   layout: 'app',
@@ -40,31 +47,30 @@ const { appName } = useAppConfig()
 const { t } = useI18n()
 const { user } = useAuth<true>()
 const api = useApi()
-const id = useRouteParam<number>('id', (val) => parseInt(val))
+const id = useRouteParam<number>('id', val => parseInt(val))
 
 const {
   data: position,
   error,
 } = await useAsyncData<PositionShow>(
-    () => `position-approve-${id.value}`,
-    async () => api.position.show(id.value).then(response => response._data!.data.position)
+  () => `position-approve-${id.value}`,
+  async () => api.position.show(id.value).then(response => response._data!.data.position),
 )
 
 if (error.value) {
-  throw createError({...error.value, fatal: true})
+  throw createError({ ...error.value, fatal: true })
 }
 
 if (!policy.position.approve(position.value!)) {
-  throw createError({status: 403, fatal: true})
+  throw createError({ status: 403, fatal: true })
 }
-
 
 useHead({
   titleTemplate: '%position %separator %s %separator %siteName',
   templateParams: {
     separator: '·',
     position: position.value!.name,
-    siteName: appName as string
+    siteName: appName as string,
   },
   title: () => t('page.position.approve.title'),
 })

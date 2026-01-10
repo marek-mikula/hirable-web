@@ -1,6 +1,6 @@
-import type {PositionCandidate} from "~/repositories/resources";
+import type { PositionCandidate } from '~/repositories/resources'
 
 export interface PositionCandidateRequestEvaluationModalExpose {
-    open(pc: PositionCandidate): void
-    close(): void
+  open(pc: PositionCandidate): void
+  close(): void
 }

@@ -1,6 +1,6 @@
-import type {PositionProcessStep} from "~/repositories/resources";
+import type { PositionProcessStep } from '~/repositories/resources'
 
 export interface PositionProcessStepUpdateModalExpose {
-    open(positionProcessStep: PositionProcessStep): void
-    close(): void
+  open(positionProcessStep: PositionProcessStep): void
+  close(): void
 }

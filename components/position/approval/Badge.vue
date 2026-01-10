@@ -1,14 +1,14 @@
 <template>
   <CommonBadge
-      variant="info"
-      :label="label"
-      v-tooltip="$t('tooltip.position.approval')"
+    variant="info"
+    :label="label"
+    v-tooltip="$t('tooltip.position.approval')"
   />
 </template>
 
 <script lang="ts" setup>
-import type {PositionApproval} from "~/repositories/resources";
-import {POSITION_APPROVAL_STATE} from "~/types/enums";
+import type { PositionApproval } from '~/repositories/resources'
+import { POSITION_APPROVAL_STATE } from '~/types/enums'
 
 const props = defineProps<{
   approvals: PositionApproval[]

@@ -1,15 +1,20 @@
 <template>
-  <CommonModal :open="open" width="3xl" :title="$t('modal.position.approvalHistory.title')" @close="emit('close')">
+  <CommonModal
+    :open="open"
+    width="3xl"
+    :title="$t('modal.position.approvalHistory.title')"
+    @close="emit('close')"
+  >
     <template #content>
       <div class="p-4 space-y-3">
-        <PositionApprovalTable :approvals="position.approvals"/>
+        <PositionApprovalTable :approvals="position.approvals" />
       </div>
     </template>
   </CommonModal>
 </template>
 
 <script setup lang="ts">
-import type {PositionShow} from "~/repositories/resources";
+import type { PositionShow } from '~/repositories/resources'
 
 const props = defineProps<{
   position: PositionShow
@@ -17,6 +22,6 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'close'): void,
+  (e: 'close'): void
 }>()
 </script>

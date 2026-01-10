@@ -1,25 +1,30 @@
 <template>
-  <form :id="id" :action="action" :method="method" @submit.prevent="onSubmit">
+  <form
+    :id="id"
+    :action="action"
+    :method="method"
+    @submit.prevent="onSubmit"
+  >
     <slot
-        :is-loading="isLoading"
-        :first-error="firstError"
+      :is-loading="isLoading"
+      :first-error="firstError"
     />
   </form>
 </template>
 
 <script setup lang="ts">
-import type {FormHandler, FormExpose} from "~/types/components/common/form.types";
-import type {InvalidDataResponse} from "~/repositories/responses";
-import {RESPONSE_CODE} from "~/types/enums";
+import type { FormHandler, FormExpose } from '~/types/components/common/form.types'
+import type { InvalidDataResponse } from '~/repositories/responses'
+import { RESPONSE_CODE } from '~/types/enums'
 
 const props = withDefaults(defineProps<{
   id: string
-  handler: FormHandler,
+  handler: FormHandler
   action?: string
   method?: string
 }>(), {
   action: '#',
-  method: 'POST'
+  method: 'POST',
 })
 
 const toaster = useToaster()
@@ -53,7 +58,7 @@ async function onSubmit(event: SubmitEvent): Promise<void> {
   }, async (e: any) => {
     // rethrow error which is not connected
     // to the request
-    if (! isJsonResponseError(e)) {
+    if (!isJsonResponseError(e)) {
       return false
     }
 
@@ -83,7 +88,7 @@ async function onSubmit(event: SubmitEvent): Promise<void> {
       }, event)
     }
 
-    return status;
+    return status
   })
 
   setIsLoading(false)
@@ -95,7 +100,7 @@ async function handleInvalidData(response: InvalidDataResponse) {
 
   // show notification message
   await toaster.error({
-    title: 'toast.common.formErrors'
+    title: 'toast.common.formErrors',
   })
 }
 
@@ -104,6 +109,6 @@ function validate(): boolean {
 }
 
 defineExpose<FormExpose>({
-  validate
+  validate,
 })
 </script>

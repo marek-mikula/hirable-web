@@ -1,35 +1,37 @@
 <template>
   <div class="space-y-3 lg:space-y-4">
-
     <!-- filter, search and settings bar -->
     <div class="flex items-center justify-between space-x-2">
       <div class="flex-1 min-w-0 flex items-center space-x-2">
         <CommonButton
-            variant="secondary"
-            :icon="ArrowPathIcon"
-            :loading="loading || dataLoading"
-            @click="refresh"
-            v-tooltip="$t('common.action.refresh')"
+          variant="secondary"
+          :icon="ArrowPathIcon"
+          :loading="loading || dataLoading"
+          @click="refresh"
+          v-tooltip="$t('common.action.refresh')"
         />
         <FormInput
-            v-model="search"
-            type="search"
-            name="name"
-            class="w-42"
-            :icon="MagnifyingGlassIcon"
-            :placeholder="$t('common.table.search')"
-            :disabled="loading || dataLoading"
+          v-model="search"
+          type="search"
+          name="name"
+          class="w-42"
+          :icon="MagnifyingGlassIcon"
+          :placeholder="$t('common.table.search')"
+          :disabled="loading || dataLoading"
         />
         <FormCheckbox
-            v-model="hideEmpty"
-            name="hideEmpty"
-            :label="$t('page.position.detail.candidates.kanban.hideEmpty')"
-            :disabled="loading || dataLoading"
+          v-model="hideEmpty"
+          name="hideEmpty"
+          :label="$t('page.position.detail.candidates.kanban.hideEmpty')"
+          :disabled="loading || dataLoading"
         />
       </div>
 
       <div class="flex items-center space-x-2">
-        <QuestionMarkCircleIcon class="size-5" v-tooltip="$t('tooltip.position.kanban.order')"/>
+        <QuestionMarkCircleIcon
+          class="size-5"
+          v-tooltip="$t('tooltip.position.kanban.order')"
+        />
         <CommonButton
           v-if="showAddCandidatesButton"
           variant="secondary"
@@ -38,30 +40,37 @@
           @click="candidateStoreModalOpened = true"
         />
         <LazyPositionKanbanSettingsDropdown
-            v-if="showSettingsDropdown"
-            :disabled="loading || dataLoading"
-            @create-process-step="onCreatePositionProcessStep"
-            @set-process-step-order="onPositionProcessStepSetOrder"
+          v-if="showSettingsDropdown"
+          :disabled="loading || dataLoading"
+          @create-process-step="onCreatePositionProcessStep"
+          @set-process-step-order="onPositionProcessStepSetOrder"
         />
       </div>
     </div>
 
     <!-- columns -->
     <CommonAsyncData :async-data="asyncData">
-
       <template #initial>
         <div class="overflow-x-auto flex flex-nowrap gap-2 scrollbar-hidden">
-          <div v-for="n in 5" :key="n" class="shrink-0 md:w-[350px] flex flex-col border border-gray-200 rounded-md overflow-hidden shadow-xs">
+          <div
+            v-for="n in 5"
+            :key="n"
+            class="shrink-0 md:w-[350px] flex flex-col border border-gray-200 rounded-md overflow-hidden shadow-xs"
+          >
             <div class="flex items-center p-2 bg-gray-50 border-b border-gray-200 space-x-2">
-              <div class="h-[16px] animate-pulse bg-gray-100 rounded-md w-full"></div>
+              <div class="h-[16px] animate-pulse bg-gray-100 rounded-md w-full" />
             </div>
             <div class="p-2 relative flex flex-col flex-1 min-h-0 space-y-2">
-              <div v-for="n in 7" :key="n" class="border border-gray-200 bg-white rounded-md flex flex-col p-2 space-y-2">
+              <div
+                v-for="n in 7"
+                :key="n"
+                class="border border-gray-200 bg-white rounded-md flex flex-col p-2 space-y-2"
+              >
                 <div class="flex items-center space-x-2">
-                  <div class="h-[16px] animate-pulse bg-gray-100 rounded-md w-full"></div>
+                  <div class="h-[16px] animate-pulse bg-gray-100 rounded-md w-full" />
                 </div>
                 <div class="flex items-center justify-between">
-                  <div class="h-[16px] animate-pulse bg-gray-100 rounded-md w-full"></div>
+                  <div class="h-[16px] animate-pulse bg-gray-100 rounded-md w-full" />
                 </div>
               </div>
             </div>
@@ -72,18 +81,17 @@
       <template #data>
         <div class="overflow-x-auto flex flex-nowrap gap-2 scrollbar-hidden">
           <PositionKanbanColumn
-              v-for="kanbanStep in visibleSteps"
-              :key="kanbanStep.step.id"
-              :position="position"
-              :kanban-step="kanbanStep"
-              :disabled="loading || dataLoading"
-              @add="onAdd"
-              @create-action="onCreateAction"
-              @event="onEvent"
+            v-for="kanbanStep in visibleSteps"
+            :key="kanbanStep.step.id"
+            :position="position"
+            :kanban-step="kanbanStep"
+            :disabled="loading || dataLoading"
+            @add="onAdd"
+            @create-action="onCreateAction"
+            @event="onEvent"
           />
         </div>
       </template>
-
     </CommonAsyncData>
 
     <LazyPositionProcessStepSetOrderModal
@@ -94,10 +102,10 @@
     />
 
     <LazyPositionProcessStepStoreModal
-        v-if="policy.positionProcessStep.store(position)"
-        ref="positionProcessStepStoreModal"
-        :position="position"
-        @create="onPositionProcessStepCreated"
+      v-if="policy.positionProcessStep.store(position)"
+      ref="positionProcessStepStoreModal"
+      :position="position"
+      @create="onPositionProcessStepCreated"
     />
 
     <LazyCandidateStoreModal
@@ -108,24 +116,23 @@
     />
 
     <PositionCandidateActionStoreModal
-        :position="position"
-        ref="actionStoreModal"
-        @create="refresh"
+      :position="position"
+      ref="actionStoreModal"
+      @create="refresh"
     />
-
   </div>
 </template>
 
 <script lang="ts" setup>
 import _ from 'lodash'
-import {UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon} from "@heroicons/vue/24/outline";
-import type {PositionCandidate, PositionProcessStep, PositionShow} from "~/repositories/resources";
-import type {AddEvent, KanbanEvent, KanbanStep} from "~/types/components/position/kanban/table.types";
-import type {ActionStoreModalExpose} from "~/types/components/position/candidate/action/storeModal.types";
-import type {PositionProcessStepStoreModalExpose} from "~/types/components/position/processStep/storeModal.types";
-import type {PositionProcessStepSetOrderModalExpose} from "~/types/components/position/processStep/setOrderModal.types";
-import {getProcessStepLabel} from "~/functions/processStep";
-import type {ACTION_TYPE} from "~/types/enums";
+import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon } from '@heroicons/vue/24/outline'
+import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
+import type { AddEvent, KanbanEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
+import type { ActionStoreModalExpose } from '~/types/components/position/candidate/action/storeModal.types'
+import type { PositionProcessStepStoreModalExpose } from '~/types/components/position/processStep/storeModal.types'
+import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
+import { getProcessStepLabel } from '~/functions/processStep'
+import type { ACTION_TYPE } from '~/types/enums'
 
 const props = defineProps<{
   position: PositionShow
@@ -136,8 +143,8 @@ const toaster = useToaster()
 const policy = usePolicy()
 
 const asyncData = useAsyncData<KanbanStep[]>(
-    () => `position-kanban-${props.position.id}`,
-    () => handleThrow(() => fetchKanbanSteps()),
+  () => `position-kanban-${props.position.id}`,
+  () => handleThrow(() => fetchKanbanSteps()),
 )
 
 const {
@@ -152,7 +159,7 @@ const actionStoreModal = ref<ActionStoreModalExpose>()
 
 const candidateStoreModalOpened = ref(false)
 
-const search = ref<string|null>(null)
+const search = ref<string | null>(null)
 const hideEmpty = ref<boolean>(false)
 const loading = ref<boolean>(false)
 
@@ -160,12 +167,12 @@ const visibleSteps = computed<KanbanStep[]>(() => {
   let steps = kanbanSteps.value ?? []
 
   if (search.value) {
-    steps = steps.map(step => {
-      const filteredCandidates = step.positionCandidates.filter(positionCandidate => {
+    steps = steps.map((step) => {
+      const filteredCandidates = step.positionCandidates.filter((positionCandidate) => {
         return searchInString(positionCandidate.candidate.fullName, search.value!)
       })
 
-      return {...step, positionCandidates: filteredCandidates}
+      return { ...step, positionCandidates: filteredCandidates }
     })
   }
 
@@ -181,8 +188,8 @@ const showAddCandidatesButton = computed<boolean>(() => {
 })
 
 const showSettingsDropdown = computed<boolean>(() => {
-  return policy.position.setProcessStepOrder(props.position) ||
-      policy.positionProcessStep.store(props.position)
+  return policy.position.setProcessStepOrder(props.position)
+    || policy.positionProcessStep.store(props.position)
 })
 
 async function fetchKanbanSteps(): Promise<KanbanStep[]> {
@@ -228,9 +235,9 @@ async function onAdd(event: AddEvent): Promise<void> {
   loading.value = true
 
   const result = await handle(() => api.positionCandidate.setStep(
-      props.position.id,
-      positionCandidateId,
-      toStepId
+    props.position.id,
+    positionCandidateId,
+    toStepId,
   ).then(res => res._data!.data))
 
   loading.value = false
@@ -262,12 +269,12 @@ async function onAdd(event: AddEvent): Promise<void> {
     title: {
       key: 'toast.position.kanban.setStep',
       values: {
-        step: getProcessStepLabel(toStep.step)
-      }
-    }
+        step: getProcessStepLabel(toStep.step),
+      },
+    },
   })
 
-  const {positionCandidate} = result.result
+  const { positionCandidate } = result.result
 
   // replace existing positionCandidate model
   // with updated one
@@ -287,9 +294,9 @@ async function onAdd(event: AddEvent): Promise<void> {
     return
   }
 
-  const hasAction = positionCandidate.actions.some(item => {
-    return item.positionProcessStepId === toStep.step.id &&
-        item.type === toStep.step.triggersAction
+  const hasAction = positionCandidate.actions.some((item) => {
+    return item.positionProcessStepId === toStep.step.id
+      && item.type === toStep.step.triggersAction
   })
 
   // do not show store action modal if candidate already
@@ -326,7 +333,7 @@ function onPositionProcessStepCreated(positionProcessStep: PositionProcessStep):
   kanbanSteps.value!.push({
     step: positionProcessStep,
     count: 0,
-    positionCandidates: []
+    positionCandidates: [],
   })
 }
 
@@ -350,7 +357,7 @@ async function refreshPositionCandidate(id: number): Promise<void> {
   loading.value = true
 
   const result = await handle<PositionCandidate>(
-      () => api.positionCandidate.show(model.positionId, model.id).then(res => res._data!.data.positionCandidate)
+    () => api.positionCandidate.show(model.positionId, model.id).then(res => res._data!.data.positionCandidate),
   )
 
   if (!result.success) {

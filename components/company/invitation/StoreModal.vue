@@ -1,60 +1,71 @@
 <template>
-  <CommonModal :open="open" :title="$t('modal.company.invite.title')" :title-icon="UserPlusIcon" @close="close">
+  <CommonModal
+    :open="open"
+    :title="$t('modal.company.invite.title')"
+    :title-icon="UserPlusIcon"
+    @close="close"
+  >
     <template #content>
-      <CommonForm id="invitation-form" v-slot="{ isLoading, firstError }" :handler="handler" class="divide-y divide-gray-200">
-
+      <CommonForm
+        id="invitation-form"
+        v-slot="{ isLoading, firstError }"
+        :handler="handler"
+        class="divide-y divide-gray-200"
+      >
         <div class="p-4 space-y-3">
           <FormSelect
-              v-model="data.role"
-              name="role"
-              :error="firstError('role')"
-              :label="$t('model.common.role')"
-              :options="roleOptions"
-              hide-search
-              disable-empty
-              required
+            v-model="data.role"
+            name="role"
+            :error="firstError('role')"
+            :label="$t('model.common.role')"
+            :options="roleOptions"
+            hide-search
+            disable-empty
+            required
           />
 
           <FormInput
-              v-model="data.email"
-              name="email"
-              type="email"
-              :error="firstError('email')"
-              :label="$t('model.common.email')"
-              required
+            v-model="data.email"
+            name="email"
+            type="email"
+            :error="firstError('email')"
+            :label="$t('model.common.email')"
+            required
           />
         </div>
 
         <div class="p-4 flex items-center justify-between">
           <CommonButton
-              variant="secondary"
-              :label="$t('common.action.close')"
-              @click="close"
+            variant="secondary"
+            :label="$t('common.action.close')"
+            @click="close"
           />
           <CommonButton
-              type="submit"
-              variant="primary"
-              :label="$t('common.action.confirm')"
-              :loading="isLoading"
+            type="submit"
+            variant="primary"
+            :label="$t('common.action.confirm')"
+            :loading="isLoading"
           />
         </div>
-
       </CommonForm>
     </template>
   </CommonModal>
 </template>
 
 <script setup lang="ts">
-import {UserPlusIcon} from "@heroicons/vue/24/outline";
-import type {FormHandler} from "~/types/components/common/form.types";
-import type {InviteData} from "~/repositories/companyInvitation/inputs";
-import {RESPONSE_CODE, ROLE} from "~/types/enums";
+import { UserPlusIcon } from '@heroicons/vue/24/outline'
+import type { FormHandler } from '~/types/components/common/form.types'
+import type { InviteData } from '~/repositories/companyInvitation/inputs'
+import { RESPONSE_CODE, ROLE } from '~/types/enums'
 
 defineProps<{
   open: boolean
 }>()
 
-const {user} = useAuth<true>()
+const emit = defineEmits<{
+  (e: 'close' | 'invite'): void
+}>()
+const { user } = useAuth<true>()
 const api = useApi()
 const toaster = useToaster()
 
@@ -69,10 +80,6 @@ const roleOptions = Object.values(ROLE).map(role => ({
   translate: true,
 }))
 
-const emit = defineEmits<{
-  (e: 'close' | 'invite'): void,
-}>()
-
 function close(): void {
   emit('close')
 }
@@ -82,7 +89,7 @@ const handler: FormHandler = {
     await api.companyInvitation.invite(user.value.companyId, data.value)
 
     await toaster.success({
-      title: 'toast.company.invitation.store.success'
+      title: 'toast.company.invitation.store.success',
     })
 
     data.value.role = ROLE.RECRUITER
@@ -93,7 +100,7 @@ const handler: FormHandler = {
   async onError(response): Promise<boolean> {
     if (response._data!.code === RESPONSE_CODE.INVITATION_EXISTS) {
       await toaster.error({
-        title: 'toast.company.invitation.store.exists'
+        title: 'toast.company.invitation.store.exists',
       })
 
       return true
@@ -101,13 +108,13 @@ const handler: FormHandler = {
 
     if (response._data!.code === RESPONSE_CODE.INVITATION_USER_EXISTS) {
       await toaster.error({
-        title: 'toast.company.invitation.store.userExists'
+        title: 'toast.company.invitation.store.userExists',
       })
 
       return true
     }
 
     return false
-  }
+  },
 }
 </script>

@@ -1,45 +1,55 @@
 <template>
-  <CommonModal :open="open" :title="$t('modal.company.storeContact.title')" :title-icon="AtSymbolIcon" @close="close" @hidden="onModalHidden">
+  <CommonModal
+    :open="open"
+    :title="$t('modal.company.storeContact.title')"
+    :title-icon="AtSymbolIcon"
+    @close="close"
+    @hidden="onModalHidden"
+  >
     <template #content>
-      <CommonForm id="company-contact-store-form" v-slot="{ isLoading, firstError }" :handler="handler" class="divide-y divide-gray-200">
-
+      <CommonForm
+        id="company-contact-store-form"
+        v-slot="{ isLoading, firstError }"
+        :handler="handler"
+        class="divide-y divide-gray-200"
+      >
         <div class="p-4 space-y-3">
           <FormInput
-              v-model="data.firstname"
-              name="firstname"
-              :error="firstError('firstname')"
-              :label="$t('model.common.firstname')"
-              :maxlength="255"
-              required
+            v-model="data.firstname"
+            name="firstname"
+            :error="firstError('firstname')"
+            :label="$t('model.common.firstname')"
+            :maxlength="255"
+            required
           />
 
           <FormInput
-              v-model="data.lastname"
-              name="lastname"
-              :error="firstError('lastname')"
-              :label="$t('model.common.lastname')"
-              :maxlength="255"
-              required
+            v-model="data.lastname"
+            name="lastname"
+            :error="firstError('lastname')"
+            :label="$t('model.common.lastname')"
+            :maxlength="255"
+            required
           />
 
           <FormInput
-              v-model="data.email"
-              name="email"
-              type="email"
-              :error="firstError('email')"
-              :label="$t('model.common.email')"
-              :maxlength="255"
-              required
+            v-model="data.email"
+            name="email"
+            type="email"
+            :error="firstError('email')"
+            :label="$t('model.common.email')"
+            :maxlength="255"
+            required
           />
 
           <FormSelect
-              v-model="data.language"
-              name="language"
-              :error="firstError('language')"
-              :label="$t('model.common.communicationLanguage')"
-              :options="languageOptions"
-              required
-              hide-search
+            v-model="data.language"
+            name="language"
+            :error="firstError('language')"
+            :label="$t('model.common.communicationLanguage')"
+            :options="languageOptions"
+            required
+            hide-search
           />
 
           <FormSuggestInput
@@ -59,40 +69,41 @@
             :label="$t('model.common.note')"
             :maxlength="300"
           />
-
         </div>
 
         <div class="p-4 flex items-center justify-between">
           <CommonButton
-              variant="secondary"
-              :label="$t('common.action.close')"
-              @click="close"
+            variant="secondary"
+            :label="$t('common.action.close')"
+            @click="close"
           />
           <CommonButton
-              type="submit"
-              variant="primary"
-              :label="$t('common.action.confirm')"
-              :loading="isLoading"
+            type="submit"
+            variant="primary"
+            :label="$t('common.action.confirm')"
+            :loading="isLoading"
           />
         </div>
-
       </CommonForm>
     </template>
   </CommonModal>
 </template>
 
 <script setup lang="ts">
-import {AtSymbolIcon} from "@heroicons/vue/24/outline";
-import type {FormHandler} from "~/types/components/common/form.types";
-import type {StoreData} from "~/repositories/companyContact/inputs";
-import type {Locale} from "~/types/common";
-import {createCompanyContactCompaniesSuggester} from "~/functions/suggest";
+import { AtSymbolIcon } from '@heroicons/vue/24/outline'
+import type { FormHandler } from '~/types/components/common/form.types'
+import type { StoreData } from '~/repositories/companyContact/inputs'
+import type { Locale } from '~/types/common'
+import { createCompanyContactCompaniesSuggester } from '~/functions/suggest'
 
 const props = defineProps<{
   open: boolean
 }>()
 
-const {user} = useAuth<true>()
+const emit = defineEmits<{
+  (e: 'close' | 'store'): void
+}>()
+const { user } = useAuth<true>()
 const api = useApi()
 const toaster = useToaster()
 // @ts-expect-error wrongly typed composable
@@ -112,10 +123,6 @@ const data = ref<StoreData>({
   note: null,
 })
 
-const emit = defineEmits<{
-  (e: 'close' | 'store'): void,
-}>()
-
 function close(): void {
   emit('close')
 }
@@ -125,11 +132,11 @@ const handler: FormHandler = {
     await api.companyContact.store(user.value.companyId, data.value)
 
     await toaster.success({
-      title: 'toast.company.contact.store'
+      title: 'toast.company.contact.store',
     })
 
     emit('store')
-  }
+  },
 }
 
 function onModalHidden(): void {

@@ -1,7 +1,7 @@
 <template>
   <div class="flex items-center border border-gray-300 px-3 py-2 rounded-md space-x-3 group">
     <div class="shrink-0">
-      <DocumentIcon class="size-5"/>
+      <DocumentIcon class="size-5" />
     </div>
     <p class="flex-1 min-w-0 truncate text-sm">
       {{ file.name }}
@@ -12,20 +12,31 @@
       </div>
       <div class="shrink-0 flex items-center space-x-2">
         <button
-            v-for="action in mergedActions"
-            :key="action.key"
-            v-tooltip="{ content: translate(action.label), placement: 'top' }"
-            type="button"
-            class="shrink-0 font-medium text-gray-900 hover:text-primary-600 disabled:opacity-75 disabled:cursor-not-allowed"
-            :disabled="loading !== null"
-            @click="triggerAction(action)"
-          >
-          <CommonSpinner v-if="loading === action.key" size="size-5"/>
-          <component :is="action.icon" v-else class="size-5"/>
+          v-for="action in mergedActions"
+          :key="action.key"
+          v-tooltip="{ content: translate(action.label), placement: 'top' }"
+          type="button"
+          class="shrink-0 font-medium text-gray-900 hover:text-primary-600 disabled:opacity-75 disabled:cursor-not-allowed"
+          :disabled="loading !== null"
+          @click="triggerAction(action)"
+        >
+          <CommonSpinner
+            v-if="loading === action.key"
+            size="size-5"
+          />
+          <component
+            :is="action.icon"
+            v-else
+            class="size-5"
+          />
         </button>
       </div>
     </div>
-    <LazyCommonFilePreviewModal v-if="!disableView" :file="preview" @close="preview = null"/>
+    <LazyCommonFilePreviewModal
+      v-if="!disableView"
+      :file="preview"
+      @close="preview = null"
+    />
   </div>
 </template>
 
@@ -35,12 +46,12 @@ import {
   DocumentArrowDownIcon,
   DocumentMagnifyingGlassIcon,
   TrashIcon,
-} from "@heroicons/vue/24/outline";
-import type {File} from "~/repositories/resources";
-import type {FileAction} from "~/types/components/common/file.types";
+} from '@heroicons/vue/24/outline'
+import type { File } from '~/repositories/resources'
+import type { FileAction } from '~/types/components/common/file.types'
 
 const props = withDefaults(defineProps<{
-  file: File,
+  file: File
   actions?: FileAction[]
   disableEdit?: boolean
   disableView?: boolean
@@ -51,15 +62,15 @@ const props = withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{
-  (e: 'delete', file: File): void,
+  (e: 'delete', file: File): void
 }>()
 
-const {t} = useI18n()
+const { t } = useI18n()
 const modalConfirm = useModalConfirm()
 const api = useApi()
 
 const loading = ref<string | null>(null)
-const preview = ref<File|null>(null)
+const preview = ref<File | null>(null)
 
 const mergedActions = computed<FileAction[]>(() => {
   const result = []
@@ -125,15 +136,15 @@ async function downloadFile(file: File): Promise<void> {
     return
   }
 
-  const disposition = result.result.headers.get('content-disposition');
-  let filename = generateUid() + '.' + file.extension;
+  const disposition = result.result.headers.get('content-disposition')
+  let filename = generateUid() + '.' + file.extension
 
   // try to extract filename from Content-Disposition header
   if (disposition && disposition.includes('filename=')) {
-    const match = disposition.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/);
+    const match = disposition.match(/filename[^;=\n]*=((['"]).*?\2|[^;\n]*)/)
 
     if (match && match[1]) {
-      filename = match[1].replace(/['"]/g, '');
+      filename = match[1].replace(/['"]/g, '')
     }
   }
 
@@ -141,21 +152,21 @@ async function downloadFile(file: File): Promise<void> {
 
   // fix .txt download
   if (!(blob instanceof Blob)) {
-    blob = new Blob([blob], {type: file.mime})
+    blob = new Blob([blob], { type: file.mime })
   }
 
-  const blobUrl = URL.createObjectURL(blob);
+  const blobUrl = URL.createObjectURL(blob)
 
   // download file
-  const a = document.createElement('a');
-  a.href = blobUrl;
-  a.download = filename;
-  document.body.appendChild(a);
-  a.click();
-  document.body.removeChild(a);
+  const a = document.createElement('a')
+  a.href = blobUrl
+  a.download = filename
+  document.body.appendChild(a)
+  a.click()
+  document.body.removeChild(a)
 
   // release memory after some time
-  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000)
 }
 
 async function previewFile(file: File): Promise<void> {
@@ -174,19 +185,19 @@ async function showFile(file: File): Promise<void> {
   const response = result.result
   const blob = response._data!
 
-  const blobUrl = URL.createObjectURL(blob);
+  const blobUrl = URL.createObjectURL(blob)
 
   // Open in a new tab
-  window.open(blobUrl, '_blank');
+  window.open(blobUrl, '_blank')
 
   // release memory after some time
-  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000);
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 10000)
 }
 
 async function deleteFile(file: File): Promise<void> {
   const confirm = await modalConfirm.showConfirmModalPromise({
     title: t('modal.fileDelete.title'),
-    text: t('modal.fileDelete.text', {file: file.name}),
+    text: t('modal.fileDelete.text', { file: file.name }),
   })
 
   if (!confirm) {

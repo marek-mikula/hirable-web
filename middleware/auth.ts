@@ -1,12 +1,12 @@
 export default defineNuxtRouteMiddleware((to) => {
-    const { isLoggedIn } = useAuth()
+  const { isLoggedIn } = useAuth()
 
-    if (! isLoggedIn.value) {
-        return navigateTo({
-            path: '/login',
-            query: {
-                backlink: to.fullPath
-            }
-        })
-    }
+  if (!isLoggedIn.value) {
+    return navigateTo({
+      path: '/login',
+      query: {
+        backlink: to.fullPath,
+      },
+    })
+  }
 })

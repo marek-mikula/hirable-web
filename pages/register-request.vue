@@ -10,10 +10,10 @@
         </p>
       </div>
 
-      <RegisterRequestForm/>
+      <RegisterRequestForm />
 
       <div class="flex justify-center">
-        <CommonLocaleSwitch/>
+        <CommonLocaleSwitch />
       </div>
     </div>
   </div>
@@ -22,12 +22,12 @@
 <script setup lang="ts">
 definePageMeta({
   layout: 'default',
-  middleware: 'guest'
+  middleware: 'guest',
 })
 
 const { t } = useI18n()
 
 useHead({
-  title: () => t('page.registerRequest.title')
+  title: () => t('page.registerRequest.title'),
 })
 </script>

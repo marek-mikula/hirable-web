@@ -1,16 +1,16 @@
 <template>
   <CommonBadge
-      :variant="variant"
-      :label="$t(`model.position.states.${state}`)"
-      :icon="icon"
-      v-tooltip="$t(`tooltip.position.states.${state}`)"
+    :variant="variant"
+    :label="$t(`model.position.states.${state}`)"
+    :icon="icon"
+    v-tooltip="$t(`tooltip.position.states.${state}`)"
   />
 </template>
 
 <script lang="ts" setup>
-import type {BadgeVariant} from "~/types/components/common/badge.types";
-import type {AnyComponent} from "~/types/common";
-import {POSITION_STATE} from "~/types/enums";
+import type { BadgeVariant } from '~/types/components/common/badge.types'
+import type { AnyComponent } from '~/types/common'
+import { POSITION_STATE } from '~/types/enums'
 import {
   PencilIcon,
   MegaphoneIcon,
@@ -19,8 +19,8 @@ import {
   UsersIcon,
   HandThumbUpIcon,
   HandThumbDownIcon,
-  ClockIcon
-} from "@heroicons/vue/24/outline";
+  ClockIcon,
+} from '@heroicons/vue/24/outline'
 
 const props = defineProps<{
   state: POSITION_STATE

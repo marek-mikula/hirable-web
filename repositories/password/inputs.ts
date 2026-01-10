@@ -1,8 +1,8 @@
 export type RequestResetData = {
-    email: string | null
+  email: string | null
 }
 
 export type ResetData = {
-    password: string | null
-    passwordConfirm: string | null
+  password: string | null
+  passwordConfirm: string | null
 }

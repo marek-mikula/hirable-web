@@ -1,4 +1,4 @@
 export interface PositionCandidateEvaluationsModalExpose {
-    open(): void
-    close(): void
+  open(): void
+  close(): void
 }
