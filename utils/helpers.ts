@@ -10,10 +10,6 @@ export const delay = (ms: number) => {
   return new Promise(resolve => setTimeout(resolve, ms))
 }
 
-export const filterNull = <T>(items: (T | null)[]): T[] => {
-  return items.filter((item): item is T => item !== null)
-}
-
 export const isRoute = (name: string, options?: {
   startsWith?: boolean
   route?: RouteLocationNormalized
@@ -44,10 +40,6 @@ export const searchInString = (haystack: string, needle: string): boolean => {
     .filter(item => item.length > 0)
 
   return needles.some(n => haystack.includes(n))
-}
-
-export const goBack = (): void => {
-  useRouter().back()
 }
 
 export const translate = (translation: Translation): string => {
@@ -85,22 +77,6 @@ export const formatBytes = (bytes: number, decimals: number = 2) => {
   const i = Math.min(Math.floor(Math.log(bytes) / Math.log(k)), sizes.length - 1)
 
   return `${parseFloat((bytes / Math.pow(k, i)).toFixed(decimals))} ${sizes[i]!}`
-}
-
-export const beforeLast = (value: string, delimiter: string) => {
-  if (delimiter === '') {
-    return value
-  }
-
-  const substrings = value.split(delimiter)
-
-  return substrings.length === 1
-    ? value
-    : substrings.slice(0, -1).join(delimiter)
-}
-
-export const deepCopy = <T>(object: T): T => {
-  return JSON.parse(JSON.stringify(object)) as T
 }
 
 export const getYear = (): number => new Date().getFullYear()
@@ -146,18 +122,4 @@ export const handleThrow = async <T>(
 
 export const generateUid = (prefix?: string, postfix?: string): string => {
   return (prefix ?? '') + Date.now().toString(36) + Math.random().toString(36).substring(2) + (postfix ?? '')
-}
-
-export const getRandomInt = (min: number, max: number): number => {
-  min = Math.ceil(min)
-  max = Math.floor(max)
-  return Math.floor(Math.random() * (max - min + 1)) + min
-}
-
-export const lastItem = <I>(array: I[]): I => {
-  if (array.length === 0) {
-    throw new Error('Array is empty.')
-  }
-
-  return array[array.length - 1] as I
 }

@@ -1,0 +1,8 @@
+{
+  "$schema": "https://unpkg.com/knip@6/schema.json",
+  "ignoreDependencies": [
+    "@tailwindcss/forms",
+    "vue-tsc"
+  ],
+  "ignoreExportsUsedInFile": true
+}

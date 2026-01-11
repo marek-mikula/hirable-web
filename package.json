@@ -33,6 +33,7 @@
     "@types/lodash": "^4.17.27",
     "@types/node": "^26.6.6",
     "eslint": "^10.14.0",
+    "knip": "^6.44.2",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "vue-tsc": "^3.3.14"
