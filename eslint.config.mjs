@@ -1,3 +1,4 @@
+import vueI18n from '@intlify/eslint-plugin-vue-i18n'
 import withNuxt from './.nuxt/eslint.config.mjs'
 
 export default withNuxt(
@@ -28,6 +29,39 @@ export default withNuxt(
       'vue/no-unused-refs': 'error',
       'vue/no-v-html': 'error',
       'vue/require-default-prop': 'off',
+    },
+  },
+  ...vueI18n.configs['flat/recommended'],
+  {
+    name: 'hirable/i18n',
+    settings: {
+      'vue-i18n': {
+        localeDir: './i18n/locales/*.json',
+        messageSyntaxVersion: '^11.0.0',
+      },
+    },
+    rules: {
+      '@intlify/vue-i18n/no-html-messages': 'off',
+      '@intlify/vue-i18n/no-missing-keys': 'error',
+      '@intlify/vue-i18n/no-missing-keys-in-other-locales': 'error',
+      '@intlify/vue-i18n/no-raw-text': ['error', { ignorePattern: '^[^A-Za-zÀ-ž]+$' }],
+      '@intlify/vue-i18n/valid-message-syntax': 'error',
+    },
+  },
+  {
+    name: 'hirable/i18n-placeholders',
+    files: [
+      'components/dataGrid/FilterModal.vue',
+      'components/position/detail/Comments.vue',
+      'pages/candidates/[[]id]/*.vue',
+      'pages/components.vue',
+      'pages/index.vue',
+      'pages/positions/[[]id]/advertisements.vue',
+      'pages/positions/[[]id]/statistics.vue',
+      'pages/search.vue',
+    ],
+    rules: {
+      '@intlify/vue-i18n/no-raw-text': 'off',
     },
   },
 )

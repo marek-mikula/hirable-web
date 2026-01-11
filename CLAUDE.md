@@ -138,8 +138,8 @@ Nuxt auto-imports `components/`, `composables/` and `utils/`. Components are nam
 - Enums are TypeScript `enum`s in `types/enums.ts`, named in UPPER_SNAKE_CASE (`POSITION_STATE.OPENED`).
 - Code style: 4-space indent in `.ts`, 2-space in `.vue`, no semicolons, single quotes, `!` non-null assertions on
   known API data.
-- **i18n**: every UI string goes through `$t('...')` / `useI18n().t`. Update both `i18n/locales/en.ts` and
-  `i18n/locales/cs.ts`. The top-level keys are `common`, `error`, `tooltip`, `model`, `form`, `layout`, `component`,
+- **i18n**: every UI string goes through `$t('...')` / `useI18n().t`. Update both `i18n/locales/en.json` and
+  `i18n/locales/cs.json` (ESLint checks missing keys in either). The top-level keys are `common`, `error`, `tooltip`, `model`, `form`, `layout`, `component`,
   `page`, `toast`, `modal`, `notification`. Toast titles are passed as translation keys. Locale strategy is
   `no_prefix` with the `_locale` cookie.
 - **Tailwind 4**: the theme is in `assets/css/tailwind.css` (`@theme`, `primary-*` palette). Use utility classes and

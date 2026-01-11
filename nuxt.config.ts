@@ -6,40 +6,7 @@ export default defineNuxtConfig({
     ['@cssninja/nuxt-toaster', {
       installPlugin: false, // disable the default plugin
     }],
-    ['@nuxtjs/i18n', {
-      langDir: 'locales',
-      locales: [
-        {
-          code: 'en',
-          language: 'en-US',
-          label: 'English',
-          file: {
-            path: 'en.ts',
-            cache: true,
-          },
-        },
-        {
-          code: 'cs',
-          language: 'cs-CZ',
-          label: 'Čeština',
-          file: {
-            path: 'cs.ts',
-            cache: true,
-          },
-        },
-      ],
-      strategy: 'no_prefix',
-      defaultLocale: process.env.APP_LOCALE || 'en',
-      detectBrowserLanguage: {
-        fallbackLocale: process.env.APP_LOCALE || 'en',
-        // redirectOn: 'root', // not using prefix strategy
-        useCookie: true,
-        cookieKey: '_locale',
-        cookieSecure: process.env.APP_ENV !== 'local',
-      },
-      // routesNameSeparator: '___', // not using prefix strategy
-      debug: false,
-    }],
+    '@nuxtjs/i18n',
     ['@nuxt/eslint', {
       config: {
         stylistic: true,
@@ -49,7 +16,6 @@ export default defineNuxtConfig({
       },
     }],
   ],
-  // disable telemetry data collecting
 
   devtools: {
     enabled: process.env.APP_ENV === 'local', // enable dev tools only on local environment
@@ -126,4 +92,42 @@ export default defineNuxtConfig({
   },
 
   telemetry: false,
+
+  i18n: {
+    langDir: 'locales',
+    locales: [
+      {
+        code: 'en',
+        language: 'en-US',
+        label: 'English',
+        file: {
+          path: 'en.json',
+          cache: true,
+        },
+      },
+      {
+        code: 'cs',
+        language: 'cs-CZ',
+        label: 'Čeština',
+        file: {
+          path: 'cs.json',
+          cache: true,
+        },
+      },
+    ],
+    compilation: {
+      strictMessage: false,
+    },
+    strategy: 'no_prefix',
+    defaultLocale: process.env.APP_LOCALE || 'en',
+    detectBrowserLanguage: {
+      fallbackLocale: process.env.APP_LOCALE || 'en',
+      // redirectOn: 'root', // not using prefix strategy
+      useCookie: true,
+      cookieKey: '_locale',
+      cookieSecure: process.env.APP_ENV !== 'local',
+    },
+    // routesNameSeparator: '___', // not using prefix strategy
+    debug: false,
+  },
 })
