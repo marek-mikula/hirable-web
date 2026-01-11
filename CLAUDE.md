@@ -15,7 +15,7 @@ The backend is a separate Laravel repository (`../api`). Authentication is Larav
 Stack: Nuxt 4 (SSR, Vite) + Vue 3 `<script setup lang="ts">`, TypeScript 6, Tailwind CSS 4 (`@tailwindcss/vite`,
 `@tailwindcss/forms`), `@headlessui/vue`, `@heroicons/vue`, `@nuxtjs/i18n` 10 (en, cs), `ofetch`, lodash, moment,
 `@popperjs/core`, `vuedraggable`, `@cssninja/nuxt-toaster`. Node 26 LTS (Docker; Nuxt requires
-`^22.22 || ^24.15 || >=26`). There is no test suite.
+`^22.22 || ^24.15 || >=26`). Tests: Vitest + `@nuxt/test-utils`.
 
 The project keeps the Nuxt 3 root directory structure (no `app/` directory), which Nuxt 4 detects automatically.
 `useAsyncData` keeps deep reactivity project-wide (`experimental.defaults.useAsyncData.deep`) because components mutate
@@ -26,10 +26,16 @@ fetched data in place. TypeScript is pinned to `~6.0` because `typescript-eslint
 ```bash
 npm run dev          # dev server (localhost:3000), also via `docker compose up` (Dockerfile runs `npm run dev`)
 npm run build        # production build
-npm run lint         # eslint (@nuxt/eslint)
+npm run lint         # ESLint: code quality, formatting (stylistic), type-aware rules, i18n checks
 npm run lint:fix
-npx nuxt typecheck   # vue-tsc type check (has pre-existing errors, do not add new ones)
+npm run typecheck    # vue-tsc type check (has pre-existing errors, do not add new ones)
+npm run knip         # unused files, exports and dependencies
+npm run test         # Vitest (projects: unit = tests/unit, Node; nuxt = tests/nuxt, Nuxt environment)
+npx vitest run tests/unit/functions/common.test.ts   # one test file
 ```
+
+Git hooks (`simple-git-hooks`, installed by `npm install`): pre-commit runs `eslint --fix` on staged files
+(`lint-staged`), pre-push runs tests and knip. After changing hooks in `package.json`, run `npm run prepare`.
 
 Runtime config of a production build is overridden at runtime only by `NUXT_`-prefixed env variables
 (e.g. `NUXT_API_SERVER_BASE_URL`, `NUXT_PUBLIC_API_BASE_URL`).
@@ -136,8 +142,16 @@ Nuxt auto-imports `components/`, `composables/` and `utils/`. Components are nam
 - Component prop and type definitions shared outside a component go in `types/components/...`. Composable types go
   in `types/composables/...` and plugin types in `types/plugins/...`.
 - Enums are TypeScript `enum`s in `types/enums.ts`, named in UPPER_SNAKE_CASE (`POSITION_STATE.OPENED`).
-- Code style: 4-space indent in `.ts`, 2-space in `.vue`, no semicolons, single quotes, `!` non-null assertions on
-  known API data.
+- Code style is enforced by ESLint stylistic (Nuxt defaults): 2-space indent everywhere, single quotes, no
+  semicolons, trailing commas in multiline literals, spaces inside braces (`{ a }`). Run `npm run lint:fix` instead of
+  formatting by hand. `!` non-null assertions are used on known API data.
+- Intentional fire-and-forget promises are marked with `void` (`void loadData()`), otherwise `await` them.
+- Compare strings with enums through `isEnumValue()` from `functions/common.ts`.
+- Lint exceptions are configured in `eslint.config.mjs` (e.g. `hirable/i18n-placeholders` for placeholder pages of
+  unfinished features, remove the file from the list when the feature is done). Inline `eslint-disable` only with a
+  reason after `--`.
+- **Tests**: pure functions go to `tests/unit/<same path>.test.ts`, components, composables and anything using Nuxt
+  auto-imports go to `tests/nuxt/<same path>.test.ts` (mount components with `mountSuspended`).
 - **i18n**: every UI string goes through `$t('...')` / `useI18n().t`. Update both `i18n/locales/en.json` and
   `i18n/locales/cs.json` (ESLint checks missing keys in either). The top-level keys are `common`, `error`, `tooltip`, `model`, `form`, `layout`, `component`,
   `page`, `toast`, `modal`, `notification`. Toast titles are passed as translation keys. Locale strategy is

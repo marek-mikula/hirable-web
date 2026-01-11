@@ -8,8 +8,11 @@
     "generate": "nuxt generate",
     "preview": "nuxt preview",
     "postinstall": "nuxt prepare",
+    "prepare": "simple-git-hooks",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix",
+    "typecheck": "nuxt typecheck",
+    "knip": "knip",
     "test": "vitest run",
     "test:watch": "vitest"
   },
@@ -39,9 +42,19 @@
     "eslint": "^10.14.0",
     "happy-dom": "^21.0.4",
     "knip": "^6.44.2",
+    "lint-staged": "^17.6.0",
+    "simple-git-hooks": "^2.14.0",
     "tailwindcss": "^4.3.5",
     "typescript": "~6.0.3",
     "vitest": "^5.1.0",
     "vue-tsc": "^3.3.14"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "npx lint-staged",
+    "pre-push": "npm run test && npm run knip"
+  },
+  "lint-staged": {
+    "*.{ts,vue,mjs}": "eslint --fix",
+    "i18n/locales/*.json": "eslint"
   }
 }
