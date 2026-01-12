@@ -44,6 +44,30 @@ Env (`.env.example`): `API_BASE_URL` is the API URL from the browser. `API_SERVE
 SSR server (`http://host.docker.internal` when running in Docker). Also `APP_URL`, `APP_ENV`, `APP_LOCALE`,
 `SESSION_COOKIE`. All are exposed through `runtimeConfig` in `nuxt.config.ts`.
 
+## Verification
+
+Every change (feature, bug fix, refactor) must be verified before it is considered done or committed. All of these
+commands must pass without any error or warning:
+
+```bash
+npm run lint      # ESLint: 0 errors, 0 warnings
+npm run knip      # no unused files, exports or dependencies
+npm run test      # all Vitest tests pass
+npm run build     # production build succeeds
+```
+
+`npm run typecheck` still has pre-existing errors (371 at the time of writing). A change must not add any new type
+error: compare the result with the run before the change, the count must not grow and no error may point to the
+changed code. Once the count reaches zero, typecheck becomes a hard requirement like the commands above.
+
+In addition:
+
+- New or changed logic gets a test (`tests/unit` or `tests/nuxt`). A bug fix gets a regression test that fails without
+  the fix.
+- UI changes are checked in the running app (`npm run dev`) in both locales (en, cs).
+- Never make a check pass by silencing it (`eslint-disable`, knip ignore, skipped or deleted test). Fix the cause, or
+  ask when the check itself seems wrong.
+
 ## Architecture
 
 Nuxt auto-imports `components/`, `composables/` and `utils/`. Components are named by path
