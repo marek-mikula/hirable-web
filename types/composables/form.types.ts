@@ -7,6 +7,6 @@ export type UseForm = {
   errors: Ref<Record<string, string[]>>
   clearErrors: () => void
   parseErrors: (response: InvalidDataResponse) => void
-  firstError: (field: string, startsWith: boolean) => string | null
+  firstError: (field: string, startsWith?: boolean) => string | null
   setError: (field: string, error: string | string[]) => void
 }

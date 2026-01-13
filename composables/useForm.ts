@@ -19,7 +19,7 @@ export const useForm = (): UseForm => {
     errors.value = response.data.errors
   }
 
-  const firstError = (field: string, startsWith: boolean): string | null => {
+  const firstError = (field: string, startsWith: boolean = false): string | null => {
     if (startsWith) {
       for (const key in errors.value) {
         if (_.startsWith(key, field)) {
