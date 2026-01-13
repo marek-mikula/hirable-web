@@ -20,8 +20,6 @@ export default defineNuxtConfig({
   devtools: {
     enabled: process.env.APP_ENV === 'local', // enable dev tools only on local environment
   },
-
-  // @ts-expect-error some weird bug with Nuxt typings
   app: {
     head: {
       charset: 'utf-8',

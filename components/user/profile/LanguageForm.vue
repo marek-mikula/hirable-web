@@ -40,7 +40,6 @@ import type { UpdateData } from '~/repositories/user/inputs'
 const toaster = useToaster()
 const api = useApi()
 const { user, setUser } = useAuth<true>()
-// @ts-expect-error wrongly typed composable
 const { locales, locale: currentLocale, setLocale } = useI18n()
 const moment = useMoment()
 

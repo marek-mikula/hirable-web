@@ -49,7 +49,6 @@ import { LanguageIcon } from '@heroicons/vue/24/outline'
 const { user, setUser } = useAuth<true>()
 const api = useApi()
 const toaster = useToaster()
-// @ts-expect-error wrongly typed composable
 const { locales, locale: currentLocale, setLocale } = useI18n()
 const moment = useMoment()
 

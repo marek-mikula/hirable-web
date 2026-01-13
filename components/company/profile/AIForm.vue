@@ -50,7 +50,6 @@ const emit = defineEmits<{
 const toaster = useToaster()
 const api = useApi()
 const { user } = useAuth<true>()
-// @ts-expect-error wrongly typed composable
 const { locales } = useI18n()
 
 const data = ref<Omit<UpdateData, 'keys'>>({
