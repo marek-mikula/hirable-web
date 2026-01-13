@@ -36,20 +36,13 @@ const { appName } = useAppConfig()
 const token = useRouteQuery<string>('token')
 const api = useApi()
 
-const {
-  data: position,
-  error,
-} = await useAsyncData<PositionShow>('position', () => api.positionExternalApproval.show(token.value).then(response => response._data!.data.position))
-
-if (error.value) {
-  throw createError({ ...error.value, fatal: true })
-}
+const { data: position } = await useRequiredAsyncData<PositionShow>('position', () => api.positionExternalApproval.show(token.value).then(response => response._data!.data.position))
 
 useHead({
   titleTemplate: '%position %separator %s %separator %siteName',
   templateParams: {
     separator: '·',
-    position: position.value!.name,
+    position: position.value.name,
     siteName: appName,
   },
   title: () => t('page.position.approve.title'),

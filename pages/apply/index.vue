@@ -202,17 +202,10 @@ definePageMeta({
 const token = useRouteQuery<string>('token')
 const api = useApi()
 
-const {
-  data: tokenInfo,
-  error,
-} = await useAsyncData<TokenInfo>(`token-info-${token.value}`, () => api.application.tokenInfo(token.value).then(response => response._data!.data))
-
-if (error.value) {
-  throw createError({ ...error.value, fatal: true })
-}
+const { data: tokenInfo } = await useRequiredAsyncData<TokenInfo>(`token-info-${token.value}`, () => api.application.tokenInfo(token.value).then(response => response._data!.data))
 
 useHead({
-  title: tokenInfo.value!.position.name,
+  title: tokenInfo.value.position.name,
   bodyAttrs: {
     class: 'bg-gray-50',
   },

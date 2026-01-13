@@ -51,10 +51,7 @@ definePageMeta({
 const { t } = useI18n()
 const api = useApi()
 
-const {
-  data: classifiers,
-  error,
-} = await useAsyncData<ClassifiersMap>('position-create', async () => {
+const { data: classifiers } = await useRequiredAsyncData<ClassifiersMap>('position-create', async () => {
   return api.classifier.index([
     CLASSIFIER_TYPE.FIELD,
     CLASSIFIER_TYPE.EMPLOYMENT_FORM,
@@ -70,10 +67,6 @@ const {
     CLASSIFIER_TYPE.LANGUAGE_LEVEL,
   ]).then(response => response._data!.data.classifiers)
 })
-
-if (error.value) {
-  throw createError({ ...error.value, fatal: true })
-}
 
 useHead({
   title: () => t('page.position.create.title'),

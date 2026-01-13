@@ -62,23 +62,16 @@ const api = useApi()
 const id = useRouteParam<number>('id', val => parseInt(val))
 const route = useRoute()
 
-const {
-  data: candidate,
-  error,
-} = await useAsyncData<CandidateShow>(
+const { data: candidate } = await useRequiredAsyncData<CandidateShow>(
   () => `candidate-detail-${id.value}`,
   () => api.candidate.show(id.value).then(response => response._data!.data.candidate),
 )
-
-if (error.value) {
-  throw createError({ ...error.value, fatal: true })
-}
 
 useHead({
   titleTemplate: '%s %separator %candidate %separator %siteName',
   templateParams: {
     separator: '·',
-    candidate: candidate.value!.fullName,
+    candidate: candidate.value.fullName,
     siteName: appName,
   },
 })

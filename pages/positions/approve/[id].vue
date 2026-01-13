@@ -50,19 +50,12 @@ const { t } = useI18n()
 const api = useApi()
 const id = useRouteParam<number>('id', val => parseInt(val))
 
-const {
-  data: position,
-  error,
-} = await useAsyncData<PositionShow>(
+const { data: position } = await useRequiredAsyncData<PositionShow>(
   () => `position-approve-${id.value}`,
   async () => api.position.show(id.value).then(response => response._data!.data.position),
 )
 
-if (error.value) {
-  throw createError({ ...error.value, fatal: true })
-}
-
-if (!policy.position.approve(position.value!)) {
+if (!policy.position.approve(position.value)) {
   throw createError({ status: 403, fatal: true })
 }
 
@@ -70,7 +63,7 @@ useHead({
   titleTemplate: '%position %separator %s %separator %siteName',
   templateParams: {
     separator: '·',
-    position: position.value!.name,
+    position: position.value.name,
     siteName: appName,
   },
   title: () => t('page.position.approve.title'),

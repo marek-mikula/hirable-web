@@ -58,19 +58,12 @@ const route = useRoute()
 const toaster = useToaster()
 const policy = usePolicy()
 
-const {
-  data: position,
-  error,
-} = await useAsyncData<PositionShow>(
+const { data: position } = await useRequiredAsyncData<PositionShow>(
   () => `position-detail-${id.value}`,
   () => api.position.show(id.value).then(response => response._data!.data.position),
 )
 
-if (error.value) {
-  throw createError({ ...error.value, fatal: true })
-}
-
-if (position.value!.state !== POSITION_STATE.OPENED) {
+if (position.value.state !== POSITION_STATE.OPENED) {
   throw createError({ status: 403, fatal: true })
 }
 
@@ -78,7 +71,7 @@ useHead({
   titleTemplate: '%s %separator %position %separator %siteName',
   templateParams: {
     separator: '·',
-    position: position.value!.name,
+    position: position.value.name,
     siteName: appName,
   },
 })
@@ -93,7 +86,7 @@ function onUpdate(newPosition: PositionShow): void {
 async function duplicate(): Promise<void> {
   duplicating.value = true
 
-  const result = await handle(() => api.position.duplicate(position.value!.id).then(res => res._data!.data.id))
+  const result = await handle(() => api.position.duplicate(position.value.id).then(res => res._data!.data.id))
 
   duplicating.value = false
 

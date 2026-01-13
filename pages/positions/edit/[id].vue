@@ -64,11 +64,7 @@ const toaster = useToaster()
 const modalConfirm = useModalConfirm()
 const id = useRouteParam<number>('id', val => parseInt(val))
 
-const {
-  data,
-  error,
-  refresh,
-} = await useAsyncData<{
+const { data, refresh } = await useRequiredAsyncData<{
   position: PositionShow
   classifiers: ClassifiersMap
 }>(
@@ -97,16 +93,12 @@ const {
   },
 )
 
-if (error.value) {
-  throw createError({ ...error.value, fatal: true })
-}
-
-if (!policy.position.showForm(data.value!.position)) {
+if (!policy.position.showForm(data.value.position)) {
   throw createError({ status: 403, fatal: true })
 }
 
 useHead({
-  title: () => data.value!.position.name,
+  title: () => data.value.position.name,
 })
 
 const duplicating = ref<boolean>(false)
@@ -115,7 +107,7 @@ const deleting = ref<boolean>(false)
 async function duplicate(): Promise<void> {
   duplicating.value = true
 
-  const result = await handle(() => api.position.duplicate(data.value!.position.id).then(res => res._data!.data.id))
+  const result = await handle(() => api.position.duplicate(data.value.position.id).then(res => res._data!.data.id))
 
   duplicating.value = false
 
@@ -142,7 +134,7 @@ async function deletePosition(): Promise<void> {
 
   deleting.value = true
 
-  const result = await handle(async () => api.position.delete(data.value!.position.id))
+  const result = await handle(async () => api.position.delete(data.value.position.id))
 
   deleting.value = false
 
