@@ -68,7 +68,7 @@
   </div>
 </template>
 
-<script lang="ts" setup>
+<script lang="ts" setup generic="T extends object">
 import _ from 'lodash'
 
 const props = defineProps<{
@@ -76,17 +76,17 @@ const props = defineProps<{
     key: string
     label: string
   }[]
-  items: unknown[]
+  items: T[]
   keyAttribute?: string
   loading?: boolean
   clickable?: boolean
 }>()
 
 const emit = defineEmits<{
-  (e: 'rowClick', item: unknown): void
+  (e: 'rowClick', item: T): void
 }>()
 
-function onRowClick(event: PointerEvent, item: unknown): void {
+function onRowClick(event: PointerEvent, item: T): void {
   if (!props.clickable) {
     return
   }
