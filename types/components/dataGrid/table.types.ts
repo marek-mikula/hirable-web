@@ -8,10 +8,10 @@ export type DataGridTableExpose = {
 
 export type GridQueryString = Record<string, string>
 
-export type DataGridClicker = (item: object) => (RouteLocationRaw | void)
+export type DataGridClicker<T extends object> = (item: T) => (RouteLocationRaw | void)
 
 export type DataGridItemKey = string | number
 
 export type DataGridActionHandler = (keys: DataGridItemKey[]) => Promisable<void>
 
-export type DataGridCallee = (query: GridQueryString) => Promisable<PaginatedResource<object>>
+export type DataGridCallee<T extends object> = (query: GridQueryString) => Promisable<PaginatedResource<T>>

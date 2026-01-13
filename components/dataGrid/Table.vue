@@ -410,7 +410,7 @@
   </div>
 </template>
 
-<script setup lang="ts">
+<script setup lang="ts" generic="T extends object">
 import _ from 'lodash'
 import {
   ArrowPathIcon,
@@ -437,9 +437,9 @@ import type {
 
 const props = defineProps<{
   identifier: GRID
-  callee: DataGridCallee
+  callee: DataGridCallee<T>
   handlers?: Record<string, DataGridActionHandler>
-  clicker?: DataGridClicker
+  clicker?: DataGridClicker<T>
 }>()
 
 const api = useApi()
@@ -450,7 +450,7 @@ const initialized = ref<boolean>(false)
 
 // grid definition, data, pagination and query
 const grid = ref<Grid | null>(null)
-const data = ref<object[]>([])
+const data = shallowRef<T[]>([])
 const pagination = ref<PaginationMeta | null>(null)
 const query = ref<GridQuery>({ page: 1, searchQuery: null, sort: {} })
 
@@ -485,11 +485,11 @@ function onSelectAll(value: boolean): void {
   lastChecked.value = null
 }
 
-function getItemKey(item: object): DataGridItemKey {
+function getItemKey(item: T): DataGridItemKey {
   return _.get(item, grid.value!.keyAttribute) as DataGridItemKey
 }
 
-function onSelect(item: object, value: boolean, event: KeyboardEvent, ignoreShift: boolean = false): void {
+function onSelect(item: T, value: boolean, event: KeyboardEvent, ignoreShift: boolean = false): void {
   const key = getItemKey(item)
   const index = selected.value.indexOf(key)
   const isShiftKey = event.shiftKey
@@ -604,7 +604,7 @@ function onActionCanceled(): void {
   action.value = null
 }
 
-async function onRowClick(event: PointerEvent, item: object): Promise<void> {
+async function onRowClick(event: PointerEvent, item: T): Promise<void> {
   if (!hasRowLinks.value) {
     return
   }

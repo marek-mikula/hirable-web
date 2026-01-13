@@ -90,7 +90,7 @@ export interface User {
   postfix: string | null
   phone: string | null
   email: string
-  role: string
+  role: ROLE
   createdAt: string
   updatedAt: string
 }
