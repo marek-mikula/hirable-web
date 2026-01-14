@@ -149,9 +149,30 @@ Nuxt auto-imports `components/`, `composables/` and `utils/`. Components are nam
   components and functions, nothing built "for the future".
 - Code must be self-descriptive. Comments are forbidden, except in edge cases where the reason cannot be read from the
   code itself (a framework bug workaround, a non-obvious business rule). Directives for tools (`// @ts-expect-error`
-  with a reason, `eslint-disable` with a reason) are allowed.
+  with a reason, `eslint-disable` with a reason) are allowed. A comment never restates what the code does and never
+  references tasks, PRs or removed code (that is what git history is for).
 - Use descriptive names for variables, refs, functions and parameters (`positionCandidate`, not `pc`;
   `isDeleting`, not `flag`).
+- Stay in the scope of the current task. When you find a bug or another problem that is not part of it, do not fix it
+  right away: note it and report it after the current work is done (what, where, impact, suggested fix), then let the
+  user decide. Do not refactor code you are not otherwise touching unless asked.
+
+### Evolving conventions
+
+The codebase contains legacy patterns that have not been refactored yet, and they are sometimes still the majority.
+Do not pick a pattern only because most existing code uses it.
+
+- Existing code that does not follow a convention set in this file stays as it is, even when you work nearby, until the
+  user explicitly asks to bring it in line. Only the code you write or change follows the convention.
+- New components, composables and functions follow the newest agreed convention (this file, `eslint.config.mjs`), even
+  when the surrounding code does not. A small edit inside an existing legacy block may keep that block's style.
+- For competing patterns that are not documented, the one introduced later is preferred:
+  `git log --reverse -S '<pattern>' --format='%ad %h %s' --date=short -- . ':!package-lock.json' | head -1`. If still
+  unclear, ask.
+- If an existing helper, composable or component lacks an option you need, add it as an optional parameter or prop
+  instead of duplicating it or falling back to an older pattern.
+- When a new convention is agreed on (e.g. in code review), add it to this file (and to `eslint.config.mjs` when a rule
+  can enforce it).
 
 ## Conventions
 
