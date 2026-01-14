@@ -338,7 +338,27 @@ function onPositionProcessStepCreated(positionProcessStep: PositionProcessStep):
 }
 
 function onEvent(event: KanbanEvent): void {
-  void refreshPositionCandidate(event.id)
+  if (event.event === 'positionCandidateUpdated') {
+    void refreshPositionCandidate(event.id)
+  }
+  else if (event.event === 'positionProcessStepDeleted') {
+    deletePositionProcessStep(event.positionProcessStepId)
+  }
+  else {
+    updatePositionProcessStep(event.positionProcessStep)
+  }
+}
+
+function deletePositionProcessStep(positionProcessStepId: number): void {
+  kanbanSteps.value = kanbanSteps.value!.filter(item => item.step.id !== positionProcessStepId)
+}
+
+function updatePositionProcessStep(positionProcessStep: PositionProcessStep): void {
+  const kanbanStep = kanbanSteps.value!.find(item => item.step.id === positionProcessStep.id)
+
+  if (kanbanStep) {
+    kanbanStep.step = positionProcessStep
+  }
 }
 
 async function refreshPositionCandidate(id: number): Promise<void> {

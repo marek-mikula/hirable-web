@@ -20,4 +20,10 @@ export interface KanbanStep {
 export type KanbanEvent = {
   event: 'positionCandidateUpdated'
   id: number
+} | {
+  event: 'positionProcessStepDeleted'
+  positionProcessStepId: number
+} | {
+  event: 'positionProcessStepUpdated'
+  positionProcessStep: PositionProcessStep
 }
