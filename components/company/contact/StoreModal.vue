@@ -93,7 +93,6 @@
 import { AtSymbolIcon } from '@heroicons/vue/24/outline'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { StoreData } from '~/repositories/companyContact/inputs'
-import type { Locale } from '~/types/common'
 import { createCompanyContactCompaniesSuggester } from '~/functions/suggest'
 
 defineProps<{
@@ -106,12 +105,8 @@ const emit = defineEmits<{
 const { user } = useAuth<true>()
 const api = useApi()
 const toaster = useToaster()
-const { locales } = useI18n()
 
-const languageOptions = locales.value.map((locale: Locale) => ({
-  value: locale.code,
-  label: locale.label,
-}))
+const languageOptions = useLocaleOptions()
 
 const data = ref<StoreData>({
   firstname: null,

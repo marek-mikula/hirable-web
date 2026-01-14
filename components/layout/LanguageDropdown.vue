@@ -35,7 +35,7 @@
             type="button"
             @click="close(() => switchLocale(locale.code))"
           >
-            {{ locale.label }}
+            {{ locale.name }}
           </button>
         </div>
       </div>
@@ -45,6 +45,7 @@
 
 <script setup lang="ts">
 import { LanguageIcon } from '@heroicons/vue/24/outline'
+import type { LocaleObject } from '@nuxtjs/i18n'
 
 const { user, setUser } = useAuth<true>()
 const api = useApi()
@@ -54,7 +55,7 @@ const moment = useMoment()
 
 const isLoading = ref<boolean>(false)
 
-async function switchLocale(locale: string) {
+async function switchLocale(locale: LocaleObject['code']) {
   if (locale === currentLocale.value) {
     return
   }

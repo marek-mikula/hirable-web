@@ -33,24 +33,20 @@
 </template>
 
 <script setup lang="ts">
-import type { Locale } from '~/types/common'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { UpdateData } from '~/repositories/user/inputs'
 
 const toaster = useToaster()
 const api = useApi()
 const { user, setUser } = useAuth<true>()
-const { locales, locale: currentLocale, setLocale } = useI18n()
+const { locale: currentLocale, setLocale } = useI18n()
 const moment = useMoment()
 
 const data = ref<Omit<UpdateData, 'keys'>>({
   language: user.value.language,
 })
 
-const options = locales.value.map((locale: Locale) => ({
-  value: locale.code,
-  label: locale.label,
-}))
+const options = useLocaleOptions()
 
 const handler: FormHandler = {
   async onSubmit(): Promise<void> {

@@ -7,20 +7,19 @@
 </template>
 
 <script setup lang="ts">
-import type { Locale } from '~/types/common'
-
 const { locales, locale: currentLocale, setLocale } = useI18n()
 const moment = useMoment()
 
-const options = locales.value.map((locale: Locale) => ({
-  value: locale.code,
-  label: locale.label,
-}))
+const options = useLocaleOptions()
 
 const locale = ref<string>(currentLocale.value)
 
-watch(() => locale.value, (val) => {
-  void setLocale(val)
-  moment.locale(val)
+watch(() => locale.value, (code) => {
+  const selectedLocale = locales.value.find(item => item.code === code)
+
+  if (selectedLocale) {
+    void setLocale(selectedLocale.code)
+    moment.locale(selectedLocale.code)
+  }
 })
 </script>

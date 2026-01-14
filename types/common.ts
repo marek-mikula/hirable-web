@@ -1,4 +1,3 @@
-import type { LANGUAGE } from '~/types/enums'
 import type { Component } from 'vue'
 
 export type AnyComponent = string | Component
@@ -6,15 +5,6 @@ export type AnyComponent = string | Component
 export type Promisable<T> = T | Promise<T>
 
 export type CallbackFn = () => void
-
-export type Locale = {
-  code: LANGUAGE
-  label: string
-  file: {
-    path: string
-    cache: boolean
-  }
-}
 
 export type SelectOption<V extends (string | number) = string | number> = { value: V, label: Translation, translate: true } | { value: V, label: string, translate?: false }
 export type SelectOptionLoader = () => Promisable<SelectOption[]>

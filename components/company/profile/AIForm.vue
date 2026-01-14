@@ -37,7 +37,6 @@
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { Company } from '~/repositories/resources'
 import type { UpdateData } from '~/repositories/company/inputs'
-import type { Locale } from '~/types/common'
 
 const props = defineProps<{
   company: Company
@@ -50,16 +49,12 @@ const emit = defineEmits<{
 const toaster = useToaster()
 const api = useApi()
 const { user } = useAuth<true>()
-const { locales } = useI18n()
 
 const data = ref<Omit<UpdateData, 'keys'>>({
   aiOutputLanguage: props.company.aiOutputLanguage,
 })
 
-const options = locales.value.map((locale: Locale) => ({
-  value: locale.code,
-  label: locale.label,
-}))
+const options = useLocaleOptions()
 
 const handler: FormHandler = {
   async onSubmit(): Promise<void> {

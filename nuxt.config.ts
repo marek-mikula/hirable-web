@@ -97,7 +97,7 @@ export default defineNuxtConfig({
       {
         code: 'en',
         language: 'en-US',
-        label: 'English',
+        name: 'English',
         file: {
           path: 'en.json',
           cache: true,
@@ -106,7 +106,7 @@ export default defineNuxtConfig({
       {
         code: 'cs',
         language: 'cs-CZ',
-        label: 'Čeština',
+        name: 'Čeština',
         file: {
           path: 'cs.json',
           cache: true,
