@@ -89,9 +89,9 @@
 
 <script setup lang="ts">
 import type {
-  Position,
   PositionCandidate,
   PositionCandidateEvaluationShow,
+  PositionShow,
 } from '~/repositories/resources'
 import type {
   PositionCandidateEvaluationsModalExpose,
@@ -99,7 +99,7 @@ import type {
 import { EVALUATION_STATE } from '~/types/enums'
 
 const props = defineProps<{
-  position: Position
+  position: PositionShow
   positionCandidate: PositionCandidate
 }>()
 

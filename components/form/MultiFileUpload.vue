@@ -31,7 +31,7 @@
             {{ $t('form.fileUpload.clickOrDrag') }}
           </span>
           <span
-            v-if="formats.length > 0 || maxSize > 0"
+            v-if="formats.length > 0 || maxSize"
             class="text-xs text-gray-500 space-x-1"
           >
             <span

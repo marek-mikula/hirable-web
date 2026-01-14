@@ -197,7 +197,6 @@ import type {
   PositionCandidate,
   PositionCandidateAction,
   PositionCandidateEvaluation,
-  PositionCandidateEvaluationShow,
   PositionShow,
 } from '~/repositories/resources'
 import type { PositionCandidateDetailModalExpose } from '~/types/components/position/candidate/detailModal.types'
@@ -273,7 +272,7 @@ function onRequestEvaluation(): void {
   positionCandidateRequestEvaluationModal.value!.open(props.positionCandidate)
 }
 
-function onEvaluationEvaluate(positionCandidateEvaluation: PositionCandidateEvaluationShow): void {
+function onEvaluationEvaluate(positionCandidateEvaluation: PositionCandidateEvaluation): void {
   positionCandidateEvaluateModal.value!.open(props.positionCandidate, positionCandidateEvaluation)
 }
 

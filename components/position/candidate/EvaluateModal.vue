@@ -89,10 +89,10 @@
 <script setup lang="ts">
 import type {
   CandidateShow,
-  Position,
   PositionCandidate,
   PositionCandidateEvaluation,
   PositionCandidateEvaluationShow,
+  PositionShow,
 } from '~/repositories/resources'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { StoreData } from '~/repositories/positionCandidateEvaluation/inputs'
@@ -100,7 +100,7 @@ import type { PositionCandidateEvaluateModalExpose } from '~/types/components/po
 import { getStarsOptions } from '~/functions/select'
 
 defineProps<{
-  position: Position
+  position: PositionShow
 }>()
 
 const emit = defineEmits<{

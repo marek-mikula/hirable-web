@@ -489,7 +489,7 @@ function getItemKey(item: T): DataGridItemKey {
   return _.get(item, grid.value!.keyAttribute) as DataGridItemKey
 }
 
-function onSelect(item: T, value: boolean, event: KeyboardEvent, ignoreShift: boolean = false): void {
+function onSelect(item: T, value: boolean, event: MouseEvent, ignoreShift: boolean = false): void {
   const key = getItemKey(item)
   const index = selected.value.indexOf(key)
   const isShiftKey = event.shiftKey
@@ -756,13 +756,15 @@ async function onChangePage(value: number): Promise<void> {
   await updateQuery({ page: _.toString(value) }, [])
 }
 
-async function onSearch(value: string | null): Promise<void> {
+async function onSearch(value: string | number | null): Promise<void> {
+  const searchQuery = _.toString(value)
+
   // set pagination to 1, because user could have
   // entered a search query which won't find any
   // results or fewer results than he already had,
   // and he would see a blank page
-  if (value) {
-    await updateQuery({ searchQuery: value, page: '1' }, [])
+  if (searchQuery) {
+    await updateQuery({ searchQuery, page: '1' }, [])
   }
   else {
     await updateQuery({ page: '1' }, ['searchQuery'])

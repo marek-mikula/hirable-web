@@ -8,7 +8,7 @@
           variant="secondary"
           :icon="ArrowPathIcon"
           :loading="loading || dataLoading"
-          @click="refresh"
+          @click="() => refresh()"
         />
         <FormInput
           v-model="search"
@@ -118,7 +118,7 @@
     <PositionCandidateActionStoreModal
       ref="actionStoreModal"
       :position="position"
-      @create="refresh"
+      @create="() => refresh()"
     />
   </div>
 </template>

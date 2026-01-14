@@ -65,13 +65,13 @@ const props = withDefaults(defineProps<{
 })
 
 const emit = defineEmits<{
-  (e: 'change', value: boolean, event: KeyboardEvent): void
+  (e: 'change', value: boolean, event: MouseEvent): void
 }>()
 
 const model = defineModel<boolean>({ default: false, required: false })
 const inputId = computed<string>(() => props.id || _.kebabCase(props.name))
 
-function onChange(event: KeyboardEvent): void {
+function onChange(event: MouseEvent): void {
   const target = event.target as HTMLInputElement
   emit('change', target.checked, event)
 }
