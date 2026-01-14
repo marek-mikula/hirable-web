@@ -35,7 +35,7 @@
               >
                 <IconLinkedIn class="mr-1.5 size-4 shrink-0 text-gray-400" />
                 <CommonClipboard
-                  :value="candidate.linkedin"
+                  :value="candidate.linkedin!"
                   :label="candidate.linkedinUsername"
                 />
               </div>

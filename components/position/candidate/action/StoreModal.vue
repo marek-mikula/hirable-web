@@ -220,7 +220,7 @@
 
           <template v-else-if="data.type === ACTION_TYPE.REJECTION">
             <FormToggle
-              v-model="data.rejectedByCandidate"
+              v-model="data.rejectedByCandidate!"
               class="lg:col-span-2"
               name="rejectedByCandidate"
               :label="$t('model.positionCandidateAction.rejectedByCandidate')"
@@ -294,7 +294,7 @@
             />
 
             <FormMultiSelect
-              v-model="data.offerEmploymentForms"
+              v-model="data.offerEmploymentForms!"
               name="offerEmploymentForms"
               class="lg:col-span-2"
               :label="$t('model.positionCandidateAction.offerEmploymentForms')"
@@ -306,7 +306,7 @@
             />
 
             <FormInput
-              v-if="data.offerEmploymentForms.includes('on_site')"
+              v-if="data.offerEmploymentForms!.includes('on_site')"
               v-model="data.offerPlace"
               name="offerPlace"
               class="lg:col-span-2"

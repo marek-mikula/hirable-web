@@ -164,7 +164,7 @@
               type="number"
               name="salaryTo"
               :label="$t('model.position.salaryTo')"
-              :min="data.salaryFrom"
+              :min="data.salaryFrom ?? undefined"
               :step="1"
               :error="firstError('salaryTo')"
               required

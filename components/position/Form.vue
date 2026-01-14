@@ -260,7 +260,7 @@
         class="col-span-6 md:col-span-3"
         name="salaryTo"
         :label="$t('model.position.salaryTo')"
-        :min="data.salaryFrom"
+        :min="data.salaryFrom ?? undefined"
         :step="1"
         :error="firstError('salaryTo')"
         :disabled="isFormDisabled"

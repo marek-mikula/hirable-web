@@ -16,7 +16,7 @@
 
             <a
               v-if="tokenInfo.position.companyWebsite"
-              :href="tokenInfo.position.companyWebsite"
+              :href="tokenInfo.position.companyWebsite!"
               target="_blank"
             >
               <img
@@ -49,7 +49,7 @@
           <div class="flex space-x-2">
             <a
               v-if="tokenInfo.position.companyWebsite"
-              :href="tokenInfo.position.companyWebsite"
+              :href="tokenInfo.position.companyWebsite!"
               target="_blank"
               class="shrink-0"
             >

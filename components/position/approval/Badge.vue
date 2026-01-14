@@ -12,7 +12,7 @@ import { POSITION_APPROVAL_STATE } from '~/types/enums'
 
 const props = defineProps<{
   approvals: PositionApproval[]
-  round: number
+  round: number | null
 }>()
 
 const label = computed<string>(() => {
