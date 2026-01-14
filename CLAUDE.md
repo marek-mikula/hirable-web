@@ -28,7 +28,7 @@ npm run dev          # dev server (localhost:3000), also via `docker compose up`
 npm run build        # production build
 npm run lint         # ESLint: code quality, formatting (stylistic), type-aware rules, i18n checks
 npm run lint:fix
-npm run typecheck    # vue-tsc type check (has pre-existing errors, do not add new ones)
+npm run typecheck    # vue-tsc type check
 npm run knip         # unused files, exports and dependencies
 npm run test         # Vitest (projects: unit = tests/unit, Node; nuxt = tests/nuxt, Nuxt environment)
 npx vitest run tests/unit/functions/common.test.ts   # one test file
@@ -51,14 +51,11 @@ commands must pass without any error or warning:
 
 ```bash
 npm run lint      # ESLint: 0 errors, 0 warnings
+npm run typecheck # vue-tsc: 0 errors
 npm run knip      # no unused files, exports or dependencies
 npm run test      # all Vitest tests pass
 npm run build     # production build succeeds
 ```
-
-`npm run typecheck` still has pre-existing errors (371 at the time of writing). A change must not add any new type
-error: compare the result with the run before the change, the count must not grow and no error may point to the
-changed code. Once the count reaches zero, typecheck becomes a hard requirement like the commands above.
 
 In addition:
 
