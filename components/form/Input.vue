@@ -72,7 +72,7 @@
 <script setup lang="ts">
 import _ from 'lodash'
 import type { AnyComponent } from '~/types/common'
-import type { TooltipOptions } from '~/types/directives/tooltip.types'
+import type { TooltipBinding } from '~/types/directives/tooltip.types'
 
 const props = withDefaults(defineProps<{
   name: string
@@ -100,7 +100,7 @@ const props = withDefaults(defineProps<{
   step?: number
   placeholder?: string
   hint?: string
-  help?: TooltipOptions
+  help?: TooltipBinding
   error?: string | null
   required?: boolean
   disabled?: boolean

@@ -127,14 +127,14 @@
 <script setup lang="ts">
 import _ from 'lodash'
 import { XMarkIcon } from '@heroicons/vue/24/outline'
-import type { TooltipOptions } from '~/types/directives/tooltip.types'
+import type { TooltipBinding } from '~/types/directives/tooltip.types'
 
 const props = withDefaults(defineProps<{
   name: string
   label?: string
   id?: string
   hint?: string
-  help?: TooltipOptions
+  help?: TooltipBinding
   error?: string | null
   required?: boolean
   disabled?: boolean
