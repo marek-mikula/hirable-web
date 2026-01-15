@@ -27,7 +27,7 @@ export class PositionPolicy {
     }
 
     // user is the owner
-    if (user.value.id === position.user.id) {
+    if (user.value.id === position.owner.id) {
       return true
     }
 
@@ -81,10 +81,10 @@ export class PositionPolicy {
     // when opened, used needs to be the owner
     // or recruiter on position
     if (position.state === POSITION_STATE.OPENED) {
-      return position.user.id === user.value.id || position.recruiters.some(hm => hm.id === user.value!.id)
+      return position.owner.id === user.value.id || position.recruiters.some(hm => hm.id === user.value!.id)
     }
 
-    return position.user.id === user.value.id
+    return position.owner.id === user.value.id
   }
 
   public delete(position: PositionShow): boolean {
@@ -94,7 +94,7 @@ export class PositionPolicy {
       return false
     }
 
-    return user.value.companyId === position.companyId && user.value.id === position.user.id && ![
+    return user.value.companyId === position.companyId && user.value.id === position.owner.id && ![
       POSITION_STATE.OPENED,
       POSITION_STATE.CLOSED,
       POSITION_STATE.CANCELED,
@@ -130,7 +130,7 @@ export class PositionPolicy {
       return false
     }
 
-    return position.user.id === user.value.id
+    return position.owner.id === user.value.id
   }
 
   public setProcessStepOrder(position: PositionShow): boolean {
@@ -148,6 +148,6 @@ export class PositionPolicy {
       return false
     }
 
-    return position.user.id === user.value.id || position.recruiters.some(hm => hm.id === user.value!.id)
+    return position.owner.id === user.value.id || position.recruiters.some(hm => hm.id === user.value!.id)
   }
 }

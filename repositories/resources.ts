@@ -239,7 +239,7 @@ export interface PositionSalary {
 
 export interface Position {
   id: number
-  userId: number
+  ownerId: number
   companyId: number
   name: string
   externName: string
@@ -289,7 +289,7 @@ export interface PositionShow extends Position {
   approvers: User[]
   externalApprovers: CompanyContact[]
   approvals: PositionApproval[]
-  user: User
+  owner: User
 }
 
 export interface PositionList extends Position {

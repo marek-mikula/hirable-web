@@ -85,7 +85,7 @@ async function getPositions(query: GridQueryString) {
 
 function getPositionLink(item: PositionList): RouteLocationRaw {
   if (item.state === POSITION_STATE.APPROVAL_PENDING) {
-    return item.userId === user.value.id
+    return item.ownerId === user.value.id
       ? `/positions/edit/${item.id}`
       : `/positions/approve/${item.id}`
   }
