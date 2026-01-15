@@ -29,7 +29,7 @@ export function getFormButtons(position: PositionShow | null, user: AuthUser): F
   }
 
   if (position.state === POSITION_STATE.DRAFT) {
-    if (position.user.id === user.id) {
+    if (position.owner.id === user.id) {
       return ['save', 'open', 'sendForApproval']
     }
 
@@ -37,7 +37,7 @@ export function getFormButtons(position: PositionShow | null, user: AuthUser): F
   }
 
   if (position.state === POSITION_STATE.APPROVAL_PENDING) {
-    if (position.user.id === user.id) {
+    if (position.owner.id === user.id) {
       return ['cancelApproval']
     }
 
@@ -49,7 +49,7 @@ export function getFormButtons(position: PositionShow | null, user: AuthUser): F
     POSITION_STATE.APPROVAL_CANCELED,
     POSITION_STATE.APPROVAL_EXPIRED,
   ].includes(position.state)) {
-    if (position.user.id === user.id) {
+    if (position.owner.id === user.id) {
       return ['save', 'open', 'sendForApproval']
     }
 
@@ -57,7 +57,7 @@ export function getFormButtons(position: PositionShow | null, user: AuthUser): F
   }
 
   if (position.state === POSITION_STATE.APPROVAL_APPROVED) {
-    if (position.user.id === user.id) {
+    if (position.owner.id === user.id) {
       return ['open']
     }
 

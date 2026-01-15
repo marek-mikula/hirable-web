@@ -152,7 +152,7 @@
               {{ $t('model.common.owner') }}
             </dt>
             <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              {{ position.user.label }}
+              {{ position.owner.label }}
             </dd>
           </div>
           <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
