@@ -34,6 +34,9 @@ npm run test         # Vitest (projects: unit = tests/unit, Node; nuxt = tests/n
 npx vitest run tests/unit/functions/common.test.ts   # one test file
 ```
 
+Run only the tests affected by a change (the edited test files and the tests covering the changed code). Run the
+whole suite (`npm run test`) only when a larger set is really needed.
+
 Git hooks (`simple-git-hooks`, installed by `npm install`): pre-commit runs `eslint --fix` on staged files
 (`lint-staged`), pre-push runs tests and knip. After changing hooks in `package.json`, run `npm run prepare`.
 
@@ -53,7 +56,7 @@ commands must pass without any error or warning:
 npm run lint      # ESLint: 0 errors, 0 warnings
 npm run typecheck # vue-tsc: 0 errors
 npm run knip      # no unused files, exports or dependencies
-npm run test      # all Vitest tests pass
+npx vitest run <affected test files>  # tests covering the change pass (npm run test when the change is broad)
 npm run build     # production build succeeds
 ```
 
