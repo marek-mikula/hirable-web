@@ -116,9 +116,9 @@ function onModalHidden(): void {
   data.value.positionId = null
 }
 
-onMounted(() => {
-  if (props.position) {
-    data.value.positionId = props.position.id
+watch(() => props.open, (isOpen) => {
+  if (isOpen) {
+    data.value.positionId = props.position?.id ?? null
   }
-})
+}, { immediate: true })
 </script>
