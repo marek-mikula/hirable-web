@@ -557,7 +557,8 @@
     "candidate": {
       "score": {
         "comment": "💬 Comment",
-        "info": "Detailed score can be found on the detail of candidate on position. The score is indicative and is not intended to serve as a full evaluation of the candidate."
+        "info": "Detailed score can be found on the detail of candidate on position. The score is indicative and is not intended to serve as a full evaluation of the candidate.",
+        "pending": "The AI score is being calculated. Reload the page in a moment to see it."
       }
     }
   },

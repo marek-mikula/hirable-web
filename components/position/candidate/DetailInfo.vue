@@ -32,14 +32,26 @@
           <h2 class="flex-1 min-w-0 truncate font-semibold text-gray-900">
             {{ $t('model.positionCandidate.score') }}
           </h2>
-          <PositionCandidateScoreBadge :position-candidate="positionCandidate" />
+          <PositionCandidateScoreBadge
+            v-if="positionCandidate.isScoreCalculated"
+            :position-candidate="positionCandidate"
+          />
           <SparklesIcon
             v-tooltip="$t('common.ai.use')"
             class="shrink-0 size-5"
           />
         </div>
         <div class="p-3">
-          <PositionCandidateScoreInfo :position-candidate="positionCandidate" />
+          <PositionCandidateScoreInfo
+            v-if="positionCandidate.isScoreCalculated"
+            :position-candidate="positionCandidate"
+          />
+          <p
+            v-else
+            class="text-sm text-gray-500"
+          >
+            {{ $t('component.candidate.score.pending') }}
+          </p>
         </div>
       </dl>
     </div>

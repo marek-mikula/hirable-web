@@ -557,7 +557,8 @@
     "candidate": {
       "score": {
         "comment": "💬 Komentář",
-        "info": "Detailní hodnocení lze nalézt na detailu kandidáta na pozici. Hodnocení je orientační a nemá sloužit k plné evaluaci kandidáta."
+        "info": "Detailní hodnocení lze nalézt na detailu kandidáta na pozici. Hodnocení je orientační a nemá sloužit k plné evaluaci kandidáta.",
+        "pending": "AI hodnocení se právě počítá. Za chvíli obnovte stránku, aby se zobrazilo."
       }
     }
   },
