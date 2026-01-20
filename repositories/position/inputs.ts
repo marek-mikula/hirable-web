@@ -1,3 +1,5 @@
+import type { REQUIREMENT_IMPORTANCE, SCORE_CATEGORY } from '~/types/enums'
+
 export type UpdateKey
   = 'name'
     | 'externName'
@@ -34,11 +36,7 @@ export type UpdateKey
     | 'externalApprovers'
     | 'approveUntil'
     | 'approveMessage'
-    | 'hardSkillsWeight'
-    | 'softSkillsWeight'
-    | 'languageSkillsWeight'
-    | 'experienceWeight'
-    | 'educationWeight'
+    | 'requirements'
     | 'shareSalary'
     | 'shareContact'
     | 'tags'
@@ -82,11 +80,7 @@ export type StoreData = {
   externalApprovers: number[]
   approveUntil: string | null
   approveMessage: string | null
-  hardSkillsWeight: number
-  softSkillsWeight: number
-  languageSkillsWeight: number
-  experienceWeight: number
-  educationWeight: number
+  requirements: RequirementData[]
   shareSalary: boolean
   shareContact: boolean
   tags: string[]
@@ -94,4 +88,28 @@ export type StoreData = {
 
 export type UpdateData = StoreData & {
   keys: UpdateKey[]
+}
+
+export type RequirementData = {
+  id?: number
+  text: string
+  category: SCORE_CATEGORY
+  mandatory: boolean
+  importance: REQUIREMENT_IMPORTANCE
+}
+
+export type GenerateRequirementsData = {
+  name: string | null
+  description: string | null
+  minEducationLevel: string | null
+  educationField: string | null
+  seniority: string[]
+  experience: number | null
+  hardSkills: string | null
+  organisationSkills: number
+  teamSkills: number
+  timeManagement: number
+  communicationSkills: number
+  leadership: number
+  languageRequirements: { language: string, level: string }[]
 }

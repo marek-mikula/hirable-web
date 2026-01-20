@@ -6,6 +6,7 @@ import type {
   GeneratedPosition,
   PositionShow,
 } from '~/repositories/resources'
+import type { RequirementData } from '~/repositories/position/inputs'
 
 export type IndexResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
   positions: PaginatedResource<PositionList>
@@ -37,4 +38,8 @@ export type GenerateFromPromptResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
 
 export type GenerateFromFileResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
   position: GeneratedPosition
+}>
+
+export type GenerateRequirementsResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
+  requirements: RequirementData[]
 }>

@@ -304,11 +304,6 @@
       "recruiters": "Recruiters",
       "approvers": "Approvers",
       "externalApprovers": "External approvers",
-      "hardSkillsWeight": "Hard skills weight",
-      "softSkillsWeight": "Soft skills weight",
-      "languageSkillsWeight": "Language skills weight",
-      "experienceWeight": "Work experience weight",
-      "educationWeight": "Education weight",
       "shareSalary": "Share salary",
       "shareContact": "Share contact",
       "commonLink": "Recruitment link",
@@ -342,8 +337,8 @@
         },
         "other": "🗂️ Other",
         "recruitment": {
-          "title": "📢 Recruitment",
-          "subtitle": "Attributes influencing the recruitment process."
+          "title": "🎯 Evaluation requirements",
+          "subtitle": "Requirements the AI evaluates every candidate against. Mandatory requirements must be met, importance sets their weight."
         },
         "roles": "👤 Roles",
         "approval": "👍 Approval",
@@ -351,6 +346,25 @@
           "title": "🔗 Sharing",
           "subtitle": "Attributes affecting sharing of position information outside the system."
         }
+      },
+      "requirements": "Evaluation requirements"
+    },
+    "positionRequirement": {
+      "text": "Requirement",
+      "category": "Category",
+      "mandatory": "Mandatory",
+      "importance": "Importance",
+      "categories": {
+        "hardSkills": "Hard skills",
+        "softSkills": "Soft skills",
+        "languageSkills": "Language skills",
+        "education": "Education",
+        "experience": "Experience"
+      },
+      "importances": {
+        "1": "Low",
+        "2": "Medium",
+        "3": "High"
       }
     },
     "positionApproval": {
@@ -387,13 +401,6 @@
       "actions": "Actions",
       "evaluations": "Evaluations",
       "waitingEvaluation": "Waiting evaluation",
-      "scoreCategories": {
-        "hardSkills": "Hard skills",
-        "softSkills": "Soft skills",
-        "languageSkills": "Language skills",
-        "education": "Education",
-        "experience": "Working experience"
-      },
       "otherActions": {
         "share": "📤 Share with hiring managers",
         "evaluate": "⭐ Evaluate",
@@ -404,6 +411,25 @@
         "1": "❗ - Low",
         "2": "❗❗ - Medium",
         "3": "❗❗❗ - High"
+      },
+      "scoreCoverage": "Coverage by evidence",
+      "hurdleResult": "Mandatory requirements",
+      "hurdleResults": {
+        "passed": "Met",
+        "unverified": "To verify",
+        "failed": "Not met"
+      },
+      "scoreBands": {
+        "strong": "Strong fit",
+        "good": "Good fit",
+        "partial": "Partial fit",
+        "weak": "Weak fit"
+      },
+      "verdicts": {
+        "met": "Met",
+        "partial": "Partially met",
+        "notMet": "Not met",
+        "noEvidence": "No evidence"
       }
     },
     "positionCandidateShare": {
@@ -497,13 +523,7 @@
       }
     },
     "help": {
-      "position": {
-        "hardSkillsWeight": "The weight determines the importance of hard skills in AI's assessment of candidate suitability for the position (0 = not important, 100 = important).",
-        "softSkillsWeight": "The weight determines the importance of soft skills in AI's assessment of candidate suitability for the position (0 = not important, 100 = important).",
-        "languageSkillsWeight": "The weight determines the importance of language skills in AI's assessment of candidate suitability for the position (0 = not important, 100 = important).",
-        "experienceWeight": "The weight determines the importance of work experience in AI's assessment of candidate suitability for the position (0 = not important, 100 = important).",
-        "educationWeight": "The weight determines the importance of education in AI's assessment of candidate suitability for the position (0 = not important, 100 = important)."
-      },
+      "position": {},
       "company": {
         "aiOutputLanguage": "Language is used for static AI-generated texts (e.g. candidate evaluations)."
       },
@@ -556,9 +576,17 @@
   "component": {
     "candidate": {
       "score": {
-        "comment": "💬 Comment",
-        "info": "Detailed score can be found on the detail of candidate on position. The score is indicative and is not intended to serve as a full evaluation of the candidate.",
-        "pending": "The AI score is being calculated. Reload the page in a moment to see it."
+        "info": "The score is based on the evaluation requirements of the position. It is indicative and is not intended to serve as a full evaluation of the candidate.",
+        "pending": "The AI score is not available yet. It is being calculated, or the position has no evaluation requirements.",
+        "verify": "Verify in an interview"
+      }
+    },
+    "position": {
+      "requirements": {
+        "empty": "The position has no evaluation requirements yet.",
+        "add": "Add requirement",
+        "generate": "Suggest with AI",
+        "textPlaceholder": "e.g. At least 3 years of bookkeeping experience"
       }
     }
   },
@@ -928,7 +956,8 @@
         "title": "Approval history"
       },
       "edit": {
-        "title": "Upravit pozici"
+        "title": "Upravit pozici",
+        "requirementsInfo": "Adding a requirement or changing its text or category starts a new AI evaluation of all candidates of the position."
       },
       "cancelApproval": {
         "title": "Cancel Approval",
@@ -977,6 +1006,10 @@
         "requestEvaluation": {
           "info": "If the evaluation is requested from a hiring manager with whom the candidate is not shared, sharing will be automatically set up for them."
         }
+      },
+      "generateRequirements": {
+        "title": "Replace requirements?",
+        "text": "The AI suggestion will replace the current requirements."
       }
     }
   },

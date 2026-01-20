@@ -16,7 +16,7 @@
           <PositionCandidateScoreInfo
             :position-candidate="positionCandidate"
             class="p-3"
-            exclude-comment
+            compact
           />
           <div class="p-3 text-sm text-gray-500 flex">
             <InformationCircleIcon class="shrink-0 size-5 mr-1" />

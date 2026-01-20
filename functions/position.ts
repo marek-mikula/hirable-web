@@ -1,4 +1,5 @@
-import type { AuthUser, PositionShow, PositionSalary } from '~/repositories/resources'
+import type { AuthUser, PositionRequirement, PositionShow, PositionSalary } from '~/repositories/resources'
+import type { RequirementData } from '~/repositories/position/inputs'
 import type { POSITION_APPROVAL_STATE } from '~/types/enums'
 import { POSITION_ROLE, POSITION_STATE } from '~/types/enums'
 import type { FormButton } from '~/types/components/position/form.types'
@@ -81,4 +82,14 @@ export function formatSalary(salary: PositionSalary): string {
   }
 
   return result
+}
+
+export function toRequirementsData(requirements: PositionRequirement[]): RequirementData[] {
+  return requirements.map(requirement => ({
+    id: requirement.id,
+    text: requirement.text,
+    category: requirement.category,
+    mandatory: requirement.mandatory,
+    importance: requirement.importance,
+  }))
 }

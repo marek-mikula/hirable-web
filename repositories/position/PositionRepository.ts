@@ -10,8 +10,10 @@ import type {
   CancelApprovalResponse,
   GenerateFromFileResponse,
   GenerateFromPromptResponse,
+  GenerateRequirementsResponse,
 } from '~/repositories/position/responses'
 import type { GridQueryString } from '~/types/components/dataGrid/table.types'
+import type { GenerateRequirementsData } from '~/repositories/position/inputs'
 
 export class PositionRepository extends Repository implements PositionRepositoryInterface {
   public async index(gridQuery: GridQueryString) {
@@ -55,6 +57,12 @@ export class PositionRepository extends Repository implements PositionRepository
     data.set('file', file)
 
     return this.client.post<'json', GenerateFromFileResponse>('/api/positions/generate-from-file', {
+      data,
+    })
+  }
+
+  public async generateRequirements(data: GenerateRequirementsData) {
+    return this.client.post<'json', GenerateRequirementsResponse>('/api/positions/generate-requirements', {
       data,
     })
   }

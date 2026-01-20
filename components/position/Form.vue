@@ -540,63 +540,11 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
-      <FormSlider
-        v-model="data.hardSkillsWeight"
+      <PositionFormRequirements
+        v-model="data.requirements"
         class="col-span-6"
-        name="hardSkillsWeight"
-        :step="1"
-        :max="100"
-        :label="$t('model.position.hardSkillsWeight')"
-        :error="firstError('hardSkillsWeight')"
-        :help="$t('form.help.position.hardSkillsWeight')"
-        :disabled="isFormDisabled"
-      />
-
-      <FormSlider
-        v-model="data.softSkillsWeight"
-        class="col-span-6"
-        name="softSkillsWeight"
-        :step="1"
-        :max="100"
-        :label="$t('model.position.softSkillsWeight')"
-        :error="firstError('softSkillsWeight')"
-        :help="$t('form.help.position.softSkillsWeight')"
-        :disabled="isFormDisabled"
-      />
-
-      <FormSlider
-        v-model="data.languageSkillsWeight"
-        class="col-span-6"
-        name="languageSkillsWeight"
-        :step="1"
-        :max="100"
-        :label="$t('model.position.languageSkillsWeight')"
-        :error="firstError('languageSkillsWeight')"
-        :help="$t('form.help.position.languageSkillsWeight')"
-        :disabled="isFormDisabled"
-      />
-
-      <FormSlider
-        v-model="data.experienceWeight"
-        class="col-span-6"
-        name="experienceWeight"
-        :step="1"
-        :max="100"
-        :label="$t('model.position.experienceWeight')"
-        :error="firstError('experienceWeight')"
-        :help="$t('form.help.position.experienceWeight')"
-        :disabled="isFormDisabled"
-      />
-
-      <FormSlider
-        v-model="data.educationWeight"
-        class="col-span-6"
-        name="educationWeight"
-        :step="1"
-        :max="100"
-        :label="$t('model.position.educationWeight')"
-        :error="firstError('educationWeight')"
-        :help="$t('form.help.position.educationWeight')"
+        :generate-data="generateRequirementsData"
+        :first-error="firstError"
         :disabled="isFormDisabled"
       />
     </div>
@@ -768,11 +716,11 @@ import type { SelectExpose } from '~/types/components/form/select.types'
 import type { GeneratedPosition, PositionShow } from '~/repositories/resources'
 import type { FormButton, PositionFormExpose } from '~/types/components/position/form.types'
 import type { SearchMultiSelectExpose } from '~/types/components/form/searchMultiSelect.types'
-import type { Operation, StoreData, UpdateData } from '~/repositories/position/inputs'
+import type { GenerateRequirementsData, Operation, StoreData, UpdateData } from '~/repositories/position/inputs'
 import { CLASSIFIER_TYPE, POSITION_ROLE, POSITION_STATE } from '~/types/enums'
 import { createPositionDepartmentsSuggester } from '~/functions/suggest'
 import { createCompanyContactsSearcher, createCompanyUsersSearcher } from '~/functions/search'
-import { getFormButtons } from '~/functions/position'
+import { getFormButtons, toRequirementsData } from '~/functions/position'
 import { positionConfig } from '~/config/position'
 
 const props = defineProps<{
@@ -848,11 +796,7 @@ const data = ref<StoreData | UpdateData>({
     'externalApprovers',
     'approveUntil',
     'approveMessage',
-    'hardSkillsWeight',
-    'softSkillsWeight',
-    'languageSkillsWeight',
-    'experienceWeight',
-    'educationWeight',
+    'requirements',
     'shareSalary',
     'shareContact',
     'tags',
@@ -893,15 +837,30 @@ const data = ref<StoreData | UpdateData>({
   externalApprovers: [],
   approveUntil: null,
   approveMessage: null,
-  hardSkillsWeight: 0,
-  softSkillsWeight: 0,
-  languageSkillsWeight: 0,
-  experienceWeight: 0,
-  educationWeight: 0,
+  requirements: [],
   shareSalary: false,
   shareContact: true,
   tags: [],
 })
+
+const generateRequirementsData = computed<GenerateRequirementsData>(() => ({
+  name: data.value.name,
+  description: data.value.description,
+  minEducationLevel: data.value.minEducationLevel,
+  educationField: data.value.educationField,
+  seniority: data.value.seniority,
+  experience: data.value.experience,
+  hardSkills: data.value.hardSkills,
+  organisationSkills: data.value.organisationSkills,
+  teamSkills: data.value.teamSkills,
+  timeManagement: data.value.timeManagement,
+  communicationSkills: data.value.communicationSkills,
+  leadership: data.value.leadership,
+  languageRequirements: languageRequirements.value.map(item => ({
+    language: String(item.language.value),
+    level: String(item.level.value),
+  })),
+}))
 
 const formButtons = computed<FormButton[]>(() => getFormButtons(props.position ?? null, user.value))
 
@@ -1122,11 +1081,7 @@ function setPosition(position: PositionShow): void {
   data.value.note = position.note
   data.value.approveUntil = position.approveUntil ? moment(position.approveUntil).format('YYYY-MM-DD') : null
   data.value.approveMessage = position.approveMessage
-  data.value.hardSkillsWeight = position.hardSkillsWeight
-  data.value.softSkillsWeight = position.softSkillsWeight
-  data.value.languageSkillsWeight = position.languageSkillsWeight
-  data.value.experienceWeight = position.experienceWeight
-  data.value.educationWeight = position.educationWeight
+  data.value.requirements = toRequirementsData(position.requirements)
   data.value.shareSalary = position.shareSalary
   data.value.shareContact = position.shareContact
   data.value.tags = position.tags
