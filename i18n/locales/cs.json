@@ -304,11 +304,6 @@
       "recruiters": "Náboráři",
       "approvers": "Schvalovatelé",
       "externalApprovers": "Externí schvalovatelé",
-      "hardSkillsWeight": "Váha tvrdých dovedností",
-      "softSkillsWeight": "Váha měkkých dovedností",
-      "languageSkillsWeight": "Váha jazykových dovedností",
-      "experienceWeight": "Váha pracovních zkušeností",
-      "educationWeight": "Váha vzdělání",
       "shareSalary": "Sdílet mzdu",
       "shareContact": "Sdílet kontakt",
       "commonLink": "Náborový odkaz",
@@ -342,8 +337,8 @@
         },
         "other": "🗂️ Ostatní",
         "recruitment": {
-          "title": "📢 Nábor",
-          "subtitle": "Atributy ovlivňující proces náboru."
+          "title": "🎯 Hodnoticí kritéria",
+          "subtitle": "Kritéria, podle kterých AI hodnotí každého kandidáta. Povinná kritéria musí být splněna, důležitost určuje jejich váhu."
         },
         "roles": "👤 Role",
         "approval": "👍 Schvalování",
@@ -351,6 +346,25 @@
           "title": "🔗 Sdílení",
           "subtitle": "Atributy ovlivňující sdílení informací o pozici mimo systém."
         }
+      },
+      "requirements": "Hodnoticí kritéria"
+    },
+    "positionRequirement": {
+      "text": "Kritérium",
+      "category": "Kategorie",
+      "mandatory": "Povinné",
+      "importance": "Důležitost",
+      "categories": {
+        "hardSkills": "Tvrdé dovednosti",
+        "softSkills": "Měkké dovednosti",
+        "languageSkills": "Jazykové dovednosti",
+        "education": "Vzdělání",
+        "experience": "Praxe"
+      },
+      "importances": {
+        "1": "Nízká",
+        "2": "Střední",
+        "3": "Vysoká"
       }
     },
     "positionApproval": {
@@ -387,13 +401,6 @@
       "actions": "Akce",
       "evaluations": "Hodnocení",
       "waitingEvaluation": "Čekající hodnocení",
-      "scoreCategories": {
-        "hardSkills": "Tvrdé dovednosti",
-        "softSkills": "Měkké dovednosti",
-        "languageSkills": "Jazykové dovednosti",
-        "education": "Vzdělání",
-        "experience": "Praxe"
-      },
       "otherActions": {
         "share": "📤 Sdílet s hiring manažery",
         "evaluate": "⭐ Ohodnotit",
@@ -404,6 +411,25 @@
         "1": "❗ - Nízká",
         "2": "❗❗ - Střední",
         "3": "❗❗❗ - Vysoká"
+      },
+      "scoreCoverage": "Pokrytí důkazy",
+      "hurdleResult": "Povinná kritéria",
+      "hurdleResults": {
+        "passed": "Splňuje",
+        "unverified": "K ověření",
+        "failed": "Nesplňuje"
+      },
+      "scoreBands": {
+        "strong": "Silná shoda",
+        "good": "Dobrá shoda",
+        "partial": "Částečná shoda",
+        "weak": "Slabá shoda"
+      },
+      "verdicts": {
+        "met": "Splněno",
+        "partial": "Částečně",
+        "notMet": "Nesplněno",
+        "noEvidence": "Bez důkazu"
       }
     },
     "positionCandidateShare": {
@@ -497,13 +523,7 @@
       }
     },
     "help": {
-      "position": {
-        "hardSkillsWeight": "Váha určuje význam tvrdých dovedností při AI hodnocení vhodnosti kandidáta na pozici (0 = nezáleží, 100 = důležité).",
-        "softSkillsWeight": "Váha určuje význam měkkých dovedností při AI hodnocení vhodnosti kandidáta na pozici (0 = nezáleží, 100 = důležité). ",
-        "languageSkillsWeight": "Váha určuje význam jazykových dovedností při AI hodnocení vhodnosti kandidáta na pozici (0 = nezáleží, 100 = důležité).",
-        "experienceWeight": "Váha určuje význam pracovních zkušeností při AI hodnocení vhodnosti kandidáta na pozici (0 = nezáleží, 100 = důležité).",
-        "educationWeight": "Váha určuje význam vzdělání při AI hodnocení vhodnosti kandidáta na pozici (0 = nezáleží, 100 = důležité)."
-      },
+      "position": {},
       "company": {
         "aiOutputLanguage": "Jazyk slouží pro statické texty generované AI (např. hodnocení kandidátů)."
       },
@@ -556,9 +576,17 @@
   "component": {
     "candidate": {
       "score": {
-        "comment": "💬 Komentář",
-        "info": "Detailní hodnocení lze nalézt na detailu kandidáta na pozici. Hodnocení je orientační a nemá sloužit k plné evaluaci kandidáta.",
-        "pending": "AI hodnocení se právě počítá. Za chvíli obnovte stránku, aby se zobrazilo."
+        "info": "Hodnocení vychází z hodnoticích kritérií pozice. Je orientační a nemá sloužit k plné evaluaci kandidáta.",
+        "pending": "AI hodnocení zatím není k dispozici. Počítá se, nebo pozice nemá hodnoticí kritéria.",
+        "verify": "Ověřit na pohovoru"
+      }
+    },
+    "position": {
+      "requirements": {
+        "empty": "Pozice zatím nemá žádná hodnoticí kritéria.",
+        "add": "Přidat kritérium",
+        "generate": "Navrhnout pomocí AI",
+        "textPlaceholder": "např. Alespoň 3 roky praxe v účetnictví"
       }
     }
   },
@@ -928,7 +956,8 @@
         "title": "Historie schvalování"
       },
       "edit": {
-        "title": "Upravit pozici"
+        "title": "Upravit pozici",
+        "requirementsInfo": "Přidání kritéria nebo změna jeho textu či kategorie spustí nové AI hodnocení všech kandidátů na pozici."
       },
       "cancelApproval": {
         "title": "Zrušení schvalování",
@@ -977,6 +1006,10 @@
         "requestEvaluation": {
           "info": "Pokud bude hodnocení vyžádáno po hiring manažerovi, se kterým není kandidát sdílen, bude mu sdílení automaticky nastaveno."
         }
+      },
+      "generateRequirements": {
+        "title": "Nahradit kritéria?",
+        "text": "Návrh AI nahradí současná kritéria."
       }
     }
   },

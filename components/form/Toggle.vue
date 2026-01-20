@@ -2,7 +2,7 @@
   <div class="flex items-start">
     <label
       :for="inputId"
-      class="inline-flex items-center cursor-pointer"
+      class="relative inline-flex items-center cursor-pointer"
     >
       <input
         :id="inputId"

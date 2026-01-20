@@ -132,6 +132,7 @@ import type { ActionStoreModalExpose } from '~/types/components/position/candida
 import type { PositionProcessStepStoreModalExpose } from '~/types/components/position/processStep/storeModal.types'
 import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
 import { getProcessStepLabel } from '~/functions/processStep'
+import { comparePositionCandidates } from '~/functions/score'
 import type { ACTION_TYPE } from '~/types/enums'
 
 const props = defineProps<{
@@ -215,16 +216,7 @@ async function fetchKanbanSteps(): Promise<KanbanStep[]> {
 }
 
 function sortPositionCandidates(positionCandidates: PositionCandidate[]): PositionCandidate[] {
-  return positionCandidates.sort((a: PositionCandidate, b: PositionCandidate): number => {
-    if (a.priority !== b.priority) {
-      return b.priority - a.priority
-    }
-
-    const dateA = new Date(a.updatedAt).getTime()
-    const dateB = new Date(b.updatedAt).getTime()
-
-    return dateA === dateB ? 0 : (dateA - dateB)
-  })
+  return positionCandidates.sort(comparePositionCandidates)
 }
 
 async function onAdd(event: AddEvent): Promise<void> {

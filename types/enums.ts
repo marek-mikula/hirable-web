@@ -221,3 +221,37 @@ export enum POSITION_CANDIDATE_PRIORITY {
   HIGH = 2,
   HIGHEST = 3,
 }
+
+export enum SCORE_CATEGORY {
+  HARD_SKILLS = 'hardSkills',
+  SOFT_SKILLS = 'softSkills',
+  LANGUAGE_SKILLS = 'languageSkills',
+  EDUCATION = 'education',
+  EXPERIENCE = 'experience',
+}
+
+export enum REQUIREMENT_IMPORTANCE {
+  LOW = 1,
+  MEDIUM = 2,
+  HIGH = 3,
+}
+
+export enum REQUIREMENT_VERDICT {
+  MET = 'met',
+  PARTIAL = 'partial',
+  NOT_MET = 'notMet',
+  NO_EVIDENCE = 'noEvidence',
+}
+
+export enum HURDLE_RESULT {
+  PASSED = 'passed',
+  UNVERIFIED = 'unverified',
+  FAILED = 'failed',
+}
+
+export enum SCORE_BAND {
+  STRONG = 'strong',
+  GOOD = 'good',
+  PARTIAL = 'partial',
+  WEAK = 'weak',
+}

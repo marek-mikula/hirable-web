@@ -14,6 +14,10 @@ import type {
   OFFER_STATE,
   EVALUATION_STATE,
   POSITION_CANDIDATE_PRIORITY,
+  SCORE_CATEGORY,
+  REQUIREMENT_IMPORTANCE,
+  REQUIREMENT_VERDICT,
+  HURDLE_RESULT,
 } from '~/types/enums'
 
 export interface PaginationMeta {
@@ -269,11 +273,6 @@ export interface Position {
   leadership: number
   languageRequirements: { language: Classifier, level: Classifier }[]
   note: string | null
-  hardSkillsWeight: number
-  softSkillsWeight: number
-  languageSkillsWeight: number
-  experienceWeight: number
-  educationWeight: number
   shareSalary: boolean
   shareContact: boolean
   tags: string[]
@@ -282,7 +281,16 @@ export interface Position {
   updatedAt: string
 }
 
+export interface PositionRequirement {
+  id: number
+  text: string
+  category: SCORE_CATEGORY
+  mandatory: boolean
+  importance: REQUIREMENT_IMPORTANCE
+}
+
 export interface PositionShow extends Position {
+  requirements: PositionRequirement[]
   files: File[]
   hiringManagers: User[]
   recruiters: User[]
@@ -340,17 +348,30 @@ export interface PositionApply {
   updatedAt: string
 }
 
+export interface PositionCandidateVerdict {
+  requirement: PositionRequirement
+  verdict: REQUIREMENT_VERDICT
+  evidence: string | null
+  comment: string
+}
+
+export interface PositionCandidateScore {
+  summary: string
+  categories: {
+    category: SCORE_CATEGORY
+    score: number
+  }[]
+  verdicts: PositionCandidateVerdict[]
+}
+
 export interface PositionCandidate {
   id: number
   positionId: number
-  score: {
-    score: number
-    weight: number
-    comment: string
-    category: string
-  }[]
   totalScore: number | null
+  scoreCoverage: number | null
+  hurdleResult: HURDLE_RESULT | null
   isScoreCalculated: boolean
+  score: PositionCandidateScore | null
   idleDays: number
   priority: POSITION_CANDIDATE_PRIORITY
   createdAt: string

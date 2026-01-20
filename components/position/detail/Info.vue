@@ -543,63 +543,9 @@
             @click="editSectionModal = POSITION_SECTION.RECRUITMENT"
           />
         </div>
-        <template v-if="true">
-          <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
-            <dt class="text-sm font-medium text-gray-900">
-              {{ $t('model.position.hardSkillsWeight') }}
-            </dt>
-            <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale
-                :value="position.hardSkillsWeight"
-                :max="100"
-              />
-            </dd>
-          </div>
-          <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
-            <dt class="text-sm font-medium text-gray-900">
-              {{ $t('model.position.softSkillsWeight') }}
-            </dt>
-            <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale
-                :value="position.softSkillsWeight"
-                :max="100"
-              />
-            </dd>
-          </div>
-          <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
-            <dt class="text-sm font-medium text-gray-900">
-              {{ $t('model.position.languageSkillsWeight') }}
-            </dt>
-            <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale
-                :value="position.languageSkillsWeight"
-                :max="100"
-              />
-            </dd>
-          </div>
-          <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
-            <dt class="text-sm font-medium text-gray-900">
-              {{ $t('model.position.experienceWeight') }}
-            </dt>
-            <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale
-                :value="position.experienceWeight"
-                :max="100"
-              />
-            </dd>
-          </div>
-          <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
-            <dt class="text-sm font-medium text-gray-900">
-              {{ $t('model.position.educationWeight') }}
-            </dt>
-            <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-              <CommonScale
-                :value="position.educationWeight"
-                :max="100"
-              />
-            </dd>
-          </div>
-        </template>
+        <div>
+          <PositionRequirementList :requirements="position.requirements" />
+        </div>
       </dl>
     </div>
 

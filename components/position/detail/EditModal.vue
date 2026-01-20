@@ -382,59 +382,17 @@
           </template>
 
           <template v-else-if="internalSection === POSITION_SECTION.RECRUITMENT">
-            <FormSlider
-              v-model="data.hardSkillsWeight"
-              class="col-span-6"
-              name="hardSkillsWeight"
-              :label="$t('model.position.hardSkillsWeight')"
-              :help="$t('form.help.position.hardSkillsWeight')"
-              :step="1"
-              :max="100"
-              :error="firstError('hardSkillsWeight')"
+            <CommonAlert
+              v-if="position.state === POSITION_STATE.OPENED"
+              :title="$t('modal.position.edit.requirementsInfo')"
+              variant="warning"
+              static
             />
 
-            <FormSlider
-              v-model="data.softSkillsWeight"
-              class="col-span-6"
-              name="softSkillsWeight"
-              :label="$t('model.position.softSkillsWeight')"
-              :help="$t('form.help.position.softSkillsWeight')"
-              :step="1"
-              :max="100"
-              :error="firstError('softSkillsWeight')"
-            />
-
-            <FormSlider
-              v-model="data.languageSkillsWeight"
-              class="col-span-6"
-              name="languageSkillsWeight"
-              :label="$t('model.position.languageSkillsWeight')"
-              :help="$t('form.help.position.languageSkillsWeight')"
-              :step="1"
-              :max="100"
-              :error="firstError('languageSkillsWeight')"
-            />
-
-            <FormSlider
-              v-model="data.experienceWeight"
-              class="col-span-6"
-              name="experienceWeight"
-              :label="$t('model.position.experienceWeight')"
-              :help="$t('form.help.position.experienceWeight')"
-              :step="1"
-              :max="100"
-              :error="firstError('experienceWeight')"
-            />
-
-            <FormSlider
-              v-model="data.educationWeight"
-              class="col-span-6"
-              name="educationWeight"
-              :label="$t('model.position.educationWeight')"
-              :help="$t('form.help.position.educationWeight')"
-              :step="1"
-              :max="100"
-              :error="firstError('educationWeight')"
+            <PositionFormRequirements
+              v-model="data.requirements"
+              :generate-data="generateRequirementsData"
+              :first-error="firstError"
             />
           </template>
 
@@ -520,14 +478,15 @@
 import _ from 'lodash'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { PositionShow } from '~/repositories/resources'
-import type { UpdateData } from '~/repositories/position/inputs'
+import type { GenerateRequirementsData, UpdateData } from '~/repositories/position/inputs'
 import type { ClassifiersMap } from '~/repositories/classifier/responses'
 import type { SelectOption } from '~/types/common'
 import type { SearchMultiSelectExpose } from '~/types/components/form/searchMultiSelect.types'
 import type { SelectExpose } from '~/types/components/form/select.types'
-import { CLASSIFIER_TYPE, POSITION_ROLE, POSITION_SECTION } from '~/types/enums'
+import { CLASSIFIER_TYPE, POSITION_ROLE, POSITION_SECTION, POSITION_STATE } from '~/types/enums'
 import { createPositionDepartmentsSuggester } from '~/functions/suggest'
 import { createCompanyUsersSearcher } from '~/functions/search'
+import { toRequirementsData } from '~/functions/position'
 import { positionConfig } from '~/config/position'
 
 const props = defineProps<{
@@ -599,15 +558,30 @@ const data = ref<UpdateData>({
   externalApprovers: [],
   approveUntil: null,
   approveMessage: null,
-  hardSkillsWeight: 0,
-  softSkillsWeight: 0,
-  languageSkillsWeight: 0,
-  experienceWeight: 0,
-  educationWeight: 0,
+  requirements: [],
   shareSalary: false,
   shareContact: false,
   tags: [],
 })
+
+const generateRequirementsData = computed<GenerateRequirementsData>(() => ({
+  name: props.position.name,
+  description: props.position.description,
+  minEducationLevel: props.position.minEducationLevel?.value ?? null,
+  educationField: props.position.educationField,
+  seniority: _.map(props.position.seniority, 'value'),
+  experience: props.position.experience,
+  hardSkills: props.position.hardSkills,
+  organisationSkills: props.position.organisationSkills,
+  teamSkills: props.position.teamSkills,
+  timeManagement: props.position.timeManagement,
+  communicationSkills: props.position.communicationSkills,
+  leadership: props.position.leadership,
+  languageRequirements: props.position.languageRequirements.map(item => ({
+    language: item.language.value,
+    level: item.level.value,
+  })),
+}))
 
 const handler: FormHandler = {
   async onSubmit(): Promise<void> {
@@ -668,11 +642,7 @@ function clearForm(): void {
   data.value.externalApprovers = []
   data.value.approveUntil = null
   data.value.approveMessage = null
-  data.value.hardSkillsWeight = 0
-  data.value.softSkillsWeight = 0
-  data.value.languageSkillsWeight = 0
-  data.value.experienceWeight = 0
-  data.value.educationWeight = 0
+  data.value.requirements = []
   data.value.shareSalary = false
   data.value.shareContact = false
   data.value.tags = []
@@ -788,17 +758,9 @@ function prepareForm(section: POSITION_SECTION): void {
     ]
   }
   else if (section === POSITION_SECTION.RECRUITMENT) {
-    data.value.hardSkillsWeight = props.position.hardSkillsWeight
-    data.value.softSkillsWeight = props.position.softSkillsWeight
-    data.value.languageSkillsWeight = props.position.languageSkillsWeight
-    data.value.experienceWeight = props.position.experienceWeight
-    data.value.educationWeight = props.position.educationWeight
+    data.value.requirements = toRequirementsData(props.position.requirements)
     data.value.keys = [
-      'hardSkillsWeight',
-      'softSkillsWeight',
-      'languageSkillsWeight',
-      'experienceWeight',
-      'educationWeight',
+      'requirements',
     ]
   }
   else if (section === POSITION_SECTION.SHARE) {

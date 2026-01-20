@@ -51,4 +51,7 @@ export const positionConfig = {
   // maximum number of tags for position entity
   maxTags: 10,
 
+  // maximum number of evaluation requirements of a position
+  maxRequirements: 20,
+
 }

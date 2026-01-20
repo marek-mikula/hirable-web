@@ -2,15 +2,27 @@ import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 import DetailInfo from '~/components/position/candidate/DetailInfo.vue'
 import type { PositionCandidate, PositionShow } from '~/repositories/resources'
+import { HURDLE_RESULT, REQUIREMENT_IMPORTANCE, REQUIREMENT_VERDICT, SCORE_CATEGORY } from '~/types/enums'
 
 function positionCandidate(totalScore: number | null): PositionCandidate {
   return {
     id: 1,
-    score: totalScore === null
-      ? []
-      : [{ score: totalScore, weight: 50, comment: 'Strong PHP skills.', category: 'hardSkills' }],
     totalScore,
+    scoreCoverage: totalScore === null ? null : 100,
+    hurdleResult: totalScore === null ? null : HURDLE_RESULT.PASSED,
     isScoreCalculated: totalScore !== null,
+    score: totalScore === null
+      ? null
+      : {
+          summary: 'Strong PHP developer.',
+          categories: [{ category: SCORE_CATEGORY.HARD_SKILLS, score: totalScore }],
+          verdicts: [{
+            requirement: { id: 1, text: 'PHP', category: SCORE_CATEGORY.HARD_SKILLS, mandatory: true, importance: REQUIREMENT_IMPORTANCE.HIGH },
+            verdict: REQUIREMENT_VERDICT.MET,
+            evidence: '5 years of PHP',
+            comment: 'Strong PHP skills.',
+          }],
+        },
     actions: [],
   } as unknown as PositionCandidate
 }
@@ -30,13 +42,15 @@ describe('position candidate detail info', () => {
     const wrapper = await mountDetailInfo(null)
 
     expect(wrapper.text()).not.toContain('null')
-    expect(wrapper.text()).toContain('The AI score is being calculated.')
+    expect(wrapper.text()).toContain('The AI score is not available yet.')
   })
 
   it('shows the score when it is calculated', async () => {
-    const wrapper = await mountDetailInfo(72)
+    const wrapper = await mountDetailInfo(82)
 
-    expect(wrapper.text()).toContain('72 / 100')
-    expect(wrapper.text()).not.toContain('The AI score is being calculated.')
+    expect(wrapper.text()).toContain('Strong fit · 82')
+    expect(wrapper.text()).toContain('Strong PHP developer.')
+    expect(wrapper.text()).toContain('5 years of PHP')
+    expect(wrapper.text()).not.toContain('The AI score is not available yet.')
   })
 })
