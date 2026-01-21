@@ -483,3 +483,19 @@ export interface PositionCandidateEvaluationShow extends PositionCandidateEvalua
   creator: User
   user: User
 }
+
+export interface Note {
+  id: number
+  userId: number
+  notableId: number
+  content: string
+  remindAt: string | null
+  remindedAt: string | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface NoteShow extends Note {
+  user: User
+  mentionedUsers: User[]
+}

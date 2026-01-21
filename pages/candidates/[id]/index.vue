@@ -7,13 +7,20 @@
     />
 
     <div class="col-span-1 flex flex-col gap-3 lg:gap-4">
-      2. panel
+      <NotePanel
+        :key="candidate.id"
+        :notable-type="NOTABLE_TYPE.CANDIDATE"
+        :notable-id="candidate.id"
+        :mention-searcher="createCompanyUsersSearcher(true)"
+      />
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
 import type { CandidateShow } from '~/repositories/resources'
+import { NOTABLE_TYPE } from '~/types/enums'
+import { createCompanyUsersSearcher } from '~/functions/search'
 
 defineProps<{
   candidate: CandidateShow

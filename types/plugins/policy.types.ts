@@ -5,6 +5,7 @@ import type { PositionCandidatePolicy } from '~/policies/PositionCandidatePolicy
 import type { PositionCandidateActionPolicy } from '~/policies/PositionCandidateActionPolicy'
 import type { PositionCandidateSharePolicy } from '~/policies/PositionCandidateSharePolicy'
 import type { PositionCandidateEvaluationPolicy } from '~/policies/PositionCandidateEvaluationPolicy'
+import type { NotePolicy } from '~/policies/NotePolicy'
 
 export interface PolicyInterface {
   position: PositionPolicy
@@ -14,4 +15,5 @@ export interface PolicyInterface {
   positionCandidateEvaluation: PositionCandidateEvaluationPolicy
   positionProcessStep: PositionProcessStepPolicy
   candidate: CandidatePolicy
+  note: NotePolicy
 }
