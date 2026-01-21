@@ -166,6 +166,13 @@ export enum NOTIFICATION_TYPE {
   CANDIDATE_CREATION_MISSING_ATTRIBUTES = 'candidate:creationMissingAttributes',
   CANDIDATE_CREATION_DUPLICITY = 'candidate:creationDuplicity',
   CANDIDATE_CREATION_SUCCEEDED = 'candidate:creationSucceeded',
+  NOTE_MENTIONED = 'note:mentioned',
+  NOTE_REMINDER = 'note:reminder',
+}
+
+export enum NOTABLE_TYPE {
+  POSITION = 'position',
+  CANDIDATE = 'candidate',
 }
 
 export enum PROCESS_STEP {

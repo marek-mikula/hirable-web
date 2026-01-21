@@ -1,6 +1,8 @@
 import type { Notification } from '~/repositories/resources'
 import type { NotificationCardVariant } from '~/types/components/layout/notification/card.types'
-import { NOTIFICATION_TYPE } from '~/types/enums'
+import { NOTABLE_TYPE, NOTIFICATION_TYPE } from '~/types/enums'
+import { getNotableUri } from '~/functions/note'
+import { isEnumValue } from '~/functions/common'
 import type { RouteLocationRaw } from 'vue-router'
 
 export const useLayoutNotificationCard = () => {
@@ -30,6 +32,13 @@ export const useLayoutNotificationCard = () => {
     return result.result
   }
 
+  function isNoteNotification(notification: Notification): boolean {
+    return [
+      NOTIFICATION_TYPE.NOTE_MENTIONED,
+      NOTIFICATION_TYPE.NOTE_REMINDER,
+    ].includes(notification.type)
+  }
+
   function getCardVariant(notification: Notification): NotificationCardVariant {
     if ([
       NOTIFICATION_TYPE.POSITION_APPROVAL_REJECTED,
@@ -56,7 +65,14 @@ export const useLayoutNotificationCard = () => {
   }
 
   function getTranslationKey(notification: Notification): string {
-    return notification.type.replace(':', '.')
+    const key = notification.type.replace(':', '.')
+    const { notableType } = notification.data
+
+    if (isNoteNotification(notification) && isEnumValue(NOTABLE_TYPE, notableType)) {
+      return `${key}.${notableType}`
+    }
+
+    return key
   }
 
   function getRoute(notification: Notification): RouteLocationRaw | null {
@@ -117,6 +133,17 @@ export const useLayoutNotificationCard = () => {
         positionId,
       } = notification.data
       return `/positions/${positionId}/candidates`
+    }
+
+    if (isNoteNotification(notification)) {
+      const {
+        notableType,
+        notableId,
+      } = notification.data
+
+      if (isEnumValue(NOTABLE_TYPE, notableType)) {
+        return getNotableUri(notableType, notableId as number)
+      }
     }
 
     return null

@@ -1,0 +1,30 @@
+import { describe, expect, it } from 'vitest'
+import type { Notification } from '~/repositories/resources'
+import { NOTABLE_TYPE, NOTIFICATION_TYPE } from '~/types/enums'
+
+function noteNotification(type: NOTIFICATION_TYPE, notableType: string): Notification {
+  return {
+    id: 1,
+    type,
+    data: { notableType, notableId: 5 },
+    readAt: null,
+    createdAt: new Date().toISOString(),
+  }
+}
+
+describe('useLayoutNotificationCard', () => {
+  it('routes note notifications to the notable detail', () => {
+    const { getRoute } = useLayoutNotificationCard()
+
+    expect(getRoute(noteNotification(NOTIFICATION_TYPE.NOTE_MENTIONED, NOTABLE_TYPE.POSITION))).toBe('/positions/5')
+    expect(getRoute(noteNotification(NOTIFICATION_TYPE.NOTE_REMINDER, NOTABLE_TYPE.CANDIDATE))).toBe('/candidates/5')
+    expect(getRoute(noteNotification(NOTIFICATION_TYPE.NOTE_REMINDER, 'unknown'))).toBeNull()
+  })
+
+  it('translates note notifications by the notable type', () => {
+    const { getTranslationKey } = useLayoutNotificationCard()
+
+    expect(getTranslationKey(noteNotification(NOTIFICATION_TYPE.NOTE_MENTIONED, NOTABLE_TYPE.CANDIDATE))).toBe('note.mentioned.candidate')
+    expect(getTranslationKey(noteNotification(NOTIFICATION_TYPE.POSITION_OPENED, NOTABLE_TYPE.CANDIDATE))).toBe('position.opened')
+  })
+})

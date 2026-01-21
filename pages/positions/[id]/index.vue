@@ -7,13 +7,20 @@
     />
 
     <div class="col-span-1 flex flex-col gap-3 lg:gap-4">
-      <PositionDetailComments :position="position" />
+      <NotePanel
+        :key="position.id"
+        :notable-type="NOTABLE_TYPE.POSITION"
+        :notable-id="position.id"
+        :mention-searcher="createPositionUsersSearcher(position.id, true)"
+      />
     </div>
   </div>
 </template>
 
 <script lang="ts" setup>
 import type { PositionShow } from '~/repositories/resources'
+import { NOTABLE_TYPE } from '~/types/enums'
+import { createPositionUsersSearcher } from '~/functions/search'
 
 defineProps<{
   position: PositionShow

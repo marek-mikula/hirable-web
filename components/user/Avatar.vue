@@ -14,7 +14,7 @@
       :class="[sizeClass || '', 'inline-flex items-center justify-center rounded-full bg-primary-500']"
     >
       <span :class="[textClass || '', 'font-medium leading-none text-white']">
-        {{ initials(user.fullName) }}
+        {{ initials(fullName ?? user.fullName) }}
       </span>
     </span>
   </div>
@@ -24,6 +24,7 @@
 defineProps<{
   sizeClass?: string
   textClass?: string
+  fullName?: string
 }>()
 
 const { user } = useAuth<true>()

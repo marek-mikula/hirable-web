@@ -24,6 +24,7 @@ import type { PositionCandidateRepositoryInterface } from '~/repositories/positi
 import type { PositionCandidateActionRepositoryInterface } from '~/repositories/positionCandidateAction/PositionCandidateActionRepositoryInterface'
 import type { PositionCandidateShareRepositoryInterface } from '~/repositories/positionCandidateShare/PositionCandidateShareRepositoryInterface'
 import type { PositionCandidateEvaluationRepositoryInterface } from '~/repositories/positionCandidateEvaluation/PositionCandidateEvaluationRepositoryInterface'
+import type { NoteRepositoryInterface } from '~/repositories/note/NoteRepositoryInterface'
 
 export interface ApiInterface {
   application: ApplicationRepositoryInterface
@@ -48,6 +49,7 @@ export interface ApiInterface {
   positionCandidateAction: PositionCandidateActionRepositoryInterface
   positionCandidateShare: PositionCandidateShareRepositoryInterface
   positionCandidateEvaluation: PositionCandidateEvaluationRepositoryInterface
+  note: NoteRepositoryInterface
   processStep: ProcessStepRepositoryInterface
   notification: NotificationRepositoryInterface
   user: UserRepositoryInterface

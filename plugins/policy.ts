@@ -6,6 +6,7 @@ import { PositionCandidatePolicy } from '~/policies/PositionCandidatePolicy'
 import { PositionCandidateActionPolicy } from '~/policies/PositionCandidateActionPolicy'
 import { PositionCandidateSharePolicy } from '~/policies/PositionCandidateSharePolicy'
 import { PositionCandidateEvaluationPolicy } from '~/policies/PositionCandidateEvaluationPolicy'
+import { NotePolicy } from '~/policies/NotePolicy'
 
 export default defineNuxtPlugin({
   name: 'policy',
@@ -18,6 +19,7 @@ export default defineNuxtPlugin({
       positionCandidateEvaluation: new PositionCandidateEvaluationPolicy(),
       positionProcessStep: new PositionProcessStepPolicy(),
       candidate: new CandidatePolicy(),
+      note: new NotePolicy(),
     }
 
     return {

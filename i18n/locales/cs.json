@@ -488,6 +488,12 @@
         "custom": "⚙️ Vlastní",
         "startOfWork": "💼 Nástup do práce"
       }
+    },
+    "note": {
+      "title": "Poznámky",
+      "content": "Text poznámky",
+      "remindAt": "Připomenout",
+      "mentionedUsers": "Označení uživatelé"
     }
   },
   "form": {
@@ -588,6 +594,15 @@
         "generate": "Navrhnout pomocí AI",
         "textPlaceholder": "např. Alespoň 3 roky praxe v účetnictví"
       }
+    },
+    "note": {
+      "empty": "Zatím zde nejsou žádné poznámky.",
+      "placeholder": "Napište poznámku…",
+      "remindAtHint": "V zadaný čas Vám přijde upozornění do aplikace.",
+      "mentionedUsersHint": "Označeným uživatelům přijde upozornění do aplikace a e-mail se zněním poznámky.",
+      "showOptions": "Připomenutí a označení",
+      "reminded": "Připomenuto {date}",
+      "remindAt": "Připomenutí {date}"
     }
   },
   "page": {
@@ -876,6 +891,11 @@
     "notification": {
       "markRead": "Notifikace byla úspěšně označená jako přečtená.",
       "markAllRead": "Notifikace byly úspěšně označené jako přečtené."
+    },
+    "note": {
+      "store": "Poznámka byla úspěšně uložena.",
+      "update": "Poznámka byla úspěšně upravena.",
+      "delete": "Poznámka byla úspěšně smazána."
     }
   },
   "modal": {
@@ -1011,6 +1031,12 @@
         "title": "Nahradit kritéria?",
         "text": "Návrh AI nahradí současná kritéria."
       }
+    },
+    "note": {
+      "delete": {
+        "title": "Smazat poznámku",
+        "text": "Opravdu si přejete smazat tuto poznámku? Akce je nevratná."
+      }
     }
   },
   "notification": {
@@ -1112,6 +1138,28 @@
       "evaluationReminder": {
         "title": "Žádost o hodnocení - připomínka",
         "message": "Uživatel/ka {creatorName} Vás žádá o hodnocení kandidáta/ky {candidateName} na pozici {positionName}."
+      }
+    },
+    "note": {
+      "mentioned": {
+        "position": {
+          "title": "Označení v poznámce",
+          "message": "Uživatel/ka {authorName} Vás označil/a v poznámce k pozici {notableName}: „{content}“"
+        },
+        "candidate": {
+          "title": "Označení v poznámce",
+          "message": "Uživatel/ka {authorName} Vás označil/a v poznámce ke kandidátovi/ce {notableName}: „{content}“"
+        }
+      },
+      "reminder": {
+        "position": {
+          "title": "Připomenutí poznámky",
+          "message": "Připomínáme Vaši poznámku k pozici {notableName}: „{content}“"
+        },
+        "candidate": {
+          "title": "Připomenutí poznámky",
+          "message": "Připomínáme Vaši poznámku ke kandidátovi/ce {notableName}: „{content}“"
+        }
       }
     }
   }

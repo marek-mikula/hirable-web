@@ -488,6 +488,12 @@
         "custom": "⚙️ Custom",
         "startOfWork": "💼 Start of work"
       }
+    },
+    "note": {
+      "title": "Notes",
+      "content": "Note text",
+      "remindAt": "Remind me at",
+      "mentionedUsers": "Mentioned users"
     }
   },
   "form": {
@@ -588,6 +594,15 @@
         "generate": "Suggest with AI",
         "textPlaceholder": "e.g. At least 3 years of bookkeeping experience"
       }
+    },
+    "note": {
+      "empty": "There are no notes yet.",
+      "placeholder": "Write a note…",
+      "remindAtHint": "You will get an in-app notification at the given time.",
+      "mentionedUsersHint": "Mentioned users will get an in-app notification and an email with the note.",
+      "showOptions": "Reminder and mentions",
+      "reminded": "Reminded {date}",
+      "remindAt": "Reminder {date}"
     }
   },
   "page": {
@@ -876,6 +891,11 @@
     "notification": {
       "markRead": "Notification has been successfully marked as read.",
       "markAllRead": "Notifications have been successfully marked as read."
+    },
+    "note": {
+      "store": "The note has been successfully saved.",
+      "update": "The note has been successfully updated.",
+      "delete": "The note has been successfully deleted."
     }
   },
   "modal": {
@@ -1011,6 +1031,12 @@
         "title": "Replace requirements?",
         "text": "The AI suggestion will replace the current requirements."
       }
+    },
+    "note": {
+      "delete": {
+        "title": "Delete note",
+        "text": "Do you really want to delete this note? This action cannot be undone."
+      }
     }
   },
   "notification": {
@@ -1112,6 +1138,28 @@
       "evaluationReminder": {
         "title": "Evaluation Request - reminder",
         "message": "User {creatorName} is requesting you to evaluate candidate {candidateName} on the position {positionName}."
+      }
+    },
+    "note": {
+      "mentioned": {
+        "position": {
+          "title": "Mentioned in a note",
+          "message": "{authorName} mentioned you in a note on position {notableName}: \"{content}\""
+        },
+        "candidate": {
+          "title": "Mentioned in a note",
+          "message": "{authorName} mentioned you in a note on candidate {notableName}: \"{content}\""
+        }
+      },
+      "reminder": {
+        "position": {
+          "title": "Note reminder",
+          "message": "A reminder of your note on position {notableName}: \"{content}\""
+        },
+        "candidate": {
+          "title": "Note reminder",
+          "message": "A reminder of your note on candidate {notableName}: \"{content}\""
+        }
       }
     }
   }
