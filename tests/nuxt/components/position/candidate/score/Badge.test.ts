@@ -1,12 +1,11 @@
 import { mountSuspended } from '@nuxt/test-utils/runtime'
 import { describe, expect, it } from 'vitest'
 import Badge from '~/components/position/candidate/score/Badge.vue'
-import type { PositionCandidate } from '~/repositories/resources'
 import { HURDLE_RESULT } from '~/types/enums'
 
 function mountBadge(totalScore: number, hurdleResult: HURDLE_RESULT) {
   return mountSuspended(Badge, {
-    props: { positionCandidate: { totalScore, hurdleResult } as PositionCandidate },
+    props: { positionCandidate: { totalScore, hurdleResult } },
   })
 }
 

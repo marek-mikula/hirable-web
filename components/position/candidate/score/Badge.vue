@@ -26,7 +26,7 @@ import { HURDLE_RESULT, SCORE_BAND } from '~/types/enums'
 import { getScoreBand } from '~/functions/score'
 
 const props = defineProps<{
-  positionCandidate: PositionCandidate
+  positionCandidate: Pick<PositionCandidate, 'totalScore' | 'hurdleResult'>
 }>()
 
 const { t } = useI18n()

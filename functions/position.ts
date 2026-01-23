@@ -1,4 +1,11 @@
-import type { AuthUser, PositionRequirement, PositionShow, PositionSalary } from '~/repositories/resources'
+import type { RouteLocationRaw } from 'vue-router'
+import type {
+  AuthUser,
+  PositionCandidateList,
+  PositionRequirement,
+  PositionShow,
+  PositionSalary,
+} from '~/repositories/resources'
 import type { RequirementData } from '~/repositories/position/inputs'
 import type { POSITION_APPROVAL_STATE } from '~/types/enums'
 import { POSITION_ROLE, POSITION_STATE } from '~/types/enums'
@@ -14,6 +21,17 @@ export function getPositionFormStates(): POSITION_STATE[] {
     POSITION_STATE.APPROVAL_CANCELED,
     POSITION_STATE.APPROVAL_EXPIRED,
   ]
+}
+
+export function getCandidatePositionLink(positionCandidate: PositionCandidateList): RouteLocationRaw {
+  if (positionCandidate.position.state !== POSITION_STATE.OPENED) {
+    return `/positions/${positionCandidate.positionId}`
+  }
+
+  return {
+    path: `/positions/${positionCandidate.positionId}/candidates`,
+    query: { positionCandidate: positionCandidate.id },
+  }
 }
 
 export function isApproverInState(user: AuthUser, position: PositionShow, state: POSITION_APPROVAL_STATE): boolean {

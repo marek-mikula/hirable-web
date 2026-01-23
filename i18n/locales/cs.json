@@ -397,6 +397,7 @@
     },
     "positionCandidate": {
       "score": "AI Hodnocení kandidáta",
+      "createdAt": "Přidán na pozici",
       "priority": "Priorita kandidáta",
       "actions": "Akce",
       "evaluations": "Hodnocení",
@@ -1021,7 +1022,8 @@
           }
         },
         "detail": {
-          "title": "Kandidát {candidate} na pozici {position}"
+          "title": "Kandidát {candidate} na pozici {position}",
+          "candidateDetail": "Detail kandidáta"
         },
         "requestEvaluation": {
           "info": "Pokud bude hodnocení vyžádáno po hiring manažerovi, se kterým není kandidát sdílen, bude mu sdílení automaticky nastaveno."

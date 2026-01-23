@@ -151,6 +151,7 @@
         :position="position"
         @update="onPositionCandidateUpdated"
         @update-candidate="onPositionCandidateUpdated"
+        @close="onDetailClosed"
       />
 
       <PositionCandidateActionUpdateModal
@@ -193,6 +194,7 @@
 </template>
 
 <script lang="ts" setup>
+import _ from 'lodash'
 import type {
   PositionCandidate,
   PositionCandidateAction,
@@ -223,6 +225,8 @@ const emit = defineEmits<{
 
 const { user, hasRole } = useAuth<true>()
 const policy = usePolicy()
+const route = useRoute()
+const detailPositionCandidateId = useRouteQuery<number | null>('positionCandidate', value => parseInt(value))
 
 const positionCandidateActionUpdateModal = useTemplateRef<PositionCandidateActionUpdateModalExpose>('positionCandidateActionUpdateModal')
 const positionCandidateDetailModal = useTemplateRef<PositionCandidateDetailModalExpose>('positionCandidateDetailModal')
@@ -288,6 +292,14 @@ function onDetail(): void {
   positionCandidateDetailModal.value!.open(props.positionCandidate)
 }
 
+async function onDetailClosed(): Promise<void> {
+  if (detailPositionCandidateId.value !== props.positionCandidate.id) {
+    return
+  }
+
+  await navigateTo({ path: route.path, query: _.omit(route.query, 'positionCandidate') }, { replace: true })
+}
+
 function onUpdatePositionCandidateAction(positionCandidateAction: PositionCandidateAction): void {
   positionCandidateActionUpdateModal.value!.open(positionCandidateAction.id)
 }
@@ -295,4 +307,10 @@ function onUpdatePositionCandidateAction(positionCandidateAction: PositionCandid
 function onPositionCandidateUpdated(): void {
   emit('event', { event: 'positionCandidateUpdated', id: props.positionCandidate.id })
 }
+
+watch([positionCandidateDetailModal, detailPositionCandidateId], ([detailModal, positionCandidateId]) => {
+  if (detailModal && positionCandidateId === props.positionCandidate.id) {
+    detailModal.open(props.positionCandidate)
+  }
+}, { immediate: true })
 </script>

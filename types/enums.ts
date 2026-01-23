@@ -53,6 +53,7 @@ export enum FILE_TYPE {
 
 export enum GRID {
   CANDIDATE = 'candidate',
+  CANDIDATE_POSITION = 'candidatePosition',
   COMPANY_INVITATION = 'companyInvitation',
   COMPANY_CONTACT = 'companyContact',
   COMPANY_USER = 'companyUser',
