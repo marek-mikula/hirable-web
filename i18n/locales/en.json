@@ -397,6 +397,7 @@
     },
     "positionCandidate": {
       "score": "AI Candidate score",
+      "createdAt": "Added to position",
       "priority": "Candidate priority",
       "actions": "Actions",
       "evaluations": "Evaluations",

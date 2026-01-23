@@ -1,19 +1,58 @@
 <template>
-  <div>
-    Positions
-  </div>
+  <DataGridTable
+    :identifier="GRID.CANDIDATE_POSITION"
+    :callee="getPositionCandidates"
+    :clicker="getCandidatePositionLink"
+  >
+    <template #nameSlot="{ item }">
+      {{ item.position.name }}
+    </template>
+
+    <template #departmentSlot="{ item }">
+      {{ item.position.department ?? '-' }}
+    </template>
+
+    <template #stateSlot="{ item }">
+      <PositionState :state="item.position.state" />
+    </template>
+
+    <template #stepSlot="{ item }">
+      {{ getProcessStepLabel(item.step) }}
+    </template>
+
+    <template #scoreSlot="{ item }">
+      <PositionCandidateScoreBadge
+        v-if="item.isScoreCalculated"
+        :position-candidate="item"
+      />
+      <span v-else>-</span>
+    </template>
+
+    <template #createdAtSlot="{ item }">
+      {{ $formatter.datetime(item.createdAt) }}
+    </template>
+  </DataGridTable>
 </template>
 
 <script lang="ts" setup>
 import type { CandidateShow } from '~/repositories/resources'
+import type { GridQueryString } from '~/types/components/dataGrid/table.types'
+import { GRID } from '~/types/enums'
+import { getProcessStepLabel } from '~/functions/processStep'
+import { getCandidatePositionLink } from '~/functions/position'
 
-defineProps<{
+const props = defineProps<{
   candidate: CandidateShow
 }>()
 
 const { t } = useI18n()
+const api = useApi()
 
 useHead({
   title: () => t('page.candidate.detail.tabs.positions'),
 })
+
+async function getPositionCandidates(query: GridQueryString) {
+  return (await api.candidate.positionIndex(props.candidate.id, query))._data!.data.positionCandidates
+}
 </script>

@@ -397,6 +397,7 @@
     },
     "positionCandidate": {
       "score": "AI Hodnocení kandidáta",
+      "createdAt": "Přidán na pozici",
       "priority": "Priorita kandidáta",
       "actions": "Akce",
       "evaluations": "Hodnocení",

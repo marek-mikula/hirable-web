@@ -383,6 +383,21 @@ export interface PositionCandidate {
   evaluations: PositionCandidateEvaluation[]
 }
 
+export interface PositionCandidateList {
+  id: number
+  positionId: number
+  candidateId: number
+  totalScore: number | null
+  scoreCoverage: number | null
+  hurdleResult: HURDLE_RESULT | null
+  isScoreCalculated: boolean
+  priority: POSITION_CANDIDATE_PRIORITY
+  createdAt: string
+  updatedAt: string
+  position: Position
+  step: PositionProcessStep
+}
+
 export interface PositionProcessStep {
   id: number
   positionId: number

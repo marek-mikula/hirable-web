@@ -58,6 +58,7 @@ defineProps<{
 const emit = defineEmits<{
   (e: 'update', positionCandidate: PositionCandidate): void
   (e: 'update-candidate', candidate: CandidateShow): void
+  (e: 'close'): void
 }>()
 
 const api = useApi()
@@ -118,6 +119,7 @@ function open(pc: PositionCandidate): void {
 
 function close(): void {
   opened.value = false
+  emit('close')
 }
 
 function clear(): void {
