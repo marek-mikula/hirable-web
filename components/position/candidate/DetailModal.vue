@@ -7,6 +7,18 @@
     @close="close"
     @hidden="clear"
   >
+    <template #title-actions>
+      <CommonButton
+        v-if="candidate && policy.candidate.show(candidate)"
+        variant="secondary"
+        class="shrink-0"
+        :size="2"
+        :label="$t('modal.position.candidate.detail.candidateDetail')"
+        :icon="ArrowTopRightOnSquareIcon"
+        :to="`/candidates/${candidate.id}`"
+      />
+    </template>
+
     <template #content>
       <!-- loading spinner -->
       <div
@@ -42,7 +54,7 @@
 </template>
 
 <script setup lang="ts">
-import { UserIcon } from '@heroicons/vue/24/outline'
+import { ArrowTopRightOnSquareIcon, UserIcon } from '@heroicons/vue/24/outline'
 import type {
   PositionShow,
   PositionCandidate,
@@ -62,6 +74,7 @@ const emit = defineEmits<{
 }>()
 
 const api = useApi()
+const policy = usePolicy()
 
 const loading = ref<boolean>(false)
 const opened = ref<boolean>(false)

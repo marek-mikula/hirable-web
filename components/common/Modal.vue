@@ -60,6 +60,7 @@
                 <span class="flex-1">
                   {{ title }}
                 </span>
+                <slot name="title-actions" />
                 <button
                   v-if="! hideCloseButton"
                   type="button"
