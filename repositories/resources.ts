@@ -18,6 +18,7 @@ import type {
   REQUIREMENT_IMPORTANCE,
   REQUIREMENT_VERDICT,
   HURDLE_RESULT,
+  ADVERTISEMENT_STATE,
 } from '~/types/enums'
 
 export interface PaginationMeta {
@@ -513,4 +514,23 @@ export interface Note {
 export interface NoteShow extends Note {
   user: User
   mentionedUsers: User[]
+}
+
+export interface Advertisement {
+  id: number
+  positionId: number
+  state: ADVERTISEMENT_STATE
+  title: string
+  content: string
+  validFrom: string | null
+  validTo: string | null
+  shareSalary: boolean | null
+  shareContact: boolean | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface AdvertisementShow extends Advertisement {
+  user: User | null
+  image: File | null
 }

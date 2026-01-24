@@ -56,7 +56,7 @@ const tabs = [
     icon: MegaphoneIcon,
     label: 'page.position.detail.tabs.advertisements',
     route: `/positions/${props.position.id}/advertisements`,
-    count: 2,
+    count: null,
   },
   {
     tab: POSITION_DETAIL_TAB.STATISTICS,

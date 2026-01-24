@@ -1,0 +1,62 @@
+import { describe, expect, it } from 'vitest'
+import { fromShareOption, getAdvertisementValidity, toShareOption } from '~/functions/advertisement'
+import type { Advertisement } from '~/repositories/resources'
+import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
+
+function advertisement(overrides: Partial<Advertisement> = {}): Advertisement {
+  return {
+    id: 1,
+    positionId: 2,
+    state: ADVERTISEMENT_STATE.ACTIVE,
+    title: 'Senior developer',
+    content: '<p>Content</p>',
+    validFrom: null,
+    validTo: null,
+    shareSalary: null,
+    shareContact: null,
+    createdAt: '2026-11-01T10:00:00+01:00',
+    updatedAt: '2026-11-01T10:00:00+01:00',
+    ...overrides,
+  }
+}
+
+describe('getAdvertisementValidity', () => {
+  const today = '2026-11-12'
+
+  it('returns scheduled when an active advertisement starts in the future', () => {
+    expect(getAdvertisementValidity(advertisement({ validFrom: '2026-11-13' }), today)).toBe(ADVERTISEMENT_VALIDITY.SCHEDULED)
+  })
+
+  it('returns expired when an active advertisement ended in the past', () => {
+    expect(getAdvertisementValidity(advertisement({ validTo: '2026-11-11' }), today)).toBe(ADVERTISEMENT_VALIDITY.EXPIRED)
+  })
+
+  it('returns null when today is inside the inclusive validity range', () => {
+    expect(getAdvertisementValidity(advertisement({ validFrom: today, validTo: today }), today)).toBeNull()
+  })
+
+  it('returns null when the validity range is open', () => {
+    expect(getAdvertisementValidity(advertisement(), today)).toBeNull()
+  })
+
+  it('returns null for advertisements that are not active', () => {
+    expect(getAdvertisementValidity(advertisement({ state: ADVERTISEMENT_STATE.DRAFT, validTo: '2026-11-11' }), today)).toBeNull()
+    expect(getAdvertisementValidity(advertisement({ state: ADVERTISEMENT_STATE.PAUSED, validFrom: '2026-11-13' }), today)).toBeNull()
+  })
+})
+
+describe('toShareOption', () => {
+  it('maps the nullable setting to a share option', () => {
+    expect(toShareOption(null)).toBe(ADVERTISEMENT_SHARE_OPTION.INHERIT)
+    expect(toShareOption(true)).toBe(ADVERTISEMENT_SHARE_OPTION.YES)
+    expect(toShareOption(false)).toBe(ADVERTISEMENT_SHARE_OPTION.NO)
+  })
+})
+
+describe('fromShareOption', () => {
+  it('maps the share option to the nullable setting', () => {
+    expect(fromShareOption(ADVERTISEMENT_SHARE_OPTION.INHERIT)).toBeNull()
+    expect(fromShareOption(ADVERTISEMENT_SHARE_OPTION.YES)).toBe(true)
+    expect(fromShareOption(ADVERTISEMENT_SHARE_OPTION.NO)).toBe(false)
+  })
+})

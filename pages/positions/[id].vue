@@ -8,7 +8,7 @@
       />
       <NuxtPage
         :position="position"
-        keepalive
+        :keepalive="route.meta.keepalive ?? true"
         @update="onUpdate"
       />
     </div>
@@ -105,7 +105,7 @@ watch(() => route.name, (routeName) => {
   if (routeName === 'positions-id-candidates') {
     currentRoute.value = POSITION_DETAIL_TAB.CANDIDATES
   }
-  else if (routeName === 'positions-id-advertisements') {
+  else if (String(routeName).startsWith('positions-id-advertisements')) {
     currentRoute.value = POSITION_DETAIL_TAB.ADVERTISEMENTS
   }
   else if (routeName === 'positions-id-statistics') {

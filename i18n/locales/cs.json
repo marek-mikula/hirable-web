@@ -54,7 +54,10 @@
       "move": "Přesunout",
       "hide": "Schovat",
       "finish": "Dokončit",
-      "evaluate": "Ohodnotit"
+      "evaluate": "Ohodnotit",
+      "publish": "Publikovat",
+      "pause": "Pozastavit",
+      "resume": "Obnovit"
     },
     "datetime": {
       "week": "{n}. týden",
@@ -185,6 +188,17 @@
       },
       "kanban": {
         "order": "Kandidáti se řadí dle priority a následně dle data poslední úpravy (naposled upravení kandidáti se řadí naspod)."
+      }
+    },
+    "advertisement": {
+      "states": {
+        "draft": "Inzerát se připravuje a zatím není zveřejněný.",
+        "active": "Inzerát je zveřejněný.",
+        "paused": "Inzerát je pozastavený, kandidáti se přes něj nemohou přihlásit."
+      },
+      "validities": {
+        "scheduled": "Platnost inzerátu ještě nezačala.",
+        "expired": "Platnost inzerátu již skončila."
       }
     }
   },
@@ -495,6 +509,36 @@
       "content": "Text poznámky",
       "remindAt": "Připomenout",
       "mentionedUsers": "Označení uživatelé"
+    },
+    "advertisement": {
+      "title": "Název",
+      "content": "Text",
+      "validFrom": "Platnost od",
+      "validTo": "Platnost do",
+      "validity": "Platnost",
+      "shareSalary": "Zobrazit mzdu",
+      "shareContact": "Zobrazit kontakt na náboráře",
+      "image": "Obrázek",
+      "hasImage": "Inzerát má obrázek",
+      "inheritedValue": "{value} (dle pozice)",
+      "states": {
+        "draft": "Koncept",
+        "active": "Aktivní",
+        "paused": "Pozastavený"
+      },
+      "validities": {
+        "scheduled": "Naplánovaný",
+        "expired": "Vypršelý"
+      },
+      "shareOptions": {
+        "inherit": "Dle pozice ({value})"
+      },
+      "validityRange": {
+        "unlimited": "Neomezeně",
+        "from": "Od {from}",
+        "to": "Do {to}",
+        "range": "{from} – {to}"
+      }
     }
   },
   "form": {
@@ -527,6 +571,12 @@
       },
       "positionProcessStep": {
         "label": "Pokud pole necháte prázdné, použije se původní název kroku."
+      },
+      "advertisement": {
+        "validFrom": "Pokud pole nevyplníte, inzerát platí ihned.",
+        "validTo": "Pokud pole nevyplníte, inzerát platí bez omezení.",
+        "image": "Obrázek se zobrazí na detailu inzerátu.",
+        "imageReplace": "Nově nahraný obrázek nahradí ten současný."
       }
     },
     "help": {
@@ -557,6 +607,19 @@
     "fileUpload": {
       "clickOrDrag": "Klikněte nebo přetáhněte",
       "select": "Vybrat soubor"
+    },
+    "editor": {
+      "bold": "Tučné",
+      "italic": "Kurzíva",
+      "underline": "Podtržené",
+      "heading2": "Nadpis",
+      "heading3": "Podnadpis",
+      "bulletList": "Odrážkový seznam",
+      "orderedList": "Číslovaný seznam",
+      "link": "Odkaz",
+      "linkPlaceholder": "https://example.com (prázdné pole odkaz odstraní)",
+      "undo": "Zpět",
+      "redo": "Znovu"
     }
   },
   "layout": {
@@ -657,6 +720,11 @@
             "settings": "Nastavení kanban tabulky",
             "columnSettings": "Nastavení sloupce"
           }
+        },
+        "advertisements": {
+          "create": "Nový inzerát",
+          "empty": "Zatím žádné inzeráty",
+          "emptyText": "Vytvořte inzerát, kterým pozici představíte kandidátům."
         }
       },
       "approve": {
@@ -751,6 +819,14 @@
         "password": {
           "title": "Nastavení hesla"
         }
+      }
+    },
+    "advertisement": {
+      "create": {
+        "title": "Nový inzerát"
+      },
+      "edit": {
+        "title": "Upravit inzerát"
       }
     }
   },
@@ -897,6 +973,13 @@
       "store": "Poznámka byla úspěšně uložena.",
       "update": "Poznámka byla úspěšně upravena.",
       "delete": "Poznámka byla úspěšně smazána."
+    },
+    "advertisement": {
+      "store": "Inzerát byl úspěšně vytvořen.",
+      "update": "Inzerát byl úspěšně upraven.",
+      "delete": "Inzerát byl úspěšně smazán.",
+      "publish": "Inzerát byl úspěšně publikován.",
+      "pause": "Inzerát byl úspěšně pozastaven."
     }
   },
   "modal": {
@@ -1038,6 +1121,12 @@
       "delete": {
         "title": "Smazat poznámku",
         "text": "Opravdu si přejete smazat tuto poznámku? Akce je nevratná."
+      }
+    },
+    "advertisement": {
+      "delete": {
+        "title": "Smazat inzerát",
+        "text": "Opravdu chcete smazat inzerát {title}?"
       }
     }
   },

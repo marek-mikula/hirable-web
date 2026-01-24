@@ -54,7 +54,10 @@
       "move": "Move",
       "hide": "Hide",
       "finish": "Finish",
-      "evaluate": "Evaluate"
+      "evaluate": "Evaluate",
+      "publish": "Publish",
+      "pause": "Pause",
+      "resume": "Resume"
     },
     "datetime": {
       "week": "Week {n}",
@@ -185,6 +188,17 @@
       },
       "kanban": {
         "order": "Candidates are sorted by the priority and then by the date of last modification (the most recently modified candidates are sorted at the bottom)."
+      }
+    },
+    "advertisement": {
+      "states": {
+        "draft": "The advertisement is being prepared and is not published yet.",
+        "active": "The advertisement is published.",
+        "paused": "The advertisement is paused, candidates cannot apply through it."
+      },
+      "validities": {
+        "scheduled": "The advertisement validity has not started yet.",
+        "expired": "The advertisement validity has already ended."
       }
     }
   },
@@ -495,6 +509,36 @@
       "content": "Note text",
       "remindAt": "Remind me at",
       "mentionedUsers": "Mentioned users"
+    },
+    "advertisement": {
+      "title": "Title",
+      "content": "Text",
+      "validFrom": "Valid from",
+      "validTo": "Valid to",
+      "validity": "Validity",
+      "shareSalary": "Show salary",
+      "shareContact": "Show recruiter contact",
+      "image": "Image",
+      "hasImage": "The advertisement has an image",
+      "inheritedValue": "{value} (by position)",
+      "states": {
+        "draft": "Draft",
+        "active": "Active",
+        "paused": "Paused"
+      },
+      "validities": {
+        "scheduled": "Scheduled",
+        "expired": "Expired"
+      },
+      "shareOptions": {
+        "inherit": "By position ({value})"
+      },
+      "validityRange": {
+        "unlimited": "Unlimited",
+        "from": "From {from}",
+        "to": "Until {to}",
+        "range": "{from} – {to}"
+      }
     }
   },
   "form": {
@@ -527,6 +571,12 @@
       },
       "positionProcessStep": {
         "label": "If you leave the field blank, the original step name will be used."
+      },
+      "advertisement": {
+        "validFrom": "Leave empty to make the advertisement valid immediately.",
+        "validTo": "Leave empty to make the advertisement valid indefinitely.",
+        "image": "The image is shown on the advertisement detail.",
+        "imageReplace": "A newly uploaded image replaces the current one."
       }
     },
     "help": {
@@ -557,6 +607,19 @@
     "fileUpload": {
       "clickOrDrag": "Click or drag and drop",
       "select": "Select a file"
+    },
+    "editor": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "heading2": "Heading",
+      "heading3": "Subheading",
+      "bulletList": "Bullet list",
+      "orderedList": "Numbered list",
+      "link": "Link",
+      "linkPlaceholder": "https://example.com (leave empty to remove the link)",
+      "undo": "Undo",
+      "redo": "Redo"
     }
   },
   "layout": {
@@ -657,6 +720,11 @@
             "settings": "Kanban table settings",
             "columnSettings": "Column settings"
           }
+        },
+        "advertisements": {
+          "create": "New advertisement",
+          "empty": "No advertisements yet",
+          "emptyText": "Create an advertisement to present the position to candidates."
         }
       },
       "approve": {
@@ -751,6 +819,14 @@
         "password": {
           "title": "Password settings"
         }
+      }
+    },
+    "advertisement": {
+      "create": {
+        "title": "New advertisement"
+      },
+      "edit": {
+        "title": "Edit advertisement"
       }
     }
   },
@@ -897,6 +973,13 @@
       "store": "The note has been successfully saved.",
       "update": "The note has been successfully updated.",
       "delete": "The note has been successfully deleted."
+    },
+    "advertisement": {
+      "store": "The advertisement has been successfully created.",
+      "update": "The advertisement has been successfully updated.",
+      "delete": "The advertisement has been successfully deleted.",
+      "publish": "The advertisement has been successfully published.",
+      "pause": "The advertisement has been successfully paused."
     }
   },
   "modal": {
@@ -1038,6 +1121,12 @@
       "delete": {
         "title": "Delete note",
         "text": "Do you really want to delete this note? This action cannot be undone."
+      }
+    },
+    "advertisement": {
+      "delete": {
+        "title": "Delete advertisement",
+        "text": "Do you really want to delete the advertisement {title}?"
       }
     }
   },

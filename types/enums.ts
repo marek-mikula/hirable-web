@@ -49,6 +49,7 @@ export enum FILE_TYPE {
   POSITION_GENERATE_FROM_FILE = 'positionGenerateFromFile',
   CANDIDATE_CV = 'candidateCV',
   CANDIDATE_OTHER = 'candidateOther',
+  ADVERTISEMENT_IMAGE = 'advertisementImage',
 }
 
 export enum GRID {
@@ -262,4 +263,21 @@ export enum SCORE_BAND {
   GOOD = 'good',
   PARTIAL = 'partial',
   WEAK = 'weak',
+}
+
+export enum ADVERTISEMENT_STATE {
+  DRAFT = 'draft',
+  ACTIVE = 'active',
+  PAUSED = 'paused',
+}
+
+export enum ADVERTISEMENT_VALIDITY {
+  SCHEDULED = 'scheduled',
+  EXPIRED = 'expired',
+}
+
+export enum ADVERTISEMENT_SHARE_OPTION {
+  INHERIT = 'inherit',
+  YES = 'yes',
+  NO = 'no',
 }
