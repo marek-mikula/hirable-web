@@ -538,7 +538,20 @@
         "from": "Od {from}",
         "to": "Do {to}",
         "range": "{from} – {to}"
+      },
+      "publications": "Publikační místa",
+      "sections": {
+        "publications": "Publikační místa"
       }
+    },
+    "advertisementPublication": {
+      "channel": "Publikační místo",
+      "label": "Popisek",
+      "validFrom": "Platnost od",
+      "validTo": "Platnost do"
+    },
+    "publicationChannel": {
+      "name": "Název"
     }
   },
   "form": {
@@ -577,6 +590,10 @@
         "validTo": "Pokud pole nevyplníte, inzerát platí bez omezení.",
         "image": "Obrázek se zobrazí na detailu inzerátu.",
         "imageReplace": "Nově nahraný obrázek nahradí ten současný."
+      },
+      "advertisementPublication": {
+        "labelRequired": "Místo je použité vícekrát, odlište ho popiskem.",
+        "validity": "Nevyplněná platnost publikačního místa se řídí platností inzerátu. Platnost místa nesmí přesáhnout platnost inzerátu."
       }
     },
     "help": {
@@ -667,6 +684,13 @@
       "showOptions": "Připomenutí a označení",
       "reminded": "Připomenuto {date}",
       "remindAt": "Připomenutí {date}"
+    },
+    "advertisement": {
+      "publications": {
+        "empty": "Inzerát zatím nemá žádné publikační místo.",
+        "add": "Přidat publikační místo",
+        "limitedByAdvertisement": "Platnost omezena inzerátem"
+      }
     }
   },
   "page": {
@@ -797,6 +821,11 @@
           "steps": "Procesní kroky",
           "empty": "Žádné procesní kroky",
           "processStepInfo": "Veškeré změny v procesních krocích (mazání/editace/vytvoření) nijak neovlivní již otevřené pozice. Úpravu procesních kroků u otevřených pozice je nutné provést na záložce \"Kandidáti\" v detailu pozice."
+        },
+        "publicationChannels": {
+          "title": "Publikační místa",
+          "info": "Vlastní publikační místa vznikají automaticky, když v inzerátu zadáte nové místo. Smazané místo se přestane nabízet, ale u existujících inzerátů zůstane.",
+          "empty": "Žádná vlastní publikační místa"
         }
       }
     },
@@ -980,6 +1009,10 @@
       "delete": "Inzerát byl úspěšně smazán.",
       "publish": "Inzerát byl úspěšně publikován.",
       "pause": "Inzerát byl úspěšně pozastaven."
+    },
+    "publicationChannel": {
+      "update": "Publikační místo bylo úspěšně upraveno.",
+      "delete": "Publikační místo bylo úspěšně smazáno."
     }
   },
   "modal": {
@@ -1127,6 +1160,15 @@
       "delete": {
         "title": "Smazat inzerát",
         "text": "Opravdu chcete smazat inzerát {title}?"
+      }
+    },
+    "publicationChannel": {
+      "update": {
+        "title": "Upravit publikační místo"
+      },
+      "delete": {
+        "title": "Smazat publikační místo",
+        "text": "Opravdu chcete smazat publikační místo {name}?"
       }
     }
   },

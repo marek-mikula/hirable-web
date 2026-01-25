@@ -2,6 +2,13 @@
   <div class="mx-auto max-w-2xl sm:p-3 lg:p-4 space-y-3 lg:space-y-4">
     <div class="bg-white sm:rounded-md sm:border sm:border-gray-200 overflow-hidden divide-y divide-gray-200 shadow-sm">
       <div class="p-3 lg:p-4 space-y-3 lg:space-y-4">
+        <img
+          v-if="tokenInfo.advertisement?.imageUrl"
+          :src="tokenInfo.advertisement.imageUrl"
+          :alt="title"
+          class="aspect-16/9 object-cover rounded-md w-full"
+        >
+
         <!-- background image with logo and title -->
         <template v-if="true">
           <div
@@ -36,7 +43,7 @@
 
           <div>
             <h1 class="font-semibold text-xl">
-              {{ tokenInfo.position.name }}
+              {{ title }}
             </h1>
             <p class="mt-0.5 text-gray-600 text-sm">
               {{ tokenInfo.position.companyName }}
@@ -69,7 +76,7 @@
 
             <div>
               <h1 class="font-semibold text-xl">
-                {{ tokenInfo.position.name }}
+                {{ title }}
               </h1>
               <p class="mt-0.5 text-gray-600 text-sm">
                 {{ tokenInfo.position.companyName }}
@@ -82,6 +89,11 @@
         <p class="text-sm">
           {{ $t('page.apply.message') }}
         </p>
+
+        <CommonRichText
+          v-if="tokenInfo.advertisement"
+          :html="tokenInfo.advertisement.content"
+        />
 
         <!-- position detail -->
         <dl class="grid grid-cols-1 md:grid-cols-2 p-2 gap-2 bg-gray-50 rounded-md border border-gray-200">
@@ -204,8 +216,10 @@ const api = useApi()
 
 const { data: tokenInfo } = await useRequiredAsyncData<TokenInfo>(`token-info-${token.value}`, () => api.application.tokenInfo(token.value).then(response => response._data!.data))
 
+const title = computed<string>(() => tokenInfo.value.advertisement?.title ?? tokenInfo.value.position.name)
+
 useHead({
-  title: tokenInfo.value.position.name,
+  title,
   bodyAttrs: {
     class: 'bg-gray-50',
   },

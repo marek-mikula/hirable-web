@@ -19,7 +19,14 @@
       <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
         <span class="inline-flex items-center gap-1">
           <CalendarDaysIcon class="size-4 shrink-0" />
-          <AdvertisementValidityRange :advertisement="advertisement" />
+          <AdvertisementValidityRange :validity="advertisement" />
+        </span>
+        <span
+          v-tooltip="$t('model.advertisement.publications')"
+          class="inline-flex items-center gap-1"
+        >
+          <MegaphoneIcon class="size-4 shrink-0" />
+          {{ advertisement.publications.length }}
         </span>
         <span class="inline-flex items-center gap-1">
           <UserIcon class="size-4 shrink-0" />
@@ -40,7 +47,7 @@
 </template>
 
 <script setup lang="ts">
-import { CalendarDaysIcon, PhotoIcon, UserIcon } from '@heroicons/vue/24/outline'
+import { CalendarDaysIcon, MegaphoneIcon, PhotoIcon, UserIcon } from '@heroicons/vue/24/outline'
 import type { AdvertisementShow, PositionShow } from '~/repositories/resources'
 
 defineProps<{

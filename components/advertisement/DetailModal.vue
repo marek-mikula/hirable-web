@@ -42,7 +42,7 @@
             {{ $t('model.advertisement.validity') }}
           </dt>
           <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
-            <AdvertisementValidityRange :advertisement="advertisement" />
+            <AdvertisementValidityRange :validity="advertisement" />
           </dd>
         </div>
         <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
@@ -59,6 +59,17 @@
           </dt>
           <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
             {{ getShareLabel(advertisement.shareContact, position.shareContact) }}
+          </dd>
+        </div>
+        <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">
+          <dt class="text-sm font-medium text-gray-900">
+            {{ $t('model.advertisement.publications') }}
+          </dt>
+          <dd class="mt-2 text-sm text-gray-700 sm:col-span-2 sm:mt-0">
+            <AdvertisementPublicationList
+              :advertisement-validity="advertisement"
+              :publications="advertisement.publications"
+            />
           </dd>
         </div>
         <div class="p-3 sm:grid sm:grid-cols-3 sm:gap-3">

@@ -94,6 +94,21 @@
       />
     </div>
 
+    <div class="px-4 py-3 bg-gray-100">
+      <h2 class="text-base font-semibold text-gray-900">
+        {{ $t('model.advertisement.sections.publications') }}
+      </h2>
+    </div>
+
+    <div class="px-4 py-3">
+      <AdvertisementFormPublications
+        v-model="data.publications"
+        :advertisement-validity="data"
+        :publications="advertisement?.publications"
+        :first-error="firstError"
+      />
+    </div>
+
     <div class="px-4 py-3 flex items-center justify-between space-x-2">
       <CommonButton
         variant="secondary"
@@ -173,6 +188,13 @@ function toData(advertisementToEdit: AdvertisementShow | null): StoreData {
     shareSalary: null,
     shareContact: null,
     image: null,
+    publications: (advertisementToEdit?.publications ?? []).map(publication => ({
+      id: publication.id,
+      channel: publication.channel.name,
+      label: publication.label,
+      validFrom: publication.validFrom,
+      validTo: publication.validTo,
+    })),
   }
 }
 

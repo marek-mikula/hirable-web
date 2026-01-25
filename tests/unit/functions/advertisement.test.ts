@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fromShareOption, getAdvertisementValidity, toShareOption } from '~/functions/advertisement'
+import { fromShareOption, getAdvertisementValidity, getChannelsUsedMoreThanOnce, getPublicationValidity, normalizeChannelName, toShareOption } from '~/functions/advertisement'
 import type { Advertisement } from '~/repositories/resources'
 import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
 
@@ -58,5 +58,59 @@ describe('fromShareOption', () => {
     expect(fromShareOption(ADVERTISEMENT_SHARE_OPTION.INHERIT)).toBeNull()
     expect(fromShareOption(ADVERTISEMENT_SHARE_OPTION.YES)).toBe(true)
     expect(fromShareOption(ADVERTISEMENT_SHARE_OPTION.NO)).toBe(false)
+  })
+})
+
+describe('getPublicationValidity', () => {
+  it('inherits the advertisement interval when the publication has no dates', () => {
+    expect(getPublicationValidity(
+      { validFrom: '2026-11-01', validTo: '2026-11-30' },
+      { validFrom: null, validTo: null },
+    )).toEqual({ validFrom: '2026-11-01', validTo: '2026-11-30', isLimitedByAdvertisement: false })
+  })
+
+  it('keeps the publication interval when it lies inside the advertisement interval', () => {
+    expect(getPublicationValidity(
+      { validFrom: '2026-11-01', validTo: '2026-11-30' },
+      { validFrom: '2026-11-05', validTo: '2026-11-20' },
+    )).toEqual({ validFrom: '2026-11-05', validTo: '2026-11-20', isLimitedByAdvertisement: false })
+  })
+
+  it('cuts the publication end by an earlier advertisement end', () => {
+    expect(getPublicationValidity(
+      { validFrom: null, validTo: '2026-11-20' },
+      { validFrom: null, validTo: '2026-11-25' },
+    )).toEqual({ validFrom: null, validTo: '2026-11-20', isLimitedByAdvertisement: true })
+  })
+
+  it('cuts the publication start by a later advertisement start', () => {
+    expect(getPublicationValidity(
+      { validFrom: '2026-11-10', validTo: null },
+      { validFrom: '2026-11-05', validTo: null },
+    )).toEqual({ validFrom: '2026-11-10', validTo: null, isLimitedByAdvertisement: true })
+  })
+
+  it('keeps any publication interval when the advertisement is unlimited', () => {
+    expect(getPublicationValidity(
+      { validFrom: null, validTo: null },
+      { validFrom: '2026-11-05', validTo: '2027-01-01' },
+    )).toEqual({ validFrom: '2026-11-05', validTo: '2027-01-01', isLimitedByAdvertisement: false })
+  })
+})
+
+describe('normalizeChannelName', () => {
+  it('trims and lower-cases the channel name', () => {
+    expect(normalizeChannelName('  FaceBook ')).toBe('facebook')
+    expect(normalizeChannelName(null)).toBe('')
+  })
+})
+
+describe('getChannelsUsedMoreThanOnce', () => {
+  it('returns normalized names of channels used more than once', () => {
+    expect(getChannelsUsedMoreThanOnce(['Facebook', 'LinkedIn', ' facebook', null, '', 'Jobs.cz'])).toEqual(['facebook'])
+  })
+
+  it('returns an empty list when every channel is used once', () => {
+    expect(getChannelsUsedMoreThanOnce(['Facebook', 'LinkedIn'])).toEqual([])
   })
 })

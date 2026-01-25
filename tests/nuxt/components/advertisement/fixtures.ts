@@ -1,4 +1,4 @@
-import type { AdvertisementShow, PositionShow } from '~/repositories/resources'
+import type { AdvertisementPublication, AdvertisementShow, PositionShow } from '~/repositories/resources'
 import { ADVERTISEMENT_STATE, POSITION_STATE } from '~/types/enums'
 
 export function position(overrides: Partial<PositionShow> = {}): PositionShow {
@@ -27,6 +27,19 @@ export function advertisementShow(overrides: Partial<AdvertisementShow> = {}): A
     updatedAt: new Date().toISOString(),
     user: null,
     image: null,
+    publications: [],
+    ...overrides,
+  }
+}
+
+export function advertisementPublication(overrides: Partial<AdvertisementPublication> = {}): AdvertisementPublication {
+  return {
+    id: 20,
+    channel: { id: 1, key: 'facebook', name: 'Facebook', isCustom: false },
+    label: null,
+    validFrom: null,
+    validTo: null,
+    link: 'http://localhost:3000/apply?token=ad.abc',
     ...overrides,
   }
 }

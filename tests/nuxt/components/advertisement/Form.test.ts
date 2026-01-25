@@ -5,7 +5,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import Form from '~/components/advertisement/Form.vue'
 import type { AdvertisementShow } from '~/repositories/resources'
 import type { FormObject } from '~/types/common'
-import { advertisementShow, position } from './fixtures'
+import { advertisementPublication, advertisementShow, position } from './fixtures'
 
 const { storeAdvertisement, updateAdvertisement, navigate } = vi.hoisted(() => ({
   navigate: vi.fn((_path: string) => Promise.resolve()),
@@ -86,6 +86,18 @@ describe('advertisement form', () => {
 
     expect(wrapper.findAllComponents({ name: 'FormSelect' })[0]!.props('options')).toContainEqual(expect.objectContaining({
       label: 'By position (Yes)',
+    }))
+  })
+
+  it('sends the publications of the advertisement with their ids', async () => {
+    const wrapper = await mountForm(advertisementShow({
+      publications: [advertisementPublication({ label: 'Group Brno', validTo: '2026-12-31' })],
+    }))
+
+    await submitForm(wrapper)
+
+    expect(updateAdvertisement).toHaveBeenCalledWith(3, 10, expect.objectContaining({
+      publications: [{ id: 20, channel: 'Facebook', label: 'Group Brno', validFrom: null, validTo: '2026-12-31' }],
     }))
   })
 })

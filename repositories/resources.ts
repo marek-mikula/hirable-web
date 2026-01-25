@@ -427,8 +427,15 @@ export interface Notification {
   createdAt: string
 }
 
+export interface AdvertisementApply {
+  title: string
+  content: string
+  imageUrl: string | null
+}
+
 export interface TokenInfo {
   position: PositionApply
+  advertisement: AdvertisementApply | null
 }
 
 export interface Application {
@@ -533,4 +540,21 @@ export interface Advertisement {
 export interface AdvertisementShow extends Advertisement {
   user: User | null
   image: File | null
+  publications: AdvertisementPublication[]
+}
+
+export interface PublicationChannel {
+  id: number
+  key: string | null
+  name: string
+  isCustom: boolean
+}
+
+export interface AdvertisementPublication {
+  id: number
+  channel: PublicationChannel
+  label: string | null
+  validFrom: string | null
+  validTo: string | null
+  link: string
 }

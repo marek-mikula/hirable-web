@@ -1,4 +1,5 @@
 import type { Advertisement } from '~/repositories/resources'
+import type { PublicationValidity, ValidityInterval } from '~/types/common'
 import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
 
 export function getAdvertisementValidity(advertisement: Advertisement, today: string): ADVERTISEMENT_VALIDITY | null {
@@ -33,4 +34,25 @@ export function fromShareOption(option: ADVERTISEMENT_SHARE_OPTION): boolean | n
   }
 
   return map[option]
+}
+
+export function getPublicationValidity(advertisement: ValidityInterval, publication: ValidityInterval): PublicationValidity {
+  const isFromLimited = advertisement.validFrom !== null && publication.validFrom !== null && advertisement.validFrom > publication.validFrom
+  const isToLimited = advertisement.validTo !== null && publication.validTo !== null && advertisement.validTo < publication.validTo
+
+  return {
+    validFrom: isFromLimited || publication.validFrom === null ? advertisement.validFrom : publication.validFrom,
+    validTo: isToLimited || publication.validTo === null ? advertisement.validTo : publication.validTo,
+    isLimitedByAdvertisement: isFromLimited || isToLimited,
+  }
+}
+
+export function normalizeChannelName(channel: string | null): string {
+  return (channel ?? '').trim().toLowerCase()
+}
+
+export function getChannelsUsedMoreThanOnce(channels: (string | null)[]): string[] {
+  const names = channels.map(normalizeChannelName).filter(name => name !== '')
+
+  return [...new Set(names.filter((name, index) => names.indexOf(name) !== index))]
 }

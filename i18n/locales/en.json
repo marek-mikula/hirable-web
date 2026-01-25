@@ -538,7 +538,20 @@
         "from": "From {from}",
         "to": "Until {to}",
         "range": "{from} – {to}"
+      },
+      "publications": "Publication places",
+      "sections": {
+        "publications": "Publication places"
       }
+    },
+    "advertisementPublication": {
+      "channel": "Publication place",
+      "label": "Label",
+      "validFrom": "Valid from",
+      "validTo": "Valid to"
+    },
+    "publicationChannel": {
+      "name": "Name"
     }
   },
   "form": {
@@ -577,6 +590,10 @@
         "validTo": "Leave empty to make the advertisement valid indefinitely.",
         "image": "The image is shown on the advertisement detail.",
         "imageReplace": "A newly uploaded image replaces the current one."
+      },
+      "advertisementPublication": {
+        "labelRequired": "The place is used more than once, distinguish it with a label.",
+        "validity": "An empty validity of a publication place follows the advertisement validity. It must not exceed the advertisement validity."
       }
     },
     "help": {
@@ -667,6 +684,13 @@
       "showOptions": "Reminder and mentions",
       "reminded": "Reminded {date}",
       "remindAt": "Reminder {date}"
+    },
+    "advertisement": {
+      "publications": {
+        "empty": "The advertisement has no publication place yet.",
+        "add": "Add publication place",
+        "limitedByAdvertisement": "Validity limited by the advertisement"
+      }
     }
   },
   "page": {
@@ -797,6 +821,11 @@
           "steps": "Process steps",
           "empty": "No process steps",
           "processStepInfo": "All changes to process steps (delete/edit/create) will not affect already opened positions. Editing of process steps for open positions must be done on the \"Candidates\" tab in the position detail."
+        },
+        "publicationChannels": {
+          "title": "Publication places",
+          "info": "Custom publication places are created automatically when you enter a new place in an advertisement. A deleted place is no longer offered but stays on existing advertisements.",
+          "empty": "No custom publication places"
         }
       }
     },
@@ -980,6 +1009,10 @@
       "delete": "The advertisement has been successfully deleted.",
       "publish": "The advertisement has been successfully published.",
       "pause": "The advertisement has been successfully paused."
+    },
+    "publicationChannel": {
+      "update": "The publication place has been successfully updated.",
+      "delete": "The publication place has been successfully deleted."
     }
   },
   "modal": {
@@ -1127,6 +1160,15 @@
       "delete": {
         "title": "Delete advertisement",
         "text": "Do you really want to delete the advertisement {title}?"
+      }
+    },
+    "publicationChannel": {
+      "update": {
+        "title": "Edit publication place"
+      },
+      "delete": {
+        "title": "Delete publication place",
+        "text": "Do you really want to delete the publication place {name}?"
       }
     }
   },

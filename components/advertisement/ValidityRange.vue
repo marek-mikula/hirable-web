@@ -3,17 +3,17 @@
 </template>
 
 <script lang="ts" setup>
-import type { Advertisement } from '~/repositories/resources'
+import type { ValidityInterval } from '~/types/common'
 
 const props = defineProps<{
-  advertisement: Advertisement
+  validity: ValidityInterval
 }>()
 
 const { t } = useI18n()
 const formatter = useFormatter()
 
 const label = computed<string>(() => {
-  const { validFrom, validTo } = props.advertisement
+  const { validFrom, validTo } = props.validity
 
   if (validFrom !== null && validTo !== null) {
     return t('model.advertisement.validityRange.range', { from: formatter.date(validFrom), to: formatter.date(validTo) })

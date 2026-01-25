@@ -16,3 +16,7 @@ export type HandleResult<T> = { success: true, result: T } | { success: false, e
 
 export type FormValue = string | number | boolean | null | undefined | { [key in string]: FormValue } | File | FormValue[]
 export type FormObject = Record<string, FormValue>
+
+export type ValidityInterval = { validFrom: string | null, validTo: string | null }
+
+export type PublicationValidity = ValidityInterval & { isLimitedByAdvertisement: boolean }

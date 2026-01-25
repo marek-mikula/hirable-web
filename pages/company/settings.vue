@@ -8,6 +8,7 @@
       :company="company"
       @update="onUpdated"
     />
+    <CompanyProfilePublicationChannelsForm />
   </div>
 </template>
 
