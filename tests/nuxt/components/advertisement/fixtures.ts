@@ -1,4 +1,4 @@
-import type { AdvertisementPublication, AdvertisementShow, PositionShow } from '~/repositories/resources'
+import type { AdvertisementList, AdvertisementPublication, AdvertisementShow, PositionShow } from '~/repositories/resources'
 import { ADVERTISEMENT_STATE, POSITION_STATE } from '~/types/enums'
 
 export function position(overrides: Partial<PositionShow> = {}): PositionShow {
@@ -28,6 +28,25 @@ export function advertisementShow(overrides: Partial<AdvertisementShow> = {}): A
     user: null,
     image: null,
     publications: [],
+    ...overrides,
+  }
+}
+
+export function advertisementList(overrides: Partial<AdvertisementList> = {}): AdvertisementList {
+  return {
+    id: 10,
+    positionId: 3,
+    state: ADVERTISEMENT_STATE.DRAFT,
+    title: 'Senior developer wanted',
+    validFrom: null,
+    validTo: null,
+    shareSalary: null,
+    shareContact: null,
+    createdAt: new Date().toISOString(),
+    updatedAt: new Date().toISOString(),
+    user: null,
+    hasImage: false,
+    publicationsCount: 0,
     ...overrides,
   }
 }

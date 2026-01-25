@@ -1,4 +1,5 @@
 import { Repository } from '~/repositories/Repository'
+import type { GridQueryString } from '~/types/components/dataGrid/table.types'
 import type { AdvertisementRepositoryInterface } from '~/repositories/advertisement/AdvertisementRepositoryInterface'
 import type {
   DeleteResponse,
@@ -11,8 +12,8 @@ import type {
 } from '~/repositories/advertisement/responses'
 
 export class AdvertisementRepository extends Repository implements AdvertisementRepositoryInterface {
-  public async index(positionId: number) {
-    return this.client.get<'json', IndexResponse>(`/api/positions/${positionId}/advertisements`)
+  public async index(positionId: number, gridQuery: GridQueryString) {
+    return this.client.get<'json', IndexResponse>(`/api/positions/${positionId}/advertisements`, { query: gridQuery })
   }
 
   public async show(positionId: number, id: number) {

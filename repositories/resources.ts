@@ -528,7 +528,6 @@ export interface Advertisement {
   positionId: number
   state: ADVERTISEMENT_STATE
   title: string
-  content: string
   validFrom: string | null
   validTo: string | null
   shareSalary: boolean | null
@@ -537,7 +536,14 @@ export interface Advertisement {
   updatedAt: string
 }
 
+export interface AdvertisementList extends Advertisement {
+  user: User | null
+  hasImage: boolean
+  publicationsCount: number
+}
+
 export interface AdvertisementShow extends Advertisement {
+  content: string
   user: User | null
   image: File | null
   publications: AdvertisementPublication[]
@@ -548,6 +554,11 @@ export interface PublicationChannel {
   key: string | null
   name: string
   isCustom: boolean
+}
+
+export interface PublicationChannelList extends PublicationChannel {
+  publicationsCount: number
+  createdAt: string
 }
 
 export interface AdvertisementPublication {

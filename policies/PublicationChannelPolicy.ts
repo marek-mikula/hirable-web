@@ -8,6 +8,10 @@ export class PublicationChannelPolicy {
     return user.value?.companyRole === ROLE.ADMIN
   }
 
+  public store(): boolean {
+    return this.index()
+  }
+
   public update(publicationChannel: PublicationChannel): boolean {
     return publicationChannel.isCustom && this.index()
   }

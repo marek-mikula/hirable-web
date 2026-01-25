@@ -1,62 +1,79 @@
 <template>
-  <div class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200">
-    <div class="p-3 flex items-center space-x-2 bg-gray-100">
-      <h2 class="flex-1 min-w-0 truncate font-semibold text-gray-900">
-        {{ $t('page.position.detail.tabs.advertisements') }}
-      </h2>
-      <CommonButton
-        v-if="policy.advertisement.store(position)"
-        variant="primary"
-        :size="2"
-        :icon="PlusIcon"
-        :label="$t('page.position.detail.advertisements.create')"
-        @click="navigateTo(`/positions/${position.id}/advertisements/create`)"
-      />
-    </div>
-
-    <ul
-      v-if="advertisements.length > 0"
-      class="divide-y divide-gray-200"
+  <div>
+    <DataGridTable
+      ref="dataGrid"
+      :identifier="GRID.POSITION_ADVERTISEMENT"
+      :callee="getAdvertisements"
+      :clicker="onRowClick"
     >
-      <AdvertisementItem
-        v-for="advertisement in advertisements"
-        :key="advertisement.id"
-        :advertisement="advertisement"
-        :position="position"
-        @show="detailModal?.open($event)"
-        @edit="edit"
-        @update="onUpdate"
-        @delete="onDelete"
-      />
-    </ul>
+      <template #actions>
+        <CommonButton
+          v-if="policy.advertisement.store(position)"
+          variant="primary"
+          :icon="PlusIcon"
+          :label="$t('page.position.detail.advertisements.create')"
+          @click="navigateTo(`/positions/${position.id}/advertisements/create`)"
+        />
+      </template>
 
-    <div
-      v-else
-      class="p-6 flex flex-col items-center text-center space-y-1"
-    >
-      <MegaphoneIcon class="size-8 text-gray-400" />
-      <p class="text-sm font-semibold text-gray-900">
-        {{ $t('page.position.detail.advertisements.empty') }}
-      </p>
-      <p class="text-sm text-gray-500">
-        {{ $t('page.position.detail.advertisements.emptyText') }}
-      </p>
-    </div>
+      <template #titleSlot="{ item }">
+        <span class="inline-flex items-center gap-1.5">
+          {{ item.title }}
+          <PhotoIcon
+            v-if="item.hasImage"
+            v-tooltip="$t('model.advertisement.hasImage')"
+            class="size-4 shrink-0 text-gray-400"
+          />
+        </span>
+      </template>
+
+      <template #actionsSlot="{ item }">
+        <AdvertisementActions
+          :advertisement="item"
+          :position="position"
+          @edit="edit"
+          @update="refresh"
+          @delete="refresh"
+        />
+      </template>
+
+      <template #stateSlot="{ item }">
+        <AdvertisementState :advertisement="item" />
+      </template>
+
+      <template #validitySlot="{ item }">
+        <AdvertisementValidityRange :validity="item" />
+      </template>
+
+      <template #publicationsSlot="{ item }">
+        {{ item.publicationsCount }}
+      </template>
+
+      <template #userSlot="{ item }">
+        {{ item.user?.fullName ?? '-' }}
+      </template>
+
+      <template #createdAtSlot="{ item }">
+        {{ $formatter.datetime(item.createdAt) }}
+      </template>
+    </DataGridTable>
 
     <AdvertisementDetailModal
       ref="detailModal"
       :position="position"
       @edit="edit"
-      @update="onUpdate"
-      @delete="onDelete"
+      @update="refresh"
+      @delete="refresh"
     />
   </div>
 </template>
 
 <script lang="ts" setup>
-import { MegaphoneIcon, PlusIcon } from '@heroicons/vue/24/outline'
-import type { AdvertisementShow, PositionShow } from '~/repositories/resources'
+import { PhotoIcon, PlusIcon } from '@heroicons/vue/24/outline'
+import type { Advertisement, AdvertisementList, PositionShow } from '~/repositories/resources'
+import type { DataGridTableExpose, GridQueryString } from '~/types/components/dataGrid/table.types'
 import type { AdvertisementDetailModalExpose } from '~/types/components/advertisement/detailModal.types'
+import { GRID } from '~/types/enums'
 
 const props = defineProps<{
   position: PositionShow
@@ -66,30 +83,26 @@ const { t } = useI18n()
 const api = useApi()
 const policy = usePolicy()
 
-const { data: advertisements } = await useRequiredAsyncData<AdvertisementShow[]>(
-  () => `position-advertisements-${props.position.id}`,
-  () => api.advertisement.index(props.position.id).then(response => response._data!.data.advertisements),
-)
-
 useHead({
   title: () => t('page.position.detail.tabs.advertisements'),
 })
 
+const dataGrid = useTemplateRef<DataGridTableExpose>('dataGrid')
 const detailModal = useTemplateRef<AdvertisementDetailModalExpose>('detailModal')
 
-async function edit(advertisement: AdvertisementShow): Promise<void> {
+async function getAdvertisements(query: GridQueryString) {
+  return (await api.advertisement.index(props.position.id, query))._data!.data.advertisements
+}
+
+function onRowClick(advertisement: AdvertisementList): void {
+  detailModal.value?.open(advertisement)
+}
+
+async function edit(advertisement: Advertisement): Promise<void> {
   await navigateTo(`/positions/${props.position.id}/advertisements/${advertisement.id}/edit`)
 }
 
-function onUpdate(advertisement: AdvertisementShow): void {
-  const index = advertisements.value.findIndex(item => item.id === advertisement.id)
-
-  if (index !== -1) {
-    advertisements.value[index] = advertisement
-  }
-}
-
-function onDelete(advertisement: AdvertisementShow): void {
-  advertisements.value = advertisements.value.filter(item => item.id !== advertisement.id)
+async function refresh(): Promise<void> {
+  await dataGrid.value?.refresh()
 }
 </script>

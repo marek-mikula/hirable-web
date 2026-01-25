@@ -59,6 +59,8 @@ export enum GRID {
   COMPANY_CONTACT = 'companyContact',
   COMPANY_USER = 'companyUser',
   POSITION = 'position',
+  POSITION_ADVERTISEMENT = 'positionAdvertisement',
+  PUBLICATION_CHANNEL = 'publicationChannel',
 }
 
 export enum ORDER {

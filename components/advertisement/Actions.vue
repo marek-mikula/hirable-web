@@ -1,14 +1,6 @@
 <template>
   <div class="flex items-center gap-1">
     <CommonButton
-      v-if="!hideDetail && policy.advertisement.show(advertisement, position)"
-      v-tooltip="$t('common.action.show')"
-      variant="secondary"
-      :size="1"
-      :icon="EyeIcon"
-      @click="emit('show', advertisement)"
-    />
-    <CommonButton
       v-if="policy.advertisement.update(advertisement, position)"
       v-tooltip="$t('common.action.edit')"
       variant="secondary"
@@ -51,20 +43,18 @@
 </template>
 
 <script setup lang="ts">
-import { EyeIcon, PauseIcon, PencilIcon, PlayIcon, TrashIcon } from '@heroicons/vue/24/outline'
-import type { AdvertisementShow, PositionShow } from '~/repositories/resources'
+import { PauseIcon, PencilIcon, PlayIcon, TrashIcon } from '@heroicons/vue/24/outline'
+import type { Advertisement, AdvertisementShow, PositionShow } from '~/repositories/resources'
 import { ADVERTISEMENT_STATE } from '~/types/enums'
 
-const props = withDefaults(defineProps<{
-  advertisement: AdvertisementShow
+const props = defineProps<{
+  advertisement: Advertisement
   position: PositionShow
-  hideDetail?: boolean
-}>(), {
-  hideDetail: false,
-})
+}>()
 
 const emit = defineEmits<{
-  (e: 'show' | 'edit' | 'update' | 'delete', advertisement: AdvertisementShow): void
+  (e: 'edit' | 'delete', advertisement: Advertisement): void
+  (e: 'update', advertisement: AdvertisementShow): void
 }>()
 
 const api = useApi()

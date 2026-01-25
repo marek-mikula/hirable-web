@@ -542,7 +542,8 @@
       "publications": "Publication places",
       "sections": {
         "publications": "Publication places"
-      }
+      },
+      "user": "Author"
     },
     "advertisementPublication": {
       "channel": "Publication place",
@@ -551,7 +552,8 @@
       "validTo": "Valid to"
     },
     "publicationChannel": {
-      "name": "Name"
+      "name": "Name",
+      "publications": "Publications"
     }
   },
   "form": {
@@ -746,9 +748,7 @@
           }
         },
         "advertisements": {
-          "create": "New advertisement",
-          "empty": "No advertisements yet",
-          "emptyText": "Create an advertisement to present the position to candidates."
+          "create": "New advertisement"
         }
       },
       "approve": {
@@ -821,12 +821,12 @@
           "steps": "Process steps",
           "empty": "No process steps",
           "processStepInfo": "All changes to process steps (delete/edit/create) will not affect already opened positions. Editing of process steps for open positions must be done on the \"Candidates\" tab in the position detail."
-        },
-        "publicationChannels": {
-          "title": "Publication places",
-          "info": "Custom publication places are created automatically when you enter a new place in an advertisement. A deleted place is no longer offered but stays on existing advertisements.",
-          "empty": "No custom publication places"
         }
+      },
+      "publicationChannels": {
+        "title": "Publication places",
+        "info": "You can add custom publication places here, or they are created automatically when you enter a new place in an advertisement. A deleted place is no longer offered, but it stays on existing advertisements.",
+        "create": "New publication place"
       }
     },
     "profile": {
@@ -1011,6 +1011,7 @@
       "pause": "The advertisement has been successfully paused."
     },
     "publicationChannel": {
+      "store": "The publication place has been successfully created.",
       "update": "The publication place has been successfully updated.",
       "delete": "The publication place has been successfully deleted."
     }
@@ -1163,6 +1164,9 @@
       }
     },
     "publicationChannel": {
+      "store": {
+        "title": "New publication place"
+      },
       "update": {
         "title": "Edit publication place"
       },

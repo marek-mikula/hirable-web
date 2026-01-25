@@ -22,12 +22,14 @@ describe('publication channel policy', () => {
     user.value = { companyRole: ROLE.ADMIN }
 
     expect(policy.index()).toBe(true)
+    expect(policy.store()).toBe(true)
     expect(policy.update(publicationChannel(true))).toBe(true)
     expect(policy.delete(publicationChannel(true))).toBe(true)
 
     user.value = { companyRole: ROLE.RECRUITER }
 
     expect(policy.index()).toBe(false)
+    expect(policy.store()).toBe(false)
     expect(policy.update(publicationChannel(true))).toBe(false)
   })
 

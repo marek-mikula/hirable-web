@@ -542,7 +542,8 @@
       "publications": "Publikační místa",
       "sections": {
         "publications": "Publikační místa"
-      }
+      },
+      "user": "Autor"
     },
     "advertisementPublication": {
       "channel": "Publikační místo",
@@ -551,7 +552,8 @@
       "validTo": "Platnost do"
     },
     "publicationChannel": {
-      "name": "Název"
+      "name": "Název",
+      "publications": "Počet publikací"
     }
   },
   "form": {
@@ -746,9 +748,7 @@
           }
         },
         "advertisements": {
-          "create": "Nový inzerát",
-          "empty": "Zatím žádné inzeráty",
-          "emptyText": "Vytvořte inzerát, kterým pozici představíte kandidátům."
+          "create": "Nový inzerát"
         }
       },
       "approve": {
@@ -821,12 +821,12 @@
           "steps": "Procesní kroky",
           "empty": "Žádné procesní kroky",
           "processStepInfo": "Veškeré změny v procesních krocích (mazání/editace/vytvoření) nijak neovlivní již otevřené pozice. Úpravu procesních kroků u otevřených pozice je nutné provést na záložce \"Kandidáti\" v detailu pozice."
-        },
-        "publicationChannels": {
-          "title": "Publikační místa",
-          "info": "Vlastní publikační místa vznikají automaticky, když v inzerátu zadáte nové místo. Smazané místo se přestane nabízet, ale u existujících inzerátů zůstane.",
-          "empty": "Žádná vlastní publikační místa"
         }
+      },
+      "publicationChannels": {
+        "title": "Publikační místa",
+        "info": "Vlastní publikační místa můžete přidat zde, nebo vzniknou automaticky, když v inzerátu zadáte nové místo. Smazané místo se přestane nabízet, ale u existujících inzerátů zůstane.",
+        "create": "Nové publikační místo"
       }
     },
     "profile": {
@@ -1011,6 +1011,7 @@
       "pause": "Inzerát byl úspěšně pozastaven."
     },
     "publicationChannel": {
+      "store": "Publikační místo bylo úspěšně vytvořeno.",
       "update": "Publikační místo bylo úspěšně upraveno.",
       "delete": "Publikační místo bylo úspěšně smazáno."
     }
@@ -1163,6 +1164,9 @@
       }
     },
     "publicationChannel": {
+      "store": {
+        "title": "Nové publikační místo"
+      },
       "update": {
         "title": "Upravit publikační místo"
       },

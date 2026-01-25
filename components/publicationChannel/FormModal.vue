@@ -1,13 +1,13 @@
 <template>
   <CommonModal
     :open="opened"
-    :title="$t('modal.publicationChannel.update.title')"
+    :title="$t(publicationChannel ? 'modal.publicationChannel.update.title' : 'modal.publicationChannel.store.title')"
     @close="close"
     @hidden="clear"
   >
     <template #content>
       <CommonForm
-        id="publication-channel-update-form"
+        id="publication-channel-form"
         v-slot="{ isLoading, firstError }"
         :handler="handler"
         class="divide-y divide-gray-200"
@@ -32,7 +32,7 @@
           <CommonButton
             type="submit"
             variant="primary"
-            :label="$t('common.action.save')"
+            :label="$t(publicationChannel ? 'common.action.save' : 'common.action.create')"
             :loading="isLoading"
           />
         </div>
@@ -44,11 +44,11 @@
 <script setup lang="ts">
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { PublicationChannel } from '~/repositories/resources'
-import type { UpdateData } from '~/repositories/publicationChannel/inputs'
-import type { PublicationChannelUpdateModalExpose } from '~/types/components/publicationChannel/updateModal.types'
+import type { StoreData } from '~/repositories/publicationChannel/inputs'
+import type { PublicationChannelFormModalExpose } from '~/types/components/publicationChannel/formModal.types'
 
 const emit = defineEmits<{
-  (e: 'update', publicationChannel: PublicationChannel): void
+  (e: 'store' | 'update', publicationChannel: PublicationChannel): void
 }>()
 
 const api = useApi()
@@ -56,25 +56,32 @@ const toaster = useToaster()
 
 const opened = ref<boolean>(false)
 const publicationChannel = ref<PublicationChannel | null>(null)
-const data = ref<UpdateData>({ name: null })
+const data = ref<StoreData>({ name: null })
 
 const handler: FormHandler = {
   async onSubmit(): Promise<void> {
-    const response = await api.publicationChannel.update(publicationChannel.value!.id, data.value)
+    if (publicationChannel.value) {
+      const response = await api.publicationChannel.update(publicationChannel.value.id, data.value)
 
-    await toaster.success({
-      title: 'toast.publicationChannel.update',
-    })
+      await toaster.success({ title: 'toast.publicationChannel.update' })
 
-    emit('update', response._data!.data.publicationChannel)
+      emit('update', response._data!.data.publicationChannel)
+    }
+    else {
+      const response = await api.publicationChannel.store(data.value)
+
+      await toaster.success({ title: 'toast.publicationChannel.store' })
+
+      emit('store', response._data!.data.publicationChannel)
+    }
 
     close()
   },
 }
 
-function open(publicationChannelToUpdate: PublicationChannel): void {
-  publicationChannel.value = publicationChannelToUpdate
-  data.value.name = publicationChannelToUpdate.name
+function open(publicationChannelToUpdate?: PublicationChannel): void {
+  publicationChannel.value = publicationChannelToUpdate ?? null
+  data.value.name = publicationChannelToUpdate?.name ?? null
   opened.value = true
 }
 
@@ -87,7 +94,7 @@ function clear(): void {
   data.value.name = null
 }
 
-defineExpose<PublicationChannelUpdateModalExpose>({
+defineExpose<PublicationChannelFormModalExpose>({
   open,
   close,
 })

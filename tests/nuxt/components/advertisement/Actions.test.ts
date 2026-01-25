@@ -3,9 +3,9 @@ import { flushPromises } from '@vue/test-utils'
 import type { VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Actions from '~/components/advertisement/Actions.vue'
-import type { AdvertisementShow } from '~/repositories/resources'
+import type { Advertisement } from '~/repositories/resources'
 import { ADVERTISEMENT_STATE } from '~/types/enums'
-import { advertisementShow, position } from './fixtures'
+import { advertisementList, advertisementShow, position } from './fixtures'
 
 const { publishAdvertisement, pauseAdvertisement, deleteAdvertisement, confirm } = vi.hoisted(() => ({
   publishAdvertisement: vi.fn(),
@@ -24,11 +24,10 @@ mockNuxtImport('useApi', () => () => ({
 
 mockNuxtImport('usePolicy', () => () => ({
   advertisement: {
-    show: () => true,
     update: () => true,
     delete: () => true,
-    publish: (advertisement: AdvertisementShow) => advertisement.state !== ADVERTISEMENT_STATE.ACTIVE,
-    pause: (advertisement: AdvertisementShow) => advertisement.state === ADVERTISEMENT_STATE.ACTIVE,
+    publish: (advertisement: Advertisement) => advertisement.state !== ADVERTISEMENT_STATE.ACTIVE,
+    pause: (advertisement: Advertisement) => advertisement.state === ADVERTISEMENT_STATE.ACTIVE,
   },
 }))
 
@@ -40,7 +39,7 @@ mockNuxtImport('useModalConfirm', () => () => ({
   showConfirmModalPromise: confirm,
 }))
 
-function mountActions(advertisement: AdvertisementShow): Promise<VueWrapper> {
+function mountActions(advertisement: Advertisement): Promise<VueWrapper> {
   return mountSuspended(Actions, {
     props: { advertisement, position: position() },
   })
@@ -55,12 +54,12 @@ describe('advertisement actions', () => {
     const published = advertisementShow({ state: ADVERTISEMENT_STATE.ACTIVE })
     publishAdvertisement.mockResolvedValueOnce({ _data: { data: { advertisement: published } } })
 
-    const wrapper = await mountActions(advertisementShow())
+    const wrapper = await mountActions(advertisementList())
     const buttons = wrapper.findAllComponents({ name: 'CommonButton' })
 
-    expect(buttons).toHaveLength(4)
+    expect(buttons).toHaveLength(3)
 
-    await buttons[2]!.trigger('click')
+    await buttons[1]!.trigger('click')
     await flushPromises()
 
     expect(publishAdvertisement).toHaveBeenCalledWith(3, 10)
@@ -71,9 +70,9 @@ describe('advertisement actions', () => {
     const paused = advertisementShow({ state: ADVERTISEMENT_STATE.PAUSED })
     pauseAdvertisement.mockResolvedValueOnce({ _data: { data: { advertisement: paused } } })
 
-    const wrapper = await mountActions(advertisementShow({ state: ADVERTISEMENT_STATE.ACTIVE }))
+    const wrapper = await mountActions(advertisementList({ state: ADVERTISEMENT_STATE.ACTIVE }))
 
-    await wrapper.findAllComponents({ name: 'CommonButton' })[2]!.trigger('click')
+    await wrapper.findAllComponents({ name: 'CommonButton' })[1]!.trigger('click')
     await flushPromises()
 
     expect(pauseAdvertisement).toHaveBeenCalledWith(3, 10)
@@ -81,9 +80,9 @@ describe('advertisement actions', () => {
   })
 
   it('deletes the advertisement only after confirmation', async () => {
-    const advertisement = advertisementShow()
+    const advertisement = advertisementList()
     const wrapper = await mountActions(advertisement)
-    const deleteButton = wrapper.findAllComponents({ name: 'CommonButton' })[3]!
+    const deleteButton = wrapper.findAllComponents({ name: 'CommonButton' })[2]!
 
     confirm.mockResolvedValueOnce(false)
     await deleteButton.trigger('click')
@@ -98,15 +97,12 @@ describe('advertisement actions', () => {
     expect(wrapper.emitted('delete')).toEqual([[advertisement]])
   })
 
-  it('emits show and edit', async () => {
-    const advertisement = advertisementShow()
+  it('emits edit', async () => {
+    const advertisement = advertisementList()
     const wrapper = await mountActions(advertisement)
-    const buttons = wrapper.findAllComponents({ name: 'CommonButton' })
 
-    await buttons[0]!.trigger('click')
-    await buttons[1]!.trigger('click')
+    await wrapper.findAllComponents({ name: 'CommonButton' })[0]!.trigger('click')
 
-    expect(wrapper.emitted('show')).toEqual([[advertisement]])
     expect(wrapper.emitted('edit')).toEqual([[advertisement]])
   })
 })

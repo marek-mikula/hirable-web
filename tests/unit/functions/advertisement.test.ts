@@ -9,7 +9,6 @@ function advertisement(overrides: Partial<Advertisement> = {}): Advertisement {
     positionId: 2,
     state: ADVERTISEMENT_STATE.ACTIVE,
     title: 'Senior developer',
-    content: '<p>Content</p>',
     validFrom: null,
     validTo: null,
     shareSalary: null,
