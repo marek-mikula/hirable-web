@@ -29,6 +29,7 @@ import {
   Cog6ToothIcon,
   AtSymbolIcon,
   InformationCircleIcon,
+  MegaphoneIcon,
   UserGroupIcon,
   UserPlusIcon,
 } from '@heroicons/vue/24/outline'
@@ -65,6 +66,14 @@ const navigation = [
         to: '/company/users',
         icon: UserGroupIcon,
         route: 'company-users',
+      }
+    : null,
+  hasRole(ROLE.ADMIN)
+    ? {
+        label: 'page.company.publicationChannels.title',
+        to: '/company/publication-channels',
+        icon: MegaphoneIcon,
+        route: 'company-publication-channels',
       }
     : null,
   {

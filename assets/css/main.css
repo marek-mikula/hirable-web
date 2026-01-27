@@ -39,3 +39,26 @@ input[type="number"].number-input-no-arrows {
 [data-popper-placement="top"] [data-popper-arrow] {
     bottom: -3px;
 }
+.rich-text {
+    @apply text-sm text-gray-700 space-y-2 break-words;
+}
+
+.rich-text h2 {
+    @apply text-lg font-semibold text-gray-900;
+}
+
+.rich-text h3 {
+    @apply text-base font-semibold text-gray-900;
+}
+
+.rich-text ul {
+    @apply list-disc pl-5 space-y-1;
+}
+
+.rich-text ol {
+    @apply list-decimal pl-5 space-y-1;
+}
+
+.rich-text a {
+    @apply text-primary-600 underline hover:text-primary-700;
+}

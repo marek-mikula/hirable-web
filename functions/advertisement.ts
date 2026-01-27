@@ -1,0 +1,58 @@
+import type { Advertisement } from '~/repositories/resources'
+import type { PublicationValidity, ValidityInterval } from '~/types/common'
+import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
+
+export function getAdvertisementValidity(advertisement: Advertisement, today: string): ADVERTISEMENT_VALIDITY | null {
+  if (advertisement.state !== ADVERTISEMENT_STATE.ACTIVE) {
+    return null
+  }
+
+  if (advertisement.validFrom !== null && advertisement.validFrom > today) {
+    return ADVERTISEMENT_VALIDITY.SCHEDULED
+  }
+
+  if (advertisement.validTo !== null && advertisement.validTo < today) {
+    return ADVERTISEMENT_VALIDITY.EXPIRED
+  }
+
+  return null
+}
+
+export function toShareOption(value: boolean | null): ADVERTISEMENT_SHARE_OPTION {
+  if (value === null) {
+    return ADVERTISEMENT_SHARE_OPTION.INHERIT
+  }
+
+  return value ? ADVERTISEMENT_SHARE_OPTION.YES : ADVERTISEMENT_SHARE_OPTION.NO
+}
+
+export function fromShareOption(option: ADVERTISEMENT_SHARE_OPTION): boolean | null {
+  const map: { [key in ADVERTISEMENT_SHARE_OPTION]: boolean | null } = {
+    [ADVERTISEMENT_SHARE_OPTION.INHERIT]: null,
+    [ADVERTISEMENT_SHARE_OPTION.YES]: true,
+    [ADVERTISEMENT_SHARE_OPTION.NO]: false,
+  }
+
+  return map[option]
+}
+
+export function getPublicationValidity(advertisement: ValidityInterval, publication: ValidityInterval): PublicationValidity {
+  const isFromLimited = advertisement.validFrom !== null && publication.validFrom !== null && advertisement.validFrom > publication.validFrom
+  const isToLimited = advertisement.validTo !== null && publication.validTo !== null && advertisement.validTo < publication.validTo
+
+  return {
+    validFrom: isFromLimited || publication.validFrom === null ? advertisement.validFrom : publication.validFrom,
+    validTo: isToLimited || publication.validTo === null ? advertisement.validTo : publication.validTo,
+    isLimitedByAdvertisement: isFromLimited || isToLimited,
+  }
+}
+
+export function normalizeChannelName(channel: string | null): string {
+  return (channel ?? '').trim().toLowerCase()
+}
+
+export function getChannelsUsedMoreThanOnce(channels: (string | null)[]): string[] {
+  const names = channels.map(normalizeChannelName).filter(name => name !== '')
+
+  return [...new Set(names.filter((name, index) => names.indexOf(name) !== index))]
+}

@@ -56,7 +56,6 @@ export default withNuxt(
       'pages/candidates/[[]id]/history.vue',
       'pages/components.vue',
       'pages/index.vue',
-      'pages/positions/[[]id]/advertisements.vue',
       'pages/positions/[[]id]/statistics.vue',
       'pages/search.vue',
     ],

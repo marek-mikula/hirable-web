@@ -54,7 +54,10 @@
       "move": "Move",
       "hide": "Hide",
       "finish": "Finish",
-      "evaluate": "Evaluate"
+      "evaluate": "Evaluate",
+      "publish": "Publish",
+      "pause": "Pause",
+      "resume": "Resume"
     },
     "datetime": {
       "week": "Week {n}",
@@ -185,6 +188,17 @@
       },
       "kanban": {
         "order": "Candidates are sorted by the priority and then by the date of last modification (the most recently modified candidates are sorted at the bottom)."
+      }
+    },
+    "advertisement": {
+      "states": {
+        "draft": "The advertisement is being prepared and is not published yet.",
+        "active": "The advertisement is published.",
+        "paused": "The advertisement is paused, candidates cannot apply through it."
+      },
+      "validities": {
+        "scheduled": "The advertisement validity has not started yet.",
+        "expired": "The advertisement validity has already ended."
       }
     }
   },
@@ -495,6 +509,51 @@
       "content": "Note text",
       "remindAt": "Remind me at",
       "mentionedUsers": "Mentioned users"
+    },
+    "advertisement": {
+      "title": "Title",
+      "content": "Text",
+      "validFrom": "Valid from",
+      "validTo": "Valid to",
+      "validity": "Validity",
+      "shareSalary": "Show salary",
+      "shareContact": "Show recruiter contact",
+      "image": "Image",
+      "hasImage": "The advertisement has an image",
+      "inheritedValue": "{value} (by position)",
+      "states": {
+        "draft": "Draft",
+        "active": "Active",
+        "paused": "Paused"
+      },
+      "validities": {
+        "scheduled": "Scheduled",
+        "expired": "Expired"
+      },
+      "shareOptions": {
+        "inherit": "By position ({value})"
+      },
+      "validityRange": {
+        "unlimited": "Unlimited",
+        "from": "From {from}",
+        "to": "Until {to}",
+        "range": "{from} – {to}"
+      },
+      "publications": "Publication places",
+      "sections": {
+        "publications": "Publication places"
+      },
+      "user": "Author"
+    },
+    "advertisementPublication": {
+      "channel": "Publication place",
+      "label": "Label",
+      "validFrom": "Valid from",
+      "validTo": "Valid to"
+    },
+    "publicationChannel": {
+      "name": "Name",
+      "publications": "Publications"
     }
   },
   "form": {
@@ -527,6 +586,16 @@
       },
       "positionProcessStep": {
         "label": "If you leave the field blank, the original step name will be used."
+      },
+      "advertisement": {
+        "validFrom": "Leave empty to make the advertisement valid immediately.",
+        "validTo": "Leave empty to make the advertisement valid indefinitely.",
+        "image": "The image is shown on the advertisement detail.",
+        "imageReplace": "A newly uploaded image replaces the current one."
+      },
+      "advertisementPublication": {
+        "labelRequired": "The place is used more than once, distinguish it with a label.",
+        "validity": "An empty validity of a publication place follows the advertisement validity. It must not exceed the advertisement validity."
       }
     },
     "help": {
@@ -557,6 +626,19 @@
     "fileUpload": {
       "clickOrDrag": "Click or drag and drop",
       "select": "Select a file"
+    },
+    "editor": {
+      "bold": "Bold",
+      "italic": "Italic",
+      "underline": "Underline",
+      "heading2": "Heading",
+      "heading3": "Subheading",
+      "bulletList": "Bullet list",
+      "orderedList": "Numbered list",
+      "link": "Link",
+      "linkPlaceholder": "https://example.com (leave empty to remove the link)",
+      "undo": "Undo",
+      "redo": "Redo"
     }
   },
   "layout": {
@@ -604,6 +686,13 @@
       "showOptions": "Reminder and mentions",
       "reminded": "Reminded {date}",
       "remindAt": "Reminder {date}"
+    },
+    "advertisement": {
+      "publications": {
+        "empty": "The advertisement has no publication place yet.",
+        "add": "Add publication place",
+        "limitedByAdvertisement": "Validity limited by the advertisement"
+      }
     }
   },
   "page": {
@@ -657,6 +746,9 @@
             "settings": "Kanban table settings",
             "columnSettings": "Column settings"
           }
+        },
+        "advertisements": {
+          "create": "New advertisement"
         }
       },
       "approve": {
@@ -730,6 +822,13 @@
           "empty": "No process steps",
           "processStepInfo": "All changes to process steps (delete/edit/create) will not affect already opened positions. Editing of process steps for open positions must be done on the \"Candidates\" tab in the position detail."
         }
+      },
+      "publicationChannels": {
+        "title": "Publication places",
+        "info": "Besides the system publication places, you can add your own, or they are created automatically when you enter a new place in an advertisement. A deleted custom place is no longer offered, but it stays on existing advertisements.",
+        "create": "New publication place",
+        "system": "System",
+        "systemTooltip": "A system publication place is available to everyone and cannot be edited or deleted."
       }
     },
     "profile": {
@@ -751,6 +850,14 @@
         "password": {
           "title": "Password settings"
         }
+      }
+    },
+    "advertisement": {
+      "create": {
+        "title": "New advertisement"
+      },
+      "edit": {
+        "title": "Edit advertisement"
       }
     }
   },
@@ -897,6 +1004,18 @@
       "store": "The note has been successfully saved.",
       "update": "The note has been successfully updated.",
       "delete": "The note has been successfully deleted."
+    },
+    "advertisement": {
+      "store": "The advertisement has been successfully created.",
+      "update": "The advertisement has been successfully updated.",
+      "delete": "The advertisement has been successfully deleted.",
+      "publish": "The advertisement has been successfully published.",
+      "pause": "The advertisement has been successfully paused."
+    },
+    "publicationChannel": {
+      "store": "The publication place has been successfully created.",
+      "update": "The publication place has been successfully updated.",
+      "delete": "The publication place has been successfully deleted."
     }
   },
   "modal": {
@@ -1038,6 +1157,24 @@
       "delete": {
         "title": "Delete note",
         "text": "Do you really want to delete this note? This action cannot be undone."
+      }
+    },
+    "advertisement": {
+      "delete": {
+        "title": "Delete advertisement",
+        "text": "Do you really want to delete the advertisement {title}?"
+      }
+    },
+    "publicationChannel": {
+      "store": {
+        "title": "New publication place"
+      },
+      "update": {
+        "title": "Edit publication place"
+      },
+      "delete": {
+        "title": "Delete publication place",
+        "text": "Do you really want to delete the publication place {name}?"
       }
     }
   },

@@ -18,6 +18,7 @@ import type {
   REQUIREMENT_IMPORTANCE,
   REQUIREMENT_VERDICT,
   HURDLE_RESULT,
+  ADVERTISEMENT_STATE,
 } from '~/types/enums'
 
 export interface PaginationMeta {
@@ -426,8 +427,15 @@ export interface Notification {
   createdAt: string
 }
 
+export interface AdvertisementApply {
+  title: string
+  content: string
+  imageUrl: string | null
+}
+
 export interface TokenInfo {
   position: PositionApply
+  advertisement: AdvertisementApply | null
 }
 
 export interface Application {
@@ -513,4 +521,51 @@ export interface Note {
 export interface NoteShow extends Note {
   user: User
   mentionedUsers: User[]
+}
+
+export interface Advertisement {
+  id: number
+  positionId: number
+  state: ADVERTISEMENT_STATE
+  title: string
+  validFrom: string | null
+  validTo: string | null
+  shareSalary: boolean | null
+  shareContact: boolean | null
+  createdAt: string
+  updatedAt: string
+}
+
+export interface AdvertisementList extends Advertisement {
+  user: User | null
+  hasImage: boolean
+  publicationsCount: number
+}
+
+export interface AdvertisementShow extends Advertisement {
+  content: string
+  user: User | null
+  image: File | null
+  publications: AdvertisementPublication[]
+}
+
+export interface PublicationChannel {
+  id: number
+  key: string | null
+  name: string
+  isCustom: boolean
+}
+
+export interface PublicationChannelList extends PublicationChannel {
+  publicationsCount: number
+  createdAt: string
+}
+
+export interface AdvertisementPublication {
+  id: number
+  channel: PublicationChannel
+  label: string | null
+  validFrom: string | null
+  validTo: string | null
+  link: string
 }
