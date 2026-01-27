@@ -825,8 +825,10 @@
       },
       "publicationChannels": {
         "title": "Publication places",
-        "info": "You can add custom publication places here, or they are created automatically when you enter a new place in an advertisement. A deleted place is no longer offered, but it stays on existing advertisements.",
-        "create": "New publication place"
+        "info": "Besides the system publication places, you can add your own, or they are created automatically when you enter a new place in an advertisement. A deleted custom place is no longer offered, but it stays on existing advertisements.",
+        "create": "New publication place",
+        "system": "System",
+        "systemTooltip": "A system publication place is available to everyone and cannot be edited or deleted."
       }
     },
     "profile": {

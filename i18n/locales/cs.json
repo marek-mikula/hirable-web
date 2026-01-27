@@ -825,8 +825,10 @@
       },
       "publicationChannels": {
         "title": "Publikační místa",
-        "info": "Vlastní publikační místa můžete přidat zde, nebo vzniknou automaticky, když v inzerátu zadáte nové místo. Smazané místo se přestane nabízet, ale u existujících inzerátů zůstane.",
-        "create": "Nové publikační místo"
+        "info": "Kromě systémových publikačních míst můžete přidat vlastní, nebo vzniknou automaticky, když v inzerátu zadáte nové místo. Smazané vlastní místo se přestane nabízet, ale u existujících inzerátů zůstane.",
+        "create": "Nové publikační místo",
+        "system": "Systémové",
+        "systemTooltip": "Systémové publikační místo je dostupné všem a nelze ho upravit ani smazat."
       }
     },
     "profile": {

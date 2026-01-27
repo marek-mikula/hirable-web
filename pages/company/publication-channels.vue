@@ -22,7 +22,15 @@
       </template>
 
       <template #nameSlot="{ item }">
-        {{ item.name }}
+        <span class="inline-flex items-center gap-2">
+          {{ item.name }}
+          <CommonBadge
+            v-if="!item.isCustom"
+            v-tooltip="$t('page.company.publicationChannels.systemTooltip')"
+            variant="secondary"
+            :label="$t('page.company.publicationChannels.system')"
+          />
+        </span>
       </template>
 
       <template #actionsSlot="{ item }">
