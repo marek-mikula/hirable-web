@@ -854,7 +854,9 @@
     },
     "advertisement": {
       "create": {
-        "title": "New advertisement"
+        "title": "New advertisement",
+        "saveDraft": "Save as draft",
+        "publish": "Create and publish"
       },
       "edit": {
         "title": "Edit advertisement"
@@ -1010,7 +1012,8 @@
       "update": "The advertisement has been successfully updated.",
       "delete": "The advertisement has been successfully deleted.",
       "publish": "The advertisement has been successfully published.",
-      "pause": "The advertisement has been successfully paused."
+      "pause": "The advertisement has been successfully paused.",
+      "storePublished": "The advertisement has been successfully created and published."
     },
     "publicationChannel": {
       "store": "The publication place has been successfully created.",
