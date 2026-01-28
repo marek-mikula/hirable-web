@@ -55,8 +55,21 @@ describe('advertisement form', () => {
       shareSalary: null,
       shareContact: null,
       image: null,
+      publish: false,
     }))
     expect(navigate).toHaveBeenCalledWith('/positions/3/advertisements')
+  })
+
+  it('stores and publishes a new advertisement with the publish button', async () => {
+    const wrapper = await mountForm()
+
+    const publishButton = wrapper.find('button[value="publish"]').element
+    wrapper.find('form').element.dispatchEvent(new SubmitEvent('submit', { submitter: publishButton as HTMLElement, cancelable: true }))
+    await flushPromises()
+
+    expect(storeAdvertisement).toHaveBeenCalledWith(3, expect.objectContaining({
+      publish: true,
+    }))
   })
 
   it('updates the advertisement with its current values', async () => {

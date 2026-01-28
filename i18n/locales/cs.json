@@ -854,7 +854,9 @@
     },
     "advertisement": {
       "create": {
-        "title": "Nový inzerát"
+        "title": "Nový inzerát",
+        "saveDraft": "Uložit jako koncept",
+        "publish": "Vytvořit a publikovat"
       },
       "edit": {
         "title": "Upravit inzerát"
@@ -1010,7 +1012,8 @@
       "update": "Inzerát byl úspěšně upraven.",
       "delete": "Inzerát byl úspěšně smazán.",
       "publish": "Inzerát byl úspěšně publikován.",
-      "pause": "Inzerát byl úspěšně pozastaven."
+      "pause": "Inzerát byl úspěšně pozastaven.",
+      "storePublished": "Inzerát byl úspěšně vytvořen a publikován."
     },
     "publicationChannel": {
       "store": "Publikační místo bylo úspěšně vytvořeno.",

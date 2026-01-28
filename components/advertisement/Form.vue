@@ -115,12 +115,36 @@
         :label="$t('common.action.back')"
         @click="back"
       />
-      <CommonButton
-        type="submit"
-        variant="primary"
-        :label="$t(advertisement ? 'common.action.save' : 'common.action.create')"
-        :loading="isLoading"
-      />
+      <div
+        v-if="advertisement"
+        class="flex items-center"
+      >
+        <CommonButton
+          type="submit"
+          variant="primary"
+          :label="$t('common.action.save')"
+          :loading="isLoading"
+        />
+      </div>
+      <div
+        v-else
+        class="flex items-center gap-2"
+      >
+        <CommonButton
+          type="submit"
+          variant="secondary"
+          value="draft"
+          :label="$t('page.advertisement.create.saveDraft')"
+          :loading="isLoading"
+        />
+        <CommonButton
+          type="submit"
+          variant="primary"
+          value="publish"
+          :label="$t('page.advertisement.create.publish')"
+          :loading="isLoading"
+        />
+      </div>
     </div>
   </CommonForm>
 </template>
@@ -157,23 +181,25 @@ const shareSalaryOptions = computed<SelectOption[]>(() => getShareOptions(props.
 const shareContactOptions = computed<SelectOption[]>(() => getShareOptions(props.position.shareContact))
 
 const handler: FormHandler = {
-  async onSubmit(): Promise<void> {
-    const formData = dataCollector.collect({
+  async onSubmit(_form, event): Promise<void> {
+    const formData = {
       ...data.value,
       shareSalary: toNullableBoolean(shareSalaryOption.value),
       shareContact: toNullableBoolean(shareContactOption.value),
-    })
+    }
 
     if (advertisement.value) {
-      await api.advertisement.update(props.position.id, advertisement.value.id, formData)
+      await api.advertisement.update(props.position.id, advertisement.value.id, dataCollector.collect(formData))
+
+      await toaster.success({ title: 'toast.advertisement.update' })
     }
     else {
-      await api.advertisement.store(props.position.id, formData)
-    }
+      const publish = (event.submitter as HTMLButtonElement | null)?.value === 'publish'
 
-    await toaster.success({
-      title: advertisement.value ? 'toast.advertisement.update' : 'toast.advertisement.store',
-    })
+      await api.advertisement.store(props.position.id, dataCollector.collect({ ...formData, publish }))
+
+      await toaster.success({ title: publish ? 'toast.advertisement.storePublished' : 'toast.advertisement.store' })
+    }
 
     await back()
   },
