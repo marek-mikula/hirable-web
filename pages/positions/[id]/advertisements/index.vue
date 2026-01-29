@@ -46,7 +46,7 @@
       </template>
 
       <template #publicationsSlot="{ item }">
-        {{ item.publicationsCount }}
+        <AdvertisementPublicationBadges :publications="item.publications" />
       </template>
 
       <template #userSlot="{ item }">

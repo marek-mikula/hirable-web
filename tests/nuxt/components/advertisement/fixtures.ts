@@ -46,7 +46,7 @@ export function advertisementList(overrides: Partial<AdvertisementList> = {}): A
     updatedAt: new Date().toISOString(),
     user: null,
     hasImage: false,
-    publicationsCount: 0,
+    publications: [],
     ...overrides,
   }
 }
@@ -59,6 +59,7 @@ export function advertisementPublication(overrides: Partial<AdvertisementPublica
     validFrom: null,
     validTo: null,
     link: 'http://localhost:3000/apply?token=ad.abc',
+    isAvailable: true,
     ...overrides,
   }
 }

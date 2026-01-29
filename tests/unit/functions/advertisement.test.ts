@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fromShareOption, getAdvertisementValidity, getChannelsUsedMoreThanOnce, getPublicationValidity, normalizeChannelName, toShareOption } from '~/functions/advertisement'
+import { fromShareOption, getAdvertisementValidity, getChannelsUsedMoreThanOnce, getPublicationName, getPublicationValidity, normalizeChannelName, toShareOption } from '~/functions/advertisement'
 import type { Advertisement } from '~/repositories/resources'
 import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
 
@@ -111,5 +111,17 @@ describe('getChannelsUsedMoreThanOnce', () => {
 
   it('returns an empty list when every channel is used once', () => {
     expect(getChannelsUsedMoreThanOnce(['Facebook', 'LinkedIn'])).toEqual([])
+  })
+})
+
+describe('getPublicationName', () => {
+  const channel = { id: 1, key: 'facebook', name: 'Facebook', isCustom: false }
+
+  it('returns the channel name with the label', () => {
+    expect(getPublicationName({ channel, label: 'Brno' })).toBe('Facebook · Brno')
+  })
+
+  it('returns only the channel name without a label', () => {
+    expect(getPublicationName({ channel, label: null })).toBe('Facebook')
   })
 })

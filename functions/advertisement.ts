@@ -1,4 +1,4 @@
-import type { Advertisement } from '~/repositories/resources'
+import type { Advertisement, AdvertisementPublication } from '~/repositories/resources'
 import type { PublicationValidity, ValidityInterval } from '~/types/common'
 import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
 
@@ -55,4 +55,8 @@ export function getChannelsUsedMoreThanOnce(channels: (string | null)[]): string
   const names = channels.map(normalizeChannelName).filter(name => name !== '')
 
   return [...new Set(names.filter((name, index) => names.indexOf(name) !== index))]
+}
+
+export function getPublicationName(publication: Pick<AdvertisementPublication, 'channel' | 'label'>): string {
+  return publication.label ? `${publication.channel.name} · ${publication.label}` : publication.channel.name
 }
