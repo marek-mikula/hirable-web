@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fromShareOption, getAdvertisementValidity, getChannelsUsedMoreThanOnce, getPublicationName, getPublicationValidity, normalizeChannelName, toShareOption } from '~/functions/advertisement'
+import { fromShareOption, getAdvertisementValidity, getChannelsUsedMoreThanOnce, getPublicationName, getPublicationValidity, getValidityRangeLabel, normalizeChannelName, toShareOption } from '~/functions/advertisement'
 import type { Advertisement } from '~/repositories/resources'
 import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
 
@@ -123,5 +123,21 @@ describe('getPublicationName', () => {
 
   it('returns only the channel name without a label', () => {
     expect(getPublicationName({ channel, label: null })).toBe('Facebook')
+  })
+})
+
+describe('getValidityRangeLabel', () => {
+  const translate = (key: string, named: Record<string, string>) => `${key}${JSON.stringify(named)}`
+  const formatDate = (date: string) => `d(${date})`
+
+  it('describes every kind of the interval', () => {
+    expect(getValidityRangeLabel({ validFrom: '2026-11-01', validTo: '2026-11-30' }, translate, formatDate))
+      .toBe('model.advertisement.validityRange.range{"from":"d(2026-11-01)","to":"d(2026-11-30)"}')
+    expect(getValidityRangeLabel({ validFrom: '2026-11-01', validTo: null }, translate, formatDate))
+      .toBe('model.advertisement.validityRange.from{"from":"d(2026-11-01)"}')
+    expect(getValidityRangeLabel({ validFrom: null, validTo: '2026-11-30' }, translate, formatDate))
+      .toBe('model.advertisement.validityRange.to{"to":"d(2026-11-30)"}')
+    expect(getValidityRangeLabel({ validFrom: null, validTo: null }, translate, formatDate))
+      .toBe('model.advertisement.validityRange.unlimited{}')
   })
 })

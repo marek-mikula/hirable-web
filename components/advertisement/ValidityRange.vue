@@ -4,6 +4,7 @@
 
 <script lang="ts" setup>
 import type { ValidityInterval } from '~/types/common'
+import { getValidityRangeLabel } from '~/functions/advertisement'
 
 const props = defineProps<{
   validity: ValidityInterval
@@ -12,21 +13,5 @@ const props = defineProps<{
 const { t } = useI18n()
 const formatter = useFormatter()
 
-const label = computed<string>(() => {
-  const { validFrom, validTo } = props.validity
-
-  if (validFrom !== null && validTo !== null) {
-    return t('model.advertisement.validityRange.range', { from: formatter.date(validFrom), to: formatter.date(validTo) })
-  }
-
-  if (validFrom !== null) {
-    return t('model.advertisement.validityRange.from', { from: formatter.date(validFrom) })
-  }
-
-  if (validTo !== null) {
-    return t('model.advertisement.validityRange.to', { to: formatter.date(validTo) })
-  }
-
-  return t('model.advertisement.validityRange.unlimited')
-})
+const label = computed<string>(() => getValidityRangeLabel(props.validity, t, date => formatter.date(date)))
 </script>

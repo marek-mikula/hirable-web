@@ -46,7 +46,10 @@
       </template>
 
       <template #publicationsSlot="{ item }">
-        <AdvertisementPublicationBadges :publications="item.publications" />
+        <AdvertisementPublicationBadges
+          :publications="item.publications"
+          :advertisement-validity="item"
+        />
       </template>
 
       <template #userSlot="{ item }">

@@ -11,6 +11,7 @@ describe('advertisement publication badges', () => {
           advertisementPublication({ id: 1, label: 'Brno', isAvailable: true }),
           advertisementPublication({ id: 2, isAvailable: false }),
         ],
+        advertisementValidity: { validFrom: null, validTo: null },
       },
     })
 
@@ -24,7 +25,7 @@ describe('advertisement publication badges', () => {
 
   it('shows a dash without publications', async () => {
     const wrapper = await mountSuspended(PublicationBadges, {
-      props: { publications: [] },
+      props: { publications: [], advertisementValidity: { validFrom: null, validTo: null } },
     })
 
     expect(wrapper.text()).toBe('-')

@@ -60,3 +60,25 @@ export function getChannelsUsedMoreThanOnce(channels: (string | null)[]): string
 export function getPublicationName(publication: Pick<AdvertisementPublication, 'channel' | 'label'>): string {
   return publication.label ? `${publication.channel.name} · ${publication.label}` : publication.channel.name
 }
+
+export function getValidityRangeLabel(
+  validity: ValidityInterval,
+  translate: (key: string, named: Record<string, string>) => string,
+  formatDate: (date: string) => string,
+): string {
+  const { validFrom, validTo } = validity
+
+  if (validFrom !== null && validTo !== null) {
+    return translate('model.advertisement.validityRange.range', { from: formatDate(validFrom), to: formatDate(validTo) })
+  }
+
+  if (validFrom !== null) {
+    return translate('model.advertisement.validityRange.from', { from: formatDate(validFrom) })
+  }
+
+  if (validTo !== null) {
+    return translate('model.advertisement.validityRange.to', { to: formatDate(validTo) })
+  }
+
+  return translate('model.advertisement.validityRange.unlimited', {})
+}
