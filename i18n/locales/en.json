@@ -543,7 +543,9 @@
       "sections": {
         "publications": "Publication places"
       },
-      "user": "Author"
+      "user": "Author",
+      "validFromEmpty": "Immediately",
+      "validToEmpty": "Unlimited"
     },
     "advertisementPublication": {
       "channel": "Publication place",

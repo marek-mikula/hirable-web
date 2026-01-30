@@ -543,7 +543,9 @@
       "sections": {
         "publications": "Publikační místa"
       },
-      "user": "Autor"
+      "user": "Autor",
+      "validFromEmpty": "Ihned",
+      "validToEmpty": "Bez omezení"
     },
     "advertisementPublication": {
       "channel": "Publikační místo",
