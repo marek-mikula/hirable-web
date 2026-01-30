@@ -237,6 +237,7 @@
                 :class="['hover:bg-gray-50', {
                   'hover:cursor-pointer': hasRowLinks,
                 }]"
+                @click.capture="interactiveClickGuard.capture"
                 @click="(event) => onRowClick(event, item)"
               >
                 <!-- checkbox to select current row -->
@@ -426,6 +427,7 @@ import type { Grid, GridColumn, GridQuery, PaginationMeta } from '~/repositories
 import type { LocationQuery } from 'vue-router'
 import { ORDER } from '~/types/enums'
 import { isEnumValue } from '~/functions/common'
+import { createInteractiveClickGuard } from '~/functions/dataGrid'
 import type {
   DataGridActionHandler,
   DataGridCallee,
@@ -445,6 +447,7 @@ const props = defineProps<{
 const api = useApi()
 const toaster = useToaster()
 const route = useRoute()
+const interactiveClickGuard = createInteractiveClickGuard()
 
 const initialized = ref<boolean>(false)
 
@@ -617,15 +620,9 @@ async function onRowClick(event: PointerEvent, item: T): Promise<void> {
     return
   }
 
-  const target = event.target as HTMLElement
-
-  // these elements should be ignored when clicked
-  if (['INPUT', 'A', 'BUTTON'].includes(target.tagName)) {
-    return
-  }
-
-  // these elements should be ignored too
-  if (target.closest('button') || target.closest('a')) {
+  // checked in the capture phase, because the clicked button can be
+  // re-rendered by its own click handler before the event reaches the row
+  if (interactiveClickGuard.isInteractive(event)) {
     return
   }
 
