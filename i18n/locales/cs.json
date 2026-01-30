@@ -543,13 +543,17 @@
       "sections": {
         "publications": "Publikační místa"
       },
-      "user": "Autor"
+      "user": "Autor",
+      "validFromEmpty": "Ihned",
+      "validToEmpty": "Bez omezení"
     },
     "advertisementPublication": {
       "channel": "Publikační místo",
       "label": "Popisek",
       "validFrom": "Platnost od",
-      "validTo": "Platnost do"
+      "validTo": "Platnost do",
+      "available": "Odkaz je platný",
+      "unavailable": "Odkaz není platný"
     },
     "publicationChannel": {
       "name": "Název",

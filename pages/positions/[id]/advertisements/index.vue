@@ -41,12 +41,19 @@
         <AdvertisementState :advertisement="item" />
       </template>
 
-      <template #validitySlot="{ item }">
-        <AdvertisementValidityRange :validity="item" />
+      <template #validFromSlot="{ item }">
+        {{ item.validFrom ? $formatter.date(item.validFrom) : $t('model.advertisement.validFromEmpty') }}
+      </template>
+
+      <template #validToSlot="{ item }">
+        {{ item.validTo ? $formatter.date(item.validTo) : $t('model.advertisement.validToEmpty') }}
       </template>
 
       <template #publicationsSlot="{ item }">
-        {{ item.publicationsCount }}
+        <AdvertisementPublicationBadges
+          :publications="item.publications"
+          :advertisement-validity="item"
+        />
       </template>
 
       <template #userSlot="{ item }">

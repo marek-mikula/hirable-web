@@ -543,13 +543,17 @@
       "sections": {
         "publications": "Publication places"
       },
-      "user": "Author"
+      "user": "Author",
+      "validFromEmpty": "Immediately",
+      "validToEmpty": "Unlimited"
     },
     "advertisementPublication": {
       "channel": "Publication place",
       "label": "Label",
       "validFrom": "Valid from",
-      "validTo": "Valid to"
+      "validTo": "Valid to",
+      "available": "The link is valid",
+      "unavailable": "The link is not valid"
     },
     "publicationChannel": {
       "name": "Name",

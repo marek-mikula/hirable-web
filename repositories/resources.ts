@@ -539,7 +539,7 @@ export interface Advertisement {
 export interface AdvertisementList extends Advertisement {
   user: User | null
   hasImage: boolean
-  publicationsCount: number
+  publications: AdvertisementPublication[]
 }
 
 export interface AdvertisementShow extends Advertisement {
@@ -568,4 +568,5 @@ export interface AdvertisementPublication {
   validFrom: string | null
   validTo: string | null
   link: string
+  isAvailable: boolean
 }

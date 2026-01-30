@@ -1,4 +1,4 @@
-import type { Advertisement } from '~/repositories/resources'
+import type { Advertisement, AdvertisementPublication } from '~/repositories/resources'
 import type { PublicationValidity, ValidityInterval } from '~/types/common'
 import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
 
@@ -55,4 +55,30 @@ export function getChannelsUsedMoreThanOnce(channels: (string | null)[]): string
   const names = channels.map(normalizeChannelName).filter(name => name !== '')
 
   return [...new Set(names.filter((name, index) => names.indexOf(name) !== index))]
+}
+
+export function getPublicationName(publication: Pick<AdvertisementPublication, 'channel' | 'label'>): string {
+  return publication.label ? `${publication.channel.name} · ${publication.label}` : publication.channel.name
+}
+
+export function getValidityRangeLabel(
+  validity: ValidityInterval,
+  translate: (key: string, named: Record<string, string>) => string,
+  formatDate: (date: string) => string,
+): string {
+  const { validFrom, validTo } = validity
+
+  if (validFrom !== null && validTo !== null) {
+    return translate('model.advertisement.validityRange.range', { from: formatDate(validFrom), to: formatDate(validTo) })
+  }
+
+  if (validFrom !== null) {
+    return translate('model.advertisement.validityRange.from', { from: formatDate(validFrom) })
+  }
+
+  if (validTo !== null) {
+    return translate('model.advertisement.validityRange.to', { to: formatDate(validTo) })
+  }
+
+  return translate('model.advertisement.validityRange.unlimited', {})
 }
