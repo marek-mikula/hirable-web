@@ -1,13 +1,17 @@
 import { mockNuxtImport } from '@nuxt/test-utils/runtime'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 import { AdvertisementPolicy } from '~/policies/AdvertisementPolicy'
-import { ADVERTISEMENT_STATE, POSITION_STATE } from '~/types/enums'
+import { ref } from 'vue'
+import { ADVERTISEMENT_STATE, POSITION_STATE, ROLE } from '~/types/enums'
 import { advertisementShow, position } from '../components/advertisement/fixtures'
 
-const { canShowPosition, canUpdatePosition } = vi.hoisted(() => ({
+const { canShowPosition, canUpdatePosition, user } = vi.hoisted(() => ({
   canShowPosition: vi.fn(() => true),
   canUpdatePosition: vi.fn(() => true),
+  user: { value: null as { companyRole: string } | null },
 }))
+
+mockNuxtImport('useAuth', () => () => ({ user: ref(user.value) }))
 
 mockNuxtImport('usePolicy', () => () => ({
   position: {
@@ -22,6 +26,20 @@ describe('advertisement policy', () => {
   beforeEach(() => {
     canShowPosition.mockReturnValue(true)
     canUpdatePosition.mockReturnValue(true)
+  })
+
+  it('allows the advertisement overview to everyone except hiring managers', () => {
+    user.value = { companyRole: ROLE.ADMIN }
+    expect(policy.overview()).toBe(true)
+
+    user.value = { companyRole: ROLE.RECRUITER }
+    expect(policy.overview()).toBe(true)
+
+    user.value = { companyRole: ROLE.HIRING_MANAGER }
+    expect(policy.overview()).toBe(false)
+
+    user.value = null
+    expect(policy.overview()).toBe(false)
   })
 
   it('allows listing and showing by the position show permission', () => {

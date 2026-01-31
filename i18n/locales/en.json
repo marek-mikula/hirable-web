@@ -545,7 +545,8 @@
       },
       "user": "Author",
       "validFromEmpty": "Immediately",
-      "validToEmpty": "Unlimited"
+      "validToEmpty": "Unlimited",
+      "position": "Position"
     },
     "advertisementPublication": {
       "channel": "Publication place",
@@ -864,7 +865,8 @@
       },
       "edit": {
         "title": "Edit advertisement"
-      }
+      },
+      "title": "Advertisements"
     }
   },
   "toast": {

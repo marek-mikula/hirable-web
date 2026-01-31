@@ -11,6 +11,7 @@ import type {
 } from '~/repositories/advertisement/responses'
 
 export interface AdvertisementRepositoryInterface {
+  overview(gridQuery: GridQueryString): Promise<Response<'json', IndexResponse>>
   index(positionId: number, gridQuery: GridQueryString): Promise<Response<'json', IndexResponse>>
   show(positionId: number, id: number): Promise<Response<'json', ShowResponse>>
   store(positionId: number, data: FormData): Promise<Response<'json', StoreResponse>>

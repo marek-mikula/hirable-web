@@ -1,7 +1,13 @@
 import type { Advertisement, PositionShow } from '~/repositories/resources'
-import { ADVERTISEMENT_STATE, POSITION_STATE } from '~/types/enums'
+import { ADVERTISEMENT_STATE, POSITION_STATE, ROLE } from '~/types/enums'
 
 export class AdvertisementPolicy {
+  public overview(): boolean {
+    const { user } = useAuth()
+
+    return user.value !== null && user.value.companyRole !== ROLE.HIRING_MANAGER
+  }
+
   public index(position: PositionShow): boolean {
     return usePolicy().position.show(position)
   }

@@ -537,6 +537,7 @@ export interface Advertisement {
 }
 
 export interface AdvertisementList extends Advertisement {
+  position: Position
   user: User | null
   hasImage: boolean
   publications: AdvertisementPublication[]
