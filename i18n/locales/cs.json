@@ -545,7 +545,8 @@
       },
       "user": "Autor",
       "validFromEmpty": "Ihned",
-      "validToEmpty": "Bez omezení"
+      "validToEmpty": "Bez omezení",
+      "position": "Pozice"
     },
     "advertisementPublication": {
       "channel": "Publikační místo",
@@ -864,7 +865,8 @@
       },
       "edit": {
         "title": "Upravit inzerát"
-      }
+      },
+      "title": "Inzeráty"
     }
   },
   "toast": {

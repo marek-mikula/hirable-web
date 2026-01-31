@@ -47,6 +47,7 @@ export function advertisementList(overrides: Partial<AdvertisementList> = {}): A
     user: null,
     hasImage: false,
     publications: [],
+    position: position(),
     ...overrides,
   }
 }

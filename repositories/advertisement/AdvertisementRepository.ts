@@ -12,6 +12,10 @@ import type {
 } from '~/repositories/advertisement/responses'
 
 export class AdvertisementRepository extends Repository implements AdvertisementRepositoryInterface {
+  public async overview(gridQuery: GridQueryString) {
+    return this.client.get<'json', IndexResponse>('/api/advertisements', { query: gridQuery })
+  }
+
   public async index(positionId: number, gridQuery: GridQueryString) {
     return this.client.get<'json', IndexResponse>(`/api/positions/${positionId}/advertisements`, { query: gridQuery })
   }

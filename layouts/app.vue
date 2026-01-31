@@ -386,6 +386,7 @@ import {
   ArrowLeftStartOnRectangleIcon,
   XMarkIcon,
   BriefcaseIcon,
+  MegaphoneIcon,
 } from '@heroicons/vue/24/outline'
 
 useHead({
@@ -431,7 +432,16 @@ const navigation = [
     route: 'candidates',
     startsWith: true,
   },
-]
+  policy.advertisement.overview()
+    ? {
+        name: 'page.advertisement.title',
+        to: '/advertisements',
+        icon: MegaphoneIcon,
+        route: 'advertisements',
+        startsWith: true,
+      }
+    : null,
+].filter(item => item !== null)
 
 const createNavigation = [
   policy.position.store()
