@@ -6,6 +6,9 @@ export const advertisementConfig = {
   // date format of the validity inputs and values
   dateFormat: 'YYYY-MM-DD',
 
+  // number of publication places shown in a table row before they are collapsed
+  maxVisiblePublications: 3,
+
   image: {
     extensions: ['jpg', 'jpeg', 'png', 'webp'],
     maxSize: 2 * 1024 * 1024,
