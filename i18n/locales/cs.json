@@ -56,8 +56,7 @@
       "finish": "Dokončit",
       "evaluate": "Ohodnotit",
       "publish": "Publikovat",
-      "pause": "Pozastavit",
-      "resume": "Obnovit"
+      "pause": "Pozastavit"
     },
     "datetime": {
       "week": "{n}. týden",
@@ -1019,7 +1018,8 @@
       "delete": "Inzerát byl úspěšně smazán.",
       "publish": "Inzerát byl úspěšně publikován.",
       "pause": "Inzerát byl úspěšně pozastaven.",
-      "storePublished": "Inzerát byl úspěšně vytvořen a publikován."
+      "storePublished": "Inzerát byl úspěšně vytvořen a publikován.",
+      "publishWithoutPublications": "Inzerát nelze publikovat bez publikačního místa. Přidejte alespoň jedno v úpravě inzerátu."
     },
     "publicationChannel": {
       "store": "Publikační místo bylo úspěšně vytvořeno.",

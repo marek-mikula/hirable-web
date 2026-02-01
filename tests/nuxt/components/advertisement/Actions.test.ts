@@ -1,17 +1,19 @@
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import type { VueWrapper } from '@vue/test-utils'
+import { FetchError } from 'ofetch'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Actions from '~/components/advertisement/Actions.vue'
 import type { Advertisement } from '~/repositories/resources'
-import { ADVERTISEMENT_STATE } from '~/types/enums'
+import { ADVERTISEMENT_STATE, RESPONSE_CODE } from '~/types/enums'
 import { advertisementList, advertisementShow, position } from './fixtures'
 
-const { publishAdvertisement, pauseAdvertisement, deleteAdvertisement, confirm } = vi.hoisted(() => ({
+const { publishAdvertisement, pauseAdvertisement, deleteAdvertisement, confirm, toastError } = vi.hoisted(() => ({
   publishAdvertisement: vi.fn(),
   pauseAdvertisement: vi.fn(),
   deleteAdvertisement: vi.fn(() => Promise.resolve({ _data: { data: null } })),
   confirm: vi.fn(() => Promise.resolve(true)),
+  toastError: vi.fn(() => Promise.resolve()),
 }))
 
 mockNuxtImport('useApi', () => () => ({
@@ -33,6 +35,7 @@ mockNuxtImport('usePolicy', () => () => ({
 
 mockNuxtImport('useToaster', () => () => ({
   success: () => Promise.resolve(),
+  error: toastError,
 }))
 
 mockNuxtImport('useModalConfirm', () => () => ({
@@ -64,6 +67,20 @@ describe('advertisement actions', () => {
 
     expect(publishAdvertisement).toHaveBeenCalledWith(3, 10)
     expect(wrapper.emitted('update')).toEqual([[published]])
+  })
+
+  it('shows an error when publishing an advertisement without publications', async () => {
+    const error = new FetchError('Invalid content')
+    error.response = { _data: { code: RESPONSE_CODE.INVALID_CONTENT, data: { errors: { publications: ['Error'] } } } } as never
+    publishAdvertisement.mockRejectedValueOnce(error)
+
+    const wrapper = await mountActions(advertisementList())
+
+    await wrapper.findAllComponents({ name: 'CommonButton' })[1]!.trigger('click')
+    await flushPromises()
+
+    expect(toastError).toHaveBeenCalledWith({ title: 'toast.advertisement.publishWithoutPublications' })
+    expect(wrapper.emitted('update')).toBeUndefined()
   })
 
   it('pauses an active advertisement', async () => {

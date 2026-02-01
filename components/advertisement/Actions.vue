@@ -11,7 +11,7 @@
     />
     <CommonButton
       v-if="policy.advertisement.publish(advertisement, position)"
-      v-tooltip="$t(advertisement.state === ADVERTISEMENT_STATE.PAUSED ? 'common.action.resume' : 'common.action.publish')"
+      v-tooltip="$t('common.action.publish')"
       variant="secondary"
       :size="1"
       :icon="PlayIcon"
@@ -45,7 +45,7 @@
 <script setup lang="ts">
 import { PauseIcon, PencilIcon, PlayIcon, TrashIcon } from '@heroicons/vue/24/outline'
 import type { Advertisement, AdvertisementShow, PositionShow } from '~/repositories/resources'
-import { ADVERTISEMENT_STATE } from '~/types/enums'
+import { RESPONSE_CODE } from '~/types/enums'
 
 const props = defineProps<{
   advertisement: Advertisement
@@ -72,7 +72,7 @@ const isLoading = computed<boolean>(() => isPublishing.value || isPausing.value 
 async function publish(): Promise<void> {
   isPublishing.value = true
 
-  const result = await handle(() => api.advertisement.publish(props.position.id, props.advertisement.id))
+  const result = await handle(() => api.advertisement.publish(props.position.id, props.advertisement.id), onPublishError)
 
   isPublishing.value = false
 
@@ -85,6 +85,18 @@ async function publish(): Promise<void> {
   })
 
   emit('update', result.result._data!.data.advertisement)
+}
+
+async function onPublishError(e: unknown): Promise<boolean> {
+  if (!isJsonResponseError(e, RESPONSE_CODE.INVALID_CONTENT)) {
+    return false
+  }
+
+  await toaster.error({
+    title: 'toast.advertisement.publishWithoutPublications',
+  })
+
+  return true
 }
 
 async function pause(): Promise<void> {
