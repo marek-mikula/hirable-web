@@ -117,8 +117,24 @@
       />
       <div
         v-if="advertisement"
-        class="flex items-center"
+        class="flex items-center gap-2"
       >
+        <CommonButton
+          v-if="policy.advertisement.publish(advertisement, position)"
+          type="submit"
+          variant="secondary"
+          value="publish"
+          :label="$t('common.action.publish')"
+          :loading="isLoading"
+        />
+        <CommonButton
+          v-if="policy.advertisement.pause(advertisement, position)"
+          type="submit"
+          variant="secondary"
+          value="pause"
+          :label="$t('common.action.pause')"
+          :loading="isLoading"
+        />
         <CommonButton
           type="submit"
           variant="primary"
@@ -168,6 +184,7 @@ const props = withDefaults(defineProps<{
 })
 
 const api = useApi()
+const policy = usePolicy()
 const toaster = useToaster()
 const dataCollector = useDataCollector()
 const { t } = useI18n()
@@ -188,13 +205,27 @@ const handler: FormHandler = {
       shareContact: toNullableBoolean(shareContactOption.value),
     }
 
+    const submitAction = (event.submitter as HTMLButtonElement | null)?.value
+
     if (advertisement.value) {
       await api.advertisement.update(props.position.id, advertisement.value.id, dataCollector.collect(formData))
 
-      await toaster.success({ title: 'toast.advertisement.update' })
+      if (submitAction === 'publish') {
+        await api.advertisement.publish(props.position.id, advertisement.value.id)
+
+        await toaster.success({ title: 'toast.advertisement.publish' })
+      }
+      else if (submitAction === 'pause') {
+        await api.advertisement.pause(props.position.id, advertisement.value.id)
+
+        await toaster.success({ title: 'toast.advertisement.pause' })
+      }
+      else {
+        await toaster.success({ title: 'toast.advertisement.update' })
+      }
     }
     else {
-      const publish = (event.submitter as HTMLButtonElement | null)?.value === 'publish'
+      const publish = submitAction === 'publish'
 
       await api.advertisement.store(props.position.id, dataCollector.collect({ ...formData, publish }))
 
