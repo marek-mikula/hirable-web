@@ -540,6 +540,7 @@
       },
       "publications": "Publication places",
       "sections": {
+        "info": "Basic information",
         "publications": "Publication places"
       },
       "user": "Author",

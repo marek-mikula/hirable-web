@@ -275,6 +275,8 @@ function onDeleteImage(): void {
 }
 
 async function back(): Promise<void> {
-  await navigateTo(`/positions/${props.position.id}/advertisements`)
+  const listLink = `/positions/${props.position.id}/advertisements`
+
+  await navigateTo(props.advertisement ? `${listLink}/${props.advertisement.id}` : listLink)
 }
 </script>

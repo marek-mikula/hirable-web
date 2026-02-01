@@ -92,6 +92,6 @@ function getAdvertisementLink(advertisement: AdvertisementList): RouteLocationRa
     return undefined
   }
 
-  return `/positions/${advertisement.positionId}/advertisements`
+  return `/positions/${advertisement.positionId}/advertisements/${advertisement.id}`
 }
 </script>
