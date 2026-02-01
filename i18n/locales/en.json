@@ -540,6 +540,7 @@
       },
       "publications": "Publication places",
       "sections": {
+        "info": "Basic information",
         "publications": "Publication places"
       },
       "user": "Author",
@@ -695,7 +696,9 @@
       "publications": {
         "empty": "The advertisement has no publication place yet.",
         "add": "Add publication place",
-        "limitedByAdvertisement": "Validity limited by the advertisement"
+        "limitedByAdvertisement": "Validity limited by the advertisement",
+        "copyLink": "Copy link",
+        "openLink": "Open"
       }
     }
   },

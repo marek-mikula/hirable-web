@@ -107,7 +107,7 @@ describe('advertisement form', () => {
       shareSalary: false,
       shareContact: true,
     }))
-    expect(navigate).toHaveBeenCalledWith('/positions/3/advertisements')
+    expect(navigate).toHaveBeenCalledWith('/positions/3/advertisements/10')
   })
 
   it('saves and publishes a draft advertisement with the publish button', async () => {
@@ -120,7 +120,7 @@ describe('advertisement form', () => {
     expect(updateAdvertisement).toHaveBeenCalledWith(3, 10, expect.any(Object))
     expect(publishAdvertisement).toHaveBeenCalledWith(3, 10)
     expect(updateAdvertisement.mock.invocationCallOrder[0]).toBeLessThan(publishAdvertisement.mock.invocationCallOrder[0]!)
-    expect(navigate).toHaveBeenCalledWith('/positions/3/advertisements')
+    expect(navigate).toHaveBeenCalledWith('/positions/3/advertisements/10')
   })
 
   it('offers to publish a paused advertisement', async () => {

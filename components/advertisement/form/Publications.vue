@@ -78,16 +78,10 @@
             {{ $t('component.advertisement.publications.limitedByAdvertisement') }}
           </span>
 
-          <span
+          <AdvertisementPublicationLink
             v-if="getLink(publication)"
-            class="inline-flex items-center gap-1 text-gray-500 min-w-0"
-          >
-            <LinkIcon class="size-4 shrink-0" />
-            <CommonClipboard
-              class="truncate"
-              :value="getLink(publication)!"
-            />
-          </span>
+            :link="getLink(publication)!"
+          />
         </div>
       </div>
     </div>
@@ -120,7 +114,7 @@
 </template>
 
 <script setup lang="ts">
-import { CalendarDaysIcon, ExclamationTriangleIcon, LinkIcon, PlusIcon, TrashIcon } from '@heroicons/vue/24/outline'
+import { CalendarDaysIcon, ExclamationTriangleIcon, PlusIcon, TrashIcon } from '@heroicons/vue/24/outline'
 import type { PublicationData } from '~/repositories/advertisement/inputs'
 import type { AdvertisementPublication } from '~/repositories/resources'
 import type { PublicationValidity, ValidityInterval } from '~/types/common'

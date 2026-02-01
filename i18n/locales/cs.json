@@ -540,6 +540,7 @@
       },
       "publications": "Publikační místa",
       "sections": {
+        "info": "Základní informace",
         "publications": "Publikační místa"
       },
       "user": "Autor",
@@ -695,7 +696,9 @@
       "publications": {
         "empty": "Inzerát zatím nemá žádné publikační místo.",
         "add": "Přidat publikační místo",
-        "limitedByAdvertisement": "Platnost omezena inzerátem"
+        "limitedByAdvertisement": "Platnost omezena inzerátem",
+        "copyLink": "Kopírovat odkaz",
+        "openLink": "Otevřít"
       }
     }
   },

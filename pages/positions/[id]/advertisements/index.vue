@@ -4,7 +4,7 @@
       ref="dataGrid"
       :identifier="GRID.POSITION_ADVERTISEMENT"
       :callee="getAdvertisements"
-      :clicker="onRowClick"
+      :clicker="getAdvertisementLink"
     >
       <template #actions>
         <CommonButton
@@ -64,22 +64,14 @@
         {{ $formatter.datetime(item.createdAt) }}
       </template>
     </DataGridTable>
-
-    <AdvertisementDetailModal
-      ref="detailModal"
-      :position="position"
-      @edit="edit"
-      @update="refresh"
-      @delete="refresh"
-    />
   </div>
 </template>
 
 <script lang="ts" setup>
 import { PhotoIcon, PlusIcon } from '@heroicons/vue/24/outline'
+import type { RouteLocationRaw } from 'vue-router'
 import type { Advertisement, AdvertisementList, PositionShow } from '~/repositories/resources'
 import type { DataGridTableExpose, GridQueryString } from '~/types/components/dataGrid/table.types'
-import type { AdvertisementDetailModalExpose } from '~/types/components/advertisement/detailModal.types'
 import { GRID } from '~/types/enums'
 
 const props = defineProps<{
@@ -95,14 +87,13 @@ useHead({
 })
 
 const dataGrid = useTemplateRef<DataGridTableExpose>('dataGrid')
-const detailModal = useTemplateRef<AdvertisementDetailModalExpose>('detailModal')
 
 async function getAdvertisements(query: GridQueryString) {
   return (await api.advertisement.index(props.position.id, query))._data!.data.advertisements
 }
 
-function onRowClick(advertisement: AdvertisementList): void {
-  detailModal.value?.open(advertisement)
+function getAdvertisementLink(advertisement: AdvertisementList): RouteLocationRaw {
+  return `/positions/${props.position.id}/advertisements/${advertisement.id}`
 }
 
 async function edit(advertisement: Advertisement): Promise<void> {
