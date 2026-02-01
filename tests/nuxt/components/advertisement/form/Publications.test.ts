@@ -60,7 +60,7 @@ describe('advertisement form publications', () => {
   it('shows the link of a saved publication', async () => {
     const wrapper = await mountPublications([publicationData()])
 
-    expect(wrapper.text()).toContain('http://localhost:3000/apply?token=ad.abc')
+    expect(wrapper.find('a[href="http://localhost:3000/apply?token=ad.abc"]').exists()).toBe(true)
   })
 
   it('adds an empty publication without an id', async () => {
