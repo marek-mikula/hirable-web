@@ -3,20 +3,32 @@ import { flushPromises } from '@vue/test-utils'
 import type { VueWrapper } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Form from '~/components/advertisement/Form.vue'
-import type { AdvertisementShow } from '~/repositories/resources'
+import type { Advertisement, AdvertisementShow } from '~/repositories/resources'
 import type { FormObject } from '~/types/common'
+import { ADVERTISEMENT_STATE } from '~/types/enums'
 import { advertisementPublication, advertisementShow, position } from './fixtures'
 
-const { storeAdvertisement, updateAdvertisement, navigate } = vi.hoisted(() => ({
+const { storeAdvertisement, updateAdvertisement, publishAdvertisement, pauseAdvertisement, navigate } = vi.hoisted(() => ({
   navigate: vi.fn((_path: string) => Promise.resolve()),
   storeAdvertisement: vi.fn((_positionId: number, _data: FormObject) => Promise.resolve({ _data: { data: { advertisement: {} } } })),
   updateAdvertisement: vi.fn((_positionId: number, _id: number, _data: FormObject) => Promise.resolve({ _data: { data: { advertisement: {} } } })),
+  publishAdvertisement: vi.fn((_positionId: number, _id: number) => Promise.resolve({ _data: { data: { advertisement: {} } } })),
+  pauseAdvertisement: vi.fn((_positionId: number, _id: number) => Promise.resolve({ _data: { data: { advertisement: {} } } })),
 }))
 
 mockNuxtImport('useApi', () => () => ({
   advertisement: {
     store: storeAdvertisement,
     update: updateAdvertisement,
+    publish: publishAdvertisement,
+    pause: pauseAdvertisement,
+  },
+}))
+
+mockNuxtImport('usePolicy', () => () => ({
+  advertisement: {
+    publish: (advertisement: Advertisement) => advertisement.state !== ADVERTISEMENT_STATE.ACTIVE,
+    pause: (advertisement: Advertisement) => advertisement.state === ADVERTISEMENT_STATE.ACTIVE,
   },
 }))
 
@@ -38,6 +50,12 @@ async function mountForm(advertisement?: AdvertisementShow): Promise<VueWrapper>
 
 async function submitForm(wrapper: VueWrapper): Promise<void> {
   await wrapper.findComponent({ name: 'CommonForm' }).trigger('submit')
+  await flushPromises()
+}
+
+async function submitFormWith(wrapper: VueWrapper, action: string): Promise<void> {
+  const button = wrapper.find(`button[value="${action}"]`).element
+  wrapper.find('form').element.dispatchEvent(new SubmitEvent('submit', { submitter: button as HTMLElement, cancelable: true }))
   await flushPromises()
 }
 
@@ -63,9 +81,7 @@ describe('advertisement form', () => {
   it('stores and publishes a new advertisement with the publish button', async () => {
     const wrapper = await mountForm()
 
-    const publishButton = wrapper.find('button[value="publish"]').element
-    wrapper.find('form').element.dispatchEvent(new SubmitEvent('submit', { submitter: publishButton as HTMLElement, cancelable: true }))
-    await flushPromises()
+    await submitFormWith(wrapper, 'publish')
 
     expect(storeAdvertisement).toHaveBeenCalledWith(3, expect.objectContaining({
       publish: true,
@@ -92,6 +108,47 @@ describe('advertisement form', () => {
       shareContact: true,
     }))
     expect(navigate).toHaveBeenCalledWith('/positions/3/advertisements')
+  })
+
+  it('saves and publishes a draft advertisement with the publish button', async () => {
+    const wrapper = await mountForm(advertisementShow())
+
+    expect(wrapper.find('button[value="pause"]').exists()).toBe(false)
+
+    await submitFormWith(wrapper, 'publish')
+
+    expect(updateAdvertisement).toHaveBeenCalledWith(3, 10, expect.any(Object))
+    expect(publishAdvertisement).toHaveBeenCalledWith(3, 10)
+    expect(updateAdvertisement.mock.invocationCallOrder[0]).toBeLessThan(publishAdvertisement.mock.invocationCallOrder[0]!)
+    expect(navigate).toHaveBeenCalledWith('/positions/3/advertisements')
+  })
+
+  it('offers to publish a paused advertisement', async () => {
+    const wrapper = await mountForm(advertisementShow({ state: ADVERTISEMENT_STATE.PAUSED }))
+
+    expect(wrapper.find('button[value="publish"]').text()).toBe('Publish')
+  })
+
+  it('saves and pauses an active advertisement with the pause button', async () => {
+    const wrapper = await mountForm(advertisementShow({ state: ADVERTISEMENT_STATE.ACTIVE }))
+
+    expect(wrapper.find('button[value="publish"]').exists()).toBe(false)
+
+    await submitFormWith(wrapper, 'pause')
+
+    expect(updateAdvertisement).toHaveBeenCalledWith(3, 10, expect.any(Object))
+    expect(pauseAdvertisement).toHaveBeenCalledWith(3, 10)
+    expect(publishAdvertisement).not.toHaveBeenCalled()
+  })
+
+  it('only saves the advertisement with the save button', async () => {
+    const wrapper = await mountForm(advertisementShow())
+
+    await submitForm(wrapper)
+
+    expect(updateAdvertisement).toHaveBeenCalled()
+    expect(publishAdvertisement).not.toHaveBeenCalled()
+    expect(pauseAdvertisement).not.toHaveBeenCalled()
   })
 
   it('shows the position value in the inherit option', async () => {

@@ -56,8 +56,7 @@
       "finish": "Finish",
       "evaluate": "Evaluate",
       "publish": "Publish",
-      "pause": "Pause",
-      "resume": "Resume"
+      "pause": "Pause"
     },
     "datetime": {
       "week": "Week {n}",
@@ -1019,7 +1018,8 @@
       "delete": "The advertisement has been successfully deleted.",
       "publish": "The advertisement has been successfully published.",
       "pause": "The advertisement has been successfully paused.",
-      "storePublished": "The advertisement has been successfully created and published."
+      "storePublished": "The advertisement has been successfully created and published.",
+      "publishWithoutPublications": "The advertisement cannot be published without a publication place. Add at least one by editing the advertisement."
     },
     "publicationChannel": {
       "store": "The publication place has been successfully created.",
