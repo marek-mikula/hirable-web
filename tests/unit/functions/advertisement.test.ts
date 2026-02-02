@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { fromShareOption, getAdvertisementValidity, getChannelsUsedMoreThanOnce, getPublicationName, getPublicationValidity, getValidityRangeLabel, normalizeChannelName, toShareOption } from '~/functions/advertisement'
+import { fromShareOption, getAdvertisementValidity, getAdvertisementVersionLabel, getChannelsUsedMoreThanOnce, getPublicationName, getPublicationValidity, getValidityRangeLabel, normalizeChannelName, toShareOption } from '~/functions/advertisement'
 import type { Advertisement } from '~/repositories/resources'
-import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
+import type { AdvertisementVersion } from '~/types/components/advertisement/generateModal.types'
+import { ADVERTISEMENT_LENGTH, ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_TONE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
 
 function advertisement(overrides: Partial<Advertisement> = {}): Advertisement {
   return {
@@ -139,5 +140,34 @@ describe('getValidityRangeLabel', () => {
       .toBe('model.advertisement.validityRange.to{"to":"d(2026-11-30)"}')
     expect(getValidityRangeLabel({ validFrom: null, validTo: null }, translate, formatDate))
       .toBe('model.advertisement.validityRange.unlimited{}')
+  })
+})
+
+describe('getAdvertisementVersionLabel', () => {
+  const translate = (key: string): string => `[${key}]`
+
+  function version(overrides: Partial<AdvertisementVersion> = {}): AdvertisementVersion {
+    return {
+      title: 'Accountant',
+      content: '<p>Join us</p>',
+      source: 'generated',
+      tone: ADVERTISEMENT_TONE.FORMAL,
+      length: ADVERTISEMENT_LENGTH.SHORT,
+      message: null,
+      ...overrides,
+    }
+  }
+
+  it('labels the current text', () => {
+    expect(getAdvertisementVersionLabel(version({ source: 'current', tone: null, length: null }), translate)).toBe('[modal.advertisement.generate.currentVersion]')
+  })
+
+  it('labels a generated version by its tone, length and note', () => {
+    expect(getAdvertisementVersionLabel(version(), translate)).toBe('[model.advertisement.tones.formal], [model.advertisement.lengths.short]')
+    expect(getAdvertisementVersionLabel(version({ message: 'Modern office' }), translate)).toBe('[model.advertisement.tones.formal], [model.advertisement.lengths.short], Modern office')
+  })
+
+  it('labels a revised version by its message', () => {
+    expect(getAdvertisementVersionLabel(version({ source: 'revised', message: 'Shorter' }), translate)).toBe('Shorter')
   })
 })

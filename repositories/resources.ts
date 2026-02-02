@@ -523,6 +523,11 @@ export interface NoteShow extends Note {
   mentionedUsers: User[]
 }
 
+export interface GeneratedAdvertisement {
+  title: string | null
+  content: string
+}
+
 export interface Advertisement {
   id: number
   positionId: number

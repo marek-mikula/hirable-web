@@ -1,10 +1,13 @@
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
+import { SparklesIcon } from '@heroicons/vue/24/outline'
 import { flushPromises } from '@vue/test-utils'
 import type { VueWrapper } from '@vue/test-utils'
+import type { ComponentPublicInstance } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import Form from '~/components/advertisement/Form.vue'
 import type { Advertisement, AdvertisementShow } from '~/repositories/resources'
 import type { FormObject } from '~/types/common'
+import type { AdvertisementVersion } from '~/types/components/advertisement/generateModal.types'
 import { ADVERTISEMENT_STATE } from '~/types/enums'
 import { advertisementPublication, advertisementShow, position } from './fixtures'
 
@@ -56,6 +59,11 @@ async function submitForm(wrapper: VueWrapper): Promise<void> {
 async function submitFormWith(wrapper: VueWrapper, action: string): Promise<void> {
   const button = wrapper.find(`button[value="${action}"]`).element
   wrapper.find('form').element.dispatchEvent(new SubmitEvent('submit', { submitter: button as HTMLElement, cancelable: true }))
+  await flushPromises()
+}
+
+async function openGeneration(wrapper: VueWrapper): Promise<void> {
+  await wrapper.findAllComponents({ name: 'CommonButton' }).find(button => button.props('icon') === SparklesIcon)!.trigger('click')
   await flushPromises()
 }
 
@@ -168,6 +176,38 @@ describe('advertisement form', () => {
 
     expect(updateAdvertisement).toHaveBeenCalledWith(3, 10, expect.objectContaining({
       publications: [{ id: 20, channel: 'Facebook', label: 'Group Brno', validFrom: null, validTo: '2026-12-31' }],
+    }))
+  })
+
+  it('opens the AI generation with the current text of the advertisement', async () => {
+    const wrapper = await mountForm(advertisementShow({ title: 'Tester', content: '<p>Join us</p>' }))
+
+    await openGeneration(wrapper)
+
+    expect(wrapper.findComponent({ name: 'AdvertisementGeneratePreview' }).props('versions')).toEqual([
+      expect.objectContaining({ title: 'Tester', content: '<p>Join us</p>', source: 'current' }),
+    ])
+  })
+
+  it('opens the AI generation from scratch when the advertisement has no text', async () => {
+    const wrapper = await mountForm()
+
+    await openGeneration(wrapper)
+
+    expect(wrapper.findComponent({ name: 'AdvertisementGeneratePreview' }).props('versions')).toEqual([])
+  })
+
+  it('fills the title and text with the accepted AI version', async () => {
+    const wrapper = await mountForm()
+
+    const generateModal = wrapper.findComponent({ name: 'AdvertisementGenerateModal' }).vm as ComponentPublicInstance
+    generateModal.$emit('accept', { title: 'Generated', content: '<p>Generated</p>' } satisfies Partial<AdvertisementVersion>)
+    await flushPromises()
+    await submitForm(wrapper)
+
+    expect(storeAdvertisement).toHaveBeenCalledWith(3, expect.objectContaining({
+      title: 'Generated',
+      content: '<p>Generated</p>',
     }))
   })
 })

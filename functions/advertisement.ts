@@ -1,5 +1,6 @@
 import type { Advertisement, AdvertisementPublication } from '~/repositories/resources'
 import type { PublicationValidity, ValidityInterval } from '~/types/common'
+import type { AdvertisementVersion } from '~/types/components/advertisement/generateModal.types'
 import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
 
 export function getAdvertisementValidity(advertisement: Advertisement, today: string): ADVERTISEMENT_VALIDITY | null {
@@ -81,4 +82,20 @@ export function getValidityRangeLabel(
   }
 
   return translate('model.advertisement.validityRange.unlimited', {})
+}
+
+export function getAdvertisementVersionLabel(version: AdvertisementVersion, translate: (key: string) => string): string {
+  if (version.source === 'current') {
+    return translate('modal.advertisement.generate.currentVersion')
+  }
+
+  if (version.source === 'revised' || version.tone === null || version.length === null) {
+    return version.message ?? ''
+  }
+
+  return [
+    translate(`model.advertisement.tones.${version.tone}`),
+    translate(`model.advertisement.lengths.${version.length}`),
+    version.message,
+  ].filter(Boolean).join(', ')
 }

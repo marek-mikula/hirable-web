@@ -13,6 +13,14 @@
         v-if="advertisement"
         :advertisement="advertisement"
       />
+      <CommonButton
+        v-tooltip="$t('modal.advertisement.generate.open')"
+        class="ml-auto"
+        variant="secondary"
+        :size="2"
+        :icon="SparklesIcon"
+        @click="openGenerateModal"
+      />
     </div>
 
     <div class="px-4 py-3 grid lg:grid-cols-2 lg:gap-4 gap-3">
@@ -162,15 +170,23 @@
         />
       </div>
     </div>
+
+    <AdvertisementGenerateModal
+      ref="generateModal"
+      :position-id="position.id"
+      @accept="onGenerated"
+    />
   </CommonForm>
 </template>
 
 <script setup lang="ts">
+import { SparklesIcon } from '@heroicons/vue/24/outline'
 import type { FormHandler } from '~/types/components/common/form.types'
-import type { AdvertisementShow, PositionShow } from '~/repositories/resources'
+import type { AdvertisementShow, GeneratedAdvertisement, PositionShow } from '~/repositories/resources'
 import type { StoreData } from '~/repositories/advertisement/inputs'
 import type { SelectOption } from '~/types/common'
 import type { SelectValue } from '~/types/components/form/select.types'
+import type { AdvertisementGenerateModalExpose } from '~/types/components/advertisement/generateModal.types'
 import { ADVERTISEMENT_SHARE_OPTION } from '~/types/enums'
 import { fromShareOption, toShareOption } from '~/functions/advertisement'
 import { isEnumValue } from '~/functions/common'
@@ -193,6 +209,8 @@ const advertisement = ref<AdvertisementShow | null>(props.advertisement)
 const data = ref<StoreData>(toData(props.advertisement))
 const shareSalaryOption = ref<SelectValue>(toShareOption(props.advertisement?.shareSalary ?? null))
 const shareContactOption = ref<SelectValue>(toShareOption(props.advertisement?.shareContact ?? null))
+
+const generateModal = useTemplateRef<AdvertisementGenerateModalExpose>('generateModal')
 
 const shareSalaryOptions = computed<SelectOption[]>(() => getShareOptions(props.position.shareSalary))
 const shareContactOptions = computed<SelectOption[]>(() => getShareOptions(props.position.shareContact))
@@ -268,6 +286,18 @@ function getShareOptions(positionValue: boolean): SelectOption[] {
 
 function toNullableBoolean(option: SelectValue): boolean | null {
   return isEnumValue(ADVERTISEMENT_SHARE_OPTION, option) ? fromShareOption(option) : null
+}
+
+function openGenerateModal(): void {
+  const { title, content } = data.value
+  const canRevise = content !== null && content.length <= advertisementConfig.generate.maxContentLength
+
+  generateModal.value?.open(canRevise ? { title, content } : null)
+}
+
+function onGenerated(advertisement: GeneratedAdvertisement): void {
+  data.value.title = advertisement.title
+  data.value.content = advertisement.content
 }
 
 function onDeleteImage(): void {

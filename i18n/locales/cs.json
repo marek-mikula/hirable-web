@@ -546,7 +546,37 @@
       "user": "Autor",
       "validFromEmpty": "Ihned",
       "validToEmpty": "Bez omezení",
-      "position": "Pozice"
+      "position": "Pozice",
+      "tone": "Tón inzerce",
+      "length": "Délka",
+      "note": "Poznámka",
+      "message": "Zpráva",
+      "tones": {
+        "formal": "Formální",
+        "friendly": "Neformální / Přátelský",
+        "motivational": "Motivační / Inspirativní",
+        "energetic": "Energický / Dynamický",
+        "serious": "Seriózní / Konzervativní",
+        "blunt": "Hrubý / Přímo na dřeň"
+      },
+      "toneDescriptions": {
+        "formal": "Profesionální, úřední styl. Vhodné pro korporáty, právní, finanční nebo technické obory.",
+        "friendly": "Ležérní, lidský a méně strojený styl. Vhodné pro startupy, HR, marketing nebo mladé týmy.",
+        "motivational": "Styl zaměřený na mise, vize a osobní růst. Vhodné pro neziskovky, edu-tech, zdravotnictví nebo leadership role.",
+        "energetic": "Rychlý, akční tón, často v krátkých větách. Vhodné pro startupy, obchodní pozice, tech týmy.",
+        "serious": "Klidný, věcný, s důrazem na stabilitu. Vhodné pro výrobní firmy, státní sféru, tradiční podniky.",
+        "blunt": "Styl „říkáme věci tak, jak jsou“, s nadsázkou a hovorovými výrazy. Používají některé odvážné značky."
+      },
+      "lengths": {
+        "short": "Krátký",
+        "standard": "Standardní",
+        "detailed": "Detailní"
+      },
+      "lengthDescriptions": {
+        "short": "Přibližně 100–150 slov, jen to podstatné.",
+        "standard": "Přibližně 250–350 slov.",
+        "detailed": "Přibližně 500–700 slov, se všemi důležitými detaily."
+      }
     },
     "advertisementPublication": {
       "channel": "Publikační místo",
@@ -1175,6 +1205,31 @@
       "delete": {
         "title": "Smazat inzerát",
         "text": "Opravdu chcete smazat inzerát {title}?"
+      },
+      "generate": {
+        "open": "Vygenerovat znění pomocí AI",
+        "title": "Znění inzerátu pomocí AI",
+        "empty": "Nastavte vpravo parametry a AI napíše název a znění inzerátu podle popisu pozice.",
+        "generating": "AI píše inzerát…",
+        "generate": "Vygenerovat",
+        "revise": "Upravit",
+        "accept": "Přijmout tuto verzi",
+        "versionOf": "Verze {number} / {total}",
+        "version": "Verze {number}",
+        "history": "Verze",
+        "currentVersion": "Aktuální znění",
+        "previousVersion": "Předchozí verze",
+        "nextVersion": "Další verze",
+        "noTitle": "Bez názvu",
+        "notePlaceholder": "Cokoliv, co má AI zohlednit…",
+        "messagePlaceholder": "Např. zkrať úvod a víc zdůrazni práci v týmu.",
+        "messageHint": "Úprava vychází z verze {number}."
+      },
+      "generateClose": {
+        "title": "Zavřít generování?",
+        "text": "Zavřením okna přijdete o všechny vygenerované verze.",
+        "confirm": "Zavřít a zahodit",
+        "cancel": "Pokračovat v generování"
       }
     },
     "publicationChannel": {

@@ -546,7 +546,37 @@
       "user": "Author",
       "validFromEmpty": "Immediately",
       "validToEmpty": "Unlimited",
-      "position": "Position"
+      "position": "Position",
+      "tone": "Tone",
+      "length": "Length",
+      "note": "Note",
+      "message": "Message",
+      "tones": {
+        "formal": "Formal",
+        "friendly": "Informal / Friendly",
+        "motivational": "Motivational / Inspirational",
+        "energetic": "Energetic / Dynamic",
+        "serious": "Serious / Conservative",
+        "blunt": "Blunt / Straight to the point"
+      },
+      "toneDescriptions": {
+        "formal": "A professional, official style. Suits corporations and legal, financial or technical fields.",
+        "friendly": "A casual, human and less stilted style. Suits startups, HR, marketing or young teams.",
+        "motivational": "A style focused on mission, vision and personal growth. Suits non-profits, ed-tech, healthcare or leadership roles.",
+        "energetic": "A fast, action-oriented tone, often in short sentences. Suits startups, sales positions and tech teams.",
+        "serious": "A calm, matter-of-fact style emphasising stability. Suits manufacturing companies, the public sector and traditional businesses.",
+        "blunt": "A \"we tell it like it is\" style with exaggeration and colloquial expressions. Used by some bold brands."
+      },
+      "lengths": {
+        "short": "Short",
+        "standard": "Standard",
+        "detailed": "Detailed"
+      },
+      "lengthDescriptions": {
+        "short": "About 100–150 words, only the essentials.",
+        "standard": "About 250–350 words.",
+        "detailed": "About 500–700 words, with all important details."
+      }
     },
     "advertisementPublication": {
       "channel": "Publication place",
@@ -1175,6 +1205,31 @@
       "delete": {
         "title": "Delete advertisement",
         "text": "Do you really want to delete the advertisement {title}?"
+      },
+      "generate": {
+        "open": "Generate the text with AI",
+        "title": "Advertisement text with AI",
+        "empty": "Set the parameters on the right and AI writes the title and text of the advertisement from the position description.",
+        "generating": "AI is writing the advertisement…",
+        "generate": "Generate",
+        "revise": "Revise",
+        "accept": "Accept this version",
+        "versionOf": "Version {number} / {total}",
+        "version": "Version {number}",
+        "history": "Versions",
+        "currentVersion": "Current text",
+        "previousVersion": "Previous version",
+        "nextVersion": "Next version",
+        "noTitle": "Untitled",
+        "notePlaceholder": "Anything AI should take into account…",
+        "messagePlaceholder": "E.g. shorten the introduction and emphasise teamwork more.",
+        "messageHint": "The revision is based on version {number}."
+      },
+      "generateClose": {
+        "title": "Close the generation?",
+        "text": "Closing the window discards all generated versions.",
+        "confirm": "Close and discard",
+        "cancel": "Continue generating"
       }
     },
     "publicationChannel": {

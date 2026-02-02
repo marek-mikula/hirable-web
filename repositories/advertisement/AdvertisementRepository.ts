@@ -1,8 +1,10 @@
 import { Repository } from '~/repositories/Repository'
 import type { GridQueryString } from '~/types/components/dataGrid/table.types'
 import type { AdvertisementRepositoryInterface } from '~/repositories/advertisement/AdvertisementRepositoryInterface'
+import type { GenerateData } from '~/repositories/advertisement/inputs'
 import type {
   DeleteResponse,
+  GenerateResponse,
   IndexResponse,
   PauseResponse,
   PublishResponse,
@@ -42,5 +44,9 @@ export class AdvertisementRepository extends Repository implements Advertisement
 
   public async pause(positionId: number, id: number) {
     return this.client.patch<'json', PauseResponse>(`/api/positions/${positionId}/advertisements/${id}/pause`)
+  }
+
+  public async generate(positionId: number, data: GenerateData) {
+    return this.client.post<'json', GenerateResponse>(`/api/positions/${positionId}/advertisements/generate`, { data })
   }
 }

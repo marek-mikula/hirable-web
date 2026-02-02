@@ -284,3 +284,18 @@ export enum ADVERTISEMENT_SHARE_OPTION {
   YES = 'yes',
   NO = 'no',
 }
+
+export enum ADVERTISEMENT_TONE {
+  FORMAL = 'formal',
+  FRIENDLY = 'friendly',
+  MOTIVATIONAL = 'motivational',
+  ENERGETIC = 'energetic',
+  SERIOUS = 'serious',
+  BLUNT = 'blunt',
+}
+
+export enum ADVERTISEMENT_LENGTH {
+  SHORT = 'short',
+  STANDARD = 'standard',
+  DETAILED = 'detailed',
+}
