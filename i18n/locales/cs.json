@@ -1223,13 +1223,8 @@
         "noTitle": "Bez názvu",
         "notePlaceholder": "Cokoliv, co má AI zohlednit…",
         "messagePlaceholder": "Např. zkrať úvod a víc zdůrazni práci v týmu.",
-        "messageHint": "Úprava vychází z verze {number}."
-      },
-      "generateClose": {
-        "title": "Zavřít generování?",
-        "text": "Zavřením okna přijdete o všechny vygenerované verze.",
-        "confirm": "Zavřít a zahodit",
-        "cancel": "Pokračovat v generování"
+        "messageHint": "Úprava vychází z verze {number}.",
+        "newGeneration": "Nové generování"
       }
     },
     "publicationChannel": {

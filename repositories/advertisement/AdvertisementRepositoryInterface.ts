@@ -1,6 +1,6 @@
 import type { Response } from '~/types/request'
 import type { GridQueryString } from '~/types/components/dataGrid/table.types'
-import type { GenerateData } from '~/repositories/advertisement/inputs'
+import type { GenerateData, StoreVersionData } from '~/repositories/advertisement/inputs'
 import type {
   DeleteResponse,
   GenerateResponse,
@@ -8,8 +8,10 @@ import type {
   PauseResponse,
   PublishResponse,
   ShowResponse,
+  StoreVersionResponse,
   StoreResponse,
   UpdateResponse,
+  VersionsResponse,
 } from '~/repositories/advertisement/responses'
 
 export interface AdvertisementRepositoryInterface {
@@ -22,4 +24,6 @@ export interface AdvertisementRepositoryInterface {
   publish(positionId: number, id: number): Promise<Response<'json', PublishResponse>>
   pause(positionId: number, id: number): Promise<Response<'json', PauseResponse>>
   generate(positionId: number, data: GenerateData): Promise<Response<'json', GenerateResponse>>
+  versions(positionId: number, id: number): Promise<Response<'json', VersionsResponse>>
+  storeVersion(positionId: number, id: number, data: StoreVersionData): Promise<Response<'json', StoreVersionResponse>>
 }

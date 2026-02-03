@@ -24,6 +24,12 @@
           <span class="block text-gray-500 line-clamp-2 break-words">
             {{ getAdvertisementVersionLabel(version, t) }}
           </span>
+          <span
+            v-if="version.user"
+            class="block text-xs text-gray-400"
+          >
+            {{ version.user.fullName }}
+          </span>
         </button>
       </li>
     </ol>
@@ -31,11 +37,11 @@
 </template>
 
 <script setup lang="ts">
-import type { AdvertisementVersion } from '~/types/components/advertisement/generateModal.types'
+import type { GenerateModalVersion } from '~/types/components/advertisement/generateModal.types'
 import { getAdvertisementVersionLabel } from '~/functions/advertisement'
 
 defineProps<{
-  versions: AdvertisementVersion[]
+  versions: GenerateModalVersion[]
   disabled: boolean
 }>()
 

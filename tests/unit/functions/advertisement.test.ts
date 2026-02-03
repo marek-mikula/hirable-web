@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { fromShareOption, getAdvertisementValidity, getAdvertisementVersionLabel, getChannelsUsedMoreThanOnce, getPublicationName, getPublicationValidity, getValidityRangeLabel, normalizeChannelName, toShareOption } from '~/functions/advertisement'
-import type { Advertisement } from '~/repositories/resources'
-import type { AdvertisementVersion } from '~/types/components/advertisement/generateModal.types'
-import { ADVERTISEMENT_LENGTH, ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_TONE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
+import { fromShareOption, getAdvertisementValidity, getAdvertisementVersionLabel, isSameAdvertisementText, toGenerateModalVersion, toVersionData, getChannelsUsedMoreThanOnce, getPublicationName, getPublicationValidity, getValidityRangeLabel, normalizeChannelName, toShareOption } from '~/functions/advertisement'
+import type { Advertisement, AdvertisementVersion } from '~/repositories/resources'
+import type { GenerateModalVersion } from '~/types/components/advertisement/generateModal.types'
+import { ADVERTISEMENT_LENGTH, ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_TONE, ADVERTISEMENT_VALIDITY, ADVERTISEMENT_VERSION_SOURCE } from '~/types/enums'
 
 function advertisement(overrides: Partial<Advertisement> = {}): Advertisement {
   return {
@@ -143,31 +143,77 @@ describe('getValidityRangeLabel', () => {
   })
 })
 
+function modalVersion(overrides: Partial<GenerateModalVersion> = {}): GenerateModalVersion {
+  return {
+    id: null,
+    title: 'Accountant',
+    content: '<p>Join us</p>',
+    source: ADVERTISEMENT_VERSION_SOURCE.GENERATED,
+    tone: ADVERTISEMENT_TONE.FORMAL,
+    length: ADVERTISEMENT_LENGTH.SHORT,
+    message: null,
+    user: null,
+    ...overrides,
+  }
+}
+
 describe('getAdvertisementVersionLabel', () => {
   const translate = (key: string): string => `[${key}]`
 
-  function version(overrides: Partial<AdvertisementVersion> = {}): AdvertisementVersion {
-    return {
-      title: 'Accountant',
-      content: '<p>Join us</p>',
-      source: 'generated',
-      tone: ADVERTISEMENT_TONE.FORMAL,
-      length: ADVERTISEMENT_LENGTH.SHORT,
-      message: null,
-      ...overrides,
-    }
-  }
-
   it('labels the current text', () => {
-    expect(getAdvertisementVersionLabel(version({ source: 'current', tone: null, length: null }), translate)).toBe('[modal.advertisement.generate.currentVersion]')
+    expect(getAdvertisementVersionLabel(modalVersion({ source: 'current', tone: null, length: null }), translate)).toBe('[modal.advertisement.generate.currentVersion]')
   })
 
   it('labels a generated version by its tone, length and note', () => {
-    expect(getAdvertisementVersionLabel(version(), translate)).toBe('[model.advertisement.tones.formal], [model.advertisement.lengths.short]')
-    expect(getAdvertisementVersionLabel(version({ message: 'Modern office' }), translate)).toBe('[model.advertisement.tones.formal], [model.advertisement.lengths.short], Modern office')
+    expect(getAdvertisementVersionLabel(modalVersion(), translate)).toBe('[model.advertisement.tones.formal], [model.advertisement.lengths.short]')
+    expect(getAdvertisementVersionLabel(modalVersion({ message: 'Modern office' }), translate)).toBe('[model.advertisement.tones.formal], [model.advertisement.lengths.short], Modern office')
   })
 
   it('labels a revised version by its message', () => {
-    expect(getAdvertisementVersionLabel(version({ source: 'revised', message: 'Shorter' }), translate)).toBe('Shorter')
+    expect(getAdvertisementVersionLabel(modalVersion({ source: ADVERTISEMENT_VERSION_SOURCE.REVISED, message: 'Shorter' }), translate)).toBe('Shorter')
+  })
+})
+
+describe('toVersionData', () => {
+  it('converts a generated version into the store payload', () => {
+    expect(toVersionData(modalVersion({ id: 3, message: 'Modern office' }))).toEqual({
+      source: ADVERTISEMENT_VERSION_SOURCE.GENERATED,
+      tone: ADVERTISEMENT_TONE.FORMAL,
+      length: ADVERTISEMENT_LENGTH.SHORT,
+      message: 'Modern office',
+      title: 'Accountant',
+      content: '<p>Join us</p>',
+    })
+  })
+
+  it('leaves out the current text', () => {
+    expect(toVersionData(modalVersion({ source: 'current' }))).toBeNull()
+  })
+})
+
+describe('toGenerateModalVersion', () => {
+  it('keeps the stored version with its id and author', () => {
+    const user = { id: 7, fullName: 'Jana Nováková' } as AdvertisementVersion['user']
+
+    expect(toGenerateModalVersion({
+      id: 3,
+      source: ADVERTISEMENT_VERSION_SOURCE.REVISED,
+      tone: null,
+      length: null,
+      message: 'Shorter',
+      title: 'Accountant',
+      content: '<p>Join us</p>',
+      user,
+      createdAt: '2026-11-13T10:00:00+01:00',
+    })).toEqual(modalVersion({ id: 3, source: ADVERTISEMENT_VERSION_SOURCE.REVISED, tone: null, length: null, message: 'Shorter', user }))
+  })
+})
+
+describe('isSameAdvertisementText', () => {
+  it('compares the title and the content', () => {
+    expect(isSameAdvertisementText({ title: 'A', content: '<p>B</p>' }, { title: 'A', content: '<p>B</p>' })).toBe(true)
+    expect(isSameAdvertisementText({ title: null, content: '<p>B</p>' }, { title: '', content: '<p>B</p>' })).toBe(true)
+    expect(isSameAdvertisementText({ title: 'A', content: '<p>B</p>' }, { title: 'A', content: '<p>C</p>' })).toBe(false)
+    expect(isSameAdvertisementText({ title: 'A', content: '<p>B</p>' }, { title: 'X', content: '<p>B</p>' })).toBe(false)
   })
 })

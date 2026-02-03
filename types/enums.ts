@@ -294,6 +294,11 @@ export enum ADVERTISEMENT_TONE {
   BLUNT = 'blunt',
 }
 
+export enum ADVERTISEMENT_VERSION_SOURCE {
+  GENERATED = 'generated',
+  REVISED = 'revised',
+}
+
 export enum ADVERTISEMENT_LENGTH {
   SHORT = 'short',
   STANDARD = 'standard',

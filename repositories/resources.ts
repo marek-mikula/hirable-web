@@ -18,7 +18,10 @@ import type {
   REQUIREMENT_IMPORTANCE,
   REQUIREMENT_VERDICT,
   HURDLE_RESULT,
+  ADVERTISEMENT_LENGTH,
   ADVERTISEMENT_STATE,
+  ADVERTISEMENT_TONE,
+  ADVERTISEMENT_VERSION_SOURCE,
 } from '~/types/enums'
 
 export interface PaginationMeta {
@@ -526,6 +529,16 @@ export interface NoteShow extends Note {
 export interface GeneratedAdvertisement {
   title: string | null
   content: string
+}
+
+export interface AdvertisementVersion extends GeneratedAdvertisement {
+  id: number
+  source: ADVERTISEMENT_VERSION_SOURCE
+  tone: ADVERTISEMENT_TONE | null
+  length: ADVERTISEMENT_LENGTH | null
+  message: string | null
+  user: User | null
+  createdAt: string
 }
 
 export interface Advertisement {

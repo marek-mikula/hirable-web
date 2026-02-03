@@ -173,7 +173,9 @@
 
     <AdvertisementGenerateModal
       ref="generateModal"
+      v-model:versions="generatedVersions"
       :position-id="position.id"
+      :advertisement-id="advertisement?.id ?? null"
       @accept="onGenerated"
     />
   </CommonForm>
@@ -186,9 +188,9 @@ import type { AdvertisementShow, GeneratedAdvertisement, PositionShow } from '~/
 import type { StoreData } from '~/repositories/advertisement/inputs'
 import type { SelectOption } from '~/types/common'
 import type { SelectValue } from '~/types/components/form/select.types'
-import type { AdvertisementGenerateModalExpose } from '~/types/components/advertisement/generateModal.types'
+import type { AdvertisementGenerateModalExpose, GenerateModalVersion } from '~/types/components/advertisement/generateModal.types'
 import { ADVERTISEMENT_SHARE_OPTION } from '~/types/enums'
-import { fromShareOption, toShareOption } from '~/functions/advertisement'
+import { fromShareOption, toShareOption, toVersionData } from '~/functions/advertisement'
 import { isEnumValue } from '~/functions/common'
 import { advertisementConfig } from '~/config/advertisement'
 
@@ -209,6 +211,7 @@ const advertisement = ref<AdvertisementShow | null>(props.advertisement)
 const data = ref<StoreData>(toData(props.advertisement))
 const shareSalaryOption = ref<SelectValue>(toShareOption(props.advertisement?.shareSalary ?? null))
 const shareContactOption = ref<SelectValue>(toShareOption(props.advertisement?.shareContact ?? null))
+const generatedVersions = ref<GenerateModalVersion[]>([])
 
 const generateModal = useTemplateRef<AdvertisementGenerateModalExpose>('generateModal')
 
@@ -244,8 +247,9 @@ const handler: FormHandler = {
     }
     else {
       const publish = submitAction === 'publish'
+      const versions = generatedVersions.value.map(toVersionData).filter(version => version !== null)
 
-      await api.advertisement.store(props.position.id, dataCollector.collect({ ...formData, publish }))
+      await api.advertisement.store(props.position.id, dataCollector.collect({ ...formData, versions, publish }))
 
       await toaster.success({ title: publish ? 'toast.advertisement.storePublished' : 'toast.advertisement.store' })
     }

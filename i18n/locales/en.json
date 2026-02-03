@@ -1223,13 +1223,8 @@
         "noTitle": "Untitled",
         "notePlaceholder": "Anything AI should take into account…",
         "messagePlaceholder": "E.g. shorten the introduction and emphasise teamwork more.",
-        "messageHint": "The revision is based on version {number}."
-      },
-      "generateClose": {
-        "title": "Close the generation?",
-        "text": "Closing the window discards all generated versions.",
-        "confirm": "Close and discard",
-        "cancel": "Continue generating"
+        "messageHint": "The revision is based on version {number}.",
+        "newGeneration": "New generation"
       }
     },
     "publicationChannel": {

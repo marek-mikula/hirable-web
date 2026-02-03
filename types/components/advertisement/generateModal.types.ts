@@ -1,13 +1,13 @@
-import type { GeneratedAdvertisement } from '~/repositories/resources'
-import type { ADVERTISEMENT_LENGTH, ADVERTISEMENT_TONE } from '~/types/enums'
+import type { GeneratedAdvertisement, User } from '~/repositories/resources'
+import type { ADVERTISEMENT_LENGTH, ADVERTISEMENT_TONE, ADVERTISEMENT_VERSION_SOURCE } from '~/types/enums'
 
-export type AdvertisementVersionSource = 'current' | 'generated' | 'revised'
-
-export type AdvertisementVersion = GeneratedAdvertisement & {
-  source: AdvertisementVersionSource
+export type GenerateModalVersion = GeneratedAdvertisement & {
+  id: number | null
+  source: ADVERTISEMENT_VERSION_SOURCE | 'current'
   tone: ADVERTISEMENT_TONE | null
   length: ADVERTISEMENT_LENGTH | null
   message: string | null
+  user: User | null
 }
 
 export interface AdvertisementGenerateModalExpose {

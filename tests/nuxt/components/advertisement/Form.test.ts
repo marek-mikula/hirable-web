@@ -7,8 +7,8 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import Form from '~/components/advertisement/Form.vue'
 import type { Advertisement, AdvertisementShow } from '~/repositories/resources'
 import type { FormObject } from '~/types/common'
-import type { AdvertisementVersion } from '~/types/components/advertisement/generateModal.types'
-import { ADVERTISEMENT_STATE } from '~/types/enums'
+import type { GenerateModalVersion } from '~/types/components/advertisement/generateModal.types'
+import { ADVERTISEMENT_LENGTH, ADVERTISEMENT_STATE, ADVERTISEMENT_TONE, ADVERTISEMENT_VERSION_SOURCE } from '~/types/enums'
 import { advertisementPublication, advertisementShow, position } from './fixtures'
 
 const { storeAdvertisement, updateAdvertisement, publishAdvertisement, pauseAdvertisement, navigate } = vi.hoisted(() => ({
@@ -25,6 +25,8 @@ mockNuxtImport('useApi', () => () => ({
     update: updateAdvertisement,
     publish: publishAdvertisement,
     pause: pauseAdvertisement,
+    versions: () => Promise.resolve({ _data: { data: { advertisementVersions: [] } } }),
+    generate: () => Promise.resolve({ _data: { data: { advertisement: { title: 'Generated', content: '<p>Generated</p>' } } } }),
   },
 }))
 
@@ -201,7 +203,7 @@ describe('advertisement form', () => {
     const wrapper = await mountForm()
 
     const generateModal = wrapper.findComponent({ name: 'AdvertisementGenerateModal' }).vm as ComponentPublicInstance
-    generateModal.$emit('accept', { title: 'Generated', content: '<p>Generated</p>' } satisfies Partial<AdvertisementVersion>)
+    generateModal.$emit('accept', { title: 'Generated', content: '<p>Generated</p>' } satisfies Partial<GenerateModalVersion>)
     await flushPromises()
     await submitForm(wrapper)
 
@@ -209,5 +211,58 @@ describe('advertisement form', () => {
       title: 'Generated',
       content: '<p>Generated</p>',
     }))
+  })
+
+  it('stores the generated versions of a new advertisement', async () => {
+    const wrapper = await mountForm()
+    const version: GenerateModalVersion = {
+      id: null,
+      source: ADVERTISEMENT_VERSION_SOURCE.GENERATED,
+      tone: ADVERTISEMENT_TONE.FORMAL,
+      length: ADVERTISEMENT_LENGTH.SHORT,
+      message: 'Modern office',
+      title: 'Generated',
+      content: '<p>Generated</p>',
+      user: null,
+    }
+
+    const generateModal = wrapper.findComponent({ name: 'AdvertisementGenerateModal' }).vm as ComponentPublicInstance
+    generateModal.$emit('update:versions', [{ ...version, source: 'current' }, version])
+    await flushPromises()
+    await submitForm(wrapper)
+
+    expect(storeAdvertisement).toHaveBeenCalledWith(3, expect.objectContaining({
+      versions: [{
+        source: ADVERTISEMENT_VERSION_SOURCE.GENERATED,
+        tone: ADVERTISEMENT_TONE.FORMAL,
+        length: ADVERTISEMENT_LENGTH.SHORT,
+        message: 'Modern office',
+        title: 'Generated',
+        content: '<p>Generated</p>',
+      }],
+    }))
+  })
+
+  it('passes the advertisement to the AI generation and does not send versions on update', async () => {
+    const wrapper = await mountForm(advertisementShow({ title: 'Tester', content: '<p>Join us</p>' }))
+
+    expect(wrapper.findComponent({ name: 'AdvertisementGenerateModal' }).props('advertisementId')).toBe(advertisementShow().id)
+
+    await submitForm(wrapper)
+
+    expect(updateAdvertisement.mock.calls[0]![2]).not.toHaveProperty('versions')
+  })
+
+  it('selects the newly generated version in the AI generation', async () => {
+    const wrapper = await mountForm()
+
+    await openGeneration(wrapper)
+
+    const generateModal = wrapper.findComponent({ name: 'AdvertisementGenerateModal' })
+    await generateModal.findComponent({ name: 'CommonForm' }).trigger('submit')
+    await flushPromises()
+
+    expect(generateModal.findComponent({ name: 'AdvertisementGeneratePreview' }).props('index')).toBe(0)
+    expect(wrapper.findComponent({ name: 'AdvertisementGeneratePreview' }).props('versions')).toHaveLength(1)
   })
 })

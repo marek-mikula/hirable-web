@@ -1,7 +1,7 @@
 import { Repository } from '~/repositories/Repository'
 import type { GridQueryString } from '~/types/components/dataGrid/table.types'
 import type { AdvertisementRepositoryInterface } from '~/repositories/advertisement/AdvertisementRepositoryInterface'
-import type { GenerateData } from '~/repositories/advertisement/inputs'
+import type { GenerateData, StoreVersionData } from '~/repositories/advertisement/inputs'
 import type {
   DeleteResponse,
   GenerateResponse,
@@ -9,8 +9,10 @@ import type {
   PauseResponse,
   PublishResponse,
   ShowResponse,
+  StoreVersionResponse,
   StoreResponse,
   UpdateResponse,
+  VersionsResponse,
 } from '~/repositories/advertisement/responses'
 
 export class AdvertisementRepository extends Repository implements AdvertisementRepositoryInterface {
@@ -48,5 +50,13 @@ export class AdvertisementRepository extends Repository implements Advertisement
 
   public async generate(positionId: number, data: GenerateData) {
     return this.client.post<'json', GenerateResponse>(`/api/positions/${positionId}/advertisements/generate`, { data })
+  }
+
+  public async versions(positionId: number, id: number) {
+    return this.client.get<'json', VersionsResponse>(`/api/positions/${positionId}/advertisements/${id}/versions`)
+  }
+
+  public async storeVersion(positionId: number, id: number, data: StoreVersionData) {
+    return this.client.post<'json', StoreVersionResponse>(`/api/positions/${positionId}/advertisements/${id}/versions`, { data })
   }
 }

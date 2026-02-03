@@ -73,18 +73,18 @@
 
 <script setup lang="ts">
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, SparklesIcon } from '@heroicons/vue/24/outline'
-import type { AdvertisementVersion } from '~/types/components/advertisement/generateModal.types'
+import type { GenerateModalVersion } from '~/types/components/advertisement/generateModal.types'
 
 const props = defineProps<{
-  versions: AdvertisementVersion[]
+  versions: GenerateModalVersion[]
   loading: boolean
 }>()
 
 const emit = defineEmits<{
-  (e: 'accept', version: AdvertisementVersion): void
+  (e: 'accept', version: GenerateModalVersion): void
 }>()
 
 const index = defineModel<number>('index', { required: true })
 
-const version = computed<AdvertisementVersion | null>(() => props.versions[index.value] ?? null)
+const version = computed<GenerateModalVersion | null>(() => props.versions[index.value] ?? null)
 </script>
