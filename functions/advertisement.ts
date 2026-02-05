@@ -1,6 +1,8 @@
-import type { Advertisement, AdvertisementPublication } from '~/repositories/resources'
+import type { Advertisement, AdvertisementPublication, AdvertisementVersion, GeneratedAdvertisement } from '~/repositories/resources'
+import type { VersionData } from '~/repositories/advertisement/inputs'
 import type { PublicationValidity, ValidityInterval } from '~/types/common'
-import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY } from '~/types/enums'
+import type { GenerateModalVersion } from '~/types/components/advertisement/generateModal.types'
+import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY, ADVERTISEMENT_VERSION_SOURCE } from '~/types/enums'
 
 export function getAdvertisementValidity(advertisement: Advertisement, today: string): ADVERTISEMENT_VALIDITY | null {
   if (advertisement.state !== ADVERTISEMENT_STATE.ACTIVE) {
@@ -81,4 +83,52 @@ export function getValidityRangeLabel(
   }
 
   return translate('model.advertisement.validityRange.unlimited', {})
+}
+
+export function getAdvertisementVersionLabel(version: GenerateModalVersion, translate: (key: string) => string): string {
+  if (version.source === 'current') {
+    return translate('modal.advertisement.generate.currentVersion')
+  }
+
+  if (version.source === ADVERTISEMENT_VERSION_SOURCE.REVISED || version.tone === null || version.length === null) {
+    return version.message ?? ''
+  }
+
+  return [
+    translate(`model.advertisement.tones.${version.tone}`),
+    translate(`model.advertisement.lengths.${version.length}`),
+    version.message,
+  ].filter(Boolean).join(', ')
+}
+
+export function toGenerateModalVersion(version: AdvertisementVersion): GenerateModalVersion {
+  return {
+    id: version.id,
+    source: version.source,
+    tone: version.tone,
+    length: version.length,
+    message: version.message,
+    title: version.title,
+    content: version.content,
+    user: version.user,
+  }
+}
+
+export function toVersionData(version: GenerateModalVersion): VersionData | null {
+  if (version.source === 'current') {
+    return null
+  }
+
+  return {
+    source: version.source,
+    tone: version.tone,
+    length: version.length,
+    message: version.message,
+    title: version.title,
+    content: version.content,
+  }
+}
+
+export function isSameAdvertisementText(first: GeneratedAdvertisement, second: GeneratedAdvertisement): boolean {
+  return (first.title ?? '') === (second.title ?? '') && first.content === second.content
 }

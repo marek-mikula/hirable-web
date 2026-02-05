@@ -14,4 +14,10 @@ export const advertisementConfig = {
     maxSize: 2 * 1024 * 1024,
   },
 
+  // AI generation limits, same as the API validation
+  generate: {
+    maxMessageLength: 1000,
+    maxContentLength: 20000,
+  },
+
 }
