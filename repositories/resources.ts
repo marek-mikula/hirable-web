@@ -142,6 +142,8 @@ export interface Candidate {
 export interface CandidateShow extends Candidate {
   cvs: File[]
   otherFiles: File[]
+  positionCandidatesCount: number
+  evaluationsCount: number
 }
 
 export interface SearchResult {
@@ -302,6 +304,8 @@ export interface PositionShow extends Position {
   externalApprovers: CompanyContact[]
   approvals: PositionApproval[]
   owner: User
+  positionCandidatesCount: number
+  advertisementsCount: number
 }
 
 export interface PositionList extends Position {

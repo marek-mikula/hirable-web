@@ -36,7 +36,7 @@ const props = defineProps<{
   tab: CANDIDATE_DETAIL_TAB
 }>()
 
-const tabs = [
+const tabs = computed(() => [
   {
     tab: CANDIDATE_DETAIL_TAB.DETAIL,
     icon: InformationCircleIcon,
@@ -49,14 +49,14 @@ const tabs = [
     icon: BriefcaseIcon,
     label: 'page.candidate.detail.tabs.positions',
     route: `/candidates/${props.candidate.id}/positions`,
-    count: 12,
+    count: props.candidate.positionCandidatesCount,
   },
   {
     tab: CANDIDATE_DETAIL_TAB.EVALUATION,
     icon: HandThumbUpIcon,
     label: 'page.candidate.detail.tabs.evaluation',
     route: `/candidates/${props.candidate.id}/evaluation`,
-    count: null,
+    count: props.candidate.evaluationsCount,
   },
   {
     tab: CANDIDATE_DETAIL_TAB.HISTORY,
@@ -65,5 +65,5 @@ const tabs = [
     route: `/candidates/${props.candidate.id}/history`,
     count: null,
   },
-]
+])
 </script>

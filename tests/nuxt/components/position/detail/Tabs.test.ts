@@ -1,0 +1,34 @@
+import { mountSuspended } from '@nuxt/test-utils/runtime'
+import type { VueWrapper } from '@vue/test-utils'
+import { describe, expect, it } from 'vitest'
+import Tabs from '~/components/position/detail/Tabs.vue'
+import type { PositionShow } from '~/repositories/resources'
+import { POSITION_DETAIL_TAB } from '~/types/enums'
+
+function position(positionCandidatesCount: number, advertisementsCount: number): PositionShow {
+  return { id: 1, positionCandidatesCount, advertisementsCount } as PositionShow
+}
+
+function tabTexts(wrapper: VueWrapper): string[] {
+  return wrapper.findAll('a').map(link => link.findAll('span').map(span => span.text()).join(' '))
+}
+
+describe('position detail tabs', () => {
+  it('shows counts of candidates and advertisements of the position', async () => {
+    const wrapper = await mountSuspended(Tabs, {
+      props: { position: position(3, 5), tab: POSITION_DETAIL_TAB.DETAIL },
+    })
+
+    expect(tabTexts(wrapper)).toEqual(['Detail', 'Candidates 3', 'Advertisements 5', 'Statistics'])
+  })
+
+  it('updates the counts when the position changes', async () => {
+    const wrapper = await mountSuspended(Tabs, {
+      props: { position: position(3, 5), tab: POSITION_DETAIL_TAB.DETAIL },
+    })
+
+    await wrapper.setProps({ position: position(4, 0) })
+
+    expect(tabTexts(wrapper)).toEqual(['Detail', 'Candidates 4', 'Advertisements 0', 'Statistics'])
+  })
+})
