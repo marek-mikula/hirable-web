@@ -13,7 +13,7 @@
       <span>{{ $t(item.label) }}</span>
       <span
         v-if="item.count !== null"
-        class="font-semibold bg-primary-600 text-white px-1 py-0.25 rounded-md"
+        class="font-semibold text-primary-600"
       >
         {{ item.count }}
       </span>
