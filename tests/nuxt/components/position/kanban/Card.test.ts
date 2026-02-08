@@ -20,7 +20,7 @@ mockNuxtImport('useAuth', () => () => ({
 }))
 
 mockNuxtImport('usePolicy', () => () => ({
-  positionCandidate: { show: () => true, update: () => false },
+  positionCandidate: { show: () => true, update: () => false, setPriority: () => false },
   positionCandidateAction: { store: () => false },
   positionCandidateEvaluation: { index: () => false, request: () => false, store: () => false },
   positionCandidateShare: { store: () => false },

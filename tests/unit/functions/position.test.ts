@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getCandidatePositionLink } from '~/functions/position'
+import { getAfterOpenedStates, getCandidatePositionLink } from '~/functions/position'
 import type { PositionCandidateList } from '~/repositories/resources'
 import { POSITION_STATE } from '~/types/enums'
 
@@ -20,5 +20,15 @@ describe('getCandidatePositionLink', () => {
     POSITION_STATE.CANCELED,
   ])('returns the detail uri of a %s position', (state) => {
     expect(getCandidatePositionLink(makePositionCandidate(state))).toBe('/positions/5')
+  })
+})
+
+describe('getAfterOpenedStates', () => {
+  it('returns the states a position can be in after it has been opened', () => {
+    expect(getAfterOpenedStates()).toEqual([
+      POSITION_STATE.OPENED,
+      POSITION_STATE.CLOSED,
+      POSITION_STATE.CANCELED,
+    ])
   })
 })
