@@ -1,6 +1,10 @@
 <template>
   <div>
     <div>
+      <PositionDetailClosureAlert
+        :position="position"
+        class="mb-3 lg:mb-4"
+      />
       <PositionDetailTabs
         :position="position"
         :tab="currentRoute"
@@ -25,6 +29,10 @@
           </template>
 
           <template #actions>
+            <PositionDetailStateButtons
+              :position="position"
+              @update="onStateUpdate"
+            />
             <PositionDetailShareDropdown :position="position" />
             <CommonButton
               v-if="policy.position.duplicate(position)"
@@ -81,6 +89,10 @@ const duplicating = ref<boolean>(false)
 
 function onUpdate(newPosition: PositionShow): void {
   position.value = newPosition
+}
+
+async function onStateUpdate(): Promise<void> {
+  await refreshNuxtData()
 }
 
 async function duplicate(): Promise<void> {

@@ -1,9 +1,10 @@
 import type { PositionCandidate, PositionShow } from '~/repositories/resources'
 import { POSITION_STATE, ROLE } from '~/types/enums'
+import { getAfterOpenedStates } from '~/functions/position'
 
 export class PositionCandidatePolicy {
   public index(position: PositionShow): boolean {
-    if (position.state !== POSITION_STATE.OPENED) {
+    if (!getAfterOpenedStates().includes(position.state)) {
       return false
     }
 
@@ -15,7 +16,7 @@ export class PositionCandidatePolicy {
       return false
     }
 
-    if (position.state !== POSITION_STATE.OPENED) {
+    if (!getAfterOpenedStates().includes(position.state)) {
       return false
     }
 

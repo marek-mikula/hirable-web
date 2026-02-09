@@ -32,6 +32,12 @@ export type DuplicateResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
 
 export type CancelApprovalResponse = JsonResponse<RESPONSE_CODE.SUCCESS>
 
+export type CloseResponse = JsonResponse<RESPONSE_CODE.SUCCESS>
+
+export type CancelResponse = JsonResponse<RESPONSE_CODE.SUCCESS>
+
+export type ReopenResponse = JsonResponse<RESPONSE_CODE.SUCCESS>
+
 export type GenerateFromPromptResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
   position: GeneratedPosition
 }>

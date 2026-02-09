@@ -1,5 +1,6 @@
 import type { PositionProcessStep, PositionShow } from '~/repositories/resources'
 import { POSITION_STATE } from '~/types/enums'
+import { getAfterOpenedStates } from '~/functions/position'
 
 export class PositionProcessStepPolicy {
   public index(position: PositionShow): boolean {
@@ -9,7 +10,7 @@ export class PositionProcessStepPolicy {
       return false
     }
 
-    if (position.state !== POSITION_STATE.OPENED) {
+    if (!getAfterOpenedStates().includes(position.state)) {
       return false
     }
 
@@ -37,7 +38,7 @@ export class PositionProcessStepPolicy {
       return false
     }
 
-    if (position.state !== POSITION_STATE.OPENED) {
+    if (!getAfterOpenedStates().includes(position.state)) {
       return false
     }
 

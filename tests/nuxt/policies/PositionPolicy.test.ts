@@ -52,4 +52,41 @@ describe('position policy', () => {
 
     expect(policy.showDetail(position(POSITION_STATE.CLOSED))).toBe(false)
   })
+
+  it('allows the owner and recruiters to close and cancel an opened position', () => {
+    user.value = { id: 1, companyId: 1, companyRole: ROLE.RECRUITER }
+    expect(policy.close(position(POSITION_STATE.OPENED))).toBe(true)
+    expect(policy.cancel(position(POSITION_STATE.OPENED))).toBe(true)
+
+    user.value = { id: 2, companyId: 1, companyRole: ROLE.RECRUITER }
+    expect(policy.close(position(POSITION_STATE.OPENED))).toBe(true)
+
+    user.value = { id: 3, companyId: 1, companyRole: ROLE.HIRING_MANAGER }
+    expect(policy.close(position(POSITION_STATE.OPENED, { hiringManagers: [{ id: 3 }] } as Partial<PositionShow>))).toBe(false)
+
+    user.value = { id: 2, companyId: 2, companyRole: ROLE.RECRUITER }
+    expect(policy.close(position(POSITION_STATE.OPENED))).toBe(false)
+  })
+
+  it.each([
+    POSITION_STATE.DRAFT,
+    POSITION_STATE.CLOSED,
+    POSITION_STATE.CANCELED,
+  ])('does not allow to close or cancel a %s position', (state) => {
+    user.value = { id: 2, companyId: 1, companyRole: ROLE.RECRUITER }
+
+    expect(policy.close(position(state))).toBe(false)
+    expect(policy.cancel(position(state))).toBe(false)
+  })
+
+  it('allows the owner and recruiters to reopen a closed or canceled position', () => {
+    user.value = { id: 1, companyId: 1, companyRole: ROLE.RECRUITER }
+
+    expect(policy.reopen(position(POSITION_STATE.CLOSED))).toBe(true)
+    expect(policy.reopen(position(POSITION_STATE.CANCELED))).toBe(true)
+    expect(policy.reopen(position(POSITION_STATE.OPENED))).toBe(false)
+
+    user.value = { id: 3, companyId: 1, companyRole: ROLE.RECRUITER }
+    expect(policy.reopen(position(POSITION_STATE.CLOSED))).toBe(false)
+  })
 })

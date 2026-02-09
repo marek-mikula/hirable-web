@@ -133,6 +133,21 @@ export class PositionPolicy {
     return getAfterOpenedStates().includes(position.state) && this.show(position)
   }
 
+  public close(position: PositionShow): boolean {
+    return position.state === POSITION_STATE.OPENED && this.isOwnerOrRecruiter(position)
+  }
+
+  public cancel(position: PositionShow): boolean {
+    return this.close(position)
+  }
+
+  public reopen(position: PositionShow): boolean {
+    return [
+      POSITION_STATE.CLOSED,
+      POSITION_STATE.CANCELED,
+    ].includes(position.state) && this.isOwnerOrRecruiter(position)
+  }
+
   public setProcessStepOrder(position: PositionShow): boolean {
     const { user } = useAuth()
 
@@ -149,5 +164,19 @@ export class PositionPolicy {
     }
 
     return position.owner.id === user.value.id || position.recruiters.some(hm => hm.id === user.value!.id)
+  }
+
+  private isOwnerOrRecruiter(position: PositionShow): boolean {
+    const { user } = useAuth()
+
+    if (!user.value) {
+      return false
+    }
+
+    if (user.value.companyId !== position.companyId) {
+      return false
+    }
+
+    return position.owner.id === user.value.id || position.recruiters.some(recruiter => recruiter.id === user.value!.id)
   }
 }

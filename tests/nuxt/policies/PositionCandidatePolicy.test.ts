@@ -11,6 +11,13 @@ const { user } = vi.hoisted(() => ({
 
 mockNuxtImport('useAuth', () => () => ({ user: ref(user.value) }))
 
+mockNuxtImport('usePolicy', () => () => ({
+  position: {
+    show: () => true,
+    update: () => true,
+  },
+}))
+
 function position(state: POSITION_STATE = POSITION_STATE.OPENED): PositionShow {
   return { id: 5, state } as PositionShow
 }
@@ -38,5 +45,18 @@ describe('position candidate policy', () => {
 
     user.value = null
     expect(policy.setPriority(positionCandidate(), position())).toBe(false)
+  })
+
+  it('allows listing and showing candidates of opened, closed and canceled positions', () => {
+    for (const state of [POSITION_STATE.OPENED, POSITION_STATE.CLOSED, POSITION_STATE.CANCELED]) {
+      expect(policy.index(position(state))).toBe(true)
+      expect(policy.show(positionCandidate(), position(state))).toBe(true)
+    }
+
+    expect(policy.index(position(POSITION_STATE.DRAFT))).toBe(false)
+  })
+
+  it('does not allow updating candidates of a closed position', () => {
+    expect(policy.update(positionCandidate(), position(POSITION_STATE.CLOSED))).toBe(false)
   })
 })

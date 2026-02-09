@@ -187,7 +187,10 @@
       },
       "kanban": {
         "order": "Kandidáti se řadí dle priority a následně dle data poslední úpravy (naposled upravení kandidáti se řadí naspod)."
-      }
+      },
+      "close": "Uzavře pozici, protože byl nalezen ideální kandidát. Kandidáti, kteří nebyli umístěni, budou zamítnuti a informováni e-mailem, aktivní inzeráty budou pozastaveny.",
+      "cancel": "Zruší pozici, protože nebude obsazena. Kandidáti, kteří nebyli umístěni, budou zamítnuti a informováni e-mailem, aktivní inzeráty budou pozastaveny.",
+      "reopen": "Znovu otevře pozici pro nábor. Pozastavené inzeráty je nutné znovu zveřejnit."
     },
     "advertisement": {
       "states": {
@@ -360,7 +363,8 @@
           "subtitle": "Atributy ovlivňující sdílení informací o pozici mimo systém."
         }
       },
-      "requirements": "Hodnoticí kritéria"
+      "requirements": "Hodnoticí kritéria",
+      "cancelReason": "Důvod zrušení"
     },
     "positionRequirement": {
       "text": "Kritérium",
@@ -786,7 +790,12 @@
         },
         "advertisements": {
           "create": "Nový inzerát"
-        }
+        },
+        "close": "Uzavřít",
+        "cancel": "Zrušit pozici",
+        "reopen": "Znovu otevřít",
+        "closed": "Pozice byla uzavřena {date}. Nábor byl ukončen.",
+        "canceled": "Pozice byla zrušena {date}. Nábor byl ukončen."
       },
       "approve": {
         "title": "Schválení pozice"
@@ -961,7 +970,10 @@
         },
         "update": "Procesní krok pozice byl úspěšně upraven.",
         "setOrder": "Pořadí procesních kroků bylo úspěšně upraveno."
-      }
+      },
+      "close": "Pozice byla úspěšně uzavřena.",
+      "cancel": "Pozice byla úspěšně zrušena.",
+      "reopen": "Pozice byla úspěšně znovu otevřena."
     },
     "common": {
       "unauthenticated": "Vaše relace vypršela. Přihlaste se prosím znovu.",
@@ -1193,6 +1205,18 @@
       "generateRequirements": {
         "title": "Nahradit kritéria?",
         "text": "Návrh AI nahradí současná kritéria."
+      },
+      "close": {
+        "title": "Uzavřít pozici",
+        "text": "Opravdu chcete pozici uzavřít? Všichni kandidáti, kteří nebyli umístěni, budou přesunuti do kroku zamítnutí a informováni e-mailem. Aktivní inzeráty budou pozastaveny a čekající žádosti o hodnocení i sdílení kandidátů budou zrušeny."
+      },
+      "cancel": {
+        "title": "Zrušit pozici",
+        "text": "Všichni kandidáti, kteří nebyli umístěni, budou přesunuti do kroku zamítnutí a e-mailem informováni o zrušení pozice. Aktivní inzeráty budou pozastaveny a čekající žádosti o hodnocení i sdílení kandidátů budou zrušeny."
+      },
+      "reopen": {
+        "title": "Znovu otevřít pozici",
+        "text": "Opravdu chcete pozici znovu otevřít pro nábor? Zamítnutí kandidáti zůstanou zamítnutí a pozastavené inzeráty je nutné znovu zveřejnit."
       }
     },
     "note": {
@@ -1313,6 +1337,14 @@
       "newCandidate": {
         "title": "Nový kandidát na pozici",
         "message": "Na pozici {positionName} se přihlásil nový kandidát {candidateName}."
+      },
+      "closed": {
+        "title": "Pozice uzavřena",
+        "message": "Pozice {positionName} byla uzavřena."
+      },
+      "canceled": {
+        "title": "Pozice zrušena",
+        "message": "Pozice {positionName} byla zrušena. Důvod: {cancelReason}"
       }
     },
     "positionCandidate": {
