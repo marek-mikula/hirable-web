@@ -30,4 +30,14 @@ describe('position candidate evaluation policy', () => {
     expect(policy.store(positionCandidate, position(POSITION_STATE.CLOSED))).toBe(false)
     expect(policy.update(evaluation, positionCandidate, position(POSITION_STATE.CLOSED))).toBe(false)
   })
+
+  it('allows any user to fill an evaluation requested from them', () => {
+    user.value = { id: 1, companyRole: ROLE.RECRUITER }
+
+    expect(policy.update(evaluation, positionCandidate, position(POSITION_STATE.OPENED))).toBe(true)
+
+    user.value = { id: 2, companyRole: ROLE.HIRING_MANAGER }
+
+    expect(policy.update(evaluation, positionCandidate, position(POSITION_STATE.OPENED))).toBe(false)
+  })
 })

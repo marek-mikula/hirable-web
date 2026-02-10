@@ -43,7 +43,7 @@ export class PositionCandidateEvaluationPolicy {
       return false
     }
 
-    return user.value.companyRole === ROLE.HIRING_MANAGER && positionCandidateEvaluation.userId === user.value.id
+    return positionCandidateEvaluation.userId === user.value.id
   }
 
   public delete(positionCandidateEvaluation: PositionCandidateEvaluation, positionCandidate: PositionCandidate, position: PositionShow): boolean {
