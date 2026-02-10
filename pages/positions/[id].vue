@@ -1,6 +1,10 @@
 <template>
   <div>
     <div>
+      <PositionDetailClosureAlert
+        :position="position"
+        class="mb-3 lg:mb-4"
+      />
       <PositionDetailTabs
         :position="position"
         :tab="currentRoute"
@@ -25,6 +29,10 @@
           </template>
 
           <template #actions>
+            <PositionDetailStateButtons
+              :position="position"
+              @update="onStateUpdate"
+            />
             <PositionDetailShareDropdown :position="position" />
             <CommonButton
               v-if="policy.position.duplicate(position)"
@@ -44,7 +52,7 @@
 <script setup lang="ts">
 import { BriefcaseIcon, DocumentDuplicateIcon } from '@heroicons/vue/24/outline'
 import type { PositionShow } from '~/repositories/resources'
-import { POSITION_DETAIL_TAB, POSITION_STATE } from '~/types/enums'
+import { POSITION_DETAIL_TAB } from '~/types/enums'
 
 definePageMeta({
   layout: 'app',
@@ -63,7 +71,7 @@ const { data: position } = await useRequiredAsyncData<PositionShow>(
   () => api.position.show(id.value).then(response => response._data!.data.position),
 )
 
-if (position.value.state !== POSITION_STATE.OPENED) {
+if (!policy.position.showDetail(position.value)) {
   throw createError({ status: 403, fatal: true })
 }
 
@@ -81,6 +89,10 @@ const duplicating = ref<boolean>(false)
 
 function onUpdate(newPosition: PositionShow): void {
   position.value = newPosition
+}
+
+async function onStateUpdate(): Promise<void> {
+  await refreshNuxtData()
 }
 
 async function duplicate(): Promise<void> {

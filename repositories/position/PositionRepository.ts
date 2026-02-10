@@ -8,12 +8,15 @@ import type {
   StoreResponse,
   UpdateResponse,
   CancelApprovalResponse,
+  CloseResponse,
+  CancelResponse,
+  ReopenResponse,
   GenerateFromFileResponse,
   GenerateFromPromptResponse,
   GenerateRequirementsResponse,
 } from '~/repositories/position/responses'
 import type { GridQueryString } from '~/types/components/dataGrid/table.types'
-import type { GenerateRequirementsData } from '~/repositories/position/inputs'
+import type { CancelData, GenerateRequirementsData } from '~/repositories/position/inputs'
 
 export class PositionRepository extends Repository implements PositionRepositoryInterface {
   public async index(gridQuery: GridQueryString) {
@@ -42,6 +45,18 @@ export class PositionRepository extends Repository implements PositionRepository
 
   public async cancelApproval(id: number) {
     return this.client.patch<'json', CancelApprovalResponse>(`/api/positions/${id}/cancel-approval`)
+  }
+
+  public async close(id: number) {
+    return this.client.patch<'json', CloseResponse>(`/api/positions/${id}/close`)
+  }
+
+  public async cancel(id: number, data: CancelData) {
+    return this.client.patch<'json', CancelResponse>(`/api/positions/${id}/cancel`, { data })
+  }
+
+  public async reopen(id: number) {
+    return this.client.patch<'json', ReopenResponse>(`/api/positions/${id}/reopen`)
   }
 
   public async generateFromPrompt(prompt: string) {

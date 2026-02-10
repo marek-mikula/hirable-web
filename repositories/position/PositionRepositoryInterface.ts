@@ -7,12 +7,15 @@ import type {
   StoreResponse,
   UpdateResponse,
   CancelApprovalResponse,
+  CloseResponse,
+  CancelResponse,
+  ReopenResponse,
   GenerateFromPromptResponse,
   GenerateFromFileResponse,
   GenerateRequirementsResponse,
 } from '~/repositories/position/responses'
 import type { GridQueryString } from '~/types/components/dataGrid/table.types'
-import type { GenerateRequirementsData } from '~/repositories/position/inputs'
+import type { CancelData, GenerateRequirementsData } from '~/repositories/position/inputs'
 
 export interface PositionRepositoryInterface {
   index(gridQuery: GridQueryString): Promise<Response<'json', IndexResponse>>
@@ -22,6 +25,9 @@ export interface PositionRepositoryInterface {
   delete(id: number): Promise<Response<'json', DeleteResponse>>
   duplicate(id: number): Promise<Response<'json', DuplicateResponse>>
   cancelApproval(id: number): Promise<Response<'json', CancelApprovalResponse>>
+  close(id: number): Promise<Response<'json', CloseResponse>>
+  cancel(id: number, data: CancelData): Promise<Response<'json', CancelResponse>>
+  reopen(id: number): Promise<Response<'json', ReopenResponse>>
   generateFromPrompt(prompt: string): Promise<Response<'json', GenerateFromPromptResponse>>
   generateFromFile(file: File): Promise<Response<'json', GenerateFromFileResponse>>
   generateRequirements(data: GenerateRequirementsData): Promise<Response<'json', GenerateRequirementsResponse>>

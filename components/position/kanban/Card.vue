@@ -102,7 +102,7 @@
 
       <div class="flex items-center space-x-2 shrink-0">
         <LazyPositionCandidatePriorityDropdown
-          v-if="hasRole(ROLE.HIRING_MANAGER)"
+          v-if="policy.positionCandidate.setPriority(positionCandidate, position)"
           :position="position"
           :position-candidate="positionCandidate"
           :disabled="disabled"
@@ -209,7 +209,7 @@ import type { PositionCandidateEvaluateModalExpose } from '~/types/components/po
 import type { PositionCandidateEvaluationsModalExpose } from '~/types/components/position/candidate/evaluationsModal.types'
 import { ArrowsPointingOutIcon, ShareIcon, StarIcon } from '@heroicons/vue/24/outline'
 import type { ACTION_TYPE } from '~/types/enums'
-import { EVALUATION_STATE, POSITION_CANDIDATE_PRIORITY, ROLE } from '~/types/enums'
+import { EVALUATION_STATE, POSITION_CANDIDATE_PRIORITY } from '~/types/enums'
 import { positionCandidateConfig } from '~/config/positionCandidate'
 
 const props = defineProps<{
@@ -223,7 +223,7 @@ const emit = defineEmits<{
   (e: 'event', event: KanbanEvent): void
 }>()
 
-const { user, hasRole } = useAuth<true>()
+const { user } = useAuth<true>()
 const policy = usePolicy()
 const route = useRoute()
 const detailPositionCandidateId = useRouteQuery<number | null>('positionCandidate', value => parseInt(value))

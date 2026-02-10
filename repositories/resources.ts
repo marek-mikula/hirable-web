@@ -254,6 +254,8 @@ export interface Position {
   name: string
   externName: string
   state: POSITION_STATE
+  closedAt: string | null
+  cancelReason: string | null
   approveUntil: string | null
   approveMessage: string | null
   approveRound: number | null

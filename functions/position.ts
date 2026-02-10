@@ -23,8 +23,16 @@ export function getPositionFormStates(): POSITION_STATE[] {
   ]
 }
 
+export function getAfterOpenedStates(): POSITION_STATE[] {
+  return [
+    POSITION_STATE.OPENED,
+    POSITION_STATE.CLOSED,
+    POSITION_STATE.CANCELED,
+  ]
+}
+
 export function getCandidatePositionLink(positionCandidate: PositionCandidateList): RouteLocationRaw {
-  if (positionCandidate.position.state !== POSITION_STATE.OPENED) {
+  if (!getAfterOpenedStates().includes(positionCandidate.position.state)) {
     return `/positions/${positionCandidate.positionId}`
   }
 

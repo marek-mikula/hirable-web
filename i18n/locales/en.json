@@ -165,7 +165,7 @@
         "approvalCanceled": "The approval process has been cancelled.",
         "approvalExpired": "Some of the approvers did not respond in time, thus canceling the approval process.",
         "opened": "The position is open. You can actively create advertisements and recruit candidates for it.",
-        "closed": "The position is closed. Recruitment has already ended and the ideal candidate has been found.",
+        "closed": "The position is closed. Recruitment has already ended.",
         "canceled": "The position is canceled. You can no longer work with it."
       },
       "approval": "Total approved / Total approvers",
@@ -187,7 +187,10 @@
       },
       "kanban": {
         "order": "Candidates are sorted by the priority and then by the date of last modification (the most recently modified candidates are sorted at the bottom)."
-      }
+      },
+      "close": "Closes the position because the ideal candidate has been found. Candidates who have not been placed are rejected and informed by e-mail, active advertisements are paused.",
+      "cancel": "Cancels the position because it will not be filled. Candidates who have not been placed are rejected and informed by e-mail, active advertisements are paused.",
+      "reopen": "Reopens the position for recruitment. Paused advertisements must be published again."
     },
     "advertisement": {
       "states": {
@@ -360,7 +363,8 @@
           "subtitle": "Attributes affecting sharing of position information outside the system."
         }
       },
-      "requirements": "Evaluation requirements"
+      "requirements": "Evaluation requirements",
+      "cancelReason": "Reason for cancellation"
     },
     "positionRequirement": {
       "text": "Requirement",
@@ -786,7 +790,12 @@
         },
         "advertisements": {
           "create": "New advertisement"
-        }
+        },
+        "close": "Close",
+        "cancel": "Cancel position",
+        "reopen": "Reopen",
+        "closed": "The position was closed on {date}. Recruitment has ended.",
+        "canceled": "The position was canceled on {date}. Recruitment has ended."
       },
       "approve": {
         "title": "Position approval"
@@ -961,7 +970,10 @@
         },
         "update": "Position process step successfully updated.",
         "setOrder": "Process step order has been successfully updated."
-      }
+      },
+      "close": "The position has been successfully closed.",
+      "cancel": "The position has been successfully canceled.",
+      "reopen": "The position has been successfully reopened."
     },
     "common": {
       "unauthenticated": "Your session has expired. Please log in again.",
@@ -1193,6 +1205,18 @@
       "generateRequirements": {
         "title": "Replace requirements?",
         "text": "The AI suggestion will replace the current requirements."
+      },
+      "close": {
+        "title": "Close position",
+        "text": "Are you sure you want to close the position? All candidates who have not been placed will be moved to the rejected step and informed by e-mail. Active advertisements will be paused and waiting evaluation requests and candidate shares will be canceled."
+      },
+      "cancel": {
+        "title": "Cancel position",
+        "text": "All candidates who have not been placed will be moved to the rejected step and informed by e-mail that the position has been canceled. Active advertisements will be paused and waiting evaluation requests and candidate shares will be canceled."
+      },
+      "reopen": {
+        "title": "Reopen position",
+        "text": "Are you sure you want to reopen the position for recruitment? Rejected candidates stay rejected and paused advertisements must be published again."
       }
     },
     "note": {
@@ -1313,6 +1337,18 @@
       "newCandidate": {
         "title": "New candidate for position",
         "message": "A new candidate {candidateName} has applied for the position {positionName}."
+      },
+      "closed": {
+        "title": "Position closed",
+        "message": "Position {positionName} has been closed."
+      },
+      "canceled": {
+        "title": "Position canceled",
+        "message": "Position {positionName} has been canceled. Reason: {cancelReason}"
+      },
+      "reopened": {
+        "title": "Position reopened",
+        "message": "Position {positionName} has been reopened for recruitment."
       }
     },
     "positionCandidate": {

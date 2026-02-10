@@ -27,4 +27,19 @@ describe('useLayoutNotificationCard', () => {
     expect(getTranslationKey(noteNotification(NOTIFICATION_TYPE.NOTE_MENTIONED, NOTABLE_TYPE.CANDIDATE))).toBe('note.mentioned.candidate')
     expect(getTranslationKey(noteNotification(NOTIFICATION_TYPE.POSITION_OPENED, NOTABLE_TYPE.CANDIDATE))).toBe('position.opened')
   })
+
+  it('routes closed, canceled and reopened position notifications to the position detail', () => {
+    const { getRoute, getCardVariant } = useLayoutNotificationCard()
+
+    const closed: Notification = { id: 1, type: NOTIFICATION_TYPE.POSITION_CLOSED, data: { positionId: 7 }, readAt: null, createdAt: new Date().toISOString() }
+    const canceled: Notification = { id: 2, type: NOTIFICATION_TYPE.POSITION_CANCELED, data: { positionId: 7 }, readAt: null, createdAt: new Date().toISOString() }
+    const reopened: Notification = { id: 3, type: NOTIFICATION_TYPE.POSITION_REOPENED, data: { positionId: 7 }, readAt: null, createdAt: new Date().toISOString() }
+
+    expect(getRoute(closed)).toBe('/positions/7')
+    expect(getRoute(canceled)).toBe('/positions/7')
+    expect(getCardVariant(closed)).toBe('info')
+    expect(getCardVariant(canceled)).toBe('warning')
+    expect(getRoute(reopened)).toBe('/positions/7')
+    expect(getCardVariant(reopened)).toBe('success')
+  })
 })

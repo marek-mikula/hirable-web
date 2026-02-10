@@ -36,6 +36,8 @@ const props = defineProps<{
   tab: POSITION_DETAIL_TAB
 }>()
 
+const policy = usePolicy()
+
 const tabs = computed(() => [
   {
     tab: POSITION_DETAIL_TAB.DETAIL,
@@ -43,6 +45,7 @@ const tabs = computed(() => [
     label: 'page.position.detail.tabs.detail',
     route: `/positions/${props.position.id}`,
     count: null,
+    visible: true,
   },
   {
     tab: POSITION_DETAIL_TAB.CANDIDATES,
@@ -50,6 +53,7 @@ const tabs = computed(() => [
     label: 'page.position.detail.tabs.candidates',
     route: `/positions/${props.position.id}/candidates`,
     count: props.position.positionCandidatesCount,
+    visible: policy.positionCandidate.index(props.position),
   },
   {
     tab: POSITION_DETAIL_TAB.ADVERTISEMENTS,
@@ -57,6 +61,7 @@ const tabs = computed(() => [
     label: 'page.position.detail.tabs.advertisements',
     route: `/positions/${props.position.id}/advertisements`,
     count: props.position.advertisementsCount,
+    visible: true,
   },
   {
     tab: POSITION_DETAIL_TAB.STATISTICS,
@@ -64,6 +69,7 @@ const tabs = computed(() => [
     label: 'page.position.detail.tabs.statistics',
     route: `/positions/${props.position.id}/statistics`,
     count: null,
+    visible: true,
   },
-])
+].filter(item => item.visible))
 </script>

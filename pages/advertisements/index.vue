@@ -61,10 +61,9 @@
 
 <script setup lang="ts">
 import { MegaphoneIcon, PhotoIcon } from '@heroicons/vue/24/outline'
-import type { RouteLocationRaw } from 'vue-router'
-import type { AdvertisementList } from '~/repositories/resources'
 import type { GridQueryString } from '~/types/components/dataGrid/table.types'
-import { GRID, POSITION_STATE } from '~/types/enums'
+import { GRID } from '~/types/enums'
+import { getAdvertisementLink } from '~/functions/advertisement'
 
 definePageMeta({
   layout: 'app',
@@ -85,13 +84,5 @@ useHead({
 
 async function getAdvertisements(query: GridQueryString) {
   return (await api.advertisement.overview(query))._data!.data.advertisements
-}
-
-function getAdvertisementLink(advertisement: AdvertisementList): RouteLocationRaw | undefined {
-  if (advertisement.position.state !== POSITION_STATE.OPENED) {
-    return undefined
-  }
-
-  return `/positions/${advertisement.positionId}/advertisements/${advertisement.id}`
 }
 </script>

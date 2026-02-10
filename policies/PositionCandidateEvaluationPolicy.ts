@@ -1,5 +1,5 @@
 import type { PositionCandidate, PositionCandidateEvaluation, PositionShow } from '~/repositories/resources'
-import { ROLE } from '~/types/enums'
+import { POSITION_STATE, ROLE } from '~/types/enums'
 
 export class PositionCandidateEvaluationPolicy {
   public index(positionCandidate: PositionCandidate, position: PositionShow): boolean {
@@ -10,6 +10,10 @@ export class PositionCandidateEvaluationPolicy {
     const { user } = useAuth()
 
     if (!user.value) {
+      return false
+    }
+
+    if (position.state !== POSITION_STATE.OPENED) {
       return false
     }
 
@@ -35,7 +39,11 @@ export class PositionCandidateEvaluationPolicy {
       return false
     }
 
-    return user.value.companyRole === ROLE.HIRING_MANAGER && positionCandidateEvaluation.userId === user.value.id
+    if (position.state !== POSITION_STATE.OPENED) {
+      return false
+    }
+
+    return positionCandidateEvaluation.userId === user.value.id
   }
 
   public delete(positionCandidateEvaluation: PositionCandidateEvaluation, positionCandidate: PositionCandidate, position: PositionShow): boolean {

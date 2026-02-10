@@ -98,6 +98,10 @@ export type RequirementData = {
   importance: REQUIREMENT_IMPORTANCE
 }
 
+export type CancelData = {
+  reason: string
+}
+
 export type GenerateRequirementsData = {
   name: string | null
   description: string | null
