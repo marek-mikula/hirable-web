@@ -32,7 +32,7 @@ export function getAfterOpenedStates(): POSITION_STATE[] {
 }
 
 export function getCandidatePositionLink(positionCandidate: PositionCandidateList): RouteLocationRaw {
-  if (positionCandidate.position.state !== POSITION_STATE.OPENED) {
+  if (!getAfterOpenedStates().includes(positionCandidate.position.state)) {
     return `/positions/${positionCandidate.positionId}`
   }
 
