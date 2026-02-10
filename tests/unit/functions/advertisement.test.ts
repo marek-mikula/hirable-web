@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { fromShareOption, getAdvertisementValidity, getAdvertisementVersionLabel, isSameAdvertisementText, toGenerateModalVersion, toVersionData, getChannelsUsedMoreThanOnce, getPublicationName, getPublicationValidity, getValidityRangeLabel, normalizeChannelName, toShareOption } from '~/functions/advertisement'
-import type { Advertisement, AdvertisementVersion } from '~/repositories/resources'
+import { fromShareOption, getAdvertisementLink, getAdvertisementValidity, getAdvertisementVersionLabel, isSameAdvertisementText, toGenerateModalVersion, toVersionData, getChannelsUsedMoreThanOnce, getPublicationName, getPublicationValidity, getValidityRangeLabel, normalizeChannelName, toShareOption } from '~/functions/advertisement'
+import type { Advertisement, AdvertisementList, AdvertisementVersion } from '~/repositories/resources'
 import type { GenerateModalVersion } from '~/types/components/advertisement/generateModal.types'
-import { ADVERTISEMENT_LENGTH, ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_TONE, ADVERTISEMENT_VALIDITY, ADVERTISEMENT_VERSION_SOURCE } from '~/types/enums'
+import { ADVERTISEMENT_LENGTH, ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_TONE, ADVERTISEMENT_VALIDITY, ADVERTISEMENT_VERSION_SOURCE, POSITION_STATE } from '~/types/enums'
 
 function advertisement(overrides: Partial<Advertisement> = {}): Advertisement {
   return {
@@ -215,5 +215,23 @@ describe('isSameAdvertisementText', () => {
     expect(isSameAdvertisementText({ title: null, content: '<p>B</p>' }, { title: '', content: '<p>B</p>' })).toBe(true)
     expect(isSameAdvertisementText({ title: 'A', content: '<p>B</p>' }, { title: 'A', content: '<p>C</p>' })).toBe(false)
     expect(isSameAdvertisementText({ title: 'A', content: '<p>B</p>' }, { title: 'X', content: '<p>B</p>' })).toBe(false)
+  })
+})
+
+describe('getAdvertisementLink', () => {
+  function advertisementList(state: POSITION_STATE): AdvertisementList {
+    return { id: 10, positionId: 3, position: { id: 3, state } } as AdvertisementList
+  }
+
+  it.each([
+    POSITION_STATE.OPENED,
+    POSITION_STATE.CLOSED,
+    POSITION_STATE.CANCELED,
+  ])('returns the advertisement detail uri of a %s position', (state) => {
+    expect(getAdvertisementLink(advertisementList(state))).toBe('/positions/3/advertisements/10')
+  })
+
+  it('does not return any uri for a position that has not been opened', () => {
+    expect(getAdvertisementLink(advertisementList(POSITION_STATE.DRAFT))).toBeUndefined()
   })
 })

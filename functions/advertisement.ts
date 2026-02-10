@@ -1,8 +1,10 @@
-import type { Advertisement, AdvertisementPublication, AdvertisementVersion, GeneratedAdvertisement } from '~/repositories/resources'
+import type { RouteLocationRaw } from 'vue-router'
+import type { Advertisement, AdvertisementList, AdvertisementPublication, AdvertisementVersion, GeneratedAdvertisement } from '~/repositories/resources'
 import type { VersionData } from '~/repositories/advertisement/inputs'
 import type { PublicationValidity, ValidityInterval } from '~/types/common'
 import type { GenerateModalVersion } from '~/types/components/advertisement/generateModal.types'
 import { ADVERTISEMENT_SHARE_OPTION, ADVERTISEMENT_STATE, ADVERTISEMENT_VALIDITY, ADVERTISEMENT_VERSION_SOURCE } from '~/types/enums'
+import { getAfterOpenedStates } from '~/functions/position'
 
 export function getAdvertisementValidity(advertisement: Advertisement, today: string): ADVERTISEMENT_VALIDITY | null {
   if (advertisement.state !== ADVERTISEMENT_STATE.ACTIVE) {
@@ -131,4 +133,12 @@ export function toVersionData(version: GenerateModalVersion): VersionData | null
 
 export function isSameAdvertisementText(first: GeneratedAdvertisement, second: GeneratedAdvertisement): boolean {
   return (first.title ?? '') === (second.title ?? '') && first.content === second.content
+}
+
+export function getAdvertisementLink(advertisement: AdvertisementList): RouteLocationRaw | undefined {
+  if (!getAfterOpenedStates().includes(advertisement.position.state)) {
+    return undefined
+  }
+
+  return `/positions/${advertisement.positionId}/advertisements/${advertisement.id}`
 }
