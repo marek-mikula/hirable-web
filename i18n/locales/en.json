@@ -1345,6 +1345,10 @@
       "canceled": {
         "title": "Position canceled",
         "message": "Position {positionName} has been canceled. Reason: {cancelReason}"
+      },
+      "reopened": {
+        "title": "Position reopened",
+        "message": "Position {positionName} has been reopened for recruitment."
       }
     },
     "positionCandidate": {

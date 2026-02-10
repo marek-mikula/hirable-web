@@ -162,6 +162,7 @@ export enum NOTIFICATION_TYPE {
   POSITION_NEW_CANDIDATE = 'position:newCandidate',
   POSITION_CLOSED = 'position:closed',
   POSITION_CANCELED = 'position:canceled',
+  POSITION_REOPENED = 'position:reopened',
   POSITION_CANDIDATE_SHARED = 'positionCandidate:shared',
   POSITION_CANDIDATE_SHARE_STOPPED = 'positionCandidate:shareStopped',
   POSITION_CANDIDATE_EVALUATION_REQUESTED = 'positionCandidate:evaluationRequested',

@@ -1345,6 +1345,10 @@
       "canceled": {
         "title": "Pozice zrušena",
         "message": "Pozice {positionName} byla zrušena. Důvod: {cancelReason}"
+      },
+      "reopened": {
+        "title": "Pozice znovu otevřena",
+        "message": "Pozice {positionName} byla znovu otevřena pro nábor."
       }
     },
     "positionCandidate": {
