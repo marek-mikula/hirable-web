@@ -165,7 +165,7 @@
         "approvalCanceled": "The approval process has been cancelled.",
         "approvalExpired": "Some of the approvers did not respond in time, thus canceling the approval process.",
         "opened": "The position is open. You can actively create advertisements and recruit candidates for it.",
-        "closed": "The position is closed. Recruitment has already ended and the ideal candidate has been found.",
+        "closed": "The position is closed. Recruitment has already ended.",
         "canceled": "The position is canceled. You can no longer work with it."
       },
       "approval": "Total approved / Total approvers",

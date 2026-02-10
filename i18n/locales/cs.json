@@ -165,7 +165,7 @@
         "approvalCanceled": "Schvalovací proces byl zrušen.",
         "approvalExpired": "Některý ze schvalovatelů se nevyjádřil včas, čímž došlo ke zrušení schvalovacího procesu.",
         "opened": "Pozice je otevřená. Lze na ni aktivně vytvářet inzeráty a nabírat kandidáty.",
-        "closed": "Pozice je uzavřená. Nabírání kandidátů již skončilo a ideální kandidát byl nalezen.",
+        "closed": "Pozice je uzavřená. Nabírání kandidátů již skončilo.",
         "canceled": "Pozice je zrušená. Již s ní nelze pracovat."
       },
       "approval": "Celkem schváleno / Celkem schvalovatelů",
