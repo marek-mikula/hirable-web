@@ -960,7 +960,8 @@
           "request": "Hodnocení kandidáta bylo úspěšně vyžádáno.",
           "delete": "Hodnocení kandidáta bylo úspěšně smazáno."
         },
-        "priority": "Priorita kandidáta byla úspěšně upravena."
+        "priority": "Priorita kandidáta byla úspěšně upravena.",
+        "jobSeatsFilled": "Kandidáta nelze přesunout do kroku umístění, všechna pracovní místa pozice jsou již obsazena. Nejdříve navyšte počet pracovních míst pozice."
       },
       "processStep": {
         "delete": "Procesní krok pozice byl úspěšně odebrán.",

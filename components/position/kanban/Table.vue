@@ -134,6 +134,7 @@ import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/
 import { getProcessStepLabel } from '~/functions/processStep'
 import { comparePositionCandidates } from '~/functions/score'
 import type { ACTION_TYPE } from '~/types/enums'
+import { RESPONSE_CODE } from '~/types/enums'
 
 const props = defineProps<{
   position: PositionShow
@@ -215,6 +216,18 @@ async function fetchKanbanSteps(): Promise<KanbanStep[]> {
   return kanbanSteps
 }
 
+async function onSetStepError(e: unknown): Promise<boolean> {
+  if (!isJsonResponseError(e, RESPONSE_CODE.JOB_SEATS_FILLED)) {
+    return false
+  }
+
+  await toaster.error({
+    title: 'toast.position.candidate.jobSeatsFilled',
+  })
+
+  return true
+}
+
 function sortPositionCandidates(positionCandidates: PositionCandidate[]): PositionCandidate[] {
   return positionCandidates.sort(comparePositionCandidates)
 }
@@ -230,7 +243,7 @@ async function onAdd(event: AddEvent): Promise<void> {
     props.position.id,
     positionCandidateId,
     toStepId,
-  ).then(res => res._data!.data))
+  ).then(res => res._data!.data), onSetStepError)
 
   loading.value = false
 

@@ -1,10 +1,13 @@
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
-import { describe, expect, it } from 'vitest'
+import { FetchError } from 'ofetch'
+import { describe, expect, it, vi } from 'vitest'
 import type { ComponentPublicInstance } from 'vue'
 import Column from '~/components/position/kanban/Column.vue'
 import Table from '~/components/position/kanban/Table.vue'
-import type { PositionProcessStep, PositionShow } from '~/repositories/resources'
+import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
+import type { KanbanStep } from '~/types/components/position/kanban/table.types'
+import { RESPONSE_CODE } from '~/types/enums'
 
 function processStep(id: number, label: string): PositionProcessStep {
   return {
@@ -22,13 +25,24 @@ function processStep(id: number, label: string): PositionProcessStep {
 
 const processSteps = [processStep(1, 'First round'), processStep(2, 'Second round')]
 
+const { setStep, toastError } = vi.hoisted(() => ({
+  setStep: vi.fn(),
+  toastError: vi.fn(() => Promise.resolve()),
+}))
+
 mockNuxtImport('useApi', () => () => ({
   positionProcessStep: {
     index: () => Promise.resolve({ _data: { data: { positionProcessSteps: processSteps } } }),
   },
   positionCandidate: {
     index: () => Promise.resolve({ _data: { data: { positionCandidates: [] } } }),
+    setStep,
   },
+}))
+
+mockNuxtImport('useToaster', () => () => ({
+  success: () => Promise.resolve(),
+  error: toastError,
 }))
 
 function emitFromColumn(wrapper: Awaited<ReturnType<typeof mountKanban>>, index: number, event: unknown): void {
@@ -39,6 +53,7 @@ function emitFromColumn(wrapper: Awaited<ReturnType<typeof mountKanban>>, index:
 async function mountKanban(positionId: number) {
   const wrapper = await mountSuspended(Table, {
     props: { position: { id: positionId } as PositionShow },
+    global: { stubs: { PositionKanbanCard: true } },
   })
   await flushPromises()
 
@@ -65,5 +80,31 @@ describe('position kanban table', () => {
 
     expect(wrapper.text()).toContain('Final round')
     expect(wrapper.text()).not.toContain('Second round')
+  })
+
+  it('shows an error when all job seats of the position are filled', async () => {
+    const error = new FetchError('Job seats filled')
+    error.response = { _data: { code: RESPONSE_CODE.JOB_SEATS_FILLED } } as never
+    setStep.mockRejectedValueOnce(error)
+
+    const wrapper = await mountKanban(3)
+
+    const toColumn = wrapper.findAllComponents(Column)[1]!
+    const kanbanStep = toColumn.props('kanbanStep') as KanbanStep
+    kanbanStep.positionCandidates.push({ id: 5 } as PositionCandidate)
+
+    const element = (id: string) => ({ getAttribute: () => id }) as unknown as HTMLElement
+
+    ;(wrapper.findAllComponents(Column)[0]!.vm as ComponentPublicInstance).$emit('add', {
+      item: element('5'),
+      from: element('1'),
+      to: element('2'),
+      oldIndex: 0,
+      newIndex: 1,
+    })
+    await flushPromises()
+
+    expect(setStep).toHaveBeenCalledWith(3, 5, 2)
+    expect(toastError).toHaveBeenCalledWith({ title: 'toast.position.candidate.jobSeatsFilled' })
   })
 })

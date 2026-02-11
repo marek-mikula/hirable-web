@@ -960,7 +960,8 @@
           "request": "Candidate evaluation was successfully requested.",
           "delete": "Candidate evaluation was successfully deleted."
         },
-        "priority": "Candidate priority has been successfully updated."
+        "priority": "Candidate priority has been successfully updated.",
+        "jobSeatsFilled": "The candidate cannot be moved to the placement step, all job seats of the position are already filled. Increase the number of job seats of the position first."
       },
       "processStep": {
         "delete": "Position process step successfully removed.",
