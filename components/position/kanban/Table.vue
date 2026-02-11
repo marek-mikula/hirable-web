@@ -261,8 +261,7 @@ async function onAdd(event: AddEvent): Promise<void> {
     // now remove the object from the new array
     toStep.positionCandidates.splice(newIndex, 1)
 
-    // lower the number of total candidates
-    toStep.count -= 1
+    refreshCounts()
 
     return
   }

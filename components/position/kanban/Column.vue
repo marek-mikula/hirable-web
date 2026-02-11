@@ -21,6 +21,13 @@
         </span>
       </h2>
 
+      <CommonBadge
+        v-if="showJobSeats"
+        v-tooltip="$t('tooltip.position.kanban.jobSeats')"
+        :label="$t('page.position.detail.candidates.kanban.jobSeats', { filled: kanbanStep.count, total: position.jobSeatsNum })"
+        :variant="kanbanStep.count >= position.jobSeatsNum ? 'danger' : 'secondary'"
+      />
+
       <!-- kanban column settings button -->
       <LazyPositionKanbanColumnSettingsDropdown
         v-if="showSettingsDropdown"
@@ -80,8 +87,10 @@ import type {
   PositionProcessStep,
 } from '~/repositories/resources'
 import { getProcessStepLabel } from '~/functions/processStep'
+import { isEnumValue } from '~/functions/common'
 import type { AddEvent, KanbanEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
 import type { ACTION_TYPE } from '~/types/enums'
+import { PROCESS_STEP } from '~/types/enums'
 import { TrashIcon } from '@heroicons/vue/24/outline'
 import type { PositionProcessStepUpdateModalExpose } from '~/types/components/position/processStep/updateModal.types'
 
@@ -104,6 +113,12 @@ const api = useApi()
 const { t } = useI18n()
 
 const positionProcessStepUpdateModal = ref<PositionProcessStepUpdateModalExpose>()
+
+const showJobSeats = computed<boolean>(() => {
+  const { step } = props.kanbanStep.step
+
+  return isEnumValue(PROCESS_STEP, step) && step === PROCESS_STEP.PLACEMENT && policy.position.update(props.position)
+})
 
 const showSettingsDropdown = computed<boolean>(() => {
   return policy.positionProcessStep.update(props.kanbanStep.step, props.position)

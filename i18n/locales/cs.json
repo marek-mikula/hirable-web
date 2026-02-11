@@ -186,7 +186,8 @@
         "evaluationByUsers": "Hodnocení uživateli"
       },
       "kanban": {
-        "order": "Kandidáti se řadí dle priority a následně dle data poslední úpravy (naposled upravení kandidáti se řadí naspod)."
+        "order": "Kandidáti se řadí dle priority a následně dle data poslední úpravy (naposled upravení kandidáti se řadí naspod).",
+        "jobSeats": "Počet kandidátů v kroku umístění / počet pracovních míst pozice"
       },
       "close": "Uzavře pozici, protože byl nalezen ideální kandidát. Kandidáti, kteří nebyli umístěni, budou zamítnuti a informováni e-mailem, aktivní inzeráty budou pozastaveny.",
       "cancel": "Zruší pozici, protože nebude obsazena. Kandidáti, kteří nebyli umístěni, budou zamítnuti a informováni e-mailem, aktivní inzeráty budou pozastaveny.",
@@ -785,7 +786,8 @@
           "kanban": {
             "hideEmpty": "Skrýt prázdné sloupce",
             "settings": "Nastavení kanban tabulky",
-            "columnSettings": "Nastavení sloupce"
+            "columnSettings": "Nastavení sloupce",
+            "jobSeats": "Obsazeno {filled}/{total}"
           }
         },
         "advertisements": {

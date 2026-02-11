@@ -106,5 +106,7 @@ describe('position kanban table', () => {
 
     expect(setStep).toHaveBeenCalledWith(3, 5, 2)
     expect(toastError).toHaveBeenCalledWith({ title: 'toast.position.candidate.jobSeatsFilled' })
+    expect((wrapper.findAllComponents(Column)[1]!.props('kanbanStep') as KanbanStep).count).toBe(0)
+    expect((wrapper.findAllComponents(Column)[0]!.props('kanbanStep') as KanbanStep).count).toBe(1)
   })
 })

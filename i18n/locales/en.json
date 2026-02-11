@@ -186,7 +186,8 @@
         "evaluationByUsers": "Evaluation by users"
       },
       "kanban": {
-        "order": "Candidates are sorted by the priority and then by the date of last modification (the most recently modified candidates are sorted at the bottom)."
+        "order": "Candidates are sorted by the priority and then by the date of last modification (the most recently modified candidates are sorted at the bottom).",
+        "jobSeats": "Number of candidates in the placement step / number of job seats of the position"
       },
       "close": "Closes the position because the ideal candidate has been found. Candidates who have not been placed are rejected and informed by e-mail, active advertisements are paused.",
       "cancel": "Cancels the position because it will not be filled. Candidates who have not been placed are rejected and informed by e-mail, active advertisements are paused.",
@@ -785,7 +786,8 @@
           "kanban": {
             "hideEmpty": "Hide empty columns",
             "settings": "Kanban table settings",
-            "columnSettings": "Column settings"
+            "columnSettings": "Column settings",
+            "jobSeats": "Filled {filled}/{total}"
           }
         },
         "advertisements": {
