@@ -1,7 +1,7 @@
 <template>
   <CommonModal
     :open="section !== null"
-    width="xl"
+    :width="internalSection === POSITION_SECTION.RECRUITMENT ? 'full' : 'xl'"
     :title="$t('modal.position.edit.title')"
     @close="emit('close')"
     @hidden="onHidden"
