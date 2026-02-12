@@ -808,7 +808,8 @@
               "createdAt": "Od nejnovějších"
             },
             "select": "Vybrat kandidáty",
-            "selected": "Vybráno: {count}"
+            "selected": "Vybráno: {count}",
+            "showMore": "Zobrazit další ({count})"
           }
         },
         "advertisements": {

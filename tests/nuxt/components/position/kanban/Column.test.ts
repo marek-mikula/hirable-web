@@ -121,4 +121,16 @@ describe('position kanban column', () => {
 
     expect(wrapper.findAllComponents({ name: 'PositionKanbanCard' })).toHaveLength(2)
   })
+
+  it('renders a limited number of candidates and shows more on demand', async () => {
+    const wrapper = await mountColumn(PROCESS_STEP.SHORTLIST, 25)
+
+    expect(wrapper.findAllComponents({ name: 'PositionKanbanCard' })).toHaveLength(20)
+
+    const showMoreButton = wrapper.findAllComponents({ name: 'CommonButton' }).find(button => button.props('label') === 'Show more (5)')!
+    await showMoreButton.trigger('click')
+
+    expect(wrapper.findAllComponents({ name: 'PositionKanbanCard' })).toHaveLength(25)
+    expect(wrapper.findAllComponents({ name: 'CommonButton' }).some(button => String(button.props('label')).startsWith('Show more'))).toBe(false)
+  })
 })

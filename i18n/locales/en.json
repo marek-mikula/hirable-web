@@ -808,7 +808,8 @@
               "createdAt": "Newest first"
             },
             "select": "Select candidates",
-            "selected": "Selected: {count}"
+            "selected": "Selected: {count}",
+            "showMore": "Show more ({count})"
           }
         },
         "advertisements": {

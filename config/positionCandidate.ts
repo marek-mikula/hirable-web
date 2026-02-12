@@ -7,6 +7,10 @@ export const positionCandidateConfig = {
   // maximum number of actions showing in kanban board
   maxActionsInKanban: 3,
 
+  // number of candidates rendered in a kanban column at once,
+  // more candidates are rendered with the show more button
+  kanbanColumnPageSize: 20,
+
   // number of pixels the kanban board scrolls horizontally with
   // the scroll buttons (width of a column and the gap between columns)
   kanbanScrollStep: 358,

@@ -54,7 +54,7 @@
         :data-id="kanbanStep.step.id"
       >
         <PositionKanbanCard
-          v-for="positionCandidate in collapsed ? [] : kanbanStep.positionCandidates"
+          v-for="positionCandidate in visiblePositionCandidates"
           :key="positionCandidate.id"
           :position="position"
           :position-candidate="positionCandidate"
@@ -65,6 +65,15 @@
           @event="event => emit('event', event)"
         />
       </div>
+
+      <CommonButton
+        v-if="hiddenPositionCandidatesCount > 0"
+        variant="secondary"
+        class="mt-2.5 w-full justify-center"
+        :size="1"
+        :label="$t('page.position.detail.candidates.kanban.showMore', { count: hiddenPositionCandidatesCount })"
+        @click="visibleLimit += positionCandidateConfig.kanbanColumnPageSize"
+      />
     </div>
 
     <Teleport to="#teleports">
@@ -88,6 +97,7 @@ import { getProcessStepLabel, isProcessStep } from '~/functions/processStep'
 import type { KanbanEvent, KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
 import type { ACTION_TYPE } from '~/types/enums'
 import { PROCESS_STEP } from '~/types/enums'
+import { positionCandidateConfig } from '~/config/positionCandidate'
 import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, TrashIcon } from '@heroicons/vue/24/outline'
 import type { PositionProcessStepUpdateModalExpose } from '~/types/components/position/processStep/updateModal.types'
 
@@ -135,6 +145,16 @@ useSortable(candidateList, {
       toStepId: props.kanbanStep.step.id,
     })
   },
+})
+
+const visibleLimit = ref<number>(positionCandidateConfig.kanbanColumnPageSize)
+
+const visiblePositionCandidates = computed<PositionCandidate[]>(() => {
+  return props.collapsed ? [] : props.kanbanStep.positionCandidates.slice(0, visibleLimit.value)
+})
+
+const hiddenPositionCandidatesCount = computed<number>(() => {
+  return props.collapsed ? 0 : Math.max(0, props.kanbanStep.positionCandidates.length - visibleLimit.value)
 })
 
 const showJobSeats = computed<boolean>(() => {
