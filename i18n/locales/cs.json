@@ -56,7 +56,9 @@
       "finish": "Dokončit",
       "evaluate": "Ohodnotit",
       "publish": "Publikovat",
-      "pause": "Pozastavit"
+      "pause": "Pozastavit",
+      "scrollLeft": "Posunout doleva",
+      "scrollRight": "Posunout doprava"
     },
     "datetime": {
       "week": "{n}. týden",

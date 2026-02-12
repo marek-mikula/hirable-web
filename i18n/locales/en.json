@@ -56,7 +56,9 @@
       "finish": "Finish",
       "evaluate": "Evaluate",
       "publish": "Publish",
-      "pause": "Pause"
+      "pause": "Pause",
+      "scrollLeft": "Scroll left",
+      "scrollRight": "Scroll right"
     },
     "datetime": {
       "week": "Week {n}",

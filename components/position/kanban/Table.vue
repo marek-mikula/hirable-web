@@ -79,21 +79,51 @@
       </template>
 
       <template #data>
-        <div
-          ref="columnsContainer"
-          class="overflow-x-auto flex flex-nowrap gap-2 scrollbar-hidden"
-        >
-          <PositionKanbanColumn
-            v-for="kanbanStep in visibleSteps"
-            :key="kanbanStep.step.id"
-            :position="position"
-            :kanban-step="kanbanStep"
-            :disabled="loading || dataLoading"
-            :scroll-container="columnsContainer"
-            @move="onMove"
-            @create-action="onCreateAction"
-            @event="onEvent"
-          />
+        <div class="relative">
+          <div
+            v-if="canScrollLeft"
+            class="absolute inset-y-0 left-0 z-10 w-12 flex items-start pt-1.5 pl-1 bg-linear-to-r from-white to-transparent pointer-events-none"
+          >
+            <CommonButton
+              v-tooltip="$t('common.action.scrollLeft')"
+              variant="secondary"
+              :size="1"
+              :icon="ChevronLeftIcon"
+              class="pointer-events-auto shadow-sm"
+              @click="scrollLeft"
+            />
+          </div>
+
+          <div
+            v-if="canScrollRight"
+            class="absolute inset-y-0 right-0 z-10 w-12 flex items-start justify-end pt-1.5 pr-1 bg-linear-to-l from-white to-transparent pointer-events-none"
+          >
+            <CommonButton
+              v-tooltip="$t('common.action.scrollRight')"
+              variant="secondary"
+              :size="1"
+              :icon="ChevronRightIcon"
+              class="pointer-events-auto shadow-sm"
+              @click="scrollRight"
+            />
+          </div>
+
+          <div
+            ref="columnsContainer"
+            class="overflow-x-auto flex flex-nowrap gap-2 scrollbar-hidden"
+          >
+            <PositionKanbanColumn
+              v-for="kanbanStep in visibleSteps"
+              :key="kanbanStep.step.id"
+              :position="position"
+              :kanban-step="kanbanStep"
+              :disabled="loading || dataLoading"
+              :scroll-container="columnsContainer"
+              @move="onMove"
+              @create-action="onCreateAction"
+              @event="onEvent"
+            />
+          </div>
         </div>
       </template>
     </CommonAsyncData>
@@ -129,7 +159,7 @@
 
 <script lang="ts" setup>
 import _ from 'lodash'
-import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon } from '@heroicons/vue/24/outline'
+import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon, ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/24/outline'
 import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
 import type { KanbanEvent, KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
 import type { ActionStoreModalExpose } from '~/types/components/position/candidate/action/storeModal.types'
@@ -137,6 +167,7 @@ import type { PositionProcessStepStoreModalExpose } from '~/types/components/pos
 import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
 import { getProcessStepLabel } from '~/functions/processStep'
 import { comparePositionCandidates } from '~/functions/score'
+import { positionCandidateConfig } from '~/config/positionCandidate'
 import type { ACTION_TYPE } from '~/types/enums'
 import { RESPONSE_CODE } from '~/types/enums'
 
@@ -163,6 +194,7 @@ const positionProcessStepStoreModal = ref<PositionProcessStepStoreModalExpose>()
 const positionProcessStepSetOrderModal = ref<PositionProcessStepSetOrderModalExpose>()
 const actionStoreModal = ref<ActionStoreModalExpose>()
 const columnsContainer = useTemplateRef<HTMLElement>('columnsContainer')
+const { canScrollLeft, canScrollRight, scrollLeft, scrollRight, update: updateHorizontalScroll } = useHorizontalScroll(columnsContainer, positionCandidateConfig.kanbanScrollStep)
 
 const candidateStoreModalOpened = ref(false)
 
@@ -406,4 +438,8 @@ function refreshOrder(): void {
     kanbanStep.positionCandidates = sortPositionCandidates(kanbanStep.positionCandidates)
   }
 }
+
+watch(visibleSteps, () => {
+  void nextTick(updateHorizontalScroll)
+})
 </script>
