@@ -108,7 +108,7 @@ useSortable(candidateList, {
   group: 'positionCandidates',
   handle: '.candidate-drag-handle',
   sort: false,
-  emptyInsertThreshold: 5,
+  emptyInsertThreshold: 50,
   scroll: () => props.scrollContainer,
   scrollSensitivity: 80,
   scrollSpeed: 20,

@@ -97,4 +97,10 @@ describe('position kanban column', () => {
     expect(sortableOptions.value).toMatchObject({ forceFallback: true, fallbackOnBody: true, scrollSensitivity: 80 })
     expect(toValue(sortableOptions.value!.scroll)).toBe(scrollContainer)
   })
+
+  it('accepts a dropped candidate also near an empty column', async () => {
+    await mountColumn(PROCESS_STEP.SHORTLIST, 0)
+
+    expect(sortableOptions.value!.emptyInsertThreshold).toBe(50)
+  })
 })
