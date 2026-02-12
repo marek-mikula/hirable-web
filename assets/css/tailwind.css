@@ -5,6 +5,12 @@
     [role="button"]:not(:disabled) {
         cursor: pointer;
     }
+
+    /* hover tooltips and popovers would pop up over every item passed while dragging */
+    body.is-sorting [role="tooltip"],
+    body.is-sorting [data-popover] {
+        display: none;
+    }
 }
 
 @theme {

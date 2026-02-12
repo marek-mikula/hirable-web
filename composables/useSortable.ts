@@ -20,12 +20,15 @@ function revertMove(event: Sortable.SortableEvent): SortableMoveEvent {
   }
 }
 
+const SORTING_CLASS = 'is-sorting'
+
 export const useSortable = (element: Ref<HTMLElement | null | undefined>, options: UseSortableOptions = {}): void => {
   let sortable: Sortable | null = null
 
   function destroy(): void {
     sortable?.destroy()
     sortable = null
+    document.body.classList.remove(SORTING_CLASS)
   }
 
   watch(element, (el) => {
@@ -35,13 +38,21 @@ export const useSortable = (element: Ref<HTMLElement | null | undefined>, option
       return
     }
 
-    const { disabled, scroll, onUpdate, onAdd, ...sortableOptions } = options
+    const { disabled, scroll, onStart, onEnd, onUpdate, onAdd, ...sortableOptions } = options
 
     sortable = Sortable.create(el, {
       animation: 200,
       ...sortableOptions,
       disabled: toValue(disabled) ?? false,
       scroll: toValue(scroll) ?? true,
+      onStart: (event) => {
+        document.body.classList.add(SORTING_CLASS)
+        onStart?.(event)
+      },
+      onEnd: (event) => {
+        document.body.classList.remove(SORTING_CLASS)
+        onEnd?.(event)
+      },
       onUpdate: (event) => {
         onUpdate?.(revertMove(event))
       },

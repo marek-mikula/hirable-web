@@ -20,6 +20,7 @@
           v-if="shown"
           ref="popover"
           class="z-[125]"
+          data-popover
         >
           <slot name="popover" />
         </div>

@@ -112,4 +112,14 @@ describe('useSortable', () => {
 
     expect(option).toHaveBeenCalledWith('scroll', container)
   })
+
+  it('marks the document while dragging, so hover tooltips and popovers are hidden', async () => {
+    await mountWithSortable(vi.fn(), vi.fn())
+
+    createdOptions.value!.onStart!({} as Sortable.SortableEvent)
+    expect(document.body.classList.contains('is-sorting')).toBe(true)
+
+    createdOptions.value!.onEnd!({} as Sortable.SortableEvent)
+    expect(document.body.classList.contains('is-sorting')).toBe(false)
+  })
 })
