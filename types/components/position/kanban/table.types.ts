@@ -23,6 +23,9 @@ export type KanbanEvent = {
   event: 'positionCandidateMoveRequested'
   positionCandidate: PositionCandidate
 } | {
+  event: 'positionCandidateSelectionToggled'
+  id: number
+} | {
   event: 'positionProcessStepDeleted'
   positionProcessStepId: number
 } | {
@@ -43,4 +46,10 @@ export type KanbanSettings = {
   sort: KANBAN_SORT
   hideEmpty: boolean
   collapsedStepIds: number[] | null
+}
+
+export type KanbanMoveResult = {
+  positionCandidate: PositionCandidate
+  fromStep: KanbanStep
+  toStep: KanbanStep
 }

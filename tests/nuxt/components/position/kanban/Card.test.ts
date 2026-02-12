@@ -45,12 +45,14 @@ function positionCandidate(id: number): PositionCandidate {
   } as unknown as PositionCandidate
 }
 
-async function mountCard(id: number, route: string): Promise<VueWrapper> {
+async function mountCard(id: number, route: string, selectable = false): Promise<VueWrapper> {
   const wrapper = await mountSuspended(Card, {
     props: {
       position: { id: 1, name: 'Developer' } as PositionShow,
       positionCandidate: positionCandidate(id),
       disabled: false,
+      selectable,
+      selected: false,
     },
     route,
   })
@@ -91,5 +93,13 @@ describe('position kanban card', () => {
     await flushPromises()
 
     expect(navigateToMock).toHaveBeenCalledWith({ path: '/positions/1/candidates', query: {} }, { replace: true })
+  })
+
+  it('toggles the selection of the candidate in the selection mode', async () => {
+    const wrapper = await mountCard(3, '/positions/1/candidates', true)
+
+    await wrapper.find('input[type="checkbox"]').setValue(true)
+
+    expect(wrapper.emitted('event')).toEqual([[{ event: 'positionCandidateSelectionToggled', id: 3 }]])
   })
 })

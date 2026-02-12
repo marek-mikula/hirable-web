@@ -806,7 +806,9 @@
               "score": "AI score",
               "name": "Name",
               "createdAt": "Newest first"
-            }
+            },
+            "select": "Select candidates",
+            "selected": "Selected: {count}"
           }
         },
         "advertisements": {
@@ -961,7 +963,8 @@
       "delete": "Position deleted successfully.",
       "sendForApproval": "Position successfully sent for approval.",
       "kanban": {
-        "setStep": "Candidate successfully moved to step {step}."
+        "setStep": "Candidate successfully moved to step {step}.",
+        "setStepBulk": "{count} candidates have been moved to the step {step}."
       },
       "candidate": {
         "action": {

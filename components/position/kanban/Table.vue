@@ -28,6 +28,30 @@
       </div>
 
       <div class="flex items-center space-x-2">
+        <template v-if="selecting">
+          <span class="text-sm text-gray-500 whitespace-nowrap">
+            {{ $t('page.position.detail.candidates.kanban.selected', { count: selectedPositionCandidateIds.length }) }}
+          </span>
+          <CommonButton
+            variant="primary"
+            :label="$t('model.positionCandidate.otherActions.move')"
+            :disabled="selectedPositionCandidateIds.length === 0 || loading"
+            @click="moveSelectedPositionCandidates"
+          />
+          <CommonButton
+            variant="secondary"
+            :label="$t('common.action.cancel')"
+            @click="stopSelecting"
+          />
+        </template>
+        <CommonButton
+          v-else-if="showAddCandidatesButton"
+          v-tooltip="$t('page.position.detail.candidates.kanban.select')"
+          variant="secondary"
+          :icon="CheckCircleIcon"
+          :disabled="loading || dataLoading"
+          @click="selecting = true"
+        />
         <QuestionMarkCircleIcon
           v-tooltip="$t('tooltip.position.kanban.order')"
           class="size-5"
@@ -172,6 +196,8 @@
               :disabled="loading || dataLoading"
               :scroll-container="columnsContainer"
               :collapsed="collapsedStepIds.includes(kanbanStep.step.id)"
+              :selectable="selecting"
+              :selected-ids="selectedPositionCandidateIds"
               @move="onMove"
               @toggle-collapse="toggleCollapsedStep(kanbanStep.step.id)"
               @create-action="onCreateAction"
@@ -219,9 +245,9 @@
 
 <script lang="ts" setup>
 import _ from 'lodash'
-import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon, ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/24/outline'
+import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon, ChevronLeftIcon, ChevronRightIcon, CheckCircleIcon } from '@heroicons/vue/24/outline'
 import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
-import type { KanbanEvent, KanbanMoveEvent, KanbanSettings, KanbanStep } from '~/types/components/position/kanban/table.types'
+import type { KanbanEvent, KanbanMoveEvent, KanbanMoveResult, KanbanSettings, KanbanStep } from '~/types/components/position/kanban/table.types'
 import type { SelectOption } from '~/types/common'
 import type { ActionStoreModalExpose } from '~/types/components/position/candidate/action/storeModal.types'
 import type { PositionKanbanMoveModalExpose } from '~/types/components/position/kanban/moveModal.types'
@@ -262,6 +288,8 @@ const columnsContainer = useTemplateRef<HTMLElement>('columnsContainer')
 const { canScrollLeft, canScrollRight, scrollLeft, scrollRight, update: updateHorizontalScroll } = useHorizontalScroll(columnsContainer, positionCandidateConfig.kanbanScrollStep)
 
 const candidateStoreModalOpened = ref(false)
+const selecting = ref<boolean>(false)
+const selectedPositionCandidateIds = ref<number[]>([])
 
 const settings = useLocalStorageState<KanbanSettings>(() => `kanban-settings-${props.position.id}`, {
   filter: createEmptyKanbanFilter(),
@@ -354,7 +382,28 @@ async function onSetStepError(e: unknown): Promise<boolean> {
   return true
 }
 
-async function onMove({ positionCandidateId, fromStepId, toStepId }: KanbanMoveEvent): Promise<void> {
+async function onMove(event: KanbanMoveEvent): Promise<void> {
+  const result = await moveToStep(event)
+
+  if (!result) {
+    return
+  }
+
+  await toaster.success({
+    title: {
+      key: 'toast.position.kanban.setStep',
+      values: {
+        step: getProcessStepLabel(result.toStep.step),
+      },
+    },
+  })
+
+  if (needsStepAction(result)) {
+    actionStoreModal.value!.open(result.toStep.step.triggersAction!, [result.positionCandidate])
+  }
+}
+
+async function moveToStep({ positionCandidateId, fromStepId, toStepId }: KanbanMoveEvent): Promise<KanbanMoveResult | null> {
   const fromStep = kanbanSteps.value!.find(item => item.step.id === fromStepId)!
   const toStep = kanbanSteps.value!.find(item => item.step.id === toStepId)!
 
@@ -373,42 +422,27 @@ async function onMove({ positionCandidateId, fromStepId, toStepId }: KanbanMoveE
   if (!result.success) {
     transferPositionCandidate(positionCandidateId, toStep, fromStep)
 
-    return
+    return null
   }
-
-  await toaster.success({
-    title: {
-      key: 'toast.position.kanban.setStep',
-      values: {
-        step: getProcessStepLabel(toStep.step),
-      },
-    },
-  })
 
   const { positionCandidate } = result.result
 
   toStep.positionCandidates.splice(toStep.positionCandidates.findIndex(item => item.id === positionCandidateId), 1, positionCandidate)
 
-  const movedForward = fromStep.step.order < toStep.step.order
+  return { positionCandidate, fromStep, toStep }
+}
 
-  // candidate was either moved back in the pipeline or
-  // the step does not trigger any action
-  if (!movedForward || !toStep.step.triggersAction) {
-    return
+function needsStepAction({ positionCandidate, fromStep, toStep }: KanbanMoveResult): boolean {
+  // the action is offered only when the candidate moves forward in the pipeline
+  // to a step triggering an action, which the candidate does not have yet
+  if (fromStep.step.order >= toStep.step.order || !toStep.step.triggersAction) {
+    return false
   }
 
-  const hasAction = positionCandidate.actions.some((item) => {
+  return !positionCandidate.actions.some((item) => {
     return item.positionProcessStepId === toStep.step.id
       && item.type === toStep.step.triggersAction
   })
-
-  // do not show store action modal if candidate already
-  // has that specific action, which is not canceled
-  if (hasAction) {
-    return
-  }
-
-  actionStoreModal.value!.open(toStep.step.triggersAction, [positionCandidate])
 }
 
 function onCreateAction(action: ACTION_TYPE, positionCandidate: PositionCandidate): void {
@@ -446,6 +480,9 @@ function onEvent(event: KanbanEvent): void {
   }
   else if (event.event === 'positionCandidateMoveRequested') {
     moveModal.value!.open([event.positionCandidate])
+  }
+  else if (event.event === 'positionCandidateSelectionToggled') {
+    toggleSelectedPositionCandidate(event.id)
   }
   else if (event.event === 'positionProcessStepDeleted') {
     deletePositionProcessStep(event.positionProcessStepId)
@@ -498,15 +535,78 @@ async function refreshPositionCandidate(id: number): Promise<void> {
 }
 
 async function onMoveToStep(positionCandidates: PositionCandidate[], toStepId: number): Promise<void> {
+  if (positionCandidates.length === 1) {
+    const fromStep = findStepOfPositionCandidate(positionCandidates[0]!.id)
+
+    if (fromStep && fromStep.step.id !== toStepId) {
+      await onMove({ positionCandidateId: positionCandidates[0]!.id, fromStepId: fromStep.step.id, toStepId })
+    }
+
+    return
+  }
+
+  const movedResults: KanbanMoveResult[] = []
+
   for (const positionCandidate of positionCandidates) {
-    const fromStep = kanbanSteps.value!.find(kanbanStep => kanbanStep.positionCandidates.some(item => item.id === positionCandidate.id))
+    const fromStep = findStepOfPositionCandidate(positionCandidate.id)
 
     if (!fromStep || fromStep.step.id === toStepId) {
       continue
     }
 
-    await onMove({ positionCandidateId: positionCandidate.id, fromStepId: fromStep.step.id, toStepId })
+    const result = await moveToStep({ positionCandidateId: positionCandidate.id, fromStepId: fromStep.step.id, toStepId })
+
+    if (result) {
+      movedResults.push(result)
+    }
   }
+
+  stopSelecting()
+
+  if (movedResults.length === 0) {
+    return
+  }
+
+  const toStep = movedResults[0]!.toStep
+
+  await toaster.success({
+    title: {
+      key: 'toast.position.kanban.setStepBulk',
+      values: {
+        count: movedResults.length,
+        step: getProcessStepLabel(toStep.step),
+      },
+    },
+  })
+
+  const positionCandidatesNeedingAction = movedResults.filter(needsStepAction).map(result => result.positionCandidate)
+
+  if (positionCandidatesNeedingAction.length > 0) {
+    actionStoreModal.value!.open(toStep.step.triggersAction!, positionCandidatesNeedingAction)
+  }
+}
+
+function findStepOfPositionCandidate(positionCandidateId: number): KanbanStep | undefined {
+  return kanbanSteps.value!.find(kanbanStep => kanbanStep.positionCandidates.some(item => item.id === positionCandidateId))
+}
+
+function toggleSelectedPositionCandidate(positionCandidateId: number): void {
+  selectedPositionCandidateIds.value = selectedPositionCandidateIds.value.includes(positionCandidateId)
+    ? selectedPositionCandidateIds.value.filter(item => item !== positionCandidateId)
+    : [...selectedPositionCandidateIds.value, positionCandidateId]
+}
+
+function moveSelectedPositionCandidates(): void {
+  const positionCandidates = (kanbanSteps.value ?? [])
+    .flatMap(kanbanStep => kanbanStep.positionCandidates)
+    .filter(positionCandidate => selectedPositionCandidateIds.value.includes(positionCandidate.id))
+
+  moveModal.value!.open(positionCandidates)
+}
+
+function stopSelecting(): void {
+  selecting.value = false
+  selectedPositionCandidateIds.value = []
 }
 
 function resetFilter(): void {

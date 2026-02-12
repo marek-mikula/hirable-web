@@ -1,5 +1,6 @@
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
+import { CheckCircleIcon } from '@heroicons/vue/24/outline'
 import { FetchError } from 'ofetch'
 import { describe, expect, it, vi } from 'vitest'
 import type { ComponentPublicInstance } from 'vue'
@@ -44,6 +45,11 @@ mockNuxtImport('useApi', () => () => ({
   },
 }))
 
+mockNuxtImport('usePolicy', () => () => ({
+  position: { update: () => true, setProcessStepOrder: () => false },
+  positionProcessStep: { store: () => false, update: () => false },
+}))
+
 mockNuxtImport('useToaster', () => () => ({
   success: () => Promise.resolve(),
   error: toastError,
@@ -82,7 +88,7 @@ async function mountKanban(positionId: number, positionCandidates: PositionCandi
 
   const wrapper = await mountSuspended(Table, {
     props: { position: { id: positionId } as PositionShow },
-    global: { stubs: { PositionKanbanCard: true } },
+    global: { stubs: { PositionKanbanCard: true, LazyCandidateStoreModal: true } },
   })
   await flushPromises()
 
@@ -223,5 +229,30 @@ describe('position kanban table', () => {
     expect(wrapper.findAllComponents(Column).map(column => column.props('collapsed') as boolean)).toEqual([false])
 
     localStorage.removeItem('kanban-settings-10')
+  })
+
+  it('moves selected candidates to a step at once', async () => {
+    setStep
+      .mockResolvedValueOnce({ _data: { data: { positionCandidate: positionCandidate(4, 2) } } })
+      .mockResolvedValueOnce({ _data: { data: { positionCandidate: positionCandidate(5, 2) } } })
+
+    const wrapper = await mountKanban(11, [positionCandidate(4, 1), positionCandidate(5, 1), positionCandidate(6, 1)])
+
+    await wrapper.findAllComponents({ name: 'CommonButton' }).find(button => button.props('icon') === CheckCircleIcon)!.trigger('click')
+
+    emitFromColumn(wrapper, 0, { event: 'positionCandidateSelectionToggled', id: 4 })
+    emitFromColumn(wrapper, 0, { event: 'positionCandidateSelectionToggled', id: 5 })
+    await flushPromises()
+
+    expect(wrapper.findAllComponents(Column)[0]!.props('selectedIds')).toEqual([4, 5])
+
+    const moveModal = wrapper.findComponent({ name: 'PositionKanbanMoveModal' })
+    ;(moveModal.vm as ComponentPublicInstance).$emit('move', [positionCandidate(4, 1), positionCandidate(5, 1)], 2)
+    await flushPromises()
+
+    expect(setStep).toHaveBeenNthCalledWith(1, 11, 4, 2)
+    expect(setStep).toHaveBeenNthCalledWith(2, 11, 5, 2)
+    expect(stepCandidateIds(wrapper)).toEqual([[6], [4, 5]])
+    expect(wrapper.findAllComponents(Column)[0]!.props('selectable')).toBe(false)
   })
 })

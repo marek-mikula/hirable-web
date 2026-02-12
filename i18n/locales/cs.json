@@ -806,7 +806,9 @@
               "score": "AI skóre",
               "name": "Jména",
               "createdAt": "Od nejnovějších"
-            }
+            },
+            "select": "Vybrat kandidáty",
+            "selected": "Vybráno: {count}"
           }
         },
         "advertisements": {
@@ -961,7 +963,8 @@
       "delete": "Pozice byla úspěšně smazána.",
       "sendForApproval": "Pozice byla úspěšně odeslána ke schválení.",
       "kanban": {
-        "setStep": "Kandidát byl úspěšně přesunut do kroku {step}."
+        "setStep": "Kandidát byl úspěšně přesunut do kroku {step}.",
+        "setStepBulk": "Kandidáti ({count}) byli přesunuti do kroku {step}."
       },
       "candidate": {
         "action": {

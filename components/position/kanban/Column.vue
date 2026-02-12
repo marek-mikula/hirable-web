@@ -59,6 +59,8 @@
           :position="position"
           :position-candidate="positionCandidate"
           :disabled="disabled"
+          :selectable="selectable"
+          :selected="selectedIds.includes(positionCandidate.id)"
           @create-action="onCreateAction"
           @event="event => emit('event', event)"
         />
@@ -95,6 +97,8 @@ const props = defineProps<{
   disabled: boolean
   scrollContainer: HTMLElement | null
   collapsed: boolean
+  selectable: boolean
+  selectedIds: number[]
 }>()
 
 const emit = defineEmits<{

@@ -39,6 +39,8 @@ async function mountColumn(step: PROCESS_STEP, count: number, scrollContainer: H
       disabled: false,
       scrollContainer,
       collapsed,
+      selectable: false,
+      selectedIds: [],
     },
     global: { stubs: { PositionKanbanCard: true, teleport: true } },
   })

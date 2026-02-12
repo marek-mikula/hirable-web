@@ -10,6 +10,14 @@
   >
     <!-- card header -->
     <div class="flex items-center py-2 px-2.5 space-x-2">
+      <FormCheckbox
+        v-if="selectable"
+        :model-value="selected"
+        :name="`kanban-select-${positionCandidate.id}`"
+        class="shrink-0"
+        @update:model-value="emit('event', { event: 'positionCandidateSelectionToggled', id: positionCandidate.id })"
+      />
+
       <!-- candidate name -->
       <CommonWrapperButton
         class="hover:underline text-left truncate text-sm font-semibold flex-1 min-w-0"
@@ -217,6 +225,8 @@ const props = defineProps<{
   position: PositionShow
   positionCandidate: PositionCandidate
   disabled: boolean
+  selectable: boolean
+  selected: boolean
 }>()
 
 const emit = defineEmits<{
