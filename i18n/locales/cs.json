@@ -60,7 +60,8 @@
       "scrollLeft": "Posunout doleva",
       "scrollRight": "Posunout doprava",
       "expand": "Rozbalit",
-      "collapse": "Sbalit"
+      "collapse": "Sbalit",
+      "apply": "Použít"
     },
     "datetime": {
       "week": "{n}. týden",
@@ -1248,6 +1249,9 @@
         "move": {
           "title": "Přesunout do kroku",
           "step": "Krok procesu"
+        },
+        "filter": {
+          "title": "Filtry kanbanu"
         }
       }
     },

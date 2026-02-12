@@ -19,12 +19,18 @@
           :placeholder="$t('common.table.search')"
           :disabled="loading || dataLoading"
         />
-        <FormCheckbox
-          v-model="hideEmpty"
-          name="hideEmpty"
-          :label="$t('page.position.detail.candidates.kanban.hideEmpty')"
-          :disabled="loading || dataLoading"
-        />
+        <CommonIndicator
+          variant="primary"
+          :number="activeFiltersCount"
+        >
+          <CommonButton
+            v-tooltip="$t('modal.position.kanban.filter.title')"
+            variant="secondary"
+            :icon="FunnelIcon"
+            :disabled="loading || dataLoading"
+            @click="openFilterModal"
+          />
+        </CommonIndicator>
       </div>
 
       <div class="flex items-center space-x-2">
@@ -68,58 +74,6 @@
           :disabled="loading || dataLoading"
           @create-process-step="onCreatePositionProcessStep"
           @set-process-step-order="onPositionProcessStepSetOrder"
-        />
-      </div>
-    </div>
-
-    <div class="flex flex-wrap items-center gap-2">
-      <FormBasicSelect
-        v-model="filter.priority"
-        name="priority"
-        class="w-44"
-        :options="priorityOptions"
-        :empty-option="$t('page.position.detail.candidates.kanban.filters.priority')"
-        add-empty-option
-      />
-      <FormBasicSelect
-        v-model="filter.scoreBand"
-        name="scoreBand"
-        class="w-44"
-        :options="scoreBandOptions"
-        :empty-option="$t('page.position.detail.candidates.kanban.filters.scoreBand')"
-        add-empty-option
-      />
-      <FormBasicSelect
-        v-model="filter.hurdleResult"
-        name="hurdleResult"
-        class="w-44"
-        :options="hurdleResultOptions"
-        :empty-option="$t('page.position.detail.candidates.kanban.filters.hurdleResult')"
-        add-empty-option
-      />
-      <FormCheckbox
-        v-model="filter.idleOnly"
-        name="idleOnly"
-        :label="$t('page.position.detail.candidates.kanban.filters.idleOnly', { days: positionCandidateConfig.maxIdleDays })"
-      />
-      <CommonButton
-        v-if="isFilterActive"
-        variant="secondary"
-        :size="1"
-        :label="$t('page.position.detail.candidates.kanban.filters.reset')"
-        @click="resetFilter"
-      />
-      <div class="flex items-center gap-x-2 ml-auto">
-        <FormLabel
-          input-id="kanban-sort"
-          :label="$t('page.position.detail.candidates.kanban.sort')"
-        />
-        <FormBasicSelect
-          id="kanban-sort"
-          v-model="sort"
-          name="sort"
-          class="w-48"
-          :options="sortOptions"
         />
       </div>
     </div>
@@ -229,6 +183,11 @@
       @close="candidateStoreModalOpened = false"
     />
 
+    <PositionKanbanFilterModal
+      ref="filterModal"
+      @apply="applyFilter"
+    />
+
     <PositionKanbanMoveModal
       ref="moveModal"
       :steps="kanbanSteps?.map(kanbanStep => kanbanStep.step) ?? []"
@@ -245,20 +204,19 @@
 
 <script lang="ts" setup>
 import _ from 'lodash'
-import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon, ChevronLeftIcon, ChevronRightIcon, CheckCircleIcon } from '@heroicons/vue/24/outline'
+import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon, ChevronLeftIcon, ChevronRightIcon, CheckCircleIcon, FunnelIcon } from '@heroicons/vue/24/outline'
 import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
 import type { KanbanEvent, KanbanMoveEvent, KanbanMoveResult, KanbanSettings, KanbanStep } from '~/types/components/position/kanban/table.types'
-import type { SelectOption } from '~/types/common'
 import type { ActionStoreModalExpose } from '~/types/components/position/candidate/action/storeModal.types'
 import type { PositionKanbanMoveModalExpose } from '~/types/components/position/kanban/moveModal.types'
+import type { KanbanFilterModalData, PositionKanbanFilterModalExpose } from '~/types/components/position/kanban/filterModal.types'
 import type { PositionProcessStepStoreModalExpose } from '~/types/components/position/processStep/storeModal.types'
 import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
 import { getProcessStepLabel, isProcessStep } from '~/functions/processStep'
-import { getEnumValues } from '~/functions/common'
-import { createEmptyKanbanFilter, isKanbanFilterActive, matchesKanbanFilter, sortPositionCandidates } from '~/functions/kanban'
+import { countActiveKanbanFilters, createEmptyKanbanFilter, matchesKanbanFilter, sortPositionCandidates } from '~/functions/kanban'
 import { positionCandidateConfig } from '~/config/positionCandidate'
 import type { ACTION_TYPE } from '~/types/enums'
-import { HURDLE_RESULT, KANBAN_SORT, POSITION_CANDIDATE_PRIORITY, PROCESS_STEP, RESPONSE_CODE, SCORE_BAND } from '~/types/enums'
+import { KANBAN_SORT, PROCESS_STEP, RESPONSE_CODE } from '~/types/enums'
 
 const props = defineProps<{
   position: PositionShow
@@ -267,7 +225,6 @@ const props = defineProps<{
 const api = useApi()
 const toaster = useToaster()
 const policy = usePolicy()
-const { t } = useI18n()
 
 const asyncData = useAsyncData<KanbanStep[]>(
   () => `position-kanban-${props.position.id}`,
@@ -284,6 +241,7 @@ const positionProcessStepStoreModal = ref<PositionProcessStepStoreModalExpose>()
 const positionProcessStepSetOrderModal = ref<PositionProcessStepSetOrderModalExpose>()
 const actionStoreModal = ref<ActionStoreModalExpose>()
 const moveModal = useTemplateRef<PositionKanbanMoveModalExpose>('moveModal')
+const filterModal = useTemplateRef<PositionKanbanFilterModalExpose>('filterModal')
 const columnsContainer = useTemplateRef<HTMLElement>('columnsContainer')
 const { canScrollLeft, canScrollRight, scrollLeft, scrollRight, update: updateHorizontalScroll } = useHorizontalScroll(columnsContainer, positionCandidateConfig.kanbanScrollStep)
 
@@ -311,33 +269,13 @@ const visibleSteps = computed<KanbanStep[]>(() => {
   return hideEmpty.value ? steps.filter(step => step.positionCandidates.length > 0) : steps
 })
 
-const isFilterActive = computed<boolean>(() => isKanbanFilterActive(filter.value))
+const activeFiltersCount = computed<number>(() => countActiveKanbanFilters(settings.value))
 
 const collapsedStepIds = computed<number[]>(() => {
   return settings.value.collapsedStepIds ?? (kanbanSteps.value ?? [])
     .filter(kanbanStep => isProcessStep(kanbanStep.step, PROCESS_STEP.REJECTED))
     .map(kanbanStep => kanbanStep.step.id)
 })
-
-const priorityOptions = computed<SelectOption[]>(() => getEnumValues(POSITION_CANDIDATE_PRIORITY).map(priority => ({
-  value: priority,
-  label: t(`model.positionCandidate.priorities.${priority}`),
-})))
-
-const scoreBandOptions = computed<SelectOption[]>(() => getEnumValues(SCORE_BAND).map(scoreBand => ({
-  value: scoreBand,
-  label: t(`model.positionCandidate.scoreBands.${scoreBand}`),
-})))
-
-const hurdleResultOptions = computed<SelectOption[]>(() => getEnumValues(HURDLE_RESULT).map(hurdleResult => ({
-  value: hurdleResult,
-  label: t(`model.positionCandidate.hurdleResults.${hurdleResult}`),
-})))
-
-const sortOptions = computed<SelectOption[]>(() => getEnumValues(KANBAN_SORT).map(kanbanSort => ({
-  value: kanbanSort,
-  label: t(`page.position.detail.candidates.kanban.sorts.${kanbanSort}`),
-})))
 
 const showAddCandidatesButton = computed<boolean>(() => {
   return policy.position.update(props.position)
@@ -609,8 +547,14 @@ function stopSelecting(): void {
   selectedPositionCandidateIds.value = []
 }
 
-function resetFilter(): void {
-  filter.value = createEmptyKanbanFilter()
+function openFilterModal(): void {
+  filterModal.value!.open({ filter: filter.value, sort: sort.value, hideEmpty: hideEmpty.value })
+}
+
+function applyFilter(data: KanbanFilterModalData): void {
+  filter.value = { ...data.filter, search: filter.value.search }
+  sort.value = data.sort
+  hideEmpty.value = data.hideEmpty
 }
 
 function toggleCollapsedStep(stepId: number): void {

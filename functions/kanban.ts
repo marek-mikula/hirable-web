@@ -1,5 +1,6 @@
 import type { PositionCandidate } from '~/repositories/resources'
 import type { KanbanFilter } from '~/types/components/position/kanban/table.types'
+import type { KanbanFilterModalData } from '~/types/components/position/kanban/filterModal.types'
 import { KANBAN_SORT } from '~/types/enums'
 import { comparePositionCandidates, getScoreBand } from '~/functions/score'
 import { positionCandidateConfig } from '~/config/positionCandidate'
@@ -35,12 +36,15 @@ export function matchesKanbanFilter(positionCandidate: PositionCandidate, filter
   return !filter.idleOnly || positionCandidate.idleDays >= positionCandidateConfig.maxIdleDays
 }
 
-export function isKanbanFilterActive(filter: KanbanFilter): boolean {
-  return !!filter.search
-    || filter.priority !== null
-    || filter.scoreBand !== null
-    || filter.hurdleResult !== null
-    || filter.idleOnly
+export function countActiveKanbanFilters({ filter, sort, hideEmpty }: KanbanFilterModalData): number {
+  return [
+    filter.priority !== null,
+    filter.scoreBand !== null,
+    filter.hurdleResult !== null,
+    filter.idleOnly,
+    sort !== KANBAN_SORT.DEFAULT,
+    hideEmpty,
+  ].filter(Boolean).length
 }
 
 export function sortPositionCandidates(positionCandidates: PositionCandidate[], sort: KANBAN_SORT): PositionCandidate[] {

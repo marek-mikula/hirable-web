@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { isKanbanFilterActive, matchesKanbanFilter, sortPositionCandidates } from '~/functions/kanban'
+import { countActiveKanbanFilters, matchesKanbanFilter, sortPositionCandidates } from '~/functions/kanban'
 import type { PositionCandidate } from '~/repositories/resources'
 import type { KanbanFilter } from '~/types/components/position/kanban/table.types'
 import { HURDLE_RESULT, KANBAN_SORT, POSITION_CANDIDATE_PRIORITY, SCORE_BAND } from '~/types/enums'
@@ -25,7 +25,6 @@ function positionCandidate(overrides: Partial<PositionCandidate> & { fullName?: 
 describe('matchesKanbanFilter', () => {
   it('matches every candidate with an empty filter', () => {
     expect(matchesKanbanFilter(positionCandidate(), emptyFilter)).toBe(true)
-    expect(isKanbanFilterActive(emptyFilter)).toBe(false)
   })
 
   it('filters candidates by name, priority, score band, hurdle result and idleness', () => {
@@ -41,7 +40,6 @@ describe('matchesKanbanFilter', () => {
     expect(matchesKanbanFilter(candidate, { ...emptyFilter, hurdleResult: HURDLE_RESULT.FAILED })).toBe(false)
     expect(matchesKanbanFilter(candidate, { ...emptyFilter, idleOnly: true })).toBe(true)
     expect(matchesKanbanFilter(positionCandidate(), { ...emptyFilter, idleOnly: true })).toBe(false)
-    expect(isKanbanFilterActive({ ...emptyFilter, idleOnly: true })).toBe(true)
   })
 })
 
@@ -60,5 +58,16 @@ describe('sortPositionCandidates', () => {
 
     expect(sortPositionCandidates(candidates, sort).map(item => item.id)).toEqual(expected)
     expect(candidates.map(item => item.id)).toEqual([3, 2, 1])
+  })
+})
+
+describe('countActiveKanbanFilters', () => {
+  it('counts active filters, a changed sort and hidden empty columns except the search', () => {
+    expect(countActiveKanbanFilters({ filter: { ...emptyFilter, search: 'john' }, sort: KANBAN_SORT.DEFAULT, hideEmpty: false })).toBe(0)
+    expect(countActiveKanbanFilters({
+      filter: { ...emptyFilter, priority: POSITION_CANDIDATE_PRIORITY.HIGH, scoreBand: SCORE_BAND.GOOD, hurdleResult: HURDLE_RESULT.PASSED, idleOnly: true },
+      sort: KANBAN_SORT.NAME,
+      hideEmpty: true,
+    })).toBe(6)
   })
 })

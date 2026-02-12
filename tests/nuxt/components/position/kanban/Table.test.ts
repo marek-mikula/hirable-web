@@ -209,15 +209,17 @@ describe('position kanban table', () => {
       { ...positionCandidate(6, 1, 'Mark'), totalScore: 85 },
     ])
 
-    const selects = wrapper.findAllComponents({ name: 'FormBasicSelect' })
-    const sortSelect = selects.find(select => select.props('name') === 'sort')!
-    const scoreBandSelect = selects.find(select => select.props('name') === 'scoreBand')!
+    const filterModal = wrapper.findComponent({ name: 'PositionKanbanFilterModal' }).vm as ComponentPublicInstance
+    const emptyFilter = { search: null, priority: null, scoreBand: null, hurdleResult: null, idleOnly: false }
 
-    await sortSelect.find('select').setValue(KANBAN_SORT.NAME)
+    filterModal.$emit('apply', { filter: emptyFilter, sort: KANBAN_SORT.NAME, hideEmpty: false })
+    await flushPromises()
     expect(stepCandidateIds(wrapper)[0]).toEqual([5, 6, 4])
 
-    await scoreBandSelect.find('select').setValue(SCORE_BAND.STRONG)
-    expect(stepCandidateIds(wrapper)[0]).toEqual([5, 6])
+    filterModal.$emit('apply', { filter: { ...emptyFilter, scoreBand: SCORE_BAND.STRONG }, sort: KANBAN_SORT.NAME, hideEmpty: true })
+    await flushPromises()
+    expect(stepCandidateIds(wrapper)).toEqual([[5, 6]])
+    expect(wrapper.findComponent({ name: 'CommonIndicator' }).props('number')).toBe(3)
   })
 
   it('restores the kanban settings of the position', async () => {

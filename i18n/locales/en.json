@@ -60,7 +60,8 @@
       "scrollLeft": "Scroll left",
       "scrollRight": "Scroll right",
       "expand": "Expand",
-      "collapse": "Collapse"
+      "collapse": "Collapse",
+      "apply": "Apply"
     },
     "datetime": {
       "week": "Week {n}",
@@ -1248,6 +1249,9 @@
         "move": {
           "title": "Move to step",
           "step": "Process step"
+        },
+        "filter": {
+          "title": "Kanban filters"
         }
       }
     },
