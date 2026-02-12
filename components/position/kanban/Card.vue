@@ -140,6 +140,7 @@
           @share="onShare"
           @request-evaluation="onRequestEvaluation"
           @evaluate="onEvaluate"
+          @move="onMove"
         />
       </div>
     </div>
@@ -254,7 +255,8 @@ const evaluationsLabel = computed<string>(() => {
 })
 
 const showActionDropdown = computed<boolean>(() => {
-  return policy.positionCandidateAction.store(props.positionCandidate, props.position)
+  return policy.positionCandidate.update(props.positionCandidate, props.position)
+    || policy.positionCandidateAction.store(props.positionCandidate, props.position)
     || policy.positionCandidateShare.store(props.positionCandidate, props.position)
     || policy.positionCandidateEvaluation.request(props.positionCandidate, props.position)
     || policy.positionCandidateEvaluation.store(props.positionCandidate, props.position)
@@ -282,6 +284,10 @@ function onEvaluationEvaluate(positionCandidateEvaluation: PositionCandidateEval
 
 function onEvaluate(): void {
   positionCandidateEvaluateModal.value!.open(props.positionCandidate)
+}
+
+function onMove(): void {
+  emit('event', { event: 'positionCandidateMoveRequested', positionCandidate: props.positionCandidate })
 }
 
 function onShowEvaluations(): void {

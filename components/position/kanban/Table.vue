@@ -149,6 +149,12 @@
       @close="candidateStoreModalOpened = false"
     />
 
+    <PositionKanbanMoveModal
+      ref="moveModal"
+      :steps="kanbanSteps?.map(kanbanStep => kanbanStep.step) ?? []"
+      @move="onMoveToStep"
+    />
+
     <PositionCandidateActionStoreModal
       ref="actionStoreModal"
       :position="position"
@@ -163,6 +169,7 @@ import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIco
 import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
 import type { KanbanEvent, KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
 import type { ActionStoreModalExpose } from '~/types/components/position/candidate/action/storeModal.types'
+import type { PositionKanbanMoveModalExpose } from '~/types/components/position/kanban/moveModal.types'
 import type { PositionProcessStepStoreModalExpose } from '~/types/components/position/processStep/storeModal.types'
 import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
 import { getProcessStepLabel } from '~/functions/processStep'
@@ -193,6 +200,7 @@ const {
 const positionProcessStepStoreModal = ref<PositionProcessStepStoreModalExpose>()
 const positionProcessStepSetOrderModal = ref<PositionProcessStepSetOrderModalExpose>()
 const actionStoreModal = ref<ActionStoreModalExpose>()
+const moveModal = useTemplateRef<PositionKanbanMoveModalExpose>('moveModal')
 const columnsContainer = useTemplateRef<HTMLElement>('columnsContainer')
 const { canScrollLeft, canScrollRight, scrollLeft, scrollRight, update: updateHorizontalScroll } = useHorizontalScroll(columnsContainer, positionCandidateConfig.kanbanScrollStep)
 
@@ -361,6 +369,9 @@ function onEvent(event: KanbanEvent): void {
   if (event.event === 'positionCandidateUpdated') {
     void refreshPositionCandidate(event.id)
   }
+  else if (event.event === 'positionCandidateMoveRequested') {
+    moveModal.value!.open([event.positionCandidate])
+  }
   else if (event.event === 'positionProcessStepDeleted') {
     deletePositionProcessStep(event.positionProcessStepId)
   }
@@ -412,6 +423,18 @@ async function refreshPositionCandidate(id: number): Promise<void> {
   refreshOrder()
 
   loading.value = false
+}
+
+async function onMoveToStep(positionCandidates: PositionCandidate[], toStepId: number): Promise<void> {
+  for (const positionCandidate of positionCandidates) {
+    const fromStep = kanbanSteps.value!.find(kanbanStep => kanbanStep.positionCandidates.some(item => item.id === positionCandidate.id))
+
+    if (!fromStep || fromStep.step.id === toStepId) {
+      continue
+    }
+
+    await onMove({ positionCandidateId: positionCandidate.id, fromStepId: fromStep.step.id, toStepId })
+  }
 }
 
 function transferPositionCandidate(positionCandidateId: number, fromStep: KanbanStep, toStep: KanbanStep): void {

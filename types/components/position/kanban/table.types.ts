@@ -19,6 +19,9 @@ export type KanbanEvent = {
   event: 'positionCandidateUpdated'
   id: number
 } | {
+  event: 'positionCandidateMoveRequested'
+  positionCandidate: PositionCandidate
+} | {
   event: 'positionProcessStepDeleted'
   positionProcessStepId: number
 } | {

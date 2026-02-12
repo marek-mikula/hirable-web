@@ -425,7 +425,8 @@
       "otherActions": {
         "share": "📤 Sdílet s hiring manažery",
         "evaluate": "⭐ Ohodnotit",
-        "requestEvaluation": "🙏 Vyžádat hodnocení"
+        "requestEvaluation": "🙏 Vyžádat hodnocení",
+        "move": "↔️ Přesunout do kroku…"
       },
       "priorities": {
         "0": "Žádná",
@@ -1222,6 +1223,12 @@
       "reopen": {
         "title": "Znovu otevřít pozici",
         "text": "Opravdu chcete pozici znovu otevřít pro nábor? Zamítnutí kandidáti zůstanou zamítnutí a pozastavené inzeráty je nutné znovu zveřejnit."
+      },
+      "kanban": {
+        "move": {
+          "title": "Přesunout do kroku",
+          "step": "Krok procesu"
+        }
       }
     },
     "note": {

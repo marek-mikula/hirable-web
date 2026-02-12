@@ -425,7 +425,8 @@
       "otherActions": {
         "share": "📤 Share with hiring managers",
         "evaluate": "⭐ Evaluate",
-        "requestEvaluation": "🙏 Request evaluation"
+        "requestEvaluation": "🙏 Request evaluation",
+        "move": "↔️ Move to step…"
       },
       "priorities": {
         "0": "None",
@@ -1222,6 +1223,12 @@
       "reopen": {
         "title": "Reopen position",
         "text": "Are you sure you want to reopen the position for recruitment? Rejected candidates stay rejected and paused advertisements must be published again."
+      },
+      "kanban": {
+        "move": {
+          "title": "Move to step",
+          "step": "Process step"
+        }
       }
     },
     "note": {

@@ -163,4 +163,19 @@ describe('position kanban table', () => {
 
     expect(scrollContainer?.classList.contains('overflow-x-auto')).toBe(true)
   })
+
+  it('moves a candidate to the step selected in the move modal', async () => {
+    setStep.mockResolvedValueOnce({ _data: { data: { positionCandidate: positionCandidate(5, 2) } } })
+
+    const wrapper = await mountKanban(7, [positionCandidate(5, 1)])
+
+    emitFromColumn(wrapper, 0, { event: 'positionCandidateMoveRequested', positionCandidate: positionCandidate(5, 1) })
+    await flushPromises()
+
+    ;(wrapper.findComponent({ name: 'PositionKanbanMoveModal' }).vm as ComponentPublicInstance).$emit('move', [positionCandidate(5, 1)], 2)
+    await flushPromises()
+
+    expect(setStep).toHaveBeenCalledWith(7, 5, 2)
+    expect(stepCandidateIds(wrapper)).toEqual([[], [5]])
+  })
 })

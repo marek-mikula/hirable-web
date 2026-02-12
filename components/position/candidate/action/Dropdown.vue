@@ -48,6 +48,14 @@
             {{ $t('model.positionCandidate.otherActions.evaluate') }}
           </CommonDropdownButton>
         </template>
+        <template
+          v-if="policy.positionCandidate.update(props.positionCandidate, props.position)"
+          #menu3
+        >
+          <CommonDropdownButton @click="close(() => emit('move'))">
+            {{ $t('model.positionCandidate.otherActions.move') }}
+          </CommonDropdownButton>
+        </template>
       </CommonDropdownMenu>
     </template>
   </CommonDropdown>
@@ -68,7 +76,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'createAction', action: ACTION_TYPE): void
-  (e: 'share' | 'evaluate' | 'requestEvaluation'): void
+  (e: 'share' | 'evaluate' | 'requestEvaluation' | 'move'): void
 }>()
 
 const policy = usePolicy()
