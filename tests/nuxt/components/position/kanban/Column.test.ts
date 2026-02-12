@@ -31,13 +31,14 @@ function kanbanStep(step: PROCESS_STEP, count: number): KanbanStep {
   }
 }
 
-async function mountColumn(step: PROCESS_STEP, count: number, scrollContainer: HTMLElement | null = null) {
+async function mountColumn(step: PROCESS_STEP, count: number, scrollContainer: HTMLElement | null = null, collapsed = false) {
   return mountSuspended(Column, {
     props: {
       position: { id: 3, jobSeatsNum: 2 } as PositionShow,
       kanbanStep: kanbanStep(step, count),
       disabled: false,
       scrollContainer,
+      collapsed,
     },
     global: { stubs: { PositionKanbanCard: true, teleport: true } },
   })
@@ -102,5 +103,20 @@ describe('position kanban column', () => {
     await mountColumn(PROCESS_STEP.SHORTLIST, 0)
 
     expect(sortableOptions.value!.emptyInsertThreshold).toBe(50)
+  })
+
+  it('hides candidates of a collapsed column and toggles the collapse', async () => {
+    const wrapper = await mountColumn(PROCESS_STEP.PLACEMENT, 2, null, true)
+
+    expect(wrapper.findAllComponents({ name: 'PositionKanbanCard' })).toHaveLength(0)
+    expect(wrapper.findComponent({ name: 'CommonBadge' }).exists()).toBe(false)
+
+    await wrapper.findAllComponents({ name: 'CommonButton' })[0]!.trigger('click')
+
+    expect(wrapper.emitted('toggleCollapse')).toHaveLength(1)
+
+    await wrapper.setProps({ collapsed: false })
+
+    expect(wrapper.findAllComponents({ name: 'PositionKanbanCard' })).toHaveLength(2)
   })
 })

@@ -1,9 +1,17 @@
 <template>
-  <div class="shrink-0 w-[350px] max-h-[calc(100dvh-17rem)] min-h-80 flex flex-col border border-gray-200 rounded-md overflow-hidden shadow-xs">
+  <div :class="['shrink-0 max-h-[calc(100dvh-17rem)] min-h-80 flex flex-col border border-gray-200 rounded-md overflow-hidden shadow-xs', collapsed ? 'w-12' : 'w-[350px]']">
     <!-- kanban column header -->
-    <div class="shrink-0 flex items-center py-2 px-2.5 bg-gray-100 border-b border-gray-200 space-x-2">
+    <div :class="['shrink-0 flex items-center py-2 px-2.5 bg-gray-100 border-gray-200', collapsed ? 'flex-col gap-y-2' : 'border-b space-x-2']">
+      <CommonButton
+        v-tooltip="$t(collapsed ? 'common.action.expand' : 'common.action.collapse')"
+        variant="secondary"
+        :size="1"
+        :icon="collapsed ? ChevronDoubleRightIcon : ChevronDoubleLeftIcon"
+        @click="emit('toggleCollapse')"
+      />
+
       <!-- kanban column title -->
-      <h2 class="flex-1 min-w-0 text-base font-medium flex items-center space-x-1">
+      <h2 :class="['min-w-0 text-base font-medium flex items-center', collapsed ? '[writing-mode:vertical-rl] gap-y-1' : 'flex-1 space-x-1']">
         <span class="truncate">
           {{ getProcessStepLabel(kanbanStep.step) }}
         </span>
@@ -22,7 +30,7 @@
       </h2>
 
       <CommonBadge
-        v-if="showJobSeats"
+        v-if="showJobSeats && !collapsed"
         v-tooltip="$t('tooltip.position.kanban.jobSeats')"
         :label="$t('page.position.detail.candidates.kanban.jobSeats', { filled: kanbanStep.count, total: position.jobSeatsNum })"
         :variant="kanbanStep.count >= position.jobSeatsNum ? 'danger' : 'secondary'"
@@ -30,7 +38,7 @@
 
       <!-- kanban column settings button -->
       <LazyPositionKanbanColumnSettingsDropdown
-        v-if="showSettingsDropdown"
+        v-if="showSettingsDropdown && !collapsed"
         :kanban-step="kanbanStep"
         :disabled="disabled"
         @delete-process-step="onDeletePositionProcessStep"
@@ -39,14 +47,14 @@
     </div>
 
     <!-- kanban column body -->
-    <div class="p-2.5 relative flex flex-col flex-1 min-h-0 overflow-y-auto">
+    <div :class="['relative flex flex-col flex-1 min-h-0 overflow-y-auto', collapsed ? 'bg-gray-100' : 'p-2.5']">
       <div
         ref="candidateList"
         class="flex-1 min-h-0 flex-col space-y-2.5"
         :data-id="kanbanStep.step.id"
       >
         <PositionKanbanCard
-          v-for="positionCandidate in kanbanStep.positionCandidates"
+          v-for="positionCandidate in collapsed ? [] : kanbanStep.positionCandidates"
           :key="positionCandidate.id"
           :position="position"
           :position-candidate="positionCandidate"
@@ -74,12 +82,11 @@ import type {
   PositionShow,
   PositionProcessStep,
 } from '~/repositories/resources'
-import { getProcessStepLabel } from '~/functions/processStep'
-import { isEnumValue } from '~/functions/common'
+import { getProcessStepLabel, isProcessStep } from '~/functions/processStep'
 import type { KanbanEvent, KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
 import type { ACTION_TYPE } from '~/types/enums'
 import { PROCESS_STEP } from '~/types/enums'
-import { TrashIcon } from '@heroicons/vue/24/outline'
+import { ChevronDoubleLeftIcon, ChevronDoubleRightIcon, TrashIcon } from '@heroicons/vue/24/outline'
 import type { PositionProcessStepUpdateModalExpose } from '~/types/components/position/processStep/updateModal.types'
 
 const props = defineProps<{
@@ -87,10 +94,12 @@ const props = defineProps<{
   kanbanStep: KanbanStep
   disabled: boolean
   scrollContainer: HTMLElement | null
+  collapsed: boolean
 }>()
 
 const emit = defineEmits<{
   (e: 'move', event: KanbanMoveEvent): void
+  (e: 'toggleCollapse'): void
   (e: 'createAction', action: ACTION_TYPE, positionCandidate: PositionCandidate): void
   (e: 'event', event: KanbanEvent): void
 }>()
@@ -125,9 +134,7 @@ useSortable(candidateList, {
 })
 
 const showJobSeats = computed<boolean>(() => {
-  const { step } = props.kanbanStep.step
-
-  return isEnumValue(PROCESS_STEP, step) && step === PROCESS_STEP.PLACEMENT && policy.position.update(props.position)
+  return isProcessStep(props.kanbanStep.step, PROCESS_STEP.PLACEMENT) && policy.position.update(props.position)
 })
 
 const showSettingsDropdown = computed<boolean>(() => {

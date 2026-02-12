@@ -7,7 +7,7 @@ import Column from '~/components/position/kanban/Column.vue'
 import Table from '~/components/position/kanban/Table.vue'
 import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
 import type { KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
-import { POSITION_CANDIDATE_PRIORITY, RESPONSE_CODE } from '~/types/enums'
+import { POSITION_CANDIDATE_PRIORITY, PROCESS_STEP, RESPONSE_CODE } from '~/types/enums'
 
 function processStep(id: number, label: string): PositionProcessStep {
   return {
@@ -177,5 +177,22 @@ describe('position kanban table', () => {
 
     expect(setStep).toHaveBeenCalledWith(7, 5, 2)
     expect(stepCandidateIds(wrapper)).toEqual([[], [5]])
+  })
+
+  it('collapses the rejected step by default and toggles collapsed columns', async () => {
+    processSteps.push({ ...processStep(9, 'Rejected'), step: PROCESS_STEP.REJECTED, isCustom: false })
+
+    const wrapper = await mountKanban(8)
+
+    const collapsedStates = () => wrapper.findAllComponents(Column).map(column => column.props('collapsed') as boolean)
+
+    expect(collapsedStates()).toEqual([false, false, true])
+
+    ;(wrapper.findAllComponents(Column)[0]!.vm as ComponentPublicInstance).$emit('toggleCollapse')
+    await flushPromises()
+
+    expect(collapsedStates()).toEqual([true, false, true])
+
+    processSteps.pop()
   })
 })

@@ -58,7 +58,9 @@
       "publish": "Publikovat",
       "pause": "Pozastavit",
       "scrollLeft": "Posunout doleva",
-      "scrollRight": "Posunout doprava"
+      "scrollRight": "Posunout doprava",
+      "expand": "Rozbalit",
+      "collapse": "Sbalit"
     },
     "datetime": {
       "week": "{n}. týden",

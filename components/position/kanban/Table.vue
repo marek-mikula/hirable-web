@@ -119,7 +119,9 @@
               :kanban-step="kanbanStep"
               :disabled="loading || dataLoading"
               :scroll-container="columnsContainer"
+              :collapsed="collapsedStepIds.includes(kanbanStep.step.id)"
               @move="onMove"
+              @toggle-collapse="toggleCollapsedStep(kanbanStep.step.id)"
               @create-action="onCreateAction"
               @event="onEvent"
             />
@@ -172,11 +174,11 @@ import type { ActionStoreModalExpose } from '~/types/components/position/candida
 import type { PositionKanbanMoveModalExpose } from '~/types/components/position/kanban/moveModal.types'
 import type { PositionProcessStepStoreModalExpose } from '~/types/components/position/processStep/storeModal.types'
 import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
-import { getProcessStepLabel } from '~/functions/processStep'
+import { getProcessStepLabel, isProcessStep } from '~/functions/processStep'
 import { comparePositionCandidates } from '~/functions/score'
 import { positionCandidateConfig } from '~/config/positionCandidate'
 import type { ACTION_TYPE } from '~/types/enums'
-import { RESPONSE_CODE } from '~/types/enums'
+import { PROCESS_STEP, RESPONSE_CODE } from '~/types/enums'
 
 const props = defineProps<{
   position: PositionShow
@@ -205,6 +207,7 @@ const columnsContainer = useTemplateRef<HTMLElement>('columnsContainer')
 const { canScrollLeft, canScrollRight, scrollLeft, scrollRight, update: updateHorizontalScroll } = useHorizontalScroll(columnsContainer, positionCandidateConfig.kanbanScrollStep)
 
 const candidateStoreModalOpened = ref(false)
+const collapsedStepIds = ref<number[]>([])
 
 const search = ref<string | null>(null)
 const hideEmpty = ref<boolean>(false)
@@ -437,6 +440,12 @@ async function onMoveToStep(positionCandidates: PositionCandidate[], toStepId: n
   }
 }
 
+function toggleCollapsedStep(stepId: number): void {
+  collapsedStepIds.value = collapsedStepIds.value.includes(stepId)
+    ? collapsedStepIds.value.filter(item => item !== stepId)
+    : [...collapsedStepIds.value, stepId]
+}
+
 function transferPositionCandidate(positionCandidateId: number, fromStep: KanbanStep, toStep: KanbanStep): void {
   const index = fromStep.positionCandidates.findIndex(item => item.id === positionCandidateId)
 
@@ -465,4 +474,12 @@ function refreshOrder(): void {
 watch(visibleSteps, () => {
   void nextTick(updateHorizontalScroll)
 })
+
+watch(kanbanSteps, (steps, oldSteps) => {
+  if (!steps || oldSteps) {
+    return
+  }
+
+  collapsedStepIds.value = steps.filter(kanbanStep => isProcessStep(kanbanStep.step, PROCESS_STEP.REJECTED)).map(kanbanStep => kanbanStep.step.id)
+}, { immediate: true })
 </script>

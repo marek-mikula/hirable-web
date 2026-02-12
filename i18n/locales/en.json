@@ -58,7 +58,9 @@
       "publish": "Publish",
       "pause": "Pause",
       "scrollLeft": "Scroll left",
-      "scrollRight": "Scroll right"
+      "scrollRight": "Scroll right",
+      "expand": "Expand",
+      "collapse": "Collapse"
     },
     "datetime": {
       "week": "Week {n}",
