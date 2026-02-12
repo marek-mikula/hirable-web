@@ -29,9 +29,9 @@
     "moment": "^2.31.0",
     "nuxt": "^4.6.4",
     "ofetch": "^1.5.1",
+    "sortablejs": "^1.15.7",
     "vue": "^3.5.45",
-    "vue-router": "^5.4.0",
-    "vuedraggable": "^4.1.0"
+    "vue-router": "^5.4.0"
   },
   "devDependencies": {
     "@intlify/eslint-plugin-vue-i18n": "^4.5.1",
@@ -41,6 +41,7 @@
     "@tailwindcss/vite": "^4.3.5",
     "@types/lodash": "^4.17.27",
     "@types/node": "^26.6.6",
+    "@types/sortablejs": "^1.15.9",
     "@vue/test-utils": "^2.5.1",
     "eslint": "^10.14.0",
     "happy-dom": "^21.0.4",

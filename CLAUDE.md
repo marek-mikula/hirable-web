@@ -14,7 +14,7 @@ The backend is a separate Laravel repository (`../api`). Authentication is Larav
 
 Stack: Nuxt 4 (SSR, Vite) + Vue 3 `<script setup lang="ts">`, TypeScript 6, Tailwind CSS 4 (`@tailwindcss/vite`,
 `@tailwindcss/forms`), `@headlessui/vue`, `@heroicons/vue`, `@nuxtjs/i18n` 10 (en, cs), `ofetch`, lodash, moment,
-`@popperjs/core`, `vuedraggable`, `@cssninja/nuxt-toaster`. Node 26 LTS (Docker; Nuxt requires
+`@popperjs/core`, `sortablejs` (drag & drop through the `useSortable` composable), `@cssninja/nuxt-toaster`. Node 26 LTS (Docker; Nuxt requires
 `^22.22 || ^24.15 || >=26`). Tests: Vitest + `@nuxt/test-utils`.
 
 The project keeps the Nuxt 3 root directory structure (no `app/` directory), which Nuxt 4 detects automatically.

@@ -86,7 +86,7 @@
             :position="position"
             :kanban-step="kanbanStep"
             :disabled="loading || dataLoading"
-            @add="onAdd"
+            @move="onMove"
             @create-action="onCreateAction"
             @event="onEvent"
           />
@@ -127,7 +127,7 @@
 import _ from 'lodash'
 import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon } from '@heroicons/vue/24/outline'
 import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
-import type { AddEvent, KanbanEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
+import type { KanbanEvent, KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
 import type { ActionStoreModalExpose } from '~/types/components/position/candidate/action/storeModal.types'
 import type { PositionProcessStepStoreModalExpose } from '~/types/components/position/processStep/storeModal.types'
 import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
@@ -232,10 +232,11 @@ function sortPositionCandidates(positionCandidates: PositionCandidate[]): Positi
   return positionCandidates.sort(comparePositionCandidates)
 }
 
-async function onAdd(event: AddEvent): Promise<void> {
-  const positionCandidateId = parseInt(event.item.getAttribute('data-id') as string)
-  const fromStepId = parseInt(event.from.getAttribute('data-id') as string)
-  const toStepId = parseInt(event.to.getAttribute('data-id') as string)
+async function onMove({ positionCandidateId, fromStepId, toStepId }: KanbanMoveEvent): Promise<void> {
+  const fromStep = kanbanSteps.value!.find(item => item.step.id === fromStepId)!
+  const toStep = kanbanSteps.value!.find(item => item.step.id === toStepId)!
+
+  transferPositionCandidate(positionCandidateId, fromStep, toStep)
 
   loading.value = true
 
@@ -247,27 +248,11 @@ async function onAdd(event: AddEvent): Promise<void> {
 
   loading.value = false
 
-  const fromStep = kanbanSteps.value!.find(item => item.step.id === fromStepId)!
-  const toStep = kanbanSteps.value!.find(item => item.step.id === toStepId)!
-
-  const oldIndex = event.oldIndex
-  const newIndex = toStep.positionCandidates.length > 1 ? event.newIndex : event.newIndex - 1 // probably a bug
-
-  // if request fails, revert back the action
   if (!result.success) {
-    // first push the object into the old array
-    fromStep.positionCandidates.splice(oldIndex, 0, toStep.positionCandidates[newIndex]!)
-
-    // now remove the object from the new array
-    toStep.positionCandidates.splice(newIndex, 1)
-
-    refreshCounts()
+    transferPositionCandidate(positionCandidateId, toStep, fromStep)
 
     return
   }
-
-  // if requests passes, refresh the data in the grid
-  // and check action modal
 
   await toaster.success({
     title: {
@@ -280,14 +265,8 @@ async function onAdd(event: AddEvent): Promise<void> {
 
   const { positionCandidate } = result.result
 
-  // replace existing positionCandidate model
-  // with updated one
-  toStep.positionCandidates.splice(newIndex, 1, positionCandidate)
+  toStep.positionCandidates.splice(toStep.positionCandidates.findIndex(item => item.id === positionCandidateId), 1, positionCandidate)
 
-  // refresh counts of kanban steps
-  refreshCounts()
-
-  // refresh order
   refreshOrder()
 
   const movedForward = fromStep.step.order < toStep.step.order
@@ -396,6 +375,19 @@ async function refreshPositionCandidate(id: number): Promise<void> {
   refreshOrder()
 
   loading.value = false
+}
+
+function transferPositionCandidate(positionCandidateId: number, fromStep: KanbanStep, toStep: KanbanStep): void {
+  const index = fromStep.positionCandidates.findIndex(item => item.id === positionCandidateId)
+
+  if (index === -1) {
+    return
+  }
+
+  toStep.positionCandidates.push(...fromStep.positionCandidates.splice(index, 1))
+
+  refreshCounts()
+  refreshOrder()
 }
 
 function refreshCounts(): void {

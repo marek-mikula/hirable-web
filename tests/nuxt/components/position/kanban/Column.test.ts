@@ -4,10 +4,19 @@ import Column from '~/components/position/kanban/Column.vue'
 import type { PositionCandidate, PositionShow } from '~/repositories/resources'
 import type { KanbanStep } from '~/types/components/position/kanban/table.types'
 import { PROCESS_STEP } from '~/types/enums'
+import type { UseSortableOptions } from '~/types/composables/sortable.types'
 
 const { canUpdatePosition } = vi.hoisted(() => ({
   canUpdatePosition: vi.fn(() => true),
 }))
+
+const { sortableOptions } = vi.hoisted(() => ({
+  sortableOptions: { value: null as UseSortableOptions | null },
+}))
+
+mockNuxtImport('useSortable', () => (_element: unknown, options: UseSortableOptions) => {
+  sortableOptions.value = options
+})
 
 mockNuxtImport('usePolicy', () => () => ({
   position: { update: canUpdatePosition },
@@ -64,5 +73,19 @@ describe('position kanban column', () => {
     const wrapper = await mountColumn(PROCESS_STEP.PLACEMENT, 1)
 
     expect(wrapper.findComponent({ name: 'CommonBadge' }).exists()).toBe(false)
+  })
+
+  it('emits the moved candidate when a candidate is dropped into the column', async () => {
+    const wrapper = await mountColumn(PROCESS_STEP.SHORTLIST, 0)
+
+    const item = document.createElement('div')
+    item.dataset.id = '5'
+    const from = document.createElement('div')
+    from.dataset.id = '7'
+
+    sortableOptions.value!.onAdd!({ item, from, to: from, oldIndex: 0, newIndex: 0 })
+
+    expect(sortableOptions.value).toMatchObject({ group: 'positionCandidates', handle: '.candidate-drag-handle', sort: false })
+    expect(wrapper.emitted('move')).toEqual([[{ positionCandidateId: 5, fromStepId: 7, toStepId: 1 }]])
   })
 })

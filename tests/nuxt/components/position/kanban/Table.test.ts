@@ -6,8 +6,8 @@ import type { ComponentPublicInstance } from 'vue'
 import Column from '~/components/position/kanban/Column.vue'
 import Table from '~/components/position/kanban/Table.vue'
 import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
-import type { KanbanStep } from '~/types/components/position/kanban/table.types'
-import { RESPONSE_CODE } from '~/types/enums'
+import type { KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
+import { POSITION_CANDIDATE_PRIORITY, RESPONSE_CODE } from '~/types/enums'
 
 function processStep(id: number, label: string): PositionProcessStep {
   return {
@@ -30,12 +30,16 @@ const { setStep, toastError } = vi.hoisted(() => ({
   toastError: vi.fn(() => Promise.resolve()),
 }))
 
+const { indexPositionCandidates } = vi.hoisted(() => ({
+  indexPositionCandidates: vi.fn(),
+}))
+
 mockNuxtImport('useApi', () => () => ({
   positionProcessStep: {
     index: () => Promise.resolve({ _data: { data: { positionProcessSteps: processSteps } } }),
   },
   positionCandidate: {
-    index: () => Promise.resolve({ _data: { data: { positionCandidates: [] } } }),
+    index: indexPositionCandidates,
     setStep,
   },
 }))
@@ -50,7 +54,32 @@ function emitFromColumn(wrapper: Awaited<ReturnType<typeof mountKanban>>, index:
   column.$emit('event', event)
 }
 
-async function mountKanban(positionId: number) {
+function positionCandidate(id: number, stepId: number, fullName: string = 'John Doe'): PositionCandidate {
+  return {
+    id,
+    positionId: 3,
+    priority: POSITION_CANDIDATE_PRIORITY.NONE,
+    updatedAt: `2026-11-1${id}T10:00:00+01:00`,
+    step: processStep(stepId, `Step ${stepId}`),
+    candidate: { id, fullName },
+  } as unknown as PositionCandidate
+}
+
+function emitMove(wrapper: Awaited<ReturnType<typeof mountKanban>>, event: KanbanMoveEvent): void {
+  ;(wrapper.findAllComponents(Column)[0]!.vm as ComponentPublicInstance).$emit('move', event)
+}
+
+function stepCandidateIds(wrapper: Awaited<ReturnType<typeof mountKanban>>): number[][] {
+  return wrapper.findAllComponents(Column).map(column => (column.props('kanbanStep') as KanbanStep).positionCandidates.map(item => item.id))
+}
+
+function stepCounts(wrapper: Awaited<ReturnType<typeof mountKanban>>): number[] {
+  return wrapper.findAllComponents(Column).map(column => (column.props('kanbanStep') as KanbanStep).count)
+}
+
+async function mountKanban(positionId: number, positionCandidates: PositionCandidate[] = []) {
+  indexPositionCandidates.mockResolvedValue({ _data: { data: { positionCandidates } } })
+
   const wrapper = await mountSuspended(Table, {
     props: { position: { id: positionId } as PositionShow },
     global: { stubs: { PositionKanbanCard: true } },
@@ -82,31 +111,48 @@ describe('position kanban table', () => {
     expect(wrapper.text()).not.toContain('Second round')
   })
 
-  it('shows an error when all job seats of the position are filled', async () => {
+  it('moves a candidate to another step', async () => {
+    setStep.mockResolvedValueOnce({ _data: { data: { positionCandidate: positionCandidate(5, 2) } } })
+
+    const wrapper = await mountKanban(3, [positionCandidate(5, 1)])
+
+    emitMove(wrapper, { positionCandidateId: 5, fromStepId: 1, toStepId: 2 })
+    await flushPromises()
+
+    expect(setStep).toHaveBeenCalledWith(3, 5, 2)
+    expect(stepCandidateIds(wrapper)).toEqual([[], [5]])
+    expect(stepCounts(wrapper)).toEqual([0, 1])
+  })
+
+  it('returns the candidate back and shows an error when all job seats of the position are filled', async () => {
     const error = new FetchError('Job seats filled')
     error.response = { _data: { code: RESPONSE_CODE.JOB_SEATS_FILLED } } as never
     setStep.mockRejectedValueOnce(error)
 
-    const wrapper = await mountKanban(3)
+    const wrapper = await mountKanban(4, [positionCandidate(5, 1)])
 
-    const toColumn = wrapper.findAllComponents(Column)[1]!
-    const kanbanStep = toColumn.props('kanbanStep') as KanbanStep
-    kanbanStep.positionCandidates.push({ id: 5 } as PositionCandidate)
-
-    const element = (id: string) => ({ getAttribute: () => id }) as unknown as HTMLElement
-
-    ;(wrapper.findAllComponents(Column)[0]!.vm as ComponentPublicInstance).$emit('add', {
-      item: element('5'),
-      from: element('1'),
-      to: element('2'),
-      oldIndex: 0,
-      newIndex: 1,
-    })
+    emitMove(wrapper, { positionCandidateId: 5, fromStepId: 1, toStepId: 2 })
     await flushPromises()
 
-    expect(setStep).toHaveBeenCalledWith(3, 5, 2)
     expect(toastError).toHaveBeenCalledWith({ title: 'toast.position.candidate.jobSeatsFilled' })
-    expect((wrapper.findAllComponents(Column)[1]!.props('kanbanStep') as KanbanStep).count).toBe(0)
-    expect((wrapper.findAllComponents(Column)[0]!.props('kanbanStep') as KanbanStep).count).toBe(1)
+    expect(stepCandidateIds(wrapper)).toEqual([[5], []])
+    expect(stepCounts(wrapper)).toEqual([1, 0])
+  })
+
+  it('moves a candidate correctly while the candidates are searched', async () => {
+    setStep.mockResolvedValueOnce({ _data: { data: { positionCandidate: positionCandidate(5, 2, 'John Doe') } } })
+
+    const wrapper = await mountKanban(5, [positionCandidate(4, 1, 'Jane Roe'), positionCandidate(5, 1, 'John Doe'), positionCandidate(6, 2, 'Jack Poe')])
+
+    await wrapper.find('input[type="search"]').setValue('John')
+    await flushPromises()
+
+    emitMove(wrapper, { positionCandidateId: 5, fromStepId: 1, toStepId: 2 })
+    await flushPromises()
+
+    await wrapper.find('input[type="search"]').setValue('')
+    await flushPromises()
+
+    expect(stepCandidateIds(wrapper)).toEqual([[4], [5, 6]])
   })
 })

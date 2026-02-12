@@ -15,3 +15,7 @@ export function getEnumValues<T extends object>(enumObj: T): (T[keyof T])[] {
 export function isEnumValue<T extends object>(enumObj: T, value: unknown): value is T[keyof T] {
   return (getEnumValues(enumObj) as unknown[]).includes(value)
 }
+
+export function moveArrayItem(array: unknown[], oldIndex: number, newIndex: number): void {
+  array.splice(newIndex, 0, ...array.splice(oldIndex, 1))
+}

@@ -40,32 +40,21 @@
 
     <!-- kanban column body -->
     <div class="p-2.5 relative flex flex-col flex-1 min-h-0">
-      <Draggable
+      <div
+        ref="candidateList"
         class="flex-1 min-h-0 flex-col space-y-2.5"
-        group="positionCandidates"
-        handle=".candidate-drag-handle"
-        item-key="id"
         :data-id="kanbanStep.step.id"
-        :list="kanbanStep.positionCandidates"
-        :empty-insert-hreshold="50"
-        :sort="false"
-        :disabled="disabled"
-        :scroll="true"
-        :scroll-sensitivity="80"
-        :scroll-speed="20"
-        :force-auto-scroll-fallback="true"
-        @add="onAdd"
       >
-        <template #item="{ element: positionCandidate }">
-          <PositionKanbanCard
-            :position="position"
-            :position-candidate="positionCandidate"
-            :disabled="disabled"
-            @create-action="onCreateAction"
-            @event="event => emit('event', event)"
-          />
-        </template>
-      </Draggable>
+        <PositionKanbanCard
+          v-for="positionCandidate in kanbanStep.positionCandidates"
+          :key="positionCandidate.id"
+          :position="position"
+          :position-candidate="positionCandidate"
+          :disabled="disabled"
+          @create-action="onCreateAction"
+          @event="event => emit('event', event)"
+        />
+      </div>
     </div>
 
     <Teleport to="#teleports">
@@ -80,7 +69,6 @@
 </template>
 
 <script lang="ts" setup>
-import Draggable from 'vuedraggable'
 import type {
   PositionCandidate,
   PositionShow,
@@ -88,7 +76,7 @@ import type {
 } from '~/repositories/resources'
 import { getProcessStepLabel } from '~/functions/processStep'
 import { isEnumValue } from '~/functions/common'
-import type { AddEvent, KanbanEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
+import type { KanbanEvent, KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
 import type { ACTION_TYPE } from '~/types/enums'
 import { PROCESS_STEP } from '~/types/enums'
 import { TrashIcon } from '@heroicons/vue/24/outline'
@@ -101,7 +89,7 @@ const props = defineProps<{
 }>()
 
 const emit = defineEmits<{
-  (e: 'add', event: AddEvent): void
+  (e: 'move', event: KanbanMoveEvent): void
   (e: 'createAction', action: ACTION_TYPE, positionCandidate: PositionCandidate): void
   (e: 'event', event: KanbanEvent): void
 }>()
@@ -113,6 +101,26 @@ const api = useApi()
 const { t } = useI18n()
 
 const positionProcessStepUpdateModal = ref<PositionProcessStepUpdateModalExpose>()
+const candidateList = useTemplateRef<HTMLElement>('candidateList')
+
+useSortable(candidateList, {
+  group: 'positionCandidates',
+  handle: '.candidate-drag-handle',
+  sort: false,
+  emptyInsertThreshold: 5,
+  scroll: true,
+  scrollSensitivity: 80,
+  scrollSpeed: 20,
+  forceAutoScrollFallback: true,
+  disabled: () => props.disabled,
+  onAdd: ({ item, from }) => {
+    emit('move', {
+      positionCandidateId: parseInt(item.dataset.id!),
+      fromStepId: parseInt(from.dataset.id!),
+      toStepId: props.kanbanStep.step.id,
+    })
+  },
+})
 
 const showJobSeats = computed<boolean>(() => {
   const { step } = props.kanbanStep.step
@@ -123,10 +131,6 @@ const showJobSeats = computed<boolean>(() => {
 const showSettingsDropdown = computed<boolean>(() => {
   return policy.positionProcessStep.update(props.kanbanStep.step, props.position)
 })
-
-function onAdd(event: AddEvent): void {
-  emit('add', event)
-}
 
 function onCreateAction(action: ACTION_TYPE, positionCandidate: PositionCandidate): void {
   emit('createAction', action, positionCandidate)

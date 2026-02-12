@@ -22,25 +22,21 @@
                 required
               />
 
-              <Draggable
-                v-model="order"
-                tag="ul"
+              <ul
+                ref="orderList"
                 class="space-y-1"
-                handle=".drag-handle"
-                item-key="key"
-                easing="cubic-bezier(1, 0, 0, 1)"
-                direction="vertical"
-                :animation="200"
               >
-                <template #item="{ element: step }">
-                  <li class="border border-gray-200 rounded-md bg-gray-50 py-1 px-2 flex items-center space-x-2">
-                    <ArrowsPointingOutIcon class="shrink-0 size-5 drag-handle cursor-move" />
-                    <span class="flex-1 text-sm">
-                      {{ getProcessStepLabel(step) }}
-                    </span>
-                  </li>
-                </template>
-              </Draggable>
+                <li
+                  v-for="step in order"
+                  :key="step.id"
+                  class="border border-gray-200 rounded-md bg-gray-50 py-1 px-2 flex items-center space-x-2"
+                >
+                  <ArrowsPointingOutIcon class="shrink-0 size-5 drag-handle cursor-move" />
+                  <span class="flex-1 text-sm">
+                    {{ getProcessStepLabel(step) }}
+                  </span>
+                </li>
+              </ul>
             </div>
           </div>
         </div>
@@ -65,13 +61,13 @@
 
 <script setup lang="ts">
 import _ from 'lodash'
-import Draggable from 'vuedraggable'
 import { ViewColumnsIcon, ArrowsPointingOutIcon } from '@heroicons/vue/24/outline'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { PositionShow, PositionProcessStep } from '~/repositories/resources'
 import type { SetOrderData } from '~/repositories/positionProcessStep/inputs'
 import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
 import { getProcessStepLabel } from '~/functions/processStep'
+import { moveArrayItem } from '~/functions/common'
 
 const props = defineProps<{
   position: PositionShow
@@ -85,6 +81,15 @@ const toaster = useToaster()
 
 const opened = ref<boolean>(false)
 const order = ref<PositionProcessStep[]>([])
+
+const orderList = useTemplateRef<HTMLElement>('orderList')
+
+useSortable(orderList, {
+  handle: '.drag-handle',
+  onUpdate: ({ oldIndex, newIndex }) => {
+    moveArrayItem(order.value, oldIndex, newIndex)
+  },
+})
 
 const handler: FormHandler = {
   async onSubmit(): Promise<void> {

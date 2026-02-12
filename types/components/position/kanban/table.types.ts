@@ -3,12 +3,10 @@ import type {
   PositionProcessStep,
 } from '~/repositories/resources'
 
-export interface AddEvent extends CustomEvent {
-  from: HTMLElement
-  to: HTMLElement
-  item: HTMLElement
-  oldIndex: number
-  newIndex: number
+export type KanbanMoveEvent = {
+  positionCandidateId: number
+  fromStepId: number
+  toStepId: number
 }
 
 export interface KanbanStep {

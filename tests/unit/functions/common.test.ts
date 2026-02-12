@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatNumberToK, getEnumValues, isEnumValue } from '~/functions/common'
+import { formatNumberToK, getEnumValues, isEnumValue, moveArrayItem } from '~/functions/common'
 import { LANGUAGE, ORDER } from '~/types/enums'
 
 describe('formatNumberToK', () => {
@@ -28,5 +28,17 @@ describe('isEnumValue', () => {
     expect(isEnumValue(LANGUAGE, 'de')).toBe(false)
     expect(isEnumValue(LANGUAGE, null)).toBe(false)
     expect(isEnumValue(LANGUAGE, 'CS')).toBe(false)
+  })
+})
+
+describe('moveArrayItem', () => {
+  it('moves an item forward and backward in the array', () => {
+    const items = ['a', 'b', 'c', 'd']
+
+    moveArrayItem(items, 0, 2)
+    expect(items).toEqual(['b', 'c', 'a', 'd'])
+
+    moveArrayItem(items, 3, 0)
+    expect(items).toEqual(['d', 'b', 'c', 'a'])
   })
 })

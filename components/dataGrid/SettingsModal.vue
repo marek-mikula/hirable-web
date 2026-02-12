@@ -21,31 +21,27 @@
               required
             />
 
-            <Draggable
-              v-model="data.columns"
-              tag="ul"
+            <ul
+              ref="columnList"
               class="space-y-1"
-              handle=".drag-handle"
-              item-key="key"
-              easing="cubic-bezier(1, 0, 0, 1)"
-              direction="vertical"
-              :animation="200"
             >
-              <template #item="{ element: column }">
-                <li class="border border-gray-200 rounded-md bg-gray-50 py-1 px-2 flex items-center space-x-2">
-                  <ArrowsPointingOutIcon class="shrink-0 size-5 drag-handle cursor-move" />
-                  <span class="flex-1 text-sm">
-                    {{ $t(column.label) }}
-                  </span>
-                  <FormCheckbox
-                    v-model="column.enabled"
-                    :name="`grid-${grid.identifier}-column-${column.key}`"
-                    :disabled="! column.allowToggle"
-                    class="shrink-0"
-                  />
-                </li>
-              </template>
-            </Draggable>
+              <li
+                v-for="column in data.columns"
+                :key="column.key"
+                class="border border-gray-200 rounded-md bg-gray-50 py-1 px-2 flex items-center space-x-2"
+              >
+                <ArrowsPointingOutIcon class="shrink-0 size-5 drag-handle cursor-move" />
+                <span class="flex-1 text-sm">
+                  {{ $t(column.label) }}
+                </span>
+                <FormCheckbox
+                  v-model="column.enabled"
+                  :name="`grid-${grid.identifier}-column-${column.key}`"
+                  :disabled="! column.allowToggle"
+                  class="shrink-0"
+                />
+              </li>
+            </ul>
           </div>
 
           <div class="p-4 space-y-3">
@@ -112,7 +108,6 @@
 </template>
 
 <script setup lang="ts">
-import Draggable from 'vuedraggable'
 import _ from 'lodash'
 import {
   ArrowsPointingOutIcon,
@@ -122,6 +117,7 @@ import type { FormHandler } from '~/types/components/common/form.types'
 import type { Grid } from '~/repositories/resources'
 import type { UpdateSettingsData } from '~/repositories/grid/inputs'
 import type { SettingsModalData } from '~/types/components/dataGrid/settingsModal.types'
+import { moveArrayItem } from '~/functions/common'
 
 const props = defineProps<{
   grid: Grid
@@ -142,6 +138,15 @@ const data = ref<SettingsModalData>({
   stickyHeader: true,
   stickyFooter: true,
   columns: [],
+})
+
+const columnList = useTemplateRef<HTMLElement>('columnList')
+
+useSortable(columnList, {
+  handle: '.drag-handle',
+  onUpdate: ({ oldIndex, newIndex }) => {
+    moveArrayItem(data.value.columns, oldIndex, newIndex)
+  },
 })
 
 const handler: FormHandler = {
