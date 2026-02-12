@@ -1,7 +1,10 @@
 <template>
   <CommonPopover tag="span">
     <template #default>
-      <PositionCandidateScoreBadge :position-candidate="positionCandidate" />
+      <PositionCandidateScoreBadge
+        :position-candidate="positionCandidate"
+        hide-tooltip
+      />
     </template>
 
     <template #popover>

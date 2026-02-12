@@ -3,9 +3,9 @@ import { describe, expect, it } from 'vitest'
 import Badge from '~/components/position/candidate/score/Badge.vue'
 import { HURDLE_RESULT } from '~/types/enums'
 
-function mountBadge(totalScore: number, hurdleResult: HURDLE_RESULT) {
+function mountBadge(totalScore: number, hurdleResult: HURDLE_RESULT, hideTooltip = false) {
   return mountSuspended(Badge, {
-    props: { positionCandidate: { totalScore, hurdleResult } },
+    props: { positionCandidate: { totalScore, hurdleResult }, hideTooltip },
   })
 }
 
@@ -21,5 +21,14 @@ describe('position candidate score badge', () => {
 
     expect(wrapper.text()).toContain(label)
     expect(wrapper.html()).toContain(colorClass)
+  })
+
+  it('shows the hurdle result in a tooltip unless the tooltip is hidden', async () => {
+    const withTooltip = await mountBadge(65, HURDLE_RESULT.UNVERIFIED)
+    const withoutTooltip = await mountBadge(65, HURDLE_RESULT.UNVERIFIED, true)
+
+    expect((withTooltip.element as HTMLElement).className).toBe('inline-flex')
+    expect((withoutTooltip.element as HTMLElement).className).not.toBe('inline-flex')
+    expect(withoutTooltip.findComponent({ name: 'CommonBadge' }).props('icon')).toBeDefined()
   })
 })

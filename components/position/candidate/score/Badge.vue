@@ -1,6 +1,6 @@
 <template>
   <span
-    v-if="hurdleTooltip"
+    v-if="hurdleTooltip && !hideTooltip"
     v-tooltip="hurdleTooltip"
     class="inline-flex"
   >
@@ -14,6 +14,7 @@
     v-else
     :label="label"
     :variant="variant"
+    :icon="hurdleIcon"
   />
 </template>
 
@@ -25,9 +26,12 @@ import type { PositionCandidate } from '~/repositories/resources'
 import { HURDLE_RESULT, SCORE_BAND } from '~/types/enums'
 import { getScoreBand } from '~/functions/score'
 
-const props = defineProps<{
+const props = withDefaults(defineProps<{
   positionCandidate: Pick<PositionCandidate, 'totalScore' | 'hurdleResult'>
-}>()
+  hideTooltip?: boolean
+}>(), {
+  hideTooltip: false,
+})
 
 const { t } = useI18n()
 
