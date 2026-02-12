@@ -221,7 +221,7 @@
 import _ from 'lodash'
 import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon, ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/24/outline'
 import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
-import type { KanbanEvent, KanbanFilter, KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
+import type { KanbanEvent, KanbanMoveEvent, KanbanSettings, KanbanStep } from '~/types/components/position/kanban/table.types'
 import type { SelectOption } from '~/types/common'
 import type { ActionStoreModalExpose } from '~/types/components/position/candidate/action/storeModal.types'
 import type { PositionKanbanMoveModalExpose } from '~/types/components/position/kanban/moveModal.types'
@@ -229,7 +229,7 @@ import type { PositionProcessStepStoreModalExpose } from '~/types/components/pos
 import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
 import { getProcessStepLabel, isProcessStep } from '~/functions/processStep'
 import { getEnumValues } from '~/functions/common'
-import { isKanbanFilterActive, matchesKanbanFilter, sortPositionCandidates } from '~/functions/kanban'
+import { createEmptyKanbanFilter, isKanbanFilterActive, matchesKanbanFilter, sortPositionCandidates } from '~/functions/kanban'
 import { positionCandidateConfig } from '~/config/positionCandidate'
 import type { ACTION_TYPE } from '~/types/enums'
 import { HURDLE_RESULT, KANBAN_SORT, POSITION_CANDIDATE_PRIORITY, PROCESS_STEP, RESPONSE_CODE, SCORE_BAND } from '~/types/enums'
@@ -262,17 +262,16 @@ const columnsContainer = useTemplateRef<HTMLElement>('columnsContainer')
 const { canScrollLeft, canScrollRight, scrollLeft, scrollRight, update: updateHorizontalScroll } = useHorizontalScroll(columnsContainer, positionCandidateConfig.kanbanScrollStep)
 
 const candidateStoreModalOpened = ref(false)
-const collapsedStepIds = ref<number[]>([])
 
-const filter = ref<KanbanFilter>({
-  search: null,
-  priority: null,
-  scoreBand: null,
-  hurdleResult: null,
-  idleOnly: false,
+const settings = useLocalStorageState<KanbanSettings>(() => `kanban-settings-${props.position.id}`, {
+  filter: createEmptyKanbanFilter(),
+  sort: KANBAN_SORT.DEFAULT,
+  hideEmpty: false,
+  collapsedStepIds: null,
 })
-const sort = ref<KANBAN_SORT>(KANBAN_SORT.DEFAULT)
-const hideEmpty = ref<boolean>(false)
+const filter = toRef(settings.value, 'filter')
+const sort = toRef(settings.value, 'sort')
+const hideEmpty = toRef(settings.value, 'hideEmpty')
 const loading = ref<boolean>(false)
 
 const visibleSteps = computed<KanbanStep[]>(() => {
@@ -285,6 +284,12 @@ const visibleSteps = computed<KanbanStep[]>(() => {
 })
 
 const isFilterActive = computed<boolean>(() => isKanbanFilterActive(filter.value))
+
+const collapsedStepIds = computed<number[]>(() => {
+  return settings.value.collapsedStepIds ?? (kanbanSteps.value ?? [])
+    .filter(kanbanStep => isProcessStep(kanbanStep.step, PROCESS_STEP.REJECTED))
+    .map(kanbanStep => kanbanStep.step.id)
+})
 
 const priorityOptions = computed<SelectOption[]>(() => getEnumValues(POSITION_CANDIDATE_PRIORITY).map(priority => ({
   value: priority,
@@ -505,17 +510,11 @@ async function onMoveToStep(positionCandidates: PositionCandidate[], toStepId: n
 }
 
 function resetFilter(): void {
-  filter.value = {
-    search: null,
-    priority: null,
-    scoreBand: null,
-    hurdleResult: null,
-    idleOnly: false,
-  }
+  filter.value = createEmptyKanbanFilter()
 }
 
 function toggleCollapsedStep(stepId: number): void {
-  collapsedStepIds.value = collapsedStepIds.value.includes(stepId)
+  settings.value.collapsedStepIds = collapsedStepIds.value.includes(stepId)
     ? collapsedStepIds.value.filter(item => item !== stepId)
     : [...collapsedStepIds.value, stepId]
 }
@@ -541,12 +540,4 @@ function refreshCounts(): void {
 watch(visibleSteps, () => {
   void nextTick(updateHorizontalScroll)
 })
-
-watch(kanbanSteps, (steps, oldSteps) => {
-  if (!steps || oldSteps) {
-    return
-  }
-
-  collapsedStepIds.value = steps.filter(kanbanStep => isProcessStep(kanbanStep.step, PROCESS_STEP.REJECTED)).map(kanbanStep => kanbanStep.step.id)
-}, { immediate: true })
 </script>

@@ -213,4 +213,15 @@ describe('position kanban table', () => {
     await scoreBandSelect.find('select').setValue(SCORE_BAND.STRONG)
     expect(stepCandidateIds(wrapper)[0]).toEqual([5, 6])
   })
+
+  it('restores the kanban settings of the position', async () => {
+    localStorage.setItem('kanban-settings-10', JSON.stringify({ hideEmpty: true, sort: KANBAN_SORT.NAME, collapsedStepIds: [2] }))
+
+    const wrapper = await mountKanban(10, [positionCandidate(4, 1, 'Zoe'), positionCandidate(5, 1, 'Adam')])
+
+    expect(stepCandidateIds(wrapper)).toEqual([[5, 4]])
+    expect(wrapper.findAllComponents(Column).map(column => column.props('collapsed') as boolean)).toEqual([false])
+
+    localStorage.removeItem('kanban-settings-10')
+  })
 })

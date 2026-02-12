@@ -5,6 +5,16 @@ import { comparePositionCandidates, getScoreBand } from '~/functions/score'
 import { positionCandidateConfig } from '~/config/positionCandidate'
 import { searchInString } from '~/utils/helpers'
 
+export function createEmptyKanbanFilter(): KanbanFilter {
+  return {
+    search: null,
+    priority: null,
+    scoreBand: null,
+    hurdleResult: null,
+    idleOnly: false,
+  }
+}
+
 export function matchesKanbanFilter(positionCandidate: PositionCandidate, filter: KanbanFilter): boolean {
   if (filter.search && !searchInString(positionCandidate.candidate.fullName, filter.search)) {
     return false
