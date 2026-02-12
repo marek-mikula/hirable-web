@@ -1,7 +1,7 @@
 <template>
-  <div class="shrink-0 w-[350px] flex flex-col border border-gray-200 rounded-md overflow-hidden shadow-xs">
+  <div class="shrink-0 w-[350px] max-h-[calc(100dvh-17rem)] min-h-80 flex flex-col border border-gray-200 rounded-md overflow-hidden shadow-xs">
     <!-- kanban column header -->
-    <div class="flex items-center py-2 px-2.5 bg-gray-100 border-b border-gray-200 space-x-2">
+    <div class="shrink-0 flex items-center py-2 px-2.5 bg-gray-100 border-b border-gray-200 space-x-2">
       <!-- kanban column title -->
       <h2 class="flex-1 min-w-0 text-base font-medium flex items-center space-x-1">
         <span class="truncate">
@@ -39,7 +39,7 @@
     </div>
 
     <!-- kanban column body -->
-    <div class="p-2.5 relative flex flex-col flex-1 min-h-0">
+    <div class="p-2.5 relative flex flex-col flex-1 min-h-0 overflow-y-auto">
       <div
         ref="candidateList"
         class="flex-1 min-h-0 flex-col space-y-2.5"
