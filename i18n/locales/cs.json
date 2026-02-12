@@ -792,7 +792,21 @@
             "hideEmpty": "Skrýt prázdné sloupce",
             "settings": "Nastavení kanban tabulky",
             "columnSettings": "Nastavení sloupce",
-            "jobSeats": "Obsazeno {filled}/{total}"
+            "jobSeats": "Obsazeno {filled}/{total}",
+            "filters": {
+              "priority": "Libovolná priorita",
+              "scoreBand": "Libovolná AI shoda",
+              "hurdleResult": "Libovolné požadavky",
+              "idleOnly": "Nečinní {days}+ dny",
+              "reset": "Zrušit filtry"
+            },
+            "sort": "Řadit podle",
+            "sorts": {
+              "default": "Priority a AI skóre",
+              "score": "AI skóre",
+              "name": "Jména",
+              "createdAt": "Od nejnovějších"
+            }
           }
         },
         "advertisements": {

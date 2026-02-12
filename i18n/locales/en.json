@@ -792,7 +792,21 @@
             "hideEmpty": "Hide empty columns",
             "settings": "Kanban table settings",
             "columnSettings": "Column settings",
-            "jobSeats": "Filled {filled}/{total}"
+            "jobSeats": "Filled {filled}/{total}",
+            "filters": {
+              "priority": "Any priority",
+              "scoreBand": "Any AI fit",
+              "hurdleResult": "Any requirements",
+              "idleOnly": "Idle for {days}+ days",
+              "reset": "Reset filters"
+            },
+            "sort": "Sort by",
+            "sorts": {
+              "default": "Priority and AI score",
+              "score": "AI score",
+              "name": "Name",
+              "createdAt": "Newest first"
+            }
           }
         },
         "advertisements": {

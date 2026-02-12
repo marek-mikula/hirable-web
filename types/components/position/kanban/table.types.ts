@@ -2,6 +2,7 @@ import type {
   PositionCandidate,
   PositionProcessStep,
 } from '~/repositories/resources'
+import type { HURDLE_RESULT, POSITION_CANDIDATE_PRIORITY, SCORE_BAND } from '~/types/enums'
 
 export type KanbanMoveEvent = {
   positionCandidateId: number
@@ -27,4 +28,12 @@ export type KanbanEvent = {
 } | {
   event: 'positionProcessStepUpdated'
   positionProcessStep: PositionProcessStep
+}
+
+export type KanbanFilter = {
+  search: string | null
+  priority: POSITION_CANDIDATE_PRIORITY | null
+  scoreBand: SCORE_BAND | null
+  hurdleResult: HURDLE_RESULT | null
+  idleOnly: boolean
 }

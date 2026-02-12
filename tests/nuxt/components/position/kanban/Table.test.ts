@@ -7,7 +7,7 @@ import Column from '~/components/position/kanban/Column.vue'
 import Table from '~/components/position/kanban/Table.vue'
 import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
 import type { KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
-import { POSITION_CANDIDATE_PRIORITY, PROCESS_STEP, RESPONSE_CODE } from '~/types/enums'
+import { KANBAN_SORT, POSITION_CANDIDATE_PRIORITY, PROCESS_STEP, RESPONSE_CODE, SCORE_BAND } from '~/types/enums'
 
 function processStep(id: number, label: string): PositionProcessStep {
   return {
@@ -194,5 +194,23 @@ describe('position kanban table', () => {
     expect(collapsedStates()).toEqual([true, false, true])
 
     processSteps.pop()
+  })
+
+  it('filters and sorts candidates in the columns', async () => {
+    const wrapper = await mountKanban(9, [
+      { ...positionCandidate(4, 1, 'Zoe'), totalScore: 30 },
+      { ...positionCandidate(5, 1, 'Adam'), totalScore: 90 },
+      { ...positionCandidate(6, 1, 'Mark'), totalScore: 85 },
+    ])
+
+    const selects = wrapper.findAllComponents({ name: 'FormBasicSelect' })
+    const sortSelect = selects.find(select => select.props('name') === 'sort')!
+    const scoreBandSelect = selects.find(select => select.props('name') === 'scoreBand')!
+
+    await sortSelect.find('select').setValue(KANBAN_SORT.NAME)
+    expect(stepCandidateIds(wrapper)[0]).toEqual([5, 6, 4])
+
+    await scoreBandSelect.find('select').setValue(SCORE_BAND.STRONG)
+    expect(stepCandidateIds(wrapper)[0]).toEqual([5, 6])
   })
 })

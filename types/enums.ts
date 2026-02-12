@@ -267,6 +267,13 @@ export enum HURDLE_RESULT {
   FAILED = 'failed',
 }
 
+export enum KANBAN_SORT {
+  DEFAULT = 'default',
+  SCORE = 'score',
+  NAME = 'name',
+  CREATED_AT = 'createdAt',
+}
+
 export enum SCORE_BAND {
   STRONG = 'strong',
   GOOD = 'good',

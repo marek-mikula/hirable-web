@@ -11,7 +11,7 @@
           @click="() => refresh()"
         />
         <FormInput
-          v-model="search"
+          v-model="filter.search"
           type="search"
           name="name"
           class="w-42"
@@ -44,6 +44,58 @@
           :disabled="loading || dataLoading"
           @create-process-step="onCreatePositionProcessStep"
           @set-process-step-order="onPositionProcessStepSetOrder"
+        />
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <FormBasicSelect
+        v-model="filter.priority"
+        name="priority"
+        class="w-44"
+        :options="priorityOptions"
+        :empty-option="$t('page.position.detail.candidates.kanban.filters.priority')"
+        add-empty-option
+      />
+      <FormBasicSelect
+        v-model="filter.scoreBand"
+        name="scoreBand"
+        class="w-44"
+        :options="scoreBandOptions"
+        :empty-option="$t('page.position.detail.candidates.kanban.filters.scoreBand')"
+        add-empty-option
+      />
+      <FormBasicSelect
+        v-model="filter.hurdleResult"
+        name="hurdleResult"
+        class="w-44"
+        :options="hurdleResultOptions"
+        :empty-option="$t('page.position.detail.candidates.kanban.filters.hurdleResult')"
+        add-empty-option
+      />
+      <FormCheckbox
+        v-model="filter.idleOnly"
+        name="idleOnly"
+        :label="$t('page.position.detail.candidates.kanban.filters.idleOnly', { days: positionCandidateConfig.maxIdleDays })"
+      />
+      <CommonButton
+        v-if="isFilterActive"
+        variant="secondary"
+        :size="1"
+        :label="$t('page.position.detail.candidates.kanban.filters.reset')"
+        @click="resetFilter"
+      />
+      <div class="flex items-center gap-x-2 ml-auto">
+        <FormLabel
+          input-id="kanban-sort"
+          :label="$t('page.position.detail.candidates.kanban.sort')"
+        />
+        <FormBasicSelect
+          id="kanban-sort"
+          v-model="sort"
+          name="sort"
+          class="w-48"
+          :options="sortOptions"
         />
       </div>
     </div>
@@ -169,16 +221,18 @@
 import _ from 'lodash'
 import { UserPlusIcon, ArrowPathIcon, MagnifyingGlassIcon, QuestionMarkCircleIcon, ChevronLeftIcon, ChevronRightIcon } from '@heroicons/vue/24/outline'
 import type { PositionCandidate, PositionProcessStep, PositionShow } from '~/repositories/resources'
-import type { KanbanEvent, KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
+import type { KanbanEvent, KanbanFilter, KanbanMoveEvent, KanbanStep } from '~/types/components/position/kanban/table.types'
+import type { SelectOption } from '~/types/common'
 import type { ActionStoreModalExpose } from '~/types/components/position/candidate/action/storeModal.types'
 import type { PositionKanbanMoveModalExpose } from '~/types/components/position/kanban/moveModal.types'
 import type { PositionProcessStepStoreModalExpose } from '~/types/components/position/processStep/storeModal.types'
 import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
 import { getProcessStepLabel, isProcessStep } from '~/functions/processStep'
-import { comparePositionCandidates } from '~/functions/score'
+import { getEnumValues } from '~/functions/common'
+import { isKanbanFilterActive, matchesKanbanFilter, sortPositionCandidates } from '~/functions/kanban'
 import { positionCandidateConfig } from '~/config/positionCandidate'
 import type { ACTION_TYPE } from '~/types/enums'
-import { PROCESS_STEP, RESPONSE_CODE } from '~/types/enums'
+import { HURDLE_RESULT, KANBAN_SORT, POSITION_CANDIDATE_PRIORITY, PROCESS_STEP, RESPONSE_CODE, SCORE_BAND } from '~/types/enums'
 
 const props = defineProps<{
   position: PositionShow
@@ -187,6 +241,7 @@ const props = defineProps<{
 const api = useApi()
 const toaster = useToaster()
 const policy = usePolicy()
+const { t } = useI18n()
 
 const asyncData = useAsyncData<KanbanStep[]>(
   () => `position-kanban-${props.position.id}`,
@@ -209,29 +264,47 @@ const { canScrollLeft, canScrollRight, scrollLeft, scrollRight, update: updateHo
 const candidateStoreModalOpened = ref(false)
 const collapsedStepIds = ref<number[]>([])
 
-const search = ref<string | null>(null)
+const filter = ref<KanbanFilter>({
+  search: null,
+  priority: null,
+  scoreBand: null,
+  hurdleResult: null,
+  idleOnly: false,
+})
+const sort = ref<KANBAN_SORT>(KANBAN_SORT.DEFAULT)
 const hideEmpty = ref<boolean>(false)
 const loading = ref<boolean>(false)
 
 const visibleSteps = computed<KanbanStep[]>(() => {
-  let steps = kanbanSteps.value ?? []
+  const steps = (kanbanSteps.value ?? []).map(step => ({
+    ...step,
+    positionCandidates: sortPositionCandidates(step.positionCandidates.filter(item => matchesKanbanFilter(item, filter.value)), sort.value),
+  }))
 
-  if (search.value) {
-    steps = steps.map((step) => {
-      const filteredCandidates = step.positionCandidates.filter((positionCandidate) => {
-        return searchInString(positionCandidate.candidate.fullName, search.value!)
-      })
-
-      return { ...step, positionCandidates: filteredCandidates }
-    })
-  }
-
-  if (hideEmpty.value) {
-    steps = steps.filter(step => step.positionCandidates.length > 0)
-  }
-
-  return steps
+  return hideEmpty.value ? steps.filter(step => step.positionCandidates.length > 0) : steps
 })
+
+const isFilterActive = computed<boolean>(() => isKanbanFilterActive(filter.value))
+
+const priorityOptions = computed<SelectOption[]>(() => getEnumValues(POSITION_CANDIDATE_PRIORITY).map(priority => ({
+  value: priority,
+  label: t(`model.positionCandidate.priorities.${priority}`),
+})))
+
+const scoreBandOptions = computed<SelectOption[]>(() => getEnumValues(SCORE_BAND).map(scoreBand => ({
+  value: scoreBand,
+  label: t(`model.positionCandidate.scoreBands.${scoreBand}`),
+})))
+
+const hurdleResultOptions = computed<SelectOption[]>(() => getEnumValues(HURDLE_RESULT).map(hurdleResult => ({
+  value: hurdleResult,
+  label: t(`model.positionCandidate.hurdleResults.${hurdleResult}`),
+})))
+
+const sortOptions = computed<SelectOption[]>(() => getEnumValues(KANBAN_SORT).map(kanbanSort => ({
+  value: kanbanSort,
+  label: t(`page.position.detail.candidates.kanban.sorts.${kanbanSort}`),
+})))
 
 const showAddCandidatesButton = computed<boolean>(() => {
   return policy.position.update(props.position)
@@ -253,7 +326,7 @@ async function fetchKanbanSteps(): Promise<KanbanStep[]> {
   const kanbanSteps: KanbanStep[] = []
 
   for (const positionProcessStep of positionProcessSteps) {
-    const stepPositionCandidates = sortPositionCandidates(positionCandidates.filter(item => item.step.id === positionProcessStep.id))
+    const stepPositionCandidates = positionCandidates.filter(item => item.step.id === positionProcessStep.id)
     kanbanSteps.push({
       step: positionProcessStep,
       count: stepPositionCandidates.length,
@@ -274,10 +347,6 @@ async function onSetStepError(e: unknown): Promise<boolean> {
   })
 
   return true
-}
-
-function sortPositionCandidates(positionCandidates: PositionCandidate[]): PositionCandidate[] {
-  return positionCandidates.sort(comparePositionCandidates)
 }
 
 async function onMove({ positionCandidateId, fromStepId, toStepId }: KanbanMoveEvent): Promise<void> {
@@ -314,8 +383,6 @@ async function onMove({ positionCandidateId, fromStepId, toStepId }: KanbanMoveE
   const { positionCandidate } = result.result
 
   toStep.positionCandidates.splice(toStep.positionCandidates.findIndex(item => item.id === positionCandidateId), 1, positionCandidate)
-
-  refreshOrder()
 
   const movedForward = fromStep.step.order < toStep.step.order
 
@@ -422,9 +489,6 @@ async function refreshPositionCandidate(id: number): Promise<void> {
   // set new model to the kanban step
   kanbanStep.positionCandidates.splice(index, 1, result.result)
 
-  // refresh order
-  refreshOrder()
-
   loading.value = false
 }
 
@@ -437,6 +501,16 @@ async function onMoveToStep(positionCandidates: PositionCandidate[], toStepId: n
     }
 
     await onMove({ positionCandidateId: positionCandidate.id, fromStepId: fromStep.step.id, toStepId })
+  }
+}
+
+function resetFilter(): void {
+  filter.value = {
+    search: null,
+    priority: null,
+    scoreBand: null,
+    hurdleResult: null,
+    idleOnly: false,
   }
 }
 
@@ -456,18 +530,11 @@ function transferPositionCandidate(positionCandidateId: number, fromStep: Kanban
   toStep.positionCandidates.push(...fromStep.positionCandidates.splice(index, 1))
 
   refreshCounts()
-  refreshOrder()
 }
 
 function refreshCounts(): void {
   for (const kanbanStep of kanbanSteps.value!) {
     kanbanStep.count = kanbanStep.positionCandidates.length
-  }
-}
-
-function refreshOrder(): void {
-  for (const kanbanStep of kanbanSteps.value!) {
-    kanbanStep.positionCandidates = sortPositionCandidates(kanbanStep.positionCandidates)
   }
 }
 
