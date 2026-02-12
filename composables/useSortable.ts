@@ -26,7 +26,11 @@ export const useSortable = (element: Ref<HTMLElement | null | undefined>, option
   let sortable: Sortable | null = null
 
   function destroy(): void {
-    sortable?.destroy()
+    if (!sortable) {
+      return
+    }
+
+    sortable.destroy()
     sortable = null
     document.body.classList.remove(SORTING_CLASS)
   }

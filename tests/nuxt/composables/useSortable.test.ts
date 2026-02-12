@@ -122,4 +122,23 @@ describe('useSortable', () => {
     createdOptions.value!.onEnd!({} as Sortable.SortableEvent)
     expect(document.body.classList.contains('is-sorting')).toBe(false)
   })
+
+  it('does not touch the document without a sortable instance, which is the case during server-side rendering', async () => {
+    const remove = vi.spyOn(document.body.classList, 'remove')
+
+    const wrapper = await mountSuspended(defineComponent({
+      setup() {
+        useSortable(ref<HTMLElement | null>(null))
+
+        return () => h('div')
+      },
+    }))
+
+    wrapper.unmount()
+
+    expect(create).not.toHaveBeenCalled()
+    expect(remove).not.toHaveBeenCalled()
+
+    remove.mockRestore()
+  })
 })
