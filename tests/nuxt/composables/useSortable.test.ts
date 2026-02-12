@@ -36,12 +36,12 @@ function ids(element: HTMLElement): string[] {
   return Array.from(element.children).map(child => (child as HTMLElement).dataset.id!)
 }
 
-async function mountWithSortable(onUpdate: (event: SortableMoveEvent) => void, onAdd: (event: SortableMoveEvent) => void, disabled = ref(false)) {
+async function mountWithSortable(onUpdate: (event: SortableMoveEvent) => void, onAdd: (event: SortableMoveEvent) => void, disabled = ref(false), scroll = ref<HTMLElement | null>(null)) {
   return mountSuspended(defineComponent({
     setup() {
       const element = ref<HTMLElement | null>(null)
 
-      useSortable(element, { group: 'items', disabled, onUpdate, onAdd })
+      useSortable(element, { group: 'items', disabled, scroll, onUpdate, onAdd })
 
       return () => h('ul', { ref: element })
     },
@@ -57,7 +57,7 @@ describe('useSortable', () => {
     await mountWithSortable(vi.fn(), vi.fn())
 
     expect(create).toHaveBeenCalledOnce()
-    expect(createdOptions.value).toMatchObject({ group: 'items', disabled: false, animation: 200 })
+    expect(createdOptions.value).toMatchObject({ group: 'items', disabled: false, scroll: true, animation: 200 })
   })
 
   it('reverts the dom move within a list and passes the indexes to the callback', async () => {
@@ -100,5 +100,16 @@ describe('useSortable', () => {
     wrapper.unmount()
 
     expect(destroy).toHaveBeenCalledOnce()
+  })
+
+  it('updates the scroll container', async () => {
+    const scroll = ref<HTMLElement | null>(null)
+    await mountWithSortable(vi.fn(), vi.fn(), ref(false), scroll)
+
+    const container = document.createElement('div')
+    scroll.value = container
+    await nextTick()
+
+    expect(option).toHaveBeenCalledWith('scroll', container)
   })
 })

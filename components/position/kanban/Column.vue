@@ -86,6 +86,7 @@ const props = defineProps<{
   position: PositionShow
   kanbanStep: KanbanStep
   disabled: boolean
+  scrollContainer: HTMLElement | null
 }>()
 
 const emit = defineEmits<{
@@ -108,10 +109,11 @@ useSortable(candidateList, {
   handle: '.candidate-drag-handle',
   sort: false,
   emptyInsertThreshold: 5,
-  scroll: true,
+  scroll: () => props.scrollContainer,
   scrollSensitivity: 80,
   scrollSpeed: 20,
-  forceAutoScrollFallback: true,
+  forceFallback: true,
+  fallbackOnBody: true,
   disabled: () => props.disabled,
   onAdd: ({ item, from }) => {
     emit('move', {

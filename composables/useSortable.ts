@@ -35,12 +35,13 @@ export const useSortable = (element: Ref<HTMLElement | null | undefined>, option
       return
     }
 
-    const { disabled, onUpdate, onAdd, ...sortableOptions } = options
+    const { disabled, scroll, onUpdate, onAdd, ...sortableOptions } = options
 
     sortable = Sortable.create(el, {
       animation: 200,
       ...sortableOptions,
       disabled: toValue(disabled) ?? false,
+      scroll: toValue(scroll) ?? true,
       onUpdate: (event) => {
         onUpdate?.(revertMove(event))
       },
@@ -52,6 +53,10 @@ export const useSortable = (element: Ref<HTMLElement | null | undefined>, option
 
   watch(() => toValue(options.disabled), (disabled) => {
     sortable?.option('disabled', disabled ?? false)
+  })
+
+  watch(() => toValue(options.scroll), (scroll) => {
+    sortable?.option('scroll', scroll ?? true)
   })
 
   onBeforeUnmount(destroy)

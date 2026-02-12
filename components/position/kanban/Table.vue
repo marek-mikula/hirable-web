@@ -79,13 +79,17 @@
       </template>
 
       <template #data>
-        <div class="overflow-x-auto flex flex-nowrap gap-2 scrollbar-hidden">
+        <div
+          ref="columnsContainer"
+          class="overflow-x-auto flex flex-nowrap gap-2 scrollbar-hidden"
+        >
           <PositionKanbanColumn
             v-for="kanbanStep in visibleSteps"
             :key="kanbanStep.step.id"
             :position="position"
             :kanban-step="kanbanStep"
             :disabled="loading || dataLoading"
+            :scroll-container="columnsContainer"
             @move="onMove"
             @create-action="onCreateAction"
             @event="onEvent"
@@ -158,6 +162,7 @@ const {
 const positionProcessStepStoreModal = ref<PositionProcessStepStoreModalExpose>()
 const positionProcessStepSetOrderModal = ref<PositionProcessStepSetOrderModalExpose>()
 const actionStoreModal = ref<ActionStoreModalExpose>()
+const columnsContainer = useTemplateRef<HTMLElement>('columnsContainer')
 
 const candidateStoreModalOpened = ref(false)
 

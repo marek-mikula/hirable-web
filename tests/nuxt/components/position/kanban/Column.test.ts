@@ -31,12 +31,13 @@ function kanbanStep(step: PROCESS_STEP, count: number): KanbanStep {
   }
 }
 
-async function mountColumn(step: PROCESS_STEP, count: number) {
+async function mountColumn(step: PROCESS_STEP, count: number, scrollContainer: HTMLElement | null = null) {
   return mountSuspended(Column, {
     props: {
       position: { id: 3, jobSeatsNum: 2 } as PositionShow,
       kanbanStep: kanbanStep(step, count),
       disabled: false,
+      scrollContainer,
     },
     global: { stubs: { PositionKanbanCard: true, teleport: true } },
   })
@@ -87,5 +88,13 @@ describe('position kanban column', () => {
 
     expect(sortableOptions.value).toMatchObject({ group: 'positionCandidates', handle: '.candidate-drag-handle', sort: false })
     expect(wrapper.emitted('move')).toEqual([[{ positionCandidateId: 5, fromStepId: 7, toStepId: 1 }]])
+  })
+
+  it('scrolls the kanban container while dragging with the fallback drag and drop', async () => {
+    const scrollContainer = document.createElement('div')
+    await mountColumn(PROCESS_STEP.SHORTLIST, 0, scrollContainer)
+
+    expect(sortableOptions.value).toMatchObject({ forceFallback: true, fallbackOnBody: true, scrollSensitivity: 80 })
+    expect(toValue(sortableOptions.value!.scroll)).toBe(scrollContainer)
   })
 })

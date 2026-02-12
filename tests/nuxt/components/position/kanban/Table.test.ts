@@ -155,4 +155,12 @@ describe('position kanban table', () => {
 
     expect(stepCandidateIds(wrapper)).toEqual([[4], [5, 6]])
   })
+
+  it('passes the horizontal container to the columns for autoscrolling', async () => {
+    const wrapper = await mountKanban(6)
+
+    const scrollContainer = wrapper.findAllComponents(Column)[0]!.props('scrollContainer') as HTMLElement | null
+
+    expect(scrollContainer?.classList.contains('overflow-x-auto')).toBe(true)
+  })
 })
