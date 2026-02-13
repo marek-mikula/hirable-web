@@ -25,6 +25,10 @@ export class CandidatePolicy {
     ].includes(user.value.companyRole)
   }
 
+  public assignToPosition(candidate: Candidate): boolean {
+    return this.show(candidate) && usePolicy().position.store()
+  }
+
   public store(): boolean {
     const { user } = useAuth()
 

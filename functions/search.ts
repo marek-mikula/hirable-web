@@ -5,6 +5,10 @@ export function createCompanyUsersSearcher(ignoreAuth?: boolean, roles?: ROLE[])
   return async (q: string | null) => await useApi().search.companyUsers(q, ignoreAuth, roles).then(res => res._data!.data.results)
 }
 
+export function createCompanyCandidatesSearcher(): SelectSearcher {
+  return async (q: string | null) => await useApi().search.companyCandidates(q).then(res => res._data!.data.results)
+}
+
 export function createCompanyContactsSearcher(): SelectSearcher {
   return async (q: string | null) => await useApi().search.companyContacts(q).then(res => res._data!.data.results)
 }

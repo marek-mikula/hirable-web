@@ -6,6 +6,10 @@ export type IndexResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
   positionCandidates: PositionCandidate[]
 }>
 
+export type StoreResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
+  positionCandidate: PositionCandidate
+}>
+
 export type ShowResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
   positionCandidate: PositionCandidate
 }>

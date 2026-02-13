@@ -987,7 +987,8 @@
           "delete": "Candidate evaluation was successfully deleted."
         },
         "priority": "Candidate priority has been successfully updated.",
-        "jobSeatsFilled": "The candidate cannot be moved to the placement step, all job seats of the position are already filled. Increase the number of job seats of the position first."
+        "jobSeatsFilled": "The candidate cannot be moved to the placement step, all job seats of the position are already filled. Increase the number of job seats of the position first.",
+        "store": "The candidate has been assigned to the position."
       },
       "processStep": {
         "delete": "Position process step successfully removed.",
@@ -1227,6 +1228,11 @@
         },
         "requestEvaluation": {
           "info": "If the evaluation is requested from a hiring manager with whom the candidate is not shared, sharing will be automatically set up for them."
+        },
+        "store": {
+          "title": "Assign candidate to position",
+          "position": "Position",
+          "candidate": "Candidate"
         }
       },
       "generateRequirements": {

@@ -5,12 +5,20 @@ import type {
   SetPriorityResponse,
   SetStepResponse,
   ShowResponse,
+  StoreResponse,
 } from '~/repositories/positionCandidate/responses'
+import type { StoreData } from '~/repositories/positionCandidate/inputs'
 import type { POSITION_CANDIDATE_PRIORITY } from '~/types/enums'
 
 export class PositionCandidateRepository extends Repository implements PositionCandidateRepositoryInterface {
   public async index(positionId: number) {
     return this.client.get<'json', IndexResponse>(`/api/positions/${positionId}/candidates`)
+  }
+
+  public async store(positionId: number, data: StoreData) {
+    return this.client.post<'json', StoreResponse>(`/api/positions/${positionId}/candidates`, {
+      data,
+    })
   }
 
   public async show(positionId: number, id: number) {

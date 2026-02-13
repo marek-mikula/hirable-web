@@ -22,6 +22,14 @@ export class SearchRepository extends Repository implements SearchRepositoryInte
     })
   }
 
+  public async companyCandidates(q: string | null) {
+    return this.client.get<'json', SearchResponse>('/api/search/company-candidates', {
+      query: {
+        q,
+      },
+    })
+  }
+
   public async companyContacts(q: string | null) {
     return this.client.get<'json', SearchResponse>('/api/search/company-contacts', {
       query: {

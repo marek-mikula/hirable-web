@@ -5,8 +5,9 @@ import { PositionCandidatePolicy } from '~/policies/PositionCandidatePolicy'
 import type { PositionCandidate, PositionShow } from '~/repositories/resources'
 import { POSITION_STATE, ROLE } from '~/types/enums'
 
-const { user } = vi.hoisted(() => ({
+const { user, canUpdatePosition } = vi.hoisted(() => ({
   user: { value: null as { id: number, companyRole: string } | null },
+  canUpdatePosition: { value: true },
 }))
 
 mockNuxtImport('useAuth', () => () => ({ user: ref(user.value) }))
@@ -14,7 +15,7 @@ mockNuxtImport('useAuth', () => () => ({ user: ref(user.value) }))
 mockNuxtImport('usePolicy', () => () => ({
   position: {
     show: () => true,
-    update: () => true,
+    update: () => canUpdatePosition.value,
   },
 }))
 
@@ -58,5 +59,15 @@ describe('position candidate policy', () => {
 
   it('does not allow updating candidates of a closed position', () => {
     expect(policy.update(positionCandidate(), position(POSITION_STATE.CLOSED))).toBe(false)
+  })
+
+  it('allows assigning a candidate only to an opened position the user can update', () => {
+    canUpdatePosition.value = true
+    expect(policy.store(position())).toBe(true)
+    expect(policy.store(position(POSITION_STATE.DRAFT))).toBe(false)
+    expect(policy.store(position(POSITION_STATE.CLOSED))).toBe(false)
+
+    canUpdatePosition.value = false
+    expect(policy.store(position())).toBe(false)
   })
 })

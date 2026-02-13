@@ -11,6 +11,14 @@ export class PositionCandidatePolicy {
     return usePolicy().position.show(position)
   }
 
+  public store(position: PositionShow): boolean {
+    if (position.state !== POSITION_STATE.OPENED) {
+      return false
+    }
+
+    return usePolicy().position.update(position)
+  }
+
   public show(positionCandidate: PositionCandidate, position: PositionShow): boolean {
     if (positionCandidate.positionId !== position.id) {
       return false

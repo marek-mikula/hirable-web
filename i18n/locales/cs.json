@@ -987,7 +987,8 @@
           "delete": "Hodnocení kandidáta bylo úspěšně smazáno."
         },
         "priority": "Priorita kandidáta byla úspěšně upravena.",
-        "jobSeatsFilled": "Kandidáta nelze přesunout do kroku umístění, všechna pracovní místa pozice jsou již obsazena. Nejdříve navyšte počet pracovních míst pozice."
+        "jobSeatsFilled": "Kandidáta nelze přesunout do kroku umístění, všechna pracovní místa pozice jsou již obsazena. Nejdříve navyšte počet pracovních míst pozice.",
+        "store": "Kandidát byl přiřazen na pozici."
       },
       "processStep": {
         "delete": "Procesní krok pozice byl úspěšně odebrán.",
@@ -1227,6 +1228,11 @@
         },
         "requestEvaluation": {
           "info": "Pokud bude hodnocení vyžádáno po hiring manažerovi, se kterým není kandidát sdílen, bude mu sdílení automaticky nastaveno."
+        },
+        "store": {
+          "title": "Přiřadit kandidáta na pozici",
+          "position": "Pozice",
+          "candidate": "Kandidát"
         }
       },
       "generateRequirements": {

@@ -41,15 +41,33 @@
               </div>
             </div>
           </template>
+
+          <template #actions>
+            <CommonButton
+              v-if="policy.candidate.assignToPosition(candidate)"
+              v-tooltip="$t('modal.position.candidate.store.title')"
+              variant="secondary"
+              :icon="LinkIcon"
+              @click="positionCandidateStoreModal?.open()"
+            />
+          </template>
         </LayoutPageTitle>
       </teleport>
     </ClientOnly>
+
+    <LazyPositionCandidateStoreModal
+      v-if="policy.candidate.assignToPosition(candidate)"
+      ref="positionCandidateStoreModal"
+      :candidate="candidate"
+      @create="onPositionCandidateCreated"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { UsersIcon, AtSymbolIcon, PhoneIcon } from '@heroicons/vue/24/outline'
+import { UsersIcon, AtSymbolIcon, PhoneIcon, LinkIcon } from '@heroicons/vue/24/outline'
 import type { CandidateShow } from '~/repositories/resources'
+import type { PositionCandidateStoreModalExpose } from '~/types/components/position/candidate/storeModal.types'
 import { CANDIDATE_DETAIL_TAB } from '~/types/enums'
 
 definePageMeta({
@@ -61,6 +79,7 @@ const { appName } = useAppConfig()
 const api = useApi()
 const id = useRouteParam<number>('id', val => parseInt(val))
 const route = useRoute()
+const policy = usePolicy()
 
 const { data: candidate } = await useRequiredAsyncData<CandidateShow>(
   () => `candidate-detail-${id.value}`,
@@ -78,8 +97,14 @@ useHead({
 
 const currentRoute = ref<CANDIDATE_DETAIL_TAB>(CANDIDATE_DETAIL_TAB.DETAIL)
 
+const positionCandidateStoreModal = useTemplateRef<PositionCandidateStoreModalExpose>('positionCandidateStoreModal')
+
 function onUpdate(newCandidate: CandidateShow): void {
   candidate.value = newCandidate
+}
+
+async function onPositionCandidateCreated(): Promise<void> {
+  await refreshNuxtData()
 }
 
 watch(() => route.name, (routeName) => {

@@ -35,6 +35,13 @@
             />
             <PositionDetailShareDropdown :position="position" />
             <CommonButton
+              v-if="policy.positionCandidate.store(position)"
+              v-tooltip="$t('modal.position.candidate.store.title')"
+              variant="secondary"
+              :icon="LinkIcon"
+              @click="positionCandidateStoreModal?.open()"
+            />
+            <CommonButton
               v-if="policy.position.duplicate(position)"
               v-tooltip="$t('common.action.duplicate')"
               variant="secondary"
@@ -46,12 +53,20 @@
         </LayoutPageTitle>
       </teleport>
     </ClientOnly>
+
+    <LazyPositionCandidateStoreModal
+      v-if="policy.positionCandidate.store(position)"
+      ref="positionCandidateStoreModal"
+      :position="position"
+      @create="onPositionCandidateCreated"
+    />
   </div>
 </template>
 
 <script setup lang="ts">
-import { BriefcaseIcon, DocumentDuplicateIcon } from '@heroicons/vue/24/outline'
+import { BriefcaseIcon, DocumentDuplicateIcon, LinkIcon } from '@heroicons/vue/24/outline'
 import type { PositionShow } from '~/repositories/resources'
+import type { PositionCandidateStoreModalExpose } from '~/types/components/position/candidate/storeModal.types'
 import { POSITION_DETAIL_TAB } from '~/types/enums'
 
 definePageMeta({
@@ -87,11 +102,17 @@ useHead({
 const currentRoute = ref<POSITION_DETAIL_TAB>(POSITION_DETAIL_TAB.DETAIL)
 const duplicating = ref<boolean>(false)
 
+const positionCandidateStoreModal = useTemplateRef<PositionCandidateStoreModalExpose>('positionCandidateStoreModal')
+
 function onUpdate(newPosition: PositionShow): void {
   position.value = newPosition
 }
 
 async function onStateUpdate(): Promise<void> {
+  await refreshNuxtData()
+}
+
+async function onPositionCandidateCreated(): Promise<void> {
   await refreshNuxtData()
 }
 

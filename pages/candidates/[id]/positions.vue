@@ -1,5 +1,6 @@
 <template>
   <DataGridTable
+    ref="dataGrid"
     :identifier="GRID.CANDIDATE_POSITION"
     :callee="getPositionCandidates"
     :clicker="getCandidatePositionLink"
@@ -36,7 +37,7 @@
 
 <script lang="ts" setup>
 import type { CandidateShow } from '~/repositories/resources'
-import type { GridQueryString } from '~/types/components/dataGrid/table.types'
+import type { DataGridTableExpose, GridQueryString } from '~/types/components/dataGrid/table.types'
 import { GRID } from '~/types/enums'
 import { getProcessStepLabel } from '~/functions/processStep'
 import { getCandidatePositionLink } from '~/functions/position'
@@ -52,7 +53,13 @@ useHead({
   title: () => t('page.candidate.detail.tabs.positions'),
 })
 
+const dataGrid = useTemplateRef<DataGridTableExpose>('dataGrid')
+
 async function getPositionCandidates(query: GridQueryString) {
   return (await api.candidate.positionIndex(props.candidate.id, query))._data!.data.positionCandidates
 }
+
+watch(() => props.candidate.positionCandidatesCount, async () => {
+  await dataGrid.value?.refresh()
+})
 </script>
