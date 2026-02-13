@@ -827,7 +827,39 @@
       }
     },
     "search": {
-      "title": "Searching \"{query}\""
+      "title": "Searching \"{query}\"",
+      "tabs": {
+        "candidates": "Candidates",
+        "positions": "Positions",
+        "advertisements": "Advertisements",
+        "users": "Colleagues",
+        "contacts": "Contacts"
+      },
+      "empty": {
+        "title": "Nothing found",
+        "hint": "Check the spelling or try a shorter query. You can search candidates, positions, advertisements, colleagues and contacts by names, contacts, tags or notes."
+      },
+      "loadMore": "Load more",
+      "matchedIn": "Match in {field}:",
+      "candidatePositions": "Positions: {positions}",
+      "positionOwner": "Owner: {owner}",
+      "positionCandidatesCount": "Candidates: {count}",
+      "fields": {
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram",
+        "github": "Github",
+        "portfolio": "portfolio",
+        "experience": "experience",
+        "notes": "notes",
+        "externName": "public name",
+        "department": "department",
+        "description": "description",
+        "hardSkills": "hard skills",
+        "note": "note",
+        "address": "address",
+        "tags": "tags",
+        "content": "content"
+      }
     },
     "login": {
       "title": "Login",

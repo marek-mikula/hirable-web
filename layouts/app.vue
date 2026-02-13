@@ -323,6 +323,7 @@
                 name="search"
                 class="block w-full rounded-md sm:rounded-none sm:rounded-l-md border-0 py-2 text-gray-900 ring-1 ring-inset ring-gray-200 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-gray-200 text-sm"
                 :placeholder="$t('layout.navbar.search.placeholder')"
+                :minlength="searchConfig.minQueryLength"
                 required
               >
               <button
@@ -388,6 +389,7 @@ import {
   BriefcaseIcon,
   MegaphoneIcon,
 } from '@heroicons/vue/24/outline'
+import { searchConfig } from '~/config/search'
 
 useHead({
   bodyAttrs: {
@@ -477,8 +479,6 @@ async function search(): Promise<void> {
       q: query.value,
     },
   })
-
-  query.value = null
 }
 
 async function logout(): Promise<void> {
@@ -517,6 +517,10 @@ async function logout(): Promise<void> {
 watch(() => route.path, () => {
   menuShown.value = false
 })
+
+watch(() => [route.name, route.query.q], () => {
+  query.value = route.name === 'search' && typeof route.query.q === 'string' ? route.query.q : null
+}, { immediate: true })
 
 async function refreshNotifications(): Promise<void> {
   const result = await handle(async () => api.notification.unread().then(res => res._data!.data.count))

@@ -1,7 +1,7 @@
 import { Repository } from '~/repositories/Repository'
-import type { SearchResponse } from '~/repositories/search/responses'
+import type { OverviewResponse, ResultsResponse, SearchResponse } from '~/repositories/search/responses'
 import type { SearchRepositoryInterface } from '~/repositories/search/SearchRepositoryInterface'
-import type { ROLE, POSITION_ROLE, POSITION_STATE } from '~/types/enums'
+import type { ROLE, POSITION_ROLE, POSITION_STATE, SEARCH_TAB } from '~/types/enums'
 
 export class SearchRepository extends Repository implements SearchRepositoryInterface {
   public async companyUsers(q: string | null, ignoreAuth?: boolean, roles?: ROLE[]) {
@@ -67,6 +67,24 @@ export class SearchRepository extends Repository implements SearchRepositoryInte
 
     return this.client.get<'json', SearchResponse>('/api/search/editable-positions', {
       query,
+    })
+  }
+
+  public async overview(q: string) {
+    return this.client.get<'json', OverviewResponse>('/api/search/overview', {
+      query: {
+        q,
+      },
+    })
+  }
+
+  public async results<T extends SEARCH_TAB>(q: string, tab: T, page: number) {
+    return this.client.get<'json', ResultsResponse<T>>('/api/search/results', {
+      query: {
+        q,
+        tab,
+        page,
+      },
     })
   }
 }

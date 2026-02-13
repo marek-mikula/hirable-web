@@ -57,7 +57,6 @@ export default withNuxt(
       'pages/components.vue',
       'pages/index.vue',
       'pages/positions/[[]id]/statistics.vue',
-      'pages/search.vue',
     ],
     rules: {
       '@intlify/vue-i18n/no-raw-text': 'off',
