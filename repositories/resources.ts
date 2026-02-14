@@ -22,6 +22,7 @@ import type {
   ADVERTISEMENT_STATE,
   ADVERTISEMENT_TONE,
   ADVERTISEMENT_VERSION_SOURCE,
+  SEARCH_TAB,
 } from '~/types/enums'
 
 export interface PaginationMeta {
@@ -594,4 +595,40 @@ export interface AdvertisementPublication {
   validTo: string | null
   link: string
   isAvailable: boolean
+}
+
+export interface SearchMatch {
+  field: string
+  text: string
+}
+
+export interface SearchOverview {
+  counts: Partial<Record<SEARCH_TAB, number>>
+}
+
+interface SearchHit {
+  matches: SearchMatch[]
+}
+
+export interface CandidateSearchHit extends Candidate, SearchHit {
+  positions: Position[]
+}
+
+export interface PositionSearchHit extends Position, SearchHit {
+  owner: User
+  positionCandidatesCount: number
+}
+
+export interface AdvertisementSearchHit extends AdvertisementList, SearchHit {}
+
+export interface UserSearchHit extends User, SearchHit {}
+
+export interface CompanyContactSearchHit extends CompanyContact, SearchHit {}
+
+export interface SearchHits {
+  [SEARCH_TAB.CANDIDATES]: CandidateSearchHit
+  [SEARCH_TAB.POSITIONS]: PositionSearchHit
+  [SEARCH_TAB.ADVERTISEMENTS]: AdvertisementSearchHit
+  [SEARCH_TAB.USERS]: UserSearchHit
+  [SEARCH_TAB.CONTACTS]: CompanyContactSearchHit
 }

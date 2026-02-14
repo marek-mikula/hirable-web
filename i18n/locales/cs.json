@@ -827,7 +827,39 @@
       }
     },
     "search": {
-      "title": "Vyhledávání \"{query}\""
+      "title": "Vyhledávání \"{query}\"",
+      "tabs": {
+        "candidates": "Kandidáti",
+        "positions": "Pozice",
+        "advertisements": "Inzeráty",
+        "users": "Kolegové",
+        "contacts": "Kontakty"
+      },
+      "empty": {
+        "title": "Nic nenalezeno",
+        "hint": "Zkontrolujte překlep nebo zkuste kratší dotaz. Hledat můžete kandidáty, pozice, inzeráty, kolegy a kontakty podle jmen, kontaktů, klíčových slov nebo poznámek."
+      },
+      "loadMore": "Načíst další",
+      "positionCandidatesCount": "Počet kandidátů",
+      "fields": {
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram",
+        "github": "Github",
+        "portfolio": "Portfolio",
+        "experience": "Praxe",
+        "notes": "Poznámky",
+        "externName": "Veřejný název",
+        "department": "Oddělení",
+        "description": "Popis",
+        "hardSkills": "Hard skills",
+        "note": "Poznámka",
+        "address": "Adresa",
+        "tags": "Klíčová slova",
+        "content": "Text inzerátu"
+      },
+      "more": "+{count} další",
+      "moreMatches": "+{count} další shody",
+      "shown": "Zobrazeno {shown} z {total}"
     },
     "login": {
       "title": "Přihlášení",

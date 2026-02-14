@@ -20,3 +20,5 @@ export type FormObject = Record<string, FormValue>
 export type ValidityInterval = { validFrom: string | null, validTo: string | null }
 
 export type PublicationValidity = ValidityInterval & { isLimitedByAdvertisement: boolean }
+
+export type HighlightedPart = { text: string, highlighted: boolean }

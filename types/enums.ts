@@ -287,6 +287,14 @@ export enum ADVERTISEMENT_STATE {
   PAUSED = 'paused',
 }
 
+export enum SEARCH_TAB {
+  CANDIDATES = 'candidates',
+  POSITIONS = 'positions',
+  ADVERTISEMENTS = 'advertisements',
+  USERS = 'users',
+  CONTACTS = 'contacts',
+}
+
 export enum ADVERTISEMENT_VALIDITY {
   SCHEDULED = 'scheduled',
   EXPIRED = 'expired',
