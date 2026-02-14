@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { getSearchResultLink, highlightSearchWords, isContactQuery, resolveSearchTab } from '~/functions/globalSearch'
+import { getSearchResultLink, highlightSearchWords, isContactQuery, matchesSearchQuery, resolveSearchTab } from '~/functions/globalSearch'
 import { SEARCH_TAB } from '~/types/enums'
 
 describe('isContactQuery', () => {
@@ -66,5 +66,13 @@ describe('highlightSearchWords', () => {
 
   it('returns the whole text when nothing matches', () => {
     expect(highlightSearchWords('Bez shody', 'python')).toEqual([{ text: 'Bez shody', highlighted: false }])
+  })
+})
+
+describe('matchesSearchQuery', () => {
+  it('tells whether the text contains any word of the query', () => {
+    expect(matchesSearchQuery('Účetnictví', 'ucetni')).toBe(true)
+    expect(matchesSearchQuery('laravel', 'php laravel')).toBe(true)
+    expect(matchesSearchQuery('symfony', 'laravel')).toBe(false)
   })
 })

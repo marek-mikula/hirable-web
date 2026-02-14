@@ -1,32 +1,43 @@
 <template>
-  <div class="space-y-1">
-    <div class="flex flex-wrap items-center gap-2">
-      <p class="text-sm font-semibold text-gray-900">
+  <SearchItem
+    :to="getSearchResultLink(SEARCH_TAB.ADVERTISEMENTS, hit.id, hit.positionId)"
+    :title="hit.title"
+    :query="query"
+    :matches="hit.matches"
+  >
+    <template #media>
+      <SearchMediaIcon :icon="MegaphoneIcon" />
+    </template>
+
+    <template #badges>
+      <AdvertisementState :advertisement="hit" />
+    </template>
+
+    <template #meta>
+      <SearchMeta
+        v-tooltip="$t('model.advertisement.position')"
+        :icon="BriefcaseIcon"
+      >
         <SearchHighlight
-          :text="hit.title"
+          :text="hit.position.name"
           :query="query"
         />
-      </p>
-      <AdvertisementState :advertisement="hit" />
-    </div>
-
-    <p class="flex flex-wrap gap-x-3 text-xs text-gray-500">
-      <SearchHighlight
-        :text="hit.position.name"
-        :query="query"
-      />
-      <AdvertisementValidityRange :validity="hit" />
-    </p>
-
-    <SearchMatches
-      :matches="hit.matches"
-      :query="query"
-    />
-  </div>
+      </SearchMeta>
+      <SearchMeta
+        v-tooltip="$t('model.advertisement.validity')"
+        :icon="CalendarDaysIcon"
+      >
+        <AdvertisementValidityRange :validity="hit" />
+      </SearchMeta>
+    </template>
+  </SearchItem>
 </template>
 
 <script setup lang="ts">
+import { BriefcaseIcon, CalendarDaysIcon, MegaphoneIcon } from '@heroicons/vue/24/outline'
+import { getSearchResultLink } from '~/functions/globalSearch'
 import type { AdvertisementSearchHit } from '~/repositories/resources'
+import { SEARCH_TAB } from '~/types/enums'
 
 defineProps<{
   hit: AdvertisementSearchHit

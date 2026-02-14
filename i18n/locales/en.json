@@ -840,26 +840,26 @@
         "hint": "Check the spelling or try a shorter query. You can search candidates, positions, advertisements, colleagues and contacts by names, contacts, tags or notes."
       },
       "loadMore": "Load more",
-      "matchedIn": "Match in {field}:",
-      "candidatePositions": "Positions: {positions}",
-      "positionOwner": "Owner: {owner}",
-      "positionCandidatesCount": "Candidates: {count}",
+      "positionCandidatesCount": "Number of candidates",
       "fields": {
         "linkedin": "LinkedIn",
         "instagram": "Instagram",
         "github": "Github",
-        "portfolio": "portfolio",
-        "experience": "experience",
-        "notes": "notes",
-        "externName": "public name",
-        "department": "department",
-        "description": "description",
-        "hardSkills": "hard skills",
-        "note": "note",
-        "address": "address",
-        "tags": "tags",
-        "content": "content"
-      }
+        "portfolio": "Portfolio",
+        "experience": "Experience",
+        "notes": "Notes",
+        "externName": "Public name",
+        "department": "Department",
+        "description": "Description",
+        "hardSkills": "Hard skills",
+        "note": "Note",
+        "address": "Address",
+        "tags": "Tags",
+        "content": "Content"
+      },
+      "more": "+{count} more",
+      "moreMatches": "+{count} more matches",
+      "shown": "Showing {shown} of {total}"
     },
     "login": {
       "title": "Login",

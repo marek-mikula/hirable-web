@@ -602,15 +602,8 @@ export interface SearchMatch {
   text: string
 }
 
-export interface SearchRedirect {
-  tab: SEARCH_TAB
-  id: number
-  positionId: number | null
-}
-
 export interface SearchOverview {
   counts: Partial<Record<SEARCH_TAB, number>>
-  redirect: SearchRedirect | null
 }
 
 interface SearchHit {

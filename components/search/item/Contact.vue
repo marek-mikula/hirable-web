@@ -1,41 +1,43 @@
 <template>
-  <div class="flex items-start gap-3">
-    <UserAvatar
-      :full-name="hit.fullName"
-      size-class="size-9 shrink-0"
-      text-class="text-sm"
-    />
+  <SearchItem
+    :to="getSearchResultLink(SEARCH_TAB.CONTACTS, hit.id)"
+    :title="hit.fullName"
+    :query="query"
+    :matches="hit.matches"
+  >
+    <template #media>
+      <UserAvatar
+        :full-name="hit.fullName"
+        size-class="size-10"
+        text-class="text-sm"
+      />
+    </template>
 
-    <div class="min-w-0 flex-1 space-y-1">
-      <p class="text-sm font-semibold text-gray-900">
-        <SearchHighlight
-          :text="hit.fullName"
-          :query="query"
-        />
-      </p>
-
-      <p class="flex flex-wrap gap-x-3 text-xs text-gray-500">
+    <template #meta>
+      <SearchMeta :icon="EnvelopeIcon">
         <SearchHighlight
           :text="hit.email"
           :query="query"
         />
+      </SearchMeta>
+      <SearchMeta
+        v-if="hit.companyName"
+        :icon="BuildingOfficeIcon"
+      >
         <SearchHighlight
-          v-if="hit.companyName"
           :text="hit.companyName"
           :query="query"
         />
-      </p>
-
-      <SearchMatches
-        :matches="hit.matches"
-        :query="query"
-      />
-    </div>
-  </div>
+      </SearchMeta>
+    </template>
+  </SearchItem>
 </template>
 
 <script setup lang="ts">
+import { BuildingOfficeIcon, EnvelopeIcon } from '@heroicons/vue/24/outline'
+import { getSearchResultLink } from '~/functions/globalSearch'
 import type { CompanyContactSearchHit } from '~/repositories/resources'
+import { SEARCH_TAB } from '~/types/enums'
 
 defineProps<{
   hit: CompanyContactSearchHit

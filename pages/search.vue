@@ -16,15 +16,7 @@
       </KeepAlive>
     </template>
 
-    <CommonAlert
-      v-else
-      static
-      :title="$t('page.search.empty.title')"
-    >
-      <template #description>
-        {{ $t('page.search.empty.hint') }}
-      </template>
-    </CommonAlert>
+    <SearchEmptyState v-else />
 
     <ClientOnly>
       <teleport to="#page-title">
@@ -41,9 +33,8 @@
 import { MagnifyingGlassIcon } from '@heroicons/vue/24/outline'
 import { searchConfig } from '~/config/search'
 import { isEnumValue } from '~/functions/common'
-import { getSearchResultLink, resolveSearchTab } from '~/functions/globalSearch'
+import { resolveSearchTab } from '~/functions/globalSearch'
 import { SEARCH_TAB } from '~/types/enums'
-import type { SearchOverview } from '~/repositories/resources'
 
 definePageMeta({
   layout: 'app',
@@ -69,8 +60,6 @@ if (error.value) {
   throw createError({ ...error.value, fatal: true })
 }
 
-await redirectToResult(overview.value)
-
 useHead({
   title: () => t('page.search.title', { query: route.query.q }),
 })
@@ -78,13 +67,4 @@ useHead({
 const activeTab = computed<SEARCH_TAB | null>(() => overview.value
   ? resolveSearchTab(query.value, overview.value.counts, requestedTab.value)
   : null)
-
-async function redirectToResult(searchOverview: SearchOverview | undefined): Promise<void> {
-  if (searchOverview?.redirect) {
-    const { tab, id, positionId } = searchOverview.redirect
-    await navigateTo(getSearchResultLink(tab, id, positionId), { replace: true })
-  }
-}
-
-watch(overview, redirectToResult)
 </script>

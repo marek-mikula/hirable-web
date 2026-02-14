@@ -8,7 +8,7 @@
         v-if="item.count > 0"
         :to="{ path: '/search', query: { q: query, tab: item.tab } }"
         replace
-        :class="['inline-flex shrink-0 items-center gap-x-2 rounded-md py-1.5 px-3 text-sm font-medium ring-1 ring-gray-300 ring-inset', activeTab === item.tab ? 'bg-primary-50 text-primary-600' : 'bg-white text-gray-500 hover:text-primary-600']"
+        :class="['inline-flex shrink-0 items-center gap-x-2 rounded-md py-1.5 px-3 text-sm font-medium ring-1 ring-inset transition', activeTab === item.tab ? 'bg-primary-50 text-primary-600 ring-primary-200' : 'bg-white text-gray-600 ring-gray-300 hover:text-primary-600']"
       >
         <component
           :is="item.icon"

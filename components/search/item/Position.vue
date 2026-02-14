@@ -1,30 +1,47 @@
 <template>
-  <div class="space-y-1">
-    <div class="flex flex-wrap items-center gap-2">
-      <p class="text-sm font-semibold text-gray-900">
-        <SearchHighlight
-          :text="hit.name"
-          :query="query"
-        />
-      </p>
+  <SearchItem
+    :to="getSearchResultLink(SEARCH_TAB.POSITIONS, hit.id)"
+    :title="hit.name"
+    :query="query"
+    :matches="hit.matches"
+  >
+    <template #media>
+      <SearchMediaIcon :icon="BriefcaseIcon" />
+    </template>
+
+    <template #badges>
       <PositionState :state="hit.state" />
-    </div>
+    </template>
 
-    <p class="flex flex-wrap gap-x-3 text-xs text-gray-500">
-      <span v-if="hit.department">{{ hit.department }}</span>
-      <span>{{ $t('page.search.positionOwner', { owner: hit.owner.fullName }) }}</span>
-      <span>{{ $t('page.search.positionCandidatesCount', { count: hit.positionCandidatesCount }) }}</span>
-    </p>
-
-    <SearchMatches
-      :matches="hit.matches"
-      :query="query"
-    />
-  </div>
+    <template #meta>
+      <SearchMeta
+        v-if="hit.department"
+        v-tooltip="$t('model.position.department')"
+        :icon="BuildingOfficeIcon"
+      >
+        {{ hit.department }}
+      </SearchMeta>
+      <SearchMeta
+        v-tooltip="$t('model.common.owner')"
+        :icon="UserIcon"
+      >
+        {{ hit.owner.fullName }}
+      </SearchMeta>
+      <SearchMeta
+        v-tooltip="$t('page.search.positionCandidatesCount')"
+        :icon="UsersIcon"
+      >
+        {{ hit.positionCandidatesCount }}
+      </SearchMeta>
+    </template>
+  </SearchItem>
 </template>
 
 <script setup lang="ts">
+import { BriefcaseIcon, BuildingOfficeIcon, UserIcon, UsersIcon } from '@heroicons/vue/24/outline'
+import { getSearchResultLink } from '~/functions/globalSearch'
 import type { PositionSearchHit } from '~/repositories/resources'
+import { SEARCH_TAB } from '~/types/enums'
 
 defineProps<{
   hit: PositionSearchHit

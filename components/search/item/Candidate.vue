@@ -1,62 +1,60 @@
 <template>
-  <div class="flex items-start gap-3">
-    <UserAvatar
-      :full-name="hit.fullName"
-      size-class="size-9 shrink-0"
-      text-class="text-sm"
-    />
+  <SearchItem
+    :to="getSearchResultLink(SEARCH_TAB.CANDIDATES, hit.id)"
+    :title="hit.fullName"
+    :query="query"
+    :matches="hit.matches"
+  >
+    <template #media>
+      <UserAvatar
+        :full-name="hit.fullName"
+        size-class="size-10"
+        text-class="text-sm"
+      />
+    </template>
 
-    <div class="min-w-0 flex-1 space-y-1">
-      <p class="text-sm font-semibold text-gray-900">
-        <SearchHighlight
-          :text="hit.fullName"
-          :query="query"
-        />
-      </p>
-
-      <p class="flex flex-wrap gap-x-3 text-xs text-gray-500">
+    <template #meta>
+      <SearchMeta :icon="EnvelopeIcon">
         <SearchHighlight
           :text="hit.email"
           :query="query"
         />
+      </SearchMeta>
+      <SearchMeta :icon="PhoneIcon">
         <SearchHighlight
           :text="hit.phone"
           :query="query"
         />
-      </p>
+      </SearchMeta>
+    </template>
 
-      <div
-        v-if="hit.tags.length > 0"
-        class="flex flex-wrap gap-1"
-      >
-        <CommonBadge
-          v-for="tag in hit.tags"
-          :key="tag"
-          variant="secondary"
-          :label="tag"
-        />
-      </div>
+    <SearchChips
+      v-if="matchedTags.length > 0"
+      :items="matchedTags"
+      :query="query"
+      :icon="HashtagIcon"
+    />
 
-      <p
-        v-if="hit.positions.length > 0"
-        class="text-xs text-gray-500"
-      >
-        {{ $t('page.search.candidatePositions', { positions: hit.positions.map(position => position.name).join(', ') }) }}
-      </p>
-
-      <SearchMatches
-        :matches="hit.matches"
-        :query="query"
-      />
-    </div>
-  </div>
+    <SearchChips
+      v-if="hit.positions.length > 0"
+      :items="hit.positions.map(position => position.name)"
+      :query="query"
+      :icon="BriefcaseIcon"
+      variant="primary"
+    />
+  </SearchItem>
 </template>
 
 <script setup lang="ts">
+import { BriefcaseIcon, EnvelopeIcon, HashtagIcon, PhoneIcon } from '@heroicons/vue/24/outline'
+import { getSearchResultLink, matchesSearchQuery } from '~/functions/globalSearch'
 import type { CandidateSearchHit } from '~/repositories/resources'
+import { SEARCH_TAB } from '~/types/enums'
 
-defineProps<{
+const props = defineProps<{
   hit: CandidateSearchHit
   query: string
 }>()
+
+const matchedTags = computed<string[]>(() => props.hit.tags.filter(tag => matchesSearchQuery(tag, props.query)))
 </script>

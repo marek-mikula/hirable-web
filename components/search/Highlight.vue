@@ -6,7 +6,7 @@
     >
       <mark
         v-if="part.highlighted"
-        class="rounded-sm bg-yellow-100 text-inherit"
+        class="rounded-sm bg-yellow-200/70 font-medium text-gray-900"
       >{{ part.text }}</mark>
       <template v-else>{{ part.text }}</template>
     </template>

@@ -1,11 +1,9 @@
 <template>
   <div class="space-y-3 lg:space-y-4">
-    <div class="divide-y divide-gray-200 rounded-md bg-white ring-1 ring-gray-200">
-      <NuxtLink
+    <div class="space-y-2">
+      <template
         v-for="hit in results?.data ?? []"
         :key="hit.id"
-        :to="getSearchResultLink(tab, hit.id, 'positionId' in hit ? hit.positionId : null)"
-        class="block p-3 lg:p-4 hover:bg-gray-50"
       >
         <SearchItemCandidate
           v-if="tab === SEARCH_TAB.CANDIDATES"
@@ -32,14 +30,18 @@
           :hit="hit as CompanyContactSearchHit"
           :query="query"
         />
-      </NuxtLink>
+      </template>
     </div>
 
     <div
-      v-if="hasMore"
-      class="flex justify-center"
+      v-if="results"
+      class="flex flex-col items-center gap-2"
     >
+      <p class="text-xs text-gray-500">
+        {{ $t('page.search.shown', { shown: results.data.length, total: results.meta.total }) }}
+      </p>
       <CommonButton
+        v-if="hasMore"
         variant="secondary"
         :label="$t('page.search.loadMore')"
         :loading="isLoadingMore"
@@ -50,7 +52,6 @@
 </template>
 
 <script setup lang="ts">
-import { getSearchResultLink } from '~/functions/globalSearch'
 import { SEARCH_TAB } from '~/types/enums'
 import type {
   AdvertisementSearchHit,

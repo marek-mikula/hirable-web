@@ -80,3 +80,7 @@ export function highlightSearchWords(text: string, query: string): HighlightedPa
     return parts
   }, [])
 }
+
+export function matchesSearchQuery(text: string, query: string): boolean {
+  return highlightSearchWords(text, query).some(part => part.highlighted)
+}
