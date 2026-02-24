@@ -96,6 +96,11 @@
     <!-- last update timestamp, score, actions button -->
     <div class="flex items-center justify-between py-2 px-2.5 space-x-2">
       <div class="flex-1 min-w-0 flex items-center space-x-2">
+        <CandidateSourceBadge
+          v-if="positionCandidate.sources.length > 0"
+          :source="positionCandidate.sources[0]!"
+          class="truncate"
+        />
         <span
           v-if="positionCandidate.idleDays >= positionCandidateConfig.maxIdleDays"
           class="inline-block bg-red-500 size-2 rounded-full shrink-0 animate-ping"

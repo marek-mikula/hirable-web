@@ -34,6 +34,22 @@
         </CommonLink>
       </template>
 
+      <template #firstSourceSlot="{ item }">
+        <CandidateSourceBadge
+          v-if="item.firstSource"
+          :source="item.firstSource"
+        />
+        <span v-else>-</span>
+      </template>
+
+      <template #lastSourceSlot="{ item }">
+        <CandidateSourceBadge
+          v-if="item.lastSource"
+          :source="item.lastSource"
+        />
+        <span v-else>-</span>
+      </template>
+
       <template #createdAtSlot="{ item }">
         {{ $formatter.datetime(item.createdAt) }}
       </template>
@@ -60,7 +76,7 @@
 import { GRID } from '~/types/enums'
 import { UsersIcon } from '@heroicons/vue/24/outline'
 import type { GridQueryString } from '~/types/components/dataGrid/table.types'
-import type { Candidate } from '~/repositories/resources'
+import type { CandidateList } from '~/repositories/resources'
 import type { RouteLocationRaw } from 'vue-router'
 
 definePageMeta({
@@ -82,7 +98,7 @@ async function getCandidates(query: GridQueryString) {
   return (await api.candidate.index(query))._data!.data.candidates
 }
 
-function getCandidateLink(item: Candidate): RouteLocationRaw {
+function getCandidateLink(item: CandidateList): RouteLocationRaw {
   return `/candidates/${item.id}`
 }
 </script>

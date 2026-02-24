@@ -23,6 +23,7 @@ import type {
   ADVERTISEMENT_TONE,
   ADVERTISEMENT_VERSION_SOURCE,
   SEARCH_TAB,
+  CANDIDATE_SOURCE_TYPE,
 } from '~/types/enums'
 
 export interface PaginationMeta {
@@ -145,6 +146,26 @@ export interface CandidateShow extends Candidate {
   otherFiles: File[]
   positionCandidatesCount: number
   evaluationsCount: number
+  sources: CandidateSource[]
+}
+
+export interface CandidateList extends Candidate {
+  firstSource: CandidateSource | null
+  lastSource: CandidateSource | null
+}
+
+export interface CandidateSource {
+  id: number
+  type: CANDIDATE_SOURCE_TYPE
+  channelId: number | null
+  advertisementPublicationId: number | null
+  positionId: number | null
+  applicationId: number | null
+  userId: number | null
+  createdAt: string
+  channel: PublicationChannel | null
+  position: Position | null
+  user: UserContact | null
 }
 
 export interface SearchResult {
@@ -392,6 +413,7 @@ export interface PositionCandidate {
   candidate: Candidate
   actions: PositionCandidateAction[]
   evaluations: PositionCandidateEvaluation[]
+  sources: CandidateSource[]
 }
 
 export interface PositionCandidateList {

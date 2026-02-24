@@ -42,6 +42,7 @@ function positionCandidate(id: number): PositionCandidate {
     candidate: { id, fullName: 'John Doe' },
     actions: [],
     evaluations: [],
+    sources: [],
   } as unknown as PositionCandidate
 }
 

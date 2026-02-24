@@ -256,6 +256,19 @@
         "links": "🔗 Links",
         "experience": "💪 Experience",
         "other": "🗂️ Other"
+      },
+      "firstSource": "First source",
+      "lastSource": "Last source"
+    },
+    "candidateSource": {
+      "title": "Sources",
+      "channel": "Source",
+      "addedBy": "added by {name}",
+      "empty": "The candidate has no sources.",
+      "types": {
+        "advertisement": "Advertisement",
+        "positionLink": "Position link",
+        "manualImport": "Manual import"
       }
     },
     "user": {
@@ -1198,7 +1211,8 @@
         "title": "Add candidates",
         "message": "To add candidates, upload their CVs. Data such as first name, last name, etc. will be automatically loaded from the uploaded file.",
         "cvs": "CVs",
-        "position": "Assign to position"
+        "position": "Assign to position",
+        "channelHint": "Where do the candidates come from? Leave empty for a manual import."
       }
     },
     "position": {
@@ -1351,6 +1365,10 @@
       "creationDuplicity": {
         "title": "Candidate addition failed - candidate already exists",
         "message": "An error occurred while adding candidate from file {fileName}. Candidate already exists."
+      },
+      "creationAttached": {
+        "title": "CV attached to an existing candidate",
+        "message": "The candidate from file {fileName} already exists. The CV was attached to candidate {candidateName}."
       },
       "creationSucceeded": {
         "title": "Candidate addition was successful",

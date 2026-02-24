@@ -24,6 +24,7 @@ function positionCandidate(totalScore: number | null): PositionCandidate {
           }],
         },
     actions: [],
+    sources: [],
   } as unknown as PositionCandidate
 }
 
