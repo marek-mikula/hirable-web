@@ -36,4 +36,5 @@ export type UpdateData = {
 export type StoreData = {
   cvs: File[]
   positionId: number | null
+  channel: string | null
 }

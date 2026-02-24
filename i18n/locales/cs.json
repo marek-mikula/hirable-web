@@ -256,6 +256,19 @@
         "links": "🔗 Odkazy",
         "experience": "💪 Zkušenosti",
         "other": "🗂️ Ostatní"
+      },
+      "firstSource": "První zdroj",
+      "lastSource": "Poslední zdroj"
+    },
+    "candidateSource": {
+      "title": "Zdroje",
+      "channel": "Zdroj",
+      "addedBy": "přidal(a) {name}",
+      "empty": "Kandidát nemá žádné zdroje.",
+      "types": {
+        "advertisement": "Inzerát",
+        "positionLink": "Odkaz pozice",
+        "manualImport": "Manuální import"
       }
     },
     "user": {
@@ -980,9 +993,6 @@
       "update": "Procesní krok byl úspěšně upraven.",
       "delete": "Procesní krok byl úspěšně smazán."
     },
-    "apply": {
-      "duplicate": "Na tuto pozici již Vaši přihlášku se zadaným emailem nebo telefonním číslem registrujeme."
-    },
     "position": {
       "fillFromPrompt": "Atributy pozice byly úspěšně doplněny dle zadání.",
       "fillFromFile": "Atributy pozice byly úspěšně doplněny dle souboru.",
@@ -1198,7 +1208,8 @@
         "title": "Přidat kandidáty",
         "message": "Pro přidání kandidátaů nahrajte jejich životopisy. Data jako jméno, příjmení apod. se načtou automaticky z nahraného souboru.",
         "cvs": "Životopisy",
-        "position": "Přiřadit na pozici"
+        "position": "Přiřadit na pozici",
+        "channelHint": "Odkud kandidáti pochází? Ponechte prázdné pro manuální import."
       }
     },
     "position": {
@@ -1351,6 +1362,10 @@
       "creationDuplicity": {
         "title": "Přidání kandidáta selhano - kandidát již existuje",
         "message": "Při přidávání kandidáta ze souboru {fileName} došlo k chybě. Kandidát již existuje."
+      },
+      "creationAttached": {
+        "title": "Životopis připojen k existujícímu kandidátovi",
+        "message": "Kandidát ze souboru {fileName} již existuje. Životopis byl připojen ke kandidátovi {candidateName}."
       },
       "creationSucceeded": {
         "title": "Přidání kandidáta bylo úspěšné",

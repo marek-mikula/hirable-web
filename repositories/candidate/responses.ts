@@ -1,9 +1,9 @@
 import type { JsonResponse } from '~/types/request'
 import type { RESPONSE_CODE } from '~/types/enums'
-import type { PaginatedResource, Candidate, CandidateShow, PositionCandidateList } from '~/repositories/resources'
+import type { PaginatedResource, CandidateList, CandidateShow, PositionCandidateList } from '~/repositories/resources'
 
 export type IndexResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
-  candidates: PaginatedResource<Candidate>
+  candidates: PaginatedResource<CandidateList>
 }>
 
 export type ShowResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {

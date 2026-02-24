@@ -27,7 +27,6 @@ export enum RESPONSE_CODE {
   TOKEN_INVALID = 'TOKEN_INVALID',
   GUEST_ONLY = 'GUEST_ONLY',
   APPLICATION_ENDED = 'APPLICATION_ENDED',
-  APPLICATION_DUPLICATE = 'APPLICATION_DUPLICATE',
   STEP_EXISTS = 'STEP_EXISTS',
   NOT_SUFFICIENT_STEP = 'NOT_SUFFICIENT_STEP',
   JOB_SEATS_FILLED = 'JOB_SEATS_FILLED',
@@ -176,6 +175,7 @@ export enum NOTIFICATION_TYPE {
   CANDIDATE_CREATION_FAILED = 'candidate:creationFailed',
   CANDIDATE_CREATION_MISSING_ATTRIBUTES = 'candidate:creationMissingAttributes',
   CANDIDATE_CREATION_DUPLICITY = 'candidate:creationDuplicity',
+  CANDIDATE_CREATION_ATTACHED = 'candidate:creationAttached',
   CANDIDATE_CREATION_SUCCEEDED = 'candidate:creationSucceeded',
   NOTE_MENTIONED = 'note:mentioned',
   NOTE_REMINDER = 'note:reminder',
@@ -324,4 +324,10 @@ export enum ADVERTISEMENT_LENGTH {
   SHORT = 'short',
   STANDARD = 'standard',
   DETAILED = 'detailed',
+}
+
+export enum CANDIDATE_SOURCE_TYPE {
+  ADVERTISEMENT = 'advertisement',
+  POSITION_LINK = 'positionLink',
+  MANUAL_IMPORT = 'manualImport',
 }

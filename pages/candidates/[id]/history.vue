@@ -1,7 +1,5 @@
 <template>
-  <div>
-    History
-  </div>
+  <CandidateSourceList :sources="candidate.sources" />
 </template>
 
 <script lang="ts" setup>

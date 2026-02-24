@@ -140,6 +140,15 @@ export const useLayoutNotificationCard = () => {
       return `/positions/${positionId}/candidates`
     }
 
+    if ([
+      NOTIFICATION_TYPE.CANDIDATE_CREATION_ATTACHED,
+    ].includes(notification.type)) {
+      const {
+        candidateId,
+      } = notification.data
+      return `/candidates/${candidateId}`
+    }
+
     if (isNoteNotification(notification)) {
       const {
         notableType,

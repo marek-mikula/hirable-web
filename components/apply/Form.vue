@@ -116,7 +116,7 @@
 <script setup lang="ts">
 import _ from 'lodash'
 import { createClassifierOptionLoader } from '~/functions/classifier'
-import { CLASSIFIER_TYPE, RESPONSE_CODE } from '~/types/enums'
+import { CLASSIFIER_TYPE } from '~/types/enums'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { TokenInfo } from '~/repositories/resources'
 import type { ApplyData } from '~/repositories/application/inputs'
@@ -128,7 +128,6 @@ const props = defineProps<{
 }>()
 const { t } = useI18n()
 const modalConfirm = useModalConfirm()
-const toaster = useToaster()
 const api = useApi()
 const dataCollector = useDataCollector()
 
@@ -177,17 +176,6 @@ const handler: FormHandler = {
         uuid: response._data!.data.application.uuid,
       },
     })
-  },
-  async onError(response): Promise<boolean> {
-    if (response._data!.code === RESPONSE_CODE.APPLICATION_DUPLICATE) {
-      await toaster.error({
-        title: 'toast.apply.duplicate',
-      })
-
-      return true
-    }
-
-    return false
   },
 }
 </script>

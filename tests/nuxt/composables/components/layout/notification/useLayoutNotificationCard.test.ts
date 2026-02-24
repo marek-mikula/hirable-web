@@ -42,4 +42,12 @@ describe('useLayoutNotificationCard', () => {
     expect(getRoute(reopened)).toBe('/positions/7')
     expect(getCardVariant(reopened)).toBe('success')
   })
+
+  it('routes the candidate creation attached notification to the candidate detail', () => {
+    const { getRoute } = useLayoutNotificationCard()
+
+    const attached: Notification = { id: 1, type: NOTIFICATION_TYPE.CANDIDATE_CREATION_ATTACHED, data: { candidateId: 9, candidateName: 'Jan Novák', fileName: 'cv.pdf' }, readAt: null, createdAt: new Date().toISOString() }
+
+    expect(getRoute(attached)).toBe('/candidates/9')
+  })
 })
