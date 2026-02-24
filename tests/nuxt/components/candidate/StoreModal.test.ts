@@ -56,6 +56,17 @@ describe('candidate store modal', () => {
     expect(storeCandidate).toHaveBeenCalledWith(expect.objectContaining({ positionId: 7 }))
   })
 
+  it('sends no channel when the user leaves it empty', async () => {
+    const wrapper = await mountModal()
+
+    await wrapper.setProps({ open: true })
+    await flushPromises()
+
+    await submitForm(wrapper)
+
+    expect(storeCandidate).toHaveBeenCalledWith(expect.objectContaining({ channel: null }))
+  })
+
   it('sends no position when the modal has none', async () => {
     const wrapper = await mountModal()
 

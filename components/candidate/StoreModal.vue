@@ -49,6 +49,17 @@
             :error="firstError('positionId')"
             :searcher="createEditablePositionsSearcher([POSITION_STATE.OPENED])"
           />
+
+          <FormSuggestInput
+            v-model="data.channel"
+            name="channel"
+            :label="$t('model.candidateSource.channel')"
+            :placeholder="$t('model.candidateSource.types.manualImport')"
+            :hint="$t('modal.candidate.store.channelHint')"
+            :suggester="createPublicationChannelsSuggester()"
+            :error="firstError('channel')"
+            :maxlength="100"
+          />
         </div>
 
         <div class="p-4 flex items-center justify-between">
@@ -74,6 +85,7 @@ import { UsersIcon } from '@heroicons/vue/24/outline'
 import type { FormHandler } from '~/types/components/common/form.types'
 import { candidateConfig } from '~/config/candidate.ts'
 import { createEditablePositionsSearcher } from '~/functions/search.ts'
+import { createPublicationChannelsSuggester } from '~/functions/suggest.ts'
 import { POSITION_STATE } from '~/types/enums.ts'
 import type { StoreData } from '~/repositories/candidate/inputs.ts'
 import type { Position } from '~/repositories/resources.ts'
@@ -93,6 +105,7 @@ const toaster = useToaster()
 const data = ref<StoreData>({
   cvs: [],
   positionId: null,
+  channel: null,
 })
 
 function close(): void {
@@ -114,6 +127,7 @@ const handler: FormHandler = {
 function onModalHidden(): void {
   data.value.cvs = []
   data.value.positionId = null
+  data.value.channel = null
 }
 
 watch(() => props.open, (isOpen) => {
