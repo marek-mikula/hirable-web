@@ -993,9 +993,6 @@
       "update": "Process step successfully updated.",
       "delete": "Process step successfully deleted."
     },
-    "apply": {
-      "duplicate": "We are already registering your application for this position with the email or phone number you provided."
-    },
     "position": {
       "fillFromPrompt": "Position attributes were successfully filled in as specified by prompt.",
       "fillFromFile": "Position attributes were successfully filled in as specified by file.",

@@ -993,9 +993,6 @@
       "update": "Procesní krok byl úspěšně upraven.",
       "delete": "Procesní krok byl úspěšně smazán."
     },
-    "apply": {
-      "duplicate": "Na tuto pozici již Vaši přihlášku se zadaným emailem nebo telefonním číslem registrujeme."
-    },
     "position": {
       "fillFromPrompt": "Atributy pozice byly úspěšně doplněny dle zadání.",
       "fillFromFile": "Atributy pozice byly úspěšně doplněny dle souboru.",
