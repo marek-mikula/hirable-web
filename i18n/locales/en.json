@@ -134,6 +134,12 @@
           "title": "The selection procedure has ended",
           "message": "The selection procedure for the position has already ended."
         }
+      },
+      "candidate": {
+        "merged": {
+          "title": "Candidate was merged",
+          "message": "This candidate was merged into another candidate."
+        }
       }
     }
   },
@@ -258,7 +264,21 @@
         "other": "🗂️ Other"
       },
       "firstSource": "First source",
-      "lastSource": "Last source"
+      "lastSource": "Last source",
+      "mergeAttributes": {
+        "firstname": "First name",
+        "lastname": "Last name",
+        "gender": "Gender",
+        "language": "Language",
+        "email": "E-mail",
+        "phone": "Phone",
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram",
+        "github": "GitHub",
+        "portfolio": "Portfolio",
+        "birthDate": "Date of birth",
+        "experience": "Experience"
+      }
     },
     "candidateSource": {
       "title": "Sources",
@@ -727,6 +747,10 @@
         "info": "The score is based on the evaluation requirements of the position. It is indicative and is not intended to serve as a full evaluation of the candidate.",
         "pending": "The AI score is not available yet. It is being calculated, or the position has no evaluation requirements.",
         "verify": "Verify in an interview"
+      },
+      "duplicates": {
+        "title": "Possible duplicates of this candidate",
+        "merge": "Merge into this candidate"
       }
     },
     "position": {
@@ -986,7 +1010,8 @@
     },
     "candidate": {
       "edit": "Candidate successfully edited.",
-      "store": "Candidate CVs have been successfully uploaded. They should be processed in a few seconds. We will notify you."
+      "store": "Candidate CVs have been successfully uploaded. They should be processed in a few seconds. We will notify you.",
+      "merge": "Candidates successfully merged."
     },
     "processStep": {
       "store": "Process step successfully created.",
@@ -1210,6 +1235,13 @@
         "cvs": "CVs",
         "position": "Assign to position",
         "channelHint": "Where do the candidates come from? Leave empty for a manual import."
+      },
+      "merge": {
+        "title": "Merge candidates",
+        "message": "Candidate {mergedCandidate} will be merged into candidate {candidate}: their positions, sources, files and notes will be moved and {mergedCandidate} will be deleted. This cannot be undone.",
+        "chooseAttributes": "Values of {candidate} are kept, empty ones are filled in. Check the values of the merged candidate you want to use instead.",
+        "noDifferences": "The merged candidate has no different values.",
+        "submit": "Merge"
       }
     },
     "position": {

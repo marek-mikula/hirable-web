@@ -1,12 +1,15 @@
 import type { Response } from '~/types/request'
 import type {
+  DuplicateIndexResponse,
   IndexResponse,
+  MergeResponse,
   PositionIndexResponse,
   ShowResponse,
   StoreResponse,
   UpdateResponse,
 } from '~/repositories/candidate/responses'
 import type { GridQueryString } from '~/types/components/dataGrid/table.types'
+import type { MergeData } from '~/repositories/candidate/inputs'
 
 export interface CandidateRepositoryInterface {
   index(gridQuery: GridQueryString): Promise<Response<'json', IndexResponse>>
@@ -14,4 +17,6 @@ export interface CandidateRepositoryInterface {
   update(id: number, data: FormData): Promise<Response<'json', UpdateResponse>>
   store(data: FormData): Promise<Response<'json', StoreResponse>>
   positionIndex(id: number, gridQuery: GridQueryString): Promise<Response<'json', PositionIndexResponse>>
+  duplicateIndex(id: number): Promise<Response<'json', DuplicateIndexResponse>>
+  merge(id: number, data: MergeData): Promise<Response<'json', MergeResponse>>
 }

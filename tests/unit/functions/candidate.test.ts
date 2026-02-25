@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import { getCandidateSourceLabel } from '~/functions/candidate'
-import type { CandidateSource } from '~/repositories/resources'
-import { CANDIDATE_SOURCE_TYPE } from '~/types/enums'
+import { getCandidateSourceLabel, getDifferingMergeAttributes, getMergeAttributeValue, getMergedCandidatePath } from '~/functions/candidate'
+import type { Candidate, CandidateSource } from '~/repositories/resources'
+import { CANDIDATE_SOURCE_TYPE, GENDER, LANGUAGE } from '~/types/enums'
 
 function source(overrides: Partial<CandidateSource> = {}): CandidateSource {
   return {
@@ -33,5 +33,63 @@ describe('getCandidateSourceLabel', () => {
   it('returns the translated type when the source has no channel', () => {
     expect(getCandidateSourceLabel(source(), translate)).toBe('t:model.candidateSource.types.manualImport')
     expect(getCandidateSourceLabel(source({ type: CANDIDATE_SOURCE_TYPE.POSITION_LINK }), translate)).toBe('t:model.candidateSource.types.positionLink')
+  })
+})
+
+function candidate(overrides: Partial<Candidate> = {}): Candidate {
+  return {
+    id: 1,
+    companyId: 1,
+    language: LANGUAGE.CS,
+    gender: null,
+    firstname: 'Jan',
+    lastname: 'Novák',
+    fullName: 'Jan Novák',
+    email: 'jan@example.com',
+    phonePrefix: '+420',
+    phoneNumber: '777123456',
+    phone: '+420777123456',
+    linkedin: null,
+    linkedinUsername: null,
+    instagram: null,
+    github: null,
+    portfolio: null,
+    birthDate: null,
+    experience: [],
+    tags: [],
+    createdAt: '2026-11-14T10:00:00+01:00',
+    updatedAt: '2026-11-14T10:00:00+01:00',
+    ...overrides,
+  }
+}
+
+describe('getMergeAttributeValue', () => {
+  it('returns the phone and the experience as text', () => {
+    expect(getMergeAttributeValue(candidate(), 'phone')).toBe('+420777123456')
+    expect(getMergeAttributeValue(candidate({
+      experience: [{ position: 'Developer', employer: 'Acme', from: null, to: null, description: null }],
+    }), 'experience')).toBe('Developer (Acme)')
+    expect(getMergeAttributeValue(candidate(), 'experience')).toBeNull()
+  })
+
+  it('returns null for empty values', () => {
+    expect(getMergeAttributeValue(candidate(), 'github')).toBeNull()
+    expect(getMergeAttributeValue(candidate({ gender: GENDER.MALE }), 'gender')).toBe(GENDER.MALE)
+  })
+})
+
+describe('getDifferingMergeAttributes', () => {
+  it('returns filled attributes of the merged candidate that differ', () => {
+    expect(getDifferingMergeAttributes(
+      candidate(),
+      candidate({ email: 'jan.novak@example.com', github: 'https://github.com/jan', linkedin: null }),
+    )).toEqual(['email', 'github'])
+  })
+})
+
+describe('getMergedCandidatePath', () => {
+  it('replaces the candidate id in the path', () => {
+    expect(getMergedCandidatePath('/candidates/5/history', 9)).toBe('/candidates/9/history')
+    expect(getMergedCandidatePath('/candidates/5', 9)).toBe('/candidates/9')
   })
 })

@@ -1,13 +1,16 @@
 import { Repository } from '~/repositories/Repository'
 import type { CandidateRepositoryInterface } from '~/repositories/candidate/CandidateRepositoryInterface'
 import type {
+  DuplicateIndexResponse,
   IndexResponse,
+  MergeResponse,
   PositionIndexResponse,
   ShowResponse,
   StoreResponse,
   UpdateResponse,
 } from '~/repositories/candidate/responses'
 import type { GridQueryString } from '~/types/components/dataGrid/table.types'
+import type { MergeData } from '~/repositories/candidate/inputs'
 
 export class CandidateRepository extends Repository implements CandidateRepositoryInterface {
   public async index(gridQuery: GridQueryString) {
@@ -28,5 +31,13 @@ export class CandidateRepository extends Repository implements CandidateReposito
 
   public async positionIndex(id: number, gridQuery: GridQueryString) {
     return this.client.get<'json', PositionIndexResponse>(`/api/candidates/${id}/positions`, { query: gridQuery })
+  }
+
+  public async duplicateIndex(id: number) {
+    return this.client.get<'json', DuplicateIndexResponse>(`/api/candidates/${id}/duplicates`)
+  }
+
+  public async merge(id: number, data: MergeData) {
+    return this.client.post<'json', MergeResponse>(`/api/candidates/${id}/merge`, { data })
   }
 }

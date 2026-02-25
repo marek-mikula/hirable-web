@@ -20,7 +20,7 @@
         </span>
         <CommonLink
           v-if="source.position && !hidePosition"
-          :href="`/positions/${source.position.id}`"
+          :to="`/positions/${source.position.id}`"
         >
           {{ source.position.name }}
         </CommonLink>
