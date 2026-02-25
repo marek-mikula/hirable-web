@@ -38,3 +38,22 @@ export type StoreData = {
   positionId: number | null
   channel: string | null
 }
+
+export type MergeAttribute
+  = 'firstname'
+    | 'lastname'
+    | 'gender'
+    | 'language'
+    | 'email'
+    | 'phone'
+    | 'linkedin'
+    | 'instagram'
+    | 'github'
+    | 'portfolio'
+    | 'birthDate'
+    | 'experience'
+
+export type MergeData = {
+  candidateId: number
+  mergedAttributes: MergeAttribute[]
+}
