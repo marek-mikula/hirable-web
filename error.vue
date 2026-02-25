@@ -31,6 +31,7 @@ import _ from 'lodash'
 import type { NuxtError } from 'nuxt/app'
 import { RESPONSE_CODE } from '~/types/enums'
 import type { ErrorRule } from '~/types/error.types'
+import { getMergedCandidatePath } from '~/functions/candidate'
 
 const props = defineProps<{
   error: NuxtError
@@ -54,6 +55,19 @@ const rules: ErrorRule[] = [
     translations: {
       title: 'error.custom.apply.invalidToken.title',
       message: 'error.custom.apply.invalidToken.message',
+    },
+  },
+  {
+    routes: ['candidates-id', 'candidates-id-positions', 'candidates-id-history', 'candidates-id-evaluation'],
+    codes: [RESPONSE_CODE.CANDIDATE_MERGED],
+    translations: {
+      title: 'error.custom.candidate.merged.title',
+      message: 'error.custom.candidate.merged.message',
+    },
+    redirect: (data, path) => {
+      const candidateId = (data.data as { candidateId?: number } | undefined)?.candidateId
+
+      return candidateId ? getMergedCandidatePath(path, candidateId) : null
     },
   },
   {
@@ -110,6 +124,12 @@ const rule = ((): ErrorRule | null => {
 
   return null
 })()
+
+const redirectPath = rule?.redirect?.(props.error.data as Record<string, unknown>, route.path) ?? null
+
+if (redirectPath !== null) {
+  await clearError({ redirect: redirectPath })
+}
 
 const title = ((): string => t(rule?.translations.title ?? `error.title.${code}`))()
 const message = ((): string => t(rule?.translations.message ?? `error.message.${code}`))()
