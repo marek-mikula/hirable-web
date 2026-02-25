@@ -134,6 +134,12 @@
           "title": "Výběrové řízení skončilo",
           "message": "Výběrové řízení na tuto pozici již skončilo."
         }
+      },
+      "candidate": {
+        "merged": {
+          "title": "Kandidát byl sloučen",
+          "message": "Tento kandidát byl sloučen do jiného kandidáta."
+        }
       }
     }
   },
@@ -258,7 +264,21 @@
         "other": "🗂️ Ostatní"
       },
       "firstSource": "První zdroj",
-      "lastSource": "Poslední zdroj"
+      "lastSource": "Poslední zdroj",
+      "mergeAttributes": {
+        "firstname": "Jméno",
+        "lastname": "Příjmení",
+        "gender": "Pohlaví",
+        "language": "Jazyk",
+        "email": "E-mail",
+        "phone": "Telefon",
+        "linkedin": "LinkedIn",
+        "instagram": "Instagram",
+        "github": "GitHub",
+        "portfolio": "Portfolio",
+        "birthDate": "Datum narození",
+        "experience": "Zkušenosti"
+      }
     },
     "candidateSource": {
       "title": "Zdroje",
@@ -727,6 +747,10 @@
         "info": "Hodnocení vychází z hodnoticích kritérií pozice. Je orientační a nemá sloužit k plné evaluaci kandidáta.",
         "pending": "AI hodnocení zatím není k dispozici. Počítá se, nebo pozice nemá hodnoticí kritéria.",
         "verify": "Ověřit na pohovoru"
+      },
+      "duplicates": {
+        "title": "Možné duplicity tohoto kandidáta",
+        "merge": "Sloučit do tohoto kandidáta"
       }
     },
     "position": {
@@ -986,7 +1010,8 @@
     },
     "candidate": {
       "edit": "Kandidát byl úspěšně upraven.",
-      "store": "Životopisy kandidátů byly úspěšně nahrány. Do pár sekund by se měly zpracovat. Budeme Vás notifikovat."
+      "store": "Životopisy kandidátů byly úspěšně nahrány. Do pár sekund by se měly zpracovat. Budeme Vás notifikovat.",
+      "merge": "Kandidáti byli úspěšně sloučeni."
     },
     "processStep": {
       "store": "Procesní krok byl úspěšně vytvořen.",
@@ -1210,6 +1235,13 @@
         "cvs": "Životopisy",
         "position": "Přiřadit na pozici",
         "channelHint": "Odkud kandidáti pochází? Ponechte prázdné pro manuální import."
+      },
+      "merge": {
+        "title": "Sloučit kandidáty",
+        "message": "Kandidát {mergedCandidate} bude sloučen do kandidáta {candidate}: jeho pozice, zdroje, soubory a poznámky se přesunou a {mergedCandidate} bude smazán. Tuto akci nelze vrátit.",
+        "chooseAttributes": "Hodnoty kandidáta {candidate} zůstanou, prázdné se doplní. Zaškrtněte hodnoty slučovaného kandidáta, které chcete použít místo nich.",
+        "noDifferences": "Slučovaný kandidát nemá žádné odlišné hodnoty.",
+        "submit": "Sloučit"
       }
     },
     "position": {
