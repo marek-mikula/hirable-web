@@ -35,11 +35,18 @@
         v-else-if="positionCandidate && candidate"
         class="grid lg:grid-cols-2 p-3 lg:p-4 gap-3 lg:gap-4"
       >
-        <!-- candidate info -->
-        <CandidateDetailInfo
-          :candidate="candidate"
-          @update="onCandidateUpdated"
-        />
+        <div class="min-w-0 flex flex-col gap-3 lg:gap-4">
+          <!-- candidate info -->
+          <CandidateDetailInfo
+            :candidate="candidate"
+            @update="onCandidateUpdated"
+          />
+
+          <CandidateSourceList
+            :sources="positionCandidate.sources"
+            hide-position
+          />
+        </div>
 
         <!-- position candidate detail info -->
         <PositionCandidateDetailInfo

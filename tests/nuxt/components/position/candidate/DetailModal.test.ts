@@ -29,6 +29,7 @@ async function openModal(): Promise<VueWrapper> {
       stubs: {
         CandidateDetailInfo: true,
         PositionCandidateDetailInfo: true,
+        CandidateSourceList: true,
       },
     },
   })

@@ -89,7 +89,7 @@ describe('getDifferingMergeAttributes', () => {
 
 describe('getMergedCandidatePath', () => {
   it('replaces the candidate id in the path', () => {
-    expect(getMergedCandidatePath('/candidates/5/history', 9)).toBe('/candidates/9/history')
+    expect(getMergedCandidatePath('/candidates/5/positions', 9)).toBe('/candidates/9/positions')
     expect(getMergedCandidatePath('/candidates/5', 9)).toBe('/candidates/9')
   })
 })

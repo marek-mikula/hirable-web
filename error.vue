@@ -58,7 +58,7 @@ const rules: ErrorRule[] = [
     },
   },
   {
-    routes: ['candidates-id', 'candidates-id-positions', 'candidates-id-history', 'candidates-id-evaluation'],
+    routes: ['candidates-id', 'candidates-id-positions', 'candidates-id-evaluation'],
     codes: [RESPONSE_CODE.CANDIDATE_MERGED],
     translations: {
       title: 'error.custom.candidate.merged.title',

@@ -56,11 +56,6 @@
       </dl>
     </div>
 
-    <CandidateSourceList
-      :sources="positionCandidate.sources"
-      hide-position
-    />
-
     <LazyPositionCandidateActionUpdateModal
       v-if="!hideActions"
       ref="positionCandidateActionUpdateModal"
