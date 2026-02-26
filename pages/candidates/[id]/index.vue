@@ -11,6 +11,8 @@
         :candidate="candidate"
         @update="onUpdate"
       />
+
+      <CandidateSourceList :sources="candidate.sources" />
     </div>
 
     <div class="col-span-1 flex flex-col gap-3 lg:gap-4">

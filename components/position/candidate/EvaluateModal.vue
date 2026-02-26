@@ -36,6 +36,11 @@
             hide-actions
             disable-edit
           />
+
+          <CandidateSourceList
+            :sources="positionCandidate.sources"
+            hide-position
+          />
         </div>
 
         <div class="sticky bottom-0">
