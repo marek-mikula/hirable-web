@@ -31,6 +31,21 @@ describe('candidate source list', () => {
     expect(wrapper.text()).toContain('Backend developer')
   })
 
+  it('shows the type next to the channel only once', async () => {
+    const wrapper = await mountSuspended(List, {
+      props: { sources: [
+        source({ id: 1 }),
+        source({ id: 2, type: CANDIDATE_SOURCE_TYPE.MANUAL_IMPORT, channelId: null, channel: null }),
+      ] },
+    })
+
+    const rows = wrapper.findAll('li').map(row => row.text())
+
+    expect(rows[0]).toContain('LinkedIn')
+    expect(rows[0]).toContain('Advertisement')
+    expect(rows[1]!.split('Manual import')).toHaveLength(2)
+  })
+
   it('hides the position when asked to', async () => {
     const wrapper = await mountSuspended(List, {
       props: { sources: [source()], hidePosition: true },

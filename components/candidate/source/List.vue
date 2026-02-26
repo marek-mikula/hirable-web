@@ -15,7 +15,10 @@
         class="p-3 flex flex-wrap items-center gap-2 text-sm"
       >
         <CandidateSourceBadge :source="source" />
-        <span class="text-gray-700">
+        <span
+          v-if="source.channel"
+          class="text-gray-700"
+        >
           {{ $t(`model.candidateSource.types.${source.type}`) }}
         </span>
         <CommonLink
