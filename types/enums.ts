@@ -202,7 +202,6 @@ export enum PROCESS_STEP {
 export enum CANDIDATE_DETAIL_TAB {
   DETAIL = 'detail',
   POSITIONS = 'positions',
-  HISTORY = 'history',
   EVALUATION = 'evaluation',
 }
 

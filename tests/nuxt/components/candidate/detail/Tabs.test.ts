@@ -19,7 +19,7 @@ describe('candidate detail tabs', () => {
       props: { candidate: candidate(2, 7), tab: CANDIDATE_DETAIL_TAB.DETAIL },
     })
 
-    expect(tabTexts(wrapper)).toEqual(['Detail', 'Positions 2', 'Evaluation 7', 'History'])
+    expect(tabTexts(wrapper)).toEqual(['Detail', 'Positions 2', 'Evaluation 7'])
   })
 
   it('updates the counts when the candidate changes', async () => {
@@ -29,6 +29,6 @@ describe('candidate detail tabs', () => {
 
     await wrapper.setProps({ candidate: candidate(3, 0) })
 
-    expect(tabTexts(wrapper)).toEqual(['Detail', 'Positions 3', 'Evaluation 0', 'History'])
+    expect(tabTexts(wrapper)).toEqual(['Detail', 'Positions 3', 'Evaluation 0'])
   })
 })

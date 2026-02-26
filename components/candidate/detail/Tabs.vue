@@ -26,7 +26,6 @@ import {
   BriefcaseIcon,
   InformationCircleIcon,
   HandThumbUpIcon,
-  ClockIcon,
 } from '@heroicons/vue/24/outline'
 import type { CandidateShow } from '~/repositories/resources'
 import { CANDIDATE_DETAIL_TAB } from '~/types/enums'
@@ -57,13 +56,6 @@ const tabs = computed(() => [
     label: 'page.candidate.detail.tabs.evaluation',
     route: `/candidates/${props.candidate.id}/evaluation`,
     count: props.candidate.evaluationsCount,
-  },
-  {
-    tab: CANDIDATE_DETAIL_TAB.HISTORY,
-    icon: ClockIcon,
-    label: 'page.candidate.detail.tabs.history',
-    route: `/candidates/${props.candidate.id}/history`,
-    count: null,
   },
 ])
 </script>

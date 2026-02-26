@@ -111,9 +111,6 @@ watch(() => route.name, (routeName) => {
   if (routeName === 'candidates-id-positions') {
     currentRoute.value = CANDIDATE_DETAIL_TAB.POSITIONS
   }
-  else if (routeName === 'candidates-id-history') {
-    currentRoute.value = CANDIDATE_DETAIL_TAB.HISTORY
-  }
   else if (routeName === 'candidates-id-evaluation') {
     currentRoute.value = CANDIDATE_DETAIL_TAB.EVALUATION
   }
