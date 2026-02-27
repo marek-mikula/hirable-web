@@ -4,9 +4,12 @@ import { describe, expect, it, vi } from 'vitest'
 import DuplicateAlert from '~/components/candidate/DuplicateAlert.vue'
 import type { Candidate } from '~/repositories/resources'
 
-const { duplicateIndex } = vi.hoisted(() => ({
+const { duplicateIndex, navigateTo } = vi.hoisted(() => ({
+  navigateTo: vi.fn(),
   duplicateIndex: vi.fn((_id: number) => Promise.resolve({ _data: { data: { candidates: [] as Candidate[] } } })),
 }))
+
+mockNuxtImport('navigateTo', () => navigateTo)
 
 mockNuxtImport('useApi', () => () => ({
   candidate: {
@@ -27,6 +30,10 @@ describe('candidate duplicate alert', () => {
 
     expect(duplicateIndex).toHaveBeenCalledWith(1)
     expect(wrapper.text()).toContain('Jan Novak')
+
+    await wrapper.findComponent({ name: 'CommonButton' }).trigger('click')
+
+    expect(navigateTo).toHaveBeenCalledWith({ path: '/candidates/merge/1', query: { duplicate: 2 } })
   })
 
   it('renders nothing without duplicates', async () => {
