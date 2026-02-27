@@ -4,7 +4,6 @@
       <CandidateDuplicateAlert
         v-if="policy.candidate.update(candidate)"
         :candidate="candidate"
-        @merge="onMerged"
       />
 
       <CandidateDetailInfo
@@ -43,9 +42,5 @@ const policy = usePolicy()
 
 function onUpdate(candidate: CandidateShow): void {
   emit('update', candidate)
-}
-
-async function onMerged(): Promise<void> {
-  await refreshNuxtData()
 }
 </script>

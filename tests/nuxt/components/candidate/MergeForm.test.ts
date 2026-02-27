@@ -2,10 +2,9 @@ import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import { describe, expect, it, vi } from 'vitest'
 import type { ComponentPublicInstance } from 'vue'
-import MergeModal from '~/components/candidate/MergeModal.vue'
+import MergeForm from '~/components/candidate/MergeForm.vue'
 import type { MergeData } from '~/repositories/candidate/inputs'
-import type { Candidate } from '~/repositories/resources'
-import type { CandidateMergeModalExpose } from '~/types/components/candidate/mergeModal.types'
+import type { CandidateShow } from '~/repositories/resources'
 import { LANGUAGE } from '~/types/enums'
 
 const { mergeCandidate } = vi.hoisted(() => ({
@@ -22,7 +21,7 @@ mockNuxtImport('useToaster', () => () => ({
   success: () => Promise.resolve(),
 }))
 
-function candidate(overrides: Partial<Candidate> = {}): Candidate {
+function candidate(overrides: Partial<CandidateShow> = {}): CandidateShow {
   return {
     id: 1,
     fullName: 'Jan Novák',
@@ -39,24 +38,36 @@ function candidate(overrides: Partial<Candidate> = {}): Candidate {
     birthDate: null,
     experience: [],
     tags: [],
+    cvs: [],
+    otherFiles: [],
+    sources: [],
+    positionCandidatesCount: 0,
     ...overrides,
-  } as Candidate
+  } as unknown as CandidateShow
 }
 
-describe('candidate merge modal', () => {
-  it('merges the candidate with the chosen attributes', async () => {
-    const wrapper = await mountSuspended(MergeModal, {
-      props: { candidate: candidate() },
+describe('candidate merge form', () => {
+  it('lets the user choose only differing values of the merged candidate', async () => {
+    const wrapper = await mountSuspended(MergeForm, {
+      props: {
+        candidate: candidate(),
+        mergedCandidate: candidate({ id: 2, email: 'jan.novak@example.com', github: 'https://github.com/jan' }),
+      },
     })
 
-    ;(wrapper.vm as unknown as CandidateMergeModalExpose).open(candidate({ id: 2, fullName: 'Jan Novák', email: 'jan.novak@example.com', github: 'https://github.com/jan' }))
-    await flushPromises()
+    expect(wrapper.findAllComponents({ name: 'FormCheckbox' })).toHaveLength(2)
+    expect(wrapper.text()).toContain('jan@example.com')
+  })
 
-    const checkboxes = wrapper.findAllComponents({ name: 'FormCheckbox' })
+  it('merges the candidate with the chosen attributes', async () => {
+    const wrapper = await mountSuspended(MergeForm, {
+      props: {
+        candidate: candidate(),
+        mergedCandidate: candidate({ id: 2, email: 'jan.novak@example.com' }),
+      },
+    })
 
-    expect(checkboxes).toHaveLength(2)
-
-    ;(checkboxes[0]!.vm as ComponentPublicInstance).$emit('update:modelValue', true)
+    ;(wrapper.findComponent({ name: 'FormCheckbox' }).vm as ComponentPublicInstance).$emit('update:modelValue', true)
     await flushPromises()
 
     await wrapper.findComponent({ name: 'CommonForm' }).trigger('submit')

@@ -800,6 +800,16 @@
           "positions": "Positions",
           "evaluation": "Evaluation"
         }
+      },
+      "merge": {
+        "title": "Merge candidates",
+        "message": "Candidate {mergedCandidate} will be merged into candidate {candidate}: their positions, sources, files and notes will be moved and {mergedCandidate} will be deleted. This cannot be undone.",
+        "chooseAttributes": "Values of {candidate} are kept, empty ones are filled in. Check the values of the merged candidate you want to use instead.",
+        "noDifferences": "The merged candidate has no different values.",
+        "submit": "Merge",
+        "attribute": "Attribute",
+        "moved": "Moved to candidate {candidate}",
+        "files": "Files"
       }
     },
     "position": {
@@ -1234,13 +1244,6 @@
         "cvs": "CVs",
         "position": "Assign to position",
         "channelHint": "Where do the candidates come from? Leave empty for a manual import."
-      },
-      "merge": {
-        "title": "Merge candidates",
-        "message": "Candidate {mergedCandidate} will be merged into candidate {candidate}: their positions, sources, files and notes will be moved and {mergedCandidate} will be deleted. This cannot be undone.",
-        "chooseAttributes": "Values of {candidate} are kept, empty ones are filled in. Check the values of the merged candidate you want to use instead.",
-        "noDifferences": "The merged candidate has no different values.",
-        "submit": "Merge"
       }
     },
     "position": {

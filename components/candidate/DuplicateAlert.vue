@@ -24,45 +24,28 @@
           variant="secondary"
           :size="1"
           :label="$t('component.candidate.duplicates.merge')"
-          @click="mergeModal?.open(duplicate)"
+          :to="{ path: `/candidates/merge/${candidate.id}`, query: { duplicate: duplicate.id } }"
         />
       </li>
     </ul>
-
-    <CandidateMergeModal
-      ref="mergeModal"
-      :candidate="candidate"
-      @merge="onMerged"
-    />
   </div>
 </template>
 
 <script setup lang="ts">
 import type { Candidate } from '~/repositories/resources'
-import type { CandidateMergeModalExpose } from '~/types/components/candidate/mergeModal.types'
 
 const props = defineProps<{
   candidate: Candidate
-}>()
-
-const emit = defineEmits<{
-  (e: 'merge', candidate: Candidate): void
 }>()
 
 const api = useApi()
 
 const duplicates = ref<Candidate[]>([])
 
-const mergeModal = useTemplateRef<CandidateMergeModalExpose>('mergeModal')
-
 async function loadDuplicates(): Promise<void> {
   const result = await handle(() => api.candidate.duplicateIndex(props.candidate.id).then(response => response._data!.data.candidates))
 
   duplicates.value = result.success ? result.result : []
-}
-
-function onMerged(candidate: Candidate): void {
-  emit('merge', candidate)
 }
 
 watch(() => props.candidate.updatedAt, () => {

@@ -800,6 +800,16 @@
           "positions": "Pozice",
           "evaluation": "Hodnocení"
         }
+      },
+      "merge": {
+        "title": "Sloučit kandidáty",
+        "message": "Kandidát {mergedCandidate} bude sloučen do kandidáta {candidate}: jeho pozice, zdroje, soubory a poznámky se přesunou a {mergedCandidate} bude smazán. Tuto akci nelze vrátit.",
+        "chooseAttributes": "Hodnoty kandidáta {candidate} zůstanou, prázdné se doplní. Zaškrtněte hodnoty slučovaného kandidáta, které chcete použít místo nich.",
+        "noDifferences": "Slučovaný kandidát nemá žádné odlišné hodnoty.",
+        "submit": "Sloučit",
+        "attribute": "Údaj",
+        "moved": "Přesune se ke kandidátovi {candidate}",
+        "files": "Soubory"
       }
     },
     "position": {
@@ -1234,13 +1244,6 @@
         "cvs": "Životopisy",
         "position": "Přiřadit na pozici",
         "channelHint": "Odkud kandidáti pochází? Ponechte prázdné pro manuální import."
-      },
-      "merge": {
-        "title": "Sloučit kandidáty",
-        "message": "Kandidát {mergedCandidate} bude sloučen do kandidáta {candidate}: jeho pozice, zdroje, soubory a poznámky se přesunou a {mergedCandidate} bude smazán. Tuto akci nelze vrátit.",
-        "chooseAttributes": "Hodnoty kandidáta {candidate} zůstanou, prázdné se doplní. Zaškrtněte hodnoty slučovaného kandidáta, které chcete použít místo nich.",
-        "noDifferences": "Slučovaný kandidát nemá žádné odlišné hodnoty.",
-        "submit": "Sloučit"
       }
     },
     "position": {
