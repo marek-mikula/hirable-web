@@ -57,6 +57,7 @@ describe('candidate merge form', () => {
 
     expect(wrapper.findAllComponents({ name: 'FormCheckbox' })).toHaveLength(2)
     expect(wrapper.text()).toContain('jan@example.com')
+    expect(wrapper.text()).toContain('their cards are merged into one')
   })
 
   it('merges the candidate with the chosen attributes', async () => {
