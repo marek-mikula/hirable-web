@@ -809,7 +809,8 @@
         "submit": "Merge",
         "attribute": "Attribute",
         "moved": "Moved to candidate {candidate}",
-        "files": "Files"
+        "files": "Files",
+        "sharedPositions": "If both candidates are on the same position, their cards are merged into one: actions, evaluations and shares are added together, the further step and the higher priority are kept and the AI evaluates the candidate again."
       }
     },
     "position": {

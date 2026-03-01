@@ -81,6 +81,9 @@
           </dd>
         </div>
       </dl>
+      <p class="p-3 text-sm text-gray-500 border-t border-gray-200">
+        {{ $t('page.candidate.merge.sharedPositions') }}
+      </p>
     </div>
 
     <div class="flex items-center justify-between">

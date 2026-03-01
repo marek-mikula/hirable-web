@@ -809,7 +809,8 @@
         "submit": "Sloučit",
         "attribute": "Údaj",
         "moved": "Přesune se ke kandidátovi {candidate}",
-        "files": "Soubory"
+        "files": "Soubory",
+        "sharedPositions": "Pokud jsou oba kandidáti na stejné pozici, jejich karty se spojí do jedné: akce, hodnocení a sdílení se sečtou, zůstane pokročilejší krok a vyšší priorita a AI kandidáta ohodnotí znovu."
       }
     },
     "position": {
