@@ -835,6 +835,41 @@
           "advertisements": "Advertisements",
           "statistics": "Statistics"
         },
+        "statistics": {
+          "days": "{days} d",
+          "summary": {
+            "candidates": "Candidates",
+            "candidatesHint": "active: {active} · rejected: {rejected}",
+            "jobSeats": "Filled job seats",
+            "offerAcceptance": "Offer acceptance",
+            "offerAcceptanceHint": "accepted: {accepted} · declined: {rejected} · total: {total}",
+            "timeToHire": "Time to hire",
+            "timeToHireTooltip": "Median time from adding a candidate to the position until moving them to the {step} step.",
+            "timeToFill": "Time to fill",
+            "timeToFillTooltip": "Time from opening the position until all job seats were filled.",
+            "openDays": "Open for",
+            "openDaysUnknown": "The opening date was not recorded for this position."
+          },
+          "funnel": {
+            "title": "Hiring funnel",
+            "conversionTooltip": "Conversion from the previous stage",
+            "candidates": "Candidates"
+          },
+          "sources": {
+            "title": "Candidate sources",
+            "empty": "The position has no candidates yet.",
+            "source": "Source",
+            "candidates": "Candidates",
+            "unknown": "Added from the database"
+          },
+          "evaluations": {
+            "title": "Hiring manager evaluations",
+            "filled": "Filled",
+            "waiting": "Waiting",
+            "overdue": "Overdue",
+            "averageStars": "Average rating"
+          }
+        },
         "candidates": {
           "kanban": {
             "hideEmpty": "Hide empty columns",

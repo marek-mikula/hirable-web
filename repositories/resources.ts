@@ -276,6 +276,7 @@ export interface Position {
   name: string
   externName: string
   state: POSITION_STATE
+  openedAt: string | null
   closedAt: string | null
   cancelReason: string | null
   approveUntil: string | null
@@ -317,6 +318,42 @@ export interface PositionRequirement {
   category: SCORE_CATEGORY
   mandatory: boolean
   importance: REQUIREMENT_IMPORTANCE
+}
+
+export interface PositionStatistics {
+  summary: {
+    candidatesCount: number
+    activeCandidatesCount: number
+    placedCandidatesCount: number
+    rejectedCandidatesCount: number
+    jobSeatsNum: number
+    offersCount: number
+    acceptedOffersCount: number
+    rejectedOffersCount: number
+    offerAcceptanceRate: number | null
+    timeToHireDays: number | null
+    timeToFillDays: number | null
+    openDays: number | null
+  }
+  funnel: {
+    step: PROCESS_STEP
+    count: number
+    conversionRate: number | null
+  }[]
+  sources: {
+    type: CANDIDATE_SOURCE_TYPE | null
+    channelName: string | null
+    candidatesCount: number
+    interviewCount: number
+    placementCount: number
+  }[]
+  evaluations: {
+    requestedCount: number
+    filledCount: number
+    waitingCount: number
+    overdueCount: number
+    averageStars: number | null
+  }
 }
 
 export interface PositionShow extends Position {

@@ -10,6 +10,7 @@ import type {
   CloseResponse,
   CancelResponse,
   ReopenResponse,
+  StatisticsResponse,
   GenerateFromPromptResponse,
   GenerateFromFileResponse,
   GenerateRequirementsResponse,
@@ -28,6 +29,7 @@ export interface PositionRepositoryInterface {
   close(id: number): Promise<Response<'json', CloseResponse>>
   cancel(id: number, data: CancelData): Promise<Response<'json', CancelResponse>>
   reopen(id: number): Promise<Response<'json', ReopenResponse>>
+  statistics(id: number): Promise<Response<'json', StatisticsResponse>>
   generateFromPrompt(prompt: string): Promise<Response<'json', GenerateFromPromptResponse>>
   generateFromFile(file: File): Promise<Response<'json', GenerateFromFileResponse>>
   generateRequirements(data: GenerateRequirementsData): Promise<Response<'json', GenerateRequirementsResponse>>

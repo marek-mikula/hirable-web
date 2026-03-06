@@ -69,7 +69,7 @@ const tabs = computed(() => [
     label: 'page.position.detail.tabs.statistics',
     route: `/positions/${props.position.id}/statistics`,
     count: null,
-    visible: true,
+    visible: policy.position.statistics(props.position),
   },
 ].filter(item => item.visible))
 </script>
