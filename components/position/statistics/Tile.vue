@@ -1,19 +1,19 @@
 <template>
-  <div class="bg-white rounded-md border border-gray-200 shadow-xs p-3">
-    <dt class="flex items-center gap-x-1 text-sm font-medium text-gray-500">
+  <div :class="['bg-white rounded-md border border-gray-200 shadow-xs', large ? 'p-4' : 'p-3']">
+    <dt :class="['flex items-center gap-x-1 font-medium text-gray-500', large ? 'text-base' : 'text-sm']">
       <span class="truncate">{{ label }}</span>
       <InformationCircleIcon
         v-if="tooltip"
         v-tooltip="tooltip"
-        class="size-4 shrink-0 text-gray-400"
+        :class="['shrink-0 text-gray-400', large ? 'size-5' : 'size-4']"
       />
     </dt>
-    <dd class="mt-1 text-2xl font-semibold text-gray-900">
+    <dd :class="['mt-1 font-semibold text-gray-900', large ? 'text-4xl' : 'text-2xl']">
       {{ value }}
     </dd>
     <dd
       v-if="hint"
-      class="mt-1 text-xs text-gray-500"
+      :class="['mt-1 text-gray-500', large ? 'text-sm' : 'text-xs']"
     >
       {{ hint }}
     </dd>
@@ -28,8 +28,10 @@ withDefaults(defineProps<{
   value: string | number
   hint?: string | null
   tooltip?: string | null
+  large?: boolean
 }>(), {
   hint: null,
   tooltip: null,
+  large: false,
 })
 </script>
