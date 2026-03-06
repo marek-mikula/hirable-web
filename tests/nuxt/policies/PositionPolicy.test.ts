@@ -89,4 +89,17 @@ describe('position policy', () => {
     user.value = { id: 3, companyId: 1, companyRole: ROLE.RECRUITER }
     expect(policy.reopen(position(POSITION_STATE.CLOSED))).toBe(false)
   })
+
+  it('shows statistics of an opened or ended position to the owner and recruiters', () => {
+    user.value = { id: 1, companyId: 1, companyRole: ROLE.RECRUITER }
+    expect(policy.statistics(position(POSITION_STATE.OPENED))).toBe(true)
+    expect(policy.statistics(position(POSITION_STATE.CLOSED))).toBe(true)
+    expect(policy.statistics(position(POSITION_STATE.DRAFT))).toBe(false)
+
+    user.value = { id: 2, companyId: 1, companyRole: ROLE.RECRUITER }
+    expect(policy.statistics(position(POSITION_STATE.CANCELED))).toBe(true)
+
+    user.value = { id: 3, companyId: 1, companyRole: ROLE.HIRING_MANAGER }
+    expect(policy.statistics(position(POSITION_STATE.OPENED, { hiringManagers: [{ id: 3 }] } as Partial<PositionShow>))).toBe(false)
+  })
 })

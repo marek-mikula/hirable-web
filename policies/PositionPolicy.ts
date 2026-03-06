@@ -148,6 +148,10 @@ export class PositionPolicy {
     ].includes(position.state) && this.isOwnerOrRecruiter(position)
   }
 
+  public statistics(position: PositionShow): boolean {
+    return getAfterOpenedStates().includes(position.state) && this.isOwnerOrRecruiter(position)
+  }
+
   public setProcessStepOrder(position: PositionShow): boolean {
     const { user } = useAuth()
 

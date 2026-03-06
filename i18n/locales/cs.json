@@ -835,6 +835,41 @@
           "advertisements": "Inzeráty",
           "statistics": "Statistika"
         },
+        "statistics": {
+          "days": "{days} d",
+          "summary": {
+            "candidates": "Kandidáti",
+            "candidatesHint": "aktivní: {active} · zamítnutí: {rejected}",
+            "jobSeats": "Obsazená místa",
+            "offerAcceptance": "Přijetí nabídek",
+            "offerAcceptanceHint": "přijato: {accepted} · odmítnuto: {rejected} · celkem: {total}",
+            "timeToHire": "Doba do přijetí",
+            "timeToHireTooltip": "Medián doby od přidání kandidáta k pozici po jeho přesun do kroku {step}.",
+            "timeToFill": "Doba do obsazení",
+            "timeToFillTooltip": "Doba od otevření pozice po obsazení všech pracovních míst.",
+            "openDays": "Otevřeno",
+            "openDaysUnknown": "U této pozice nebylo zaznamenáno datum otevření."
+          },
+          "funnel": {
+            "title": "Náborový trychtýř",
+            "conversionTooltip": "Konverze z předchozí fáze",
+            "candidates": "Kandidáti"
+          },
+          "sources": {
+            "title": "Zdroje kandidátů",
+            "empty": "Pozice zatím nemá žádné kandidáty.",
+            "source": "Zdroj",
+            "candidates": "Kandidáti",
+            "unknown": "Přidán z databáze"
+          },
+          "evaluations": {
+            "title": "Hodnocení od hiring managerů",
+            "filled": "Vyplněno",
+            "waiting": "Čeká",
+            "overdue": "Po termínu",
+            "averageStars": "Průměrné hodnocení"
+          }
+        },
         "candidates": {
           "kanban": {
             "hideEmpty": "Skrýt prázdné sloupce",

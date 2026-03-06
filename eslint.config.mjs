@@ -55,7 +55,6 @@ export default withNuxt(
       'pages/candidates/[[]id]/evaluation.vue',
       'pages/components.vue',
       'pages/index.vue',
-      'pages/positions/[[]id]/statistics.vue',
     ],
     rules: {
       '@intlify/vue-i18n/no-raw-text': 'off',

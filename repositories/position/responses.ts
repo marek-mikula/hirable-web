@@ -5,6 +5,7 @@ import type {
   PositionList,
   GeneratedPosition,
   PositionShow,
+  PositionStatistics,
 } from '~/repositories/resources'
 import type { RequirementData } from '~/repositories/position/inputs'
 
@@ -37,6 +38,10 @@ export type CloseResponse = JsonResponse<RESPONSE_CODE.SUCCESS>
 export type CancelResponse = JsonResponse<RESPONSE_CODE.SUCCESS>
 
 export type ReopenResponse = JsonResponse<RESPONSE_CODE.SUCCESS>
+
+export type StatisticsResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
+  statistics: PositionStatistics
+}>
 
 export type GenerateFromPromptResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
   position: GeneratedPosition

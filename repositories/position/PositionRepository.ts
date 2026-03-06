@@ -11,6 +11,7 @@ import type {
   CloseResponse,
   CancelResponse,
   ReopenResponse,
+  StatisticsResponse,
   GenerateFromFileResponse,
   GenerateFromPromptResponse,
   GenerateRequirementsResponse,
@@ -57,6 +58,10 @@ export class PositionRepository extends Repository implements PositionRepository
 
   public async reopen(id: number) {
     return this.client.patch<'json', ReopenResponse>(`/api/positions/${id}/reopen`)
+  }
+
+  public async statistics(id: number) {
+    return this.client.get<'json', StatisticsResponse>(`/api/positions/${id}/statistics`)
   }
 
   public async generateFromPrompt(prompt: string) {
