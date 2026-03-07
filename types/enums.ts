@@ -320,6 +320,34 @@ export enum ADVERTISEMENT_VERSION_SOURCE {
   REVISED = 'revised',
 }
 
+export enum INTERVIEW_VERSION_SOURCE {
+  GENERATED = 'generated',
+  REVISED = 'revised',
+}
+
+export enum INTERVIEW_SECTION_TYPE {
+  OPENING = 'opening',
+  ROLE_INFO = 'roleInfo',
+  CORE = 'core',
+  VERIFICATION = 'verification',
+  CANDIDATE_QUESTIONS = 'candidateQuestions',
+  CLOSING = 'closing',
+}
+
+export enum INTERVIEW_QUESTION_TYPE {
+  BEHAVIORAL = 'behavioral',
+  SITUATIONAL = 'situational',
+  KNOWLEDGE = 'knowledge',
+  VERIFICATION = 'verification',
+  OPEN = 'open',
+}
+
+export enum INTERVIEW_SCORECARD_STATE {
+  NONE = 'none',
+  DRAFT = 'draft',
+  SUBMITTED = 'submitted',
+}
+
 export enum ADVERTISEMENT_LENGTH {
   SHORT = 'short',
   STANDARD = 'standard',

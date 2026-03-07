@@ -56,6 +56,13 @@
       </dl>
     </div>
 
+    <InterviewList
+      v-if="!hideActions && policy.interview.index(positionCandidate, position)"
+      :position="position"
+      :position-candidate="positionCandidate"
+      @update="interviewsCount => emit('update-interviews', interviewsCount)"
+    />
+
     <LazyPositionCandidateActionUpdateModal
       v-if="!hideActions"
       ref="positionCandidateActionUpdateModal"
@@ -81,7 +88,10 @@ defineProps<{
 
 const emit = defineEmits<{
   (e: 'update-action' | 'delete-action', positionCandidateAction: PositionCandidateAction): void
+  (e: 'update-interviews', interviewsCount: number): void
 }>()
+
+const policy = usePolicy()
 
 const positionCandidateActionUpdateModal = ref<PositionCandidateActionUpdateModalExpose>()
 

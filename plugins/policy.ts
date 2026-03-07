@@ -8,6 +8,7 @@ import { PositionCandidateSharePolicy } from '~/policies/PositionCandidateShareP
 import { PositionCandidateEvaluationPolicy } from '~/policies/PositionCandidateEvaluationPolicy'
 import { NotePolicy } from '~/policies/NotePolicy'
 import { AdvertisementPolicy } from '~/policies/AdvertisementPolicy'
+import { InterviewPolicy } from '~/policies/InterviewPolicy'
 import { PublicationChannelPolicy } from '~/policies/PublicationChannelPolicy'
 
 export default defineNuxtPlugin({
@@ -23,6 +24,7 @@ export default defineNuxtPlugin({
       candidate: new CandidatePolicy(),
       note: new NotePolicy(),
       advertisement: new AdvertisementPolicy(),
+      interview: new InterviewPolicy(),
       publicationChannel: new PublicationChannelPolicy(),
     }
 

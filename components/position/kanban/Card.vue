@@ -144,6 +144,17 @@
           @click="onShare"
         />
 
+        <CommonButton
+          v-if="positionCandidate.interviewsCount > 0 && policy.interview.index(positionCandidate, position)"
+          v-tooltip="$t('tooltip.position.candidate.interviews')"
+          variant="secondary"
+          :size="1"
+          :icon="ChatBubbleLeftRightIcon"
+          :label="positionCandidate.interviewsCount"
+          :disabled="disabled"
+          @click="onDetail"
+        />
+
         <LazyPositionCandidateActionDropdown
           v-if="showActionDropdown"
           :position="position"
@@ -153,6 +164,7 @@
           @share="onShare"
           @request-evaluation="onRequestEvaluation"
           @evaluate="onEvaluate"
+          @generate-interview="onGenerateInterview"
           @move="onMove"
         />
       </div>
@@ -195,6 +207,14 @@
         @evaluate="onPositionCandidateUpdated"
       />
 
+      <LazyInterviewGenerateModal
+        v-if="policy.interview.store(positionCandidate, position)"
+        ref="interviewGenerateModal"
+        :position="position"
+        :position-candidate="positionCandidate"
+        @saved="onPositionCandidateUpdated"
+      />
+
       <LazyPositionCandidateEvaluationsModal
         v-if="policy.positionCandidateEvaluation.index(positionCandidate, position)"
         ref="positionCandidateEvaluationsModal"
@@ -221,7 +241,8 @@ import type { PositionCandidateActionUpdateModalExpose } from '~/types/component
 import type { PositionCandidateShareModalExpose } from '~/types/components/position/candidate/shareModal.types'
 import type { PositionCandidateEvaluateModalExpose } from '~/types/components/position/candidate/evaluateModal.types'
 import type { PositionCandidateEvaluationsModalExpose } from '~/types/components/position/candidate/evaluationsModal.types'
-import { ArrowsPointingOutIcon, ShareIcon, StarIcon } from '@heroicons/vue/24/outline'
+import type { InterviewGenerateModalExpose } from '~/types/components/interview/generateModal.types'
+import { ArrowsPointingOutIcon, ChatBubbleLeftRightIcon, ShareIcon, StarIcon } from '@heroicons/vue/24/outline'
 import type { ACTION_TYPE } from '~/types/enums'
 import { EVALUATION_STATE, POSITION_CANDIDATE_PRIORITY } from '~/types/enums'
 import { positionCandidateConfig } from '~/config/positionCandidate'
@@ -250,6 +271,7 @@ const positionCandidateShareModal = useTemplateRef<PositionCandidateShareModalEx
 const positionCandidateRequestEvaluationModal = useTemplateRef<PositionCandidateShareModalExpose>('positionCandidateRequestEvaluationModal')
 const positionCandidateEvaluateModal = useTemplateRef<PositionCandidateEvaluateModalExpose>('positionCandidateEvaluateModal')
 const positionCandidateEvaluationsModal = useTemplateRef<PositionCandidateEvaluationsModalExpose>('positionCandidateEvaluationsModal')
+const interviewGenerateModal = useTemplateRef<InterviewGenerateModalExpose>('interviewGenerateModal')
 
 const showEvaluationBadge = computed<boolean>(() => {
   return props.positionCandidate.evaluations.filter(item => item.state === EVALUATION_STATE.FILLED).length > 0
@@ -275,6 +297,7 @@ const showActionDropdown = computed<boolean>(() => {
     || policy.positionCandidateShare.store(props.positionCandidate, props.position)
     || policy.positionCandidateEvaluation.request(props.positionCandidate, props.position)
     || policy.positionCandidateEvaluation.store(props.positionCandidate, props.position)
+    || policy.interview.store(props.positionCandidate, props.position)
 })
 
 const myWaitingEvaluation = computed<PositionCandidateEvaluation | null>(() => {
@@ -299,6 +322,10 @@ function onEvaluationEvaluate(positionCandidateEvaluation: PositionCandidateEval
 
 function onEvaluate(): void {
   positionCandidateEvaluateModal.value!.open(props.positionCandidate)
+}
+
+function onGenerateInterview(): void {
+  interviewGenerateModal.value!.open()
 }
 
 function onMove(): void {
