@@ -198,6 +198,7 @@
       ref="actionStoreModal"
       :position="position"
       @create="() => refresh()"
+      @update-interviews="() => refresh()"
     />
   </div>
 </template>
