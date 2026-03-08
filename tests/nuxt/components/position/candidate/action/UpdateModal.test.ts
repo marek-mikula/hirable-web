@@ -108,6 +108,14 @@ describe('position candidate action update modal', () => {
     expect(interviewShow).toHaveBeenCalledWith(3, 5, 7)
   })
 
+  it('nests the structure modals in the action modal so that clicks in them do not close it', async () => {
+    const wrapper = await openModal(1)
+    const [actionModal] = wrapper.findAllComponents({ name: 'CommonModal' })
+
+    expect(actionModal!.findComponent({ name: 'InterviewDetailModal' }).exists()).toBe(true)
+    expect(actionModal!.findComponent({ name: 'InterviewGenerateModal' }).exists()).toBe(true)
+  })
+
   it('prepares an interview structure for the action without one', async () => {
     await openModal(2)
 

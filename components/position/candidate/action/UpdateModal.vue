@@ -505,27 +505,27 @@
           </div>
         </div>
       </CommonForm>
+
+      <LazyInterviewDetailModal
+        v-if="interviews !== null"
+        ref="interviewDetailModal"
+        :position="position"
+        :position-candidate="positionCandidate"
+        :interviews="interviews"
+        @update="onInterviewSaved"
+        @edit="onInterviewEdit"
+        @delete="onInterviewDeleted"
+      />
+
+      <LazyInterviewGenerateModal
+        v-if="interviews !== null && policy.interview.store(positionCandidate, position)"
+        ref="interviewGenerateModal"
+        :position="position"
+        :position-candidate="positionCandidate"
+        @saved="onInterviewSaved"
+      />
     </template>
   </CommonModal>
-
-  <LazyInterviewDetailModal
-    v-if="interviews !== null"
-    ref="interviewDetailModal"
-    :position="position"
-    :position-candidate="positionCandidate"
-    :interviews="interviews"
-    @update="onInterviewSaved"
-    @edit="onInterviewEdit"
-    @delete="onInterviewDeleted"
-  />
-
-  <LazyInterviewGenerateModal
-    v-if="interviews !== null && policy.interview.store(positionCandidate, position)"
-    ref="interviewGenerateModal"
-    :position="position"
-    :position-candidate="positionCandidate"
-    @saved="onInterviewSaved"
-  />
 </template>
 
 <script setup lang="ts">
