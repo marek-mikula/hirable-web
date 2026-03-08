@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import type { Interview, InterviewScorecard, InterviewStructure, InterviewVersion, PositionCandidateAction } from '~/repositories/resources'
-import { formatInterviewScore, getInterviewQuestions, getInterviewVersionLabel, getLinkableInterviewActions, toScorecardAnswers } from '~/functions/interview'
+import { formatInterviewScore, getInterviewQuestions, getInterviewVersionLabel, getLinkableInterviewActions, toScorecardAnswers, upsertInterview } from '~/functions/interview'
 import { ACTION_TYPE, INTERVIEW_QUESTION_TYPE, INTERVIEW_SECTION_TYPE, INTERVIEW_VERSION_SOURCE, REQUIREMENT_IMPORTANCE } from '~/types/enums'
 
 const structure: InterviewStructure = {
@@ -83,5 +83,12 @@ describe('interview functions', () => {
 
     expect(getLinkableInterviewActions(actions, interviews, null).map(action => action.id)).toEqual([3])
     expect(getLinkableInterviewActions(actions, interviews, 11).map(action => action.id)).toEqual([2, 3])
+  })
+
+  it('replaces a saved interview or appends a new one', () => {
+    const interviews = [{ id: 1, name: 'First' }, { id: 2, name: 'Second' }] as Interview[]
+
+    expect(upsertInterview(interviews, { id: 2, name: 'Renamed' } as Interview).map(interview => interview.name)).toEqual(['First', 'Renamed'])
+    expect(upsertInterview(interviews, { id: 3, name: 'Third' } as Interview).map(interview => interview.name)).toEqual(['First', 'Second', 'Third'])
   })
 })

@@ -11,41 +11,17 @@
           </h2>
         </div>
         <div class="p-3 space-y-3">
-          <div
+          <CommonWrapperButton
             v-for="action in positionCandidate.actions"
             :key="action.id"
-            class="space-y-1.5"
+            class="w-full rounded-md"
+            @click="onUpdatePositionCandidateAction(action)"
           >
-            <CommonWrapperButton
-              class="w-full rounded-md"
-              @click="onUpdatePositionCandidateAction(action)"
-            >
-              <PositionCandidateActionCard
-                :action="action"
-                class="hover:border-gray-400"
-              />
-            </CommonWrapperButton>
-            <template v-if="interviews !== null && action.type === ACTION_TYPE.INTERVIEW">
-              <CommonButton
-                v-if="getActionInterview(action)"
-                variant="secondary"
-                class="w-full"
-                :size="1"
-                :icon="ChatBubbleLeftRightIcon"
-                :label="$t('component.interview.list.openForAction', { name: getActionInterview(action)!.name })"
-                @click="interviewList!.openDetail(getActionInterview(action)!.id)"
-              />
-              <CommonButton
-                v-else-if="policy.interview.store(positionCandidate, position)"
-                variant="secondary"
-                class="w-full"
-                :size="1"
-                :icon="SparklesIcon"
-                :label="$t('component.interview.list.generateForAction')"
-                @click="interviewList!.generate(action)"
-              />
-            </template>
-          </div>
+            <PositionCandidateActionCard
+              :action="action"
+              class="hover:border-gray-400"
+            />
+          </CommonWrapperButton>
         </div>
       </dl>
     </div>
@@ -83,7 +59,6 @@
     <InterviewList
       v-if="!hideActions && policy.interview.index(positionCandidate, position)"
       ref="interviewList"
-      v-model:interviews="interviews"
       :position="position"
       :position-candidate="positionCandidate"
       @update="interviewsCount => emit('update-interviews', interviewsCount)"
@@ -96,16 +71,16 @@
       :position-candidate="positionCandidate"
       @update="onPositionCandidateActionUpdated"
       @delete="onPositionCandidateActionDeleted"
+      @update-interviews="onInterviewsChanged"
     />
   </div>
 </template>
 
 <script setup lang="ts">
-import { ChatBubbleLeftRightIcon, SparklesIcon } from '@heroicons/vue/24/outline'
-import type { Interview, PositionCandidate, PositionCandidateAction, PositionShow } from '~/repositories/resources'
+import { SparklesIcon } from '@heroicons/vue/24/outline'
+import type { PositionCandidate, PositionCandidateAction, PositionShow } from '~/repositories/resources'
 import type { PositionCandidateActionUpdateModalExpose } from '~/types/components/position/candidate/action/showModal.types'
 import type { InterviewListExpose } from '~/types/components/interview/list.types'
-import { ACTION_TYPE } from '~/types/enums'
 
 defineProps<{
   position: PositionShow
@@ -121,14 +96,8 @@ const emit = defineEmits<{
 
 const policy = usePolicy()
 
-const interviews = ref<Interview[] | null>(null)
-
 const positionCandidateActionUpdateModal = ref<PositionCandidateActionUpdateModalExpose>()
 const interviewList = useTemplateRef<InterviewListExpose>('interviewList')
-
-function getActionInterview(action: PositionCandidateAction): Interview | null {
-  return interviews.value?.find(interview => interview.actionId === action.id) ?? null
-}
 
 function onUpdatePositionCandidateAction(positionCandidateAction: PositionCandidateAction): void {
   positionCandidateActionUpdateModal.value!.open(positionCandidateAction.id)
@@ -140,5 +109,9 @@ function onPositionCandidateActionUpdated(positionCandidateAction: PositionCandi
 
 function onPositionCandidateActionDeleted(positionCandidateAction: PositionCandidateAction): void {
   emit('delete-action', positionCandidateAction)
+}
+
+function onInterviewsChanged(): void {
+  void interviewList.value?.reload()
 }
 </script>

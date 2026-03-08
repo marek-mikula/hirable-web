@@ -814,12 +814,16 @@
         "empty": "Zatím žádná struktura pohovoru. AI ji připraví z požadavků pozice, dokumentů a historie kandidáta.",
         "locked": "Tazatelé už hodnotili, strukturu nelze měnit.",
         "draft": "Rozpracované hodnocení",
-        "submitted": "Hodnoceno {count}×",
-        "generateForAction": "Připravit strukturu pohovoru",
-        "openForAction": "Struktura: {name}"
+        "submitted": "Hodnoceno {count}×"
       },
       "actionSelect": {
         "empty": "Nepropojeno"
+      },
+      "action": {
+        "title": "Struktura pohovoru",
+        "empty": "Zatím nepřipravena",
+        "open": "Otevřít",
+        "generate": "Připravit s AI"
       }
     }
   },

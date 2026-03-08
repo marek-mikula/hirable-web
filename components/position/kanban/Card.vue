@@ -186,6 +186,7 @@
         :position-candidate="positionCandidate"
         @update="onPositionCandidateUpdated"
         @delete="onPositionCandidateUpdated"
+        @update-interviews="onPositionCandidateUpdated"
       />
 
       <LazyPositionCandidateShareModal

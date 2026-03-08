@@ -814,12 +814,16 @@
         "empty": "No interview structure yet. AI prepares one from the position requirements, documents and history of the candidate.",
         "locked": "Interviewers have rated it, the structure cannot be changed.",
         "draft": "My scorecard in progress",
-        "submitted": "Rated {count}×",
-        "generateForAction": "Prepare interview structure",
-        "openForAction": "Structure: {name}"
+        "submitted": "Rated {count}×"
       },
       "actionSelect": {
         "empty": "Not linked"
+      },
+      "action": {
+        "title": "Interview structure",
+        "empty": "Not prepared yet",
+        "open": "Open",
+        "generate": "Prepare with AI"
       }
     }
   },

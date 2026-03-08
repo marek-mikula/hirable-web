@@ -44,3 +44,9 @@ export function getLinkableInterviewActions(actions: PositionCandidateAction[], 
 
   return actions.filter(action => action.type === ACTION_TYPE.INTERVIEW && !linkedActionIds.includes(action.id))
 }
+
+export function upsertInterview(interviews: Interview[], interview: Interview): Interview[] {
+  return interviews.some(item => item.id === interview.id)
+    ? interviews.map(item => item.id === interview.id ? interview : item)
+    : [...interviews, interview]
+}
