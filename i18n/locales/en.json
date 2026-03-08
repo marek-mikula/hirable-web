@@ -823,7 +823,10 @@
         "title": "Interview structure",
         "empty": "Not prepared yet",
         "open": "Open",
-        "generate": "Prepare with AI"
+        "generate": "Prepare with AI",
+        "linkExisting": "Link an existing structure",
+        "selectInterview": "Select a structure",
+        "link": "Link"
       }
     }
   },

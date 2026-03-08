@@ -823,7 +823,10 @@
         "title": "Struktura pohovoru",
         "empty": "Zatím nepřipravena",
         "open": "Otevřít",
-        "generate": "Připravit s AI"
+        "generate": "Připravit s AI",
+        "linkExisting": "Propojit existující strukturu",
+        "selectInterview": "Vyberte strukturu",
+        "link": "Propojit"
       }
     }
   },

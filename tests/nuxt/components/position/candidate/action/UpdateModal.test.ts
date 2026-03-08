@@ -1,16 +1,27 @@
 import { mockNuxtImport, mountSuspended } from '@nuxt/test-utils/runtime'
 import { flushPromises } from '@vue/test-utils'
 import type { VueWrapper } from '@vue/test-utils'
+import type { ComponentPublicInstance } from 'vue'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import UpdateModal from '~/components/position/candidate/action/UpdateModal.vue'
 import type { Interview, PositionCandidate, PositionCandidateAction, PositionShow } from '~/repositories/resources'
 import type { PositionCandidateActionUpdateModalExpose } from '~/types/components/position/candidate/action/showModal.types'
 import { ACTION_TYPE } from '~/types/enums'
 
-const { canListInterviews, interviewIndex, interviewShow, bases } = vi.hoisted(() => ({
+const { canListInterviews, interviewIndex, interviewShow, interviewUpdate, bases } = vi.hoisted(() => ({
   canListInterviews: { value: true },
   interviewIndex: vi.fn(() => Promise.resolve({
-    _data: { data: { interviews: [{ id: 7, name: 'HR round', actionId: 1 }] as Interview[] } },
+    _data: {
+      data: {
+        interviews: [
+          { id: 7, name: 'HR round', actionId: 1, interviewType: { value: 'hr', label: 'HR' }, user: null, currentVersionId: 1 },
+          { id: 8, name: 'Technical round', actionId: null, interviewType: { value: 'technical', label: 'Technical' }, user: null, currentVersionId: 2 },
+        ] as Interview[],
+      },
+    },
+  })),
+  interviewUpdate: vi.fn((_positionId: number, _positionCandidateId: number, id: number, data: { name: string, actionId: number | null }) => Promise.resolve({
+    _data: { data: { interview: { id, name: data.name, actionId: data.actionId, interviewType: { value: 'technical', label: 'Technical' }, user: null, currentVersionId: 2 } } },
   })),
   interviewShow: vi.fn(() => new Promise(() => {})),
   bases: vi.fn(() => new Promise(() => {})),
@@ -42,13 +53,18 @@ mockNuxtImport('useApi', () => () => ({
   interview: {
     index: interviewIndex,
     show: interviewShow,
+    update: interviewUpdate,
     bases,
   },
 }))
 
 mockNuxtImport('usePolicy', () => () => ({
   positionCandidateAction: { update: () => false },
-  interview: { index: () => canListInterviews.value, store: () => true },
+  interview: { index: () => canListInterviews.value, store: () => true, update: () => true },
+}))
+
+mockNuxtImport('useToaster', () => () => ({
+  success: vi.fn(),
 }))
 
 const position = { id: 3 } as PositionShow
@@ -101,6 +117,30 @@ describe('position candidate action update modal', () => {
     await flushPromises()
 
     expect(bases).toHaveBeenCalledWith(3, 5)
+  })
+
+  it('links an existing structure without an action to the action', async () => {
+    const wrapper = await openModal(2)
+    const select = wrapper.findAllComponents({ name: 'FormSelect' }).find(item => item.props('name') === 'interviewId')!
+
+    expect(select.props('options')).toEqual([{ value: 8, label: 'Technical round · Technical' }])
+
+    ;(select.vm as ComponentPublicInstance).$emit('update:modelValue', 8)
+    await flushPromises()
+
+    findButton('Link')!.click()
+    await flushPromises()
+
+    expect(interviewUpdate).toHaveBeenCalledWith(3, 5, 8, { name: 'Technical round', actionId: 2, versionId: 2 })
+    expect(wrapper.emitted('update-interviews')).toHaveLength(1)
+    expect(findButton('Open')).toBeDefined()
+    expect(findButton('Link')).toBeUndefined()
+  })
+
+  it('offers no linking for an action with a structure', async () => {
+    const wrapper = await openModal(1)
+
+    expect(wrapper.findAllComponents({ name: 'FormSelect' }).some(item => item.props('name') === 'interviewId')).toBe(false)
   })
 
   it('hides interview structures from users who cannot see them', async () => {
