@@ -814,7 +814,12 @@
         "empty": "Zatím žádná struktura pohovoru. AI ji připraví z požadavků pozice, dokumentů a historie kandidáta.",
         "locked": "Tazatelé už hodnotili, strukturu nelze měnit.",
         "draft": "Rozpracované hodnocení",
-        "submitted": "Hodnoceno {count}×"
+        "submitted": "Hodnoceno {count}×",
+        "generateForAction": "Připravit strukturu pohovoru",
+        "openForAction": "Struktura: {name}"
+      },
+      "actionSelect": {
+        "empty": "Nepropojeno"
       }
     }
   },
@@ -1253,7 +1258,9 @@
       "versionAccepted": "Verze je nyní platnou strukturou pohovoru.",
       "scorecardSaved": "Hodnoticí arch byl uložen.",
       "scorecardSubmitted": "Hodnocení bylo odesláno.",
-      "delete": "Struktura pohovoru byla smazána."
+      "delete": "Struktura pohovoru byla smazána.",
+      "actionLinked": "Struktura byla propojena s akcí pohovoru.",
+      "actionUnlinked": "Struktura už není propojena s akcí pohovoru."
     }
   },
   "modal": {

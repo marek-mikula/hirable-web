@@ -1,5 +1,13 @@
-import type { InterviewAnswer, InterviewQuestion, InterviewScorecard, InterviewStructure, InterviewVersion } from '~/repositories/resources'
-import { INTERVIEW_VERSION_SOURCE } from '~/types/enums'
+import type {
+  Interview,
+  InterviewAnswer,
+  InterviewQuestion,
+  InterviewScorecard,
+  InterviewStructure,
+  InterviewVersion,
+  PositionCandidateAction,
+} from '~/repositories/resources'
+import { ACTION_TYPE, INTERVIEW_VERSION_SOURCE } from '~/types/enums'
 
 export function getInterviewVersionLabel(version: InterviewVersion, translate: (key: string, named: Record<string, unknown>) => string): string {
   if (version.source === INTERVIEW_VERSION_SOURCE.REVISED) {
@@ -27,4 +35,12 @@ export function toScorecardAnswers(structure: InterviewStructure, scorecard: Int
 
 export function formatInterviewScore(score: number | null): string {
   return score === null ? '–' : score.toFixed(1)
+}
+
+export function getLinkableInterviewActions(actions: PositionCandidateAction[], interviews: Interview[], interviewId: number | null): PositionCandidateAction[] {
+  const linkedActionIds = interviews
+    .filter(interview => interview.id !== interviewId)
+    .map(interview => interview.actionId)
+
+  return actions.filter(action => action.type === ACTION_TYPE.INTERVIEW && !linkedActionIds.includes(action.id))
 }

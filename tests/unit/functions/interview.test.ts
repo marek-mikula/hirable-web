@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { InterviewScorecard, InterviewStructure, InterviewVersion } from '~/repositories/resources'
-import { formatInterviewScore, getInterviewQuestions, getInterviewVersionLabel, toScorecardAnswers } from '~/functions/interview'
-import { INTERVIEW_QUESTION_TYPE, INTERVIEW_SECTION_TYPE, INTERVIEW_VERSION_SOURCE, REQUIREMENT_IMPORTANCE } from '~/types/enums'
+import type { Interview, InterviewScorecard, InterviewStructure, InterviewVersion, PositionCandidateAction } from '~/repositories/resources'
+import { formatInterviewScore, getInterviewQuestions, getInterviewVersionLabel, getLinkableInterviewActions, toScorecardAnswers } from '~/functions/interview'
+import { ACTION_TYPE, INTERVIEW_QUESTION_TYPE, INTERVIEW_SECTION_TYPE, INTERVIEW_VERSION_SOURCE, REQUIREMENT_IMPORTANCE } from '~/types/enums'
 
 const structure: InterviewStructure = {
   goal: 'Goal',
@@ -66,5 +66,22 @@ describe('interview functions', () => {
   it('formats scores with one decimal place', () => {
     expect(formatInterviewScore(2.75)).toBe('2.8')
     expect(formatInterviewScore(null)).toBe('–')
+  })
+
+  it('offers interview actions not linked to another interview', () => {
+    const actions = [
+      { id: 1, type: ACTION_TYPE.INTERVIEW },
+      { id: 2, type: ACTION_TYPE.INTERVIEW },
+      { id: 3, type: ACTION_TYPE.INTERVIEW },
+      { id: 4, type: ACTION_TYPE.TASK },
+    ] as PositionCandidateAction[]
+    const interviews = [
+      { id: 10, actionId: 1 },
+      { id: 11, actionId: 2 },
+      { id: 12, actionId: null },
+    ] as Interview[]
+
+    expect(getLinkableInterviewActions(actions, interviews, null).map(action => action.id)).toEqual([3])
+    expect(getLinkableInterviewActions(actions, interviews, 11).map(action => action.id)).toEqual([2, 3])
   })
 })

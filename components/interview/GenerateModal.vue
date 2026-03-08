@@ -77,14 +77,12 @@
               required
             />
 
-            <FormSelect
-              v-if="interview === null && actionOptions.length > 0"
+            <InterviewActionSelect
+              v-if="interview === null"
               v-model="actionId"
-              name="actionId"
-              :label="$t('model.interview.action')"
+              :position-candidate="positionCandidate"
+              :interviews="interviews"
               :error="firstError('actionId')"
-              :options="actionOptions"
-              hide-search
             />
 
             <FormSelect
@@ -195,7 +193,7 @@ import type {
 import type { SelectOption } from '~/types/common'
 import type { SelectValue } from '~/types/components/form/select.types'
 import type { InterviewGenerateModalExpose } from '~/types/components/interview/generateModal.types'
-import { ACTION_TYPE, CLASSIFIER_TYPE } from '~/types/enums'
+import { CLASSIFIER_TYPE } from '~/types/enums'
 import { createClassifierOptionLoader } from '~/functions/classifier'
 import { interviewConfig } from '~/config/interview'
 
@@ -210,8 +208,6 @@ const emit = defineEmits<{
 
 const api = useApi()
 const toaster = useToaster()
-const { t } = useI18n()
-const { $formatter } = useNuxtApp()
 
 const opened = ref<boolean>(false)
 const isLoading = ref<boolean>(false)
@@ -219,6 +215,7 @@ const isGenerating = ref<boolean>(false)
 const isGenerateFormRequested = ref<boolean>(false)
 const interview = ref<Interview | null>(null)
 const versions = ref<InterviewVersion[]>([])
+const interviews = ref<Interview[]>([])
 const bases = ref<InterviewBase[]>([])
 const interviewTypeOptions = ref<SelectOption[]>([])
 const selectedIndex = ref<number>(0)
@@ -239,13 +236,6 @@ const durationOptions = computed<SelectOption[]>(() => interviewConfig.durations
   label: { key: 'model.interview.durationMinutes', values: { minutes } },
   translate: true,
 })))
-
-const actionOptions = computed<SelectOption[]>(() => props.positionCandidate.actions
-  .filter(action => action.type === ACTION_TYPE.INTERVIEW)
-  .map(action => ({
-    value: action.id,
-    label: [action.interviewType?.label ?? t('model.positionCandidateAction.types.interview'), action.date ? $formatter.date(action.date) : null].filter(Boolean).join(' – '),
-  })))
 
 const baseOptions = computed<SelectOption[]>(() => bases.value.map(base => ({
   value: base.id,
@@ -347,17 +337,21 @@ function preselectBase(): void {
 async function load(existingInterview: Interview | null): Promise<void> {
   isLoading.value = true
 
-  const [typesResult, basesResult, versionsResult] = await Promise.all([
+  const [typesResult, basesResult, versionsResult, interviewsResult] = await Promise.all([
     handle(async () => await createClassifierOptionLoader(CLASSIFIER_TYPE.INTERVIEW_TYPE)()),
     handle(() => api.interview.bases(props.position.id, props.positionCandidate.id).then(response => response._data!.data.interviews)),
     existingInterview
       ? handle(() => api.interview.versions(props.position.id, props.positionCandidate.id, existingInterview.id).then(response => response._data!.data.interviewVersions))
       : Promise.resolve(null),
+    existingInterview
+      ? Promise.resolve(null)
+      : handle(() => api.interview.index(props.position.id, props.positionCandidate.id).then(response => response._data!.data.interviews)),
   ])
 
   isLoading.value = false
 
   interviewTypeOptions.value = typesResult.success ? typesResult.result : []
+  interviews.value = interviewsResult?.success ? interviewsResult.result : []
   bases.value = basesResult.success ? basesResult.result : []
   versions.value = versionsResult?.success ? versionsResult.result : []
 
@@ -378,6 +372,7 @@ async function selectNewestVersion(): Promise<void> {
 function open(existingInterview: Interview | null = null, action: PositionCandidateAction | null = null): void {
   interview.value = existingInterview
   versions.value = []
+  interviews.value = []
   isGenerateFormRequested.value = false
   name.value = null
   interviewType.value = existingInterview?.interviewType.value ?? action?.interviewType?.value ?? null

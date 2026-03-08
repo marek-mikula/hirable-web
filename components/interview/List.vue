@@ -23,7 +23,7 @@
       </div>
 
       <p
-        v-else-if="interviews.length === 0"
+        v-else-if="loadedInterviews.length === 0"
         class="text-sm text-gray-500"
       >
         {{ $t('component.interview.list.empty') }}
@@ -34,7 +34,7 @@
         class="space-y-2"
       >
         <li
-          v-for="interview in interviews"
+          v-for="interview in loadedInterviews"
           :key="interview.id"
         >
           <CommonWrapperButton
@@ -82,6 +82,7 @@
       ref="detailModal"
       :position="position"
       :position-candidate="positionCandidate"
+      :interviews="loadedInterviews"
       @update="onSaved"
       @edit="onEdit"
       @delete="onDeleted"
@@ -94,6 +95,7 @@ import { LockClosedIcon, SparklesIcon } from '@heroicons/vue/24/outline'
 import type { Interview, InterviewShow, PositionCandidate, PositionShow } from '~/repositories/resources'
 import type { InterviewGenerateModalExpose } from '~/types/components/interview/generateModal.types'
 import type { InterviewDetailModalExpose } from '~/types/components/interview/detailModal.types'
+import type { InterviewListExpose } from '~/types/components/interview/list.types'
 import { INTERVIEW_SCORECARD_STATE } from '~/types/enums'
 
 const props = defineProps<{
@@ -108,11 +110,14 @@ const emit = defineEmits<{
 const api = useApi()
 const policy = usePolicy()
 
+const interviews = defineModel<Interview[] | null>('interviews', { default: null })
+
 const isLoading = ref<boolean>(false)
-const interviews = ref<Interview[]>([])
 
 const generateModal = useTemplateRef<InterviewGenerateModalExpose>('generateModal')
 const detailModal = useTemplateRef<InterviewDetailModalExpose>('detailModal')
+
+const loadedInterviews = computed<Interview[]>(() => interviews.value ?? [])
 
 async function loadInterviews(): Promise<void> {
   isLoading.value = true
@@ -127,16 +132,16 @@ async function loadInterviews(): Promise<void> {
 }
 
 function onSaved(interview: InterviewShow): void {
-  const index = interviews.value.findIndex(item => item.id === interview.id)
+  const index = loadedInterviews.value.findIndex(item => item.id === interview.id)
 
   if (index === -1) {
-    interviews.value.push(interview)
+    interviews.value = [...loadedInterviews.value, interview]
     emit('update', interviews.value.length)
 
     return
   }
 
-  interviews.value.splice(index, 1, interview)
+  interviews.value = loadedInterviews.value.map(item => item.id === interview.id ? interview : item)
 }
 
 function onEdit(interview: InterviewShow): void {
@@ -145,11 +150,20 @@ function onEdit(interview: InterviewShow): void {
 }
 
 function onDeleted(interviewId: number): void {
-  interviews.value = interviews.value.filter(item => item.id !== interviewId)
+  interviews.value = loadedInterviews.value.filter(item => item.id !== interviewId)
   emit('update', interviews.value.length)
 }
 
 onMounted(() => {
   void loadInterviews()
+})
+
+defineExpose<InterviewListExpose>({
+  openDetail(interviewId) {
+    detailModal.value!.open(interviewId)
+  },
+  generate(action) {
+    generateModal.value!.open(null, action)
+  },
 })
 </script>

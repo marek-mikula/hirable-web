@@ -814,7 +814,12 @@
         "empty": "No interview structure yet. AI prepares one from the position requirements, documents and history of the candidate.",
         "locked": "Interviewers have rated it, the structure cannot be changed.",
         "draft": "My scorecard in progress",
-        "submitted": "Rated {count}×"
+        "submitted": "Rated {count}×",
+        "generateForAction": "Prepare interview structure",
+        "openForAction": "Structure: {name}"
+      },
+      "actionSelect": {
+        "empty": "Not linked"
       }
     }
   },
@@ -1253,7 +1258,9 @@
       "versionAccepted": "The version is now the current interview structure.",
       "scorecardSaved": "The scorecard has been saved.",
       "scorecardSubmitted": "The rating has been submitted.",
-      "delete": "The interview structure has been deleted."
+      "delete": "The interview structure has been deleted.",
+      "actionLinked": "The structure has been linked to the interview action.",
+      "actionUnlinked": "The structure is no longer linked to the interview action."
     }
   },
   "modal": {

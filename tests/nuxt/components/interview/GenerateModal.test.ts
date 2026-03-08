@@ -57,7 +57,8 @@ function makeInterview(overrides: Partial<InterviewShow> = {}): InterviewShow {
   }
 }
 
-const { store, update, bases, versions, storeVersion } = vi.hoisted(() => ({
+const { index, store, update, bases, versions, storeVersion } = vi.hoisted(() => ({
+  index: vi.fn(() => Promise.resolve({ _data: { data: { interviews: [] as Interview[] } } })),
   store: vi.fn(() => Promise.resolve({ _data: { data: { interview: makeInterview() } } })),
   update: vi.fn((_positionId: number, _positionCandidateId: number, _id: number, data: { versionId: number | null }) => Promise.resolve({
     _data: { data: { interview: makeInterview({ currentVersionId: data.versionId }) } },
@@ -70,7 +71,7 @@ const { store, update, bases, versions, storeVersion } = vi.hoisted(() => ({
 }))
 
 mockNuxtImport('useApi', () => () => ({
-  interview: { store, update, bases, versions, storeVersion },
+  interview: { index, store, update, bases, versions, storeVersion },
   classifier: {
     list: () => Promise.resolve({ _data: { data: { classifiers: [{ value: 'hr', label: 'HR' }, { value: 'manager', label: 'Manager' }] } } }),
   },
@@ -136,6 +137,16 @@ describe('interview generate modal', () => {
 
     expect(selects.find(select => select.props('name') === 'interviewType')?.text()).toContain('Manager')
     expect(selects.find(select => select.props('name') === 'baseInterviewId')?.text()).toContain('Other')
+  })
+
+  it('offers no interview action that is linked to another interview', async () => {
+    index.mockResolvedValueOnce({ _data: { data: { interviews: [makeInterview({ actionId: action.id })] } } })
+
+    const wrapper = await mountModal()
+    await open(wrapper)
+
+    expect(index).toHaveBeenCalledWith(3, 5)
+    expect(wrapper.findAllComponents({ name: 'FormSelect' }).some(select => select.props('name') === 'actionId')).toBe(false)
   })
 
   it('revises the selected version of an existing interview', async () => {

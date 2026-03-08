@@ -60,6 +60,16 @@
           />
         </div>
 
+        <InterviewActionSelect
+          v-model="actionId"
+          class="max-w-sm"
+          :position-candidate="positionCandidate"
+          :interviews="interviews"
+          :interview-id="interview.id"
+          :disabled="!canUpdate || isLinking"
+          @change="linkAction"
+        />
+
         <div class="flex gap-1 border-b border-gray-200">
           <button
             v-for="tab in tabs"
@@ -209,7 +219,8 @@
 <script setup lang="ts">
 import { ChatBubbleLeftRightIcon, CheckIcon, SparklesIcon, TrashIcon } from '@heroicons/vue/24/outline'
 import type { FormHandler } from '~/types/components/common/form.types'
-import type { InterviewAnswer, InterviewScorecard, InterviewShow, InterviewStructure, PositionCandidate, PositionShow } from '~/repositories/resources'
+import type { Interview, InterviewAnswer, InterviewScorecard, InterviewShow, InterviewStructure, PositionCandidate, PositionShow } from '~/repositories/resources'
+import type { SelectValue } from '~/types/components/form/select.types'
 import type { InterviewDetailModalExpose } from '~/types/components/interview/detailModal.types'
 import { formatInterviewScore, getInterviewQuestions, toScorecardAnswers } from '~/functions/interview'
 import { interviewConfig } from '~/config/interview'
@@ -219,6 +230,7 @@ type Tab = 'structure' | 'scorecard' | 'result'
 const props = defineProps<{
   position: PositionShow
   positionCandidate: PositionCandidate
+  interviews: Interview[]
 }>()
 
 const emit = defineEmits<{
@@ -235,11 +247,13 @@ const { t } = useI18n()
 const opened = ref<boolean>(false)
 const isLoading = ref<boolean>(false)
 const isDeleting = ref<boolean>(false)
+const isLinking = ref<boolean>(false)
 const isSubmitRequested = ref<boolean>(false)
 const interview = ref<InterviewShow | null>(null)
 const scorecard = ref<InterviewScorecard | null>(null)
 const answers = ref<InterviewAnswer[]>([])
 const scorecardNote = ref<string | null>(null)
+const actionId = ref<SelectValue>(null)
 const activeTab = ref<Tab>('structure')
 
 const canUpdate = computed<boolean>(() => interview.value !== null && policy.interview.update(interview.value, props.positionCandidate, props.position))
@@ -288,9 +302,37 @@ async function loadInterview(interviewId: number): Promise<void> {
   const result = await handle(() => api.interview.show(props.position.id, props.positionCandidate.id, interviewId).then(response => response._data!.data.interview))
 
   if (result.success) {
-    interview.value = result.result
-    emit('update', result.result)
+    setInterview(result.result)
   }
+}
+
+function setInterview(newInterview: InterviewShow): void {
+  interview.value = newInterview
+  actionId.value = newInterview.actionId
+  emit('update', newInterview)
+}
+
+async function linkAction(newActionId: number | null): Promise<void> {
+  const current = interview.value!
+
+  isLinking.value = true
+
+  const result = await handle(() => api.interview.update(props.position.id, props.positionCandidate.id, current.id, {
+    name: current.name,
+    actionId: newActionId,
+    versionId: current.currentVersionId,
+  }).then(response => response._data!.data.interview))
+
+  isLinking.value = false
+
+  if (!result.success) {
+    actionId.value = current.actionId
+
+    return
+  }
+
+  setInterview(result.result)
+  void toaster.success({ title: newActionId === null ? 'toast.interview.actionUnlinked' : 'toast.interview.actionLinked' })
 }
 
 async function loadScorecard(currentInterview: InterviewShow): Promise<void> {
@@ -353,6 +395,7 @@ function clear(): void {
   scorecard.value = null
   answers.value = []
   scorecardNote.value = null
+  actionId.value = null
 }
 
 defineExpose<InterviewDetailModalExpose>({
