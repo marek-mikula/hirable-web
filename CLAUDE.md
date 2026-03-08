@@ -6,8 +6,8 @@ This file guides Claude Code when working in this repository.
 
 Hirable web: the Nuxt frontend of an AI-assisted recruitment SaaS (an ATS) built as a diploma thesis project. It
 covers registration and invitations, company and user profiles, positions (create/edit with AI prefill, an approval
-process, external approval), the candidate pipeline (a kanban with actions, shares, evaluations and AI score),
-candidates, notifications, and the public apply form for applicants.
+process, external approval), the candidate pipeline (a kanban with actions, shares, evaluations, AI score and AI
+interview structures with scorecards), candidates, notifications, and the public apply form for applicants.
 
 The backend is a separate Laravel repository (`../api`). Authentication is Laravel Sanctum SPA (session cookie +
 `XSRF-TOKEN`), so the frontend and API must share a top-level domain.

@@ -194,7 +194,8 @@
         },
         "share": "Sdílení s hiring manažery",
         "evaluations": "Hodnocení (vyplněné/všechny)",
-        "evaluationByUsers": "Hodnocení uživateli"
+        "evaluationByUsers": "Hodnocení uživateli",
+        "interviews": "Struktury pohovorů"
       },
       "kanban": {
         "order": "Kandidáti se řadí dle priority a následně dle data poslední úpravy (naposled upravení kandidáti se řadí naspod).",
@@ -462,7 +463,8 @@
         "share": "📤 Sdílet s hiring manažery",
         "evaluate": "⭐ Ohodnotit",
         "requestEvaluation": "🙏 Vyžádat hodnocení",
-        "move": "↔️ Přesunout do kroku…"
+        "move": "↔️ Přesunout do kroku…",
+        "generateInterview": "✨ Připravit pohovor s AI"
       },
       "priorities": {
         "0": "Žádná",
@@ -633,6 +635,33 @@
     "publicationChannel": {
       "name": "Název",
       "publications": "Počet publikací"
+    },
+    "interview": {
+      "interviews": "Pohovory",
+      "name": "Název",
+      "interviewType": "Typ pohovoru",
+      "duration": "Délka",
+      "durationMinutes": "{minutes} min",
+      "action": "Akce pohovoru",
+      "baseInterview": "Převzít jádro",
+      "note": "Poznámka",
+      "message": "Pokyn",
+      "competencies": "Kompetence",
+      "scored": "Hodnotí se",
+      "notScored": "Nehodnoceno",
+      "discrepant": "K diskusi",
+      "answerNote": "Poznámka k odpovědi…",
+      "overallNote": "Celková poznámka",
+      "total": "Celkové skóre (1–5)",
+      "coverage": "Pokrytí",
+      "scorecards": "Hodnoticí archy",
+      "questionTypes": {
+        "behavioral": "Behaviorální",
+        "situational": "Situační",
+        "knowledge": "Znalostní",
+        "verification": "Ověřovací",
+        "open": "Otevřená"
+      }
     }
   },
   "form": {
@@ -777,6 +806,27 @@
         "limitedByAdvertisement": "Platnost omezena inzerátem",
         "copyLink": "Kopírovat odkaz",
         "openLink": "Otevřít"
+      }
+    },
+    "interview": {
+      "list": {
+        "generate": "Připravit pohovor",
+        "empty": "Zatím žádná struktura pohovoru. AI ji připraví z požadavků pozice, dokumentů a historie kandidáta.",
+        "locked": "Tazatelé už hodnotili, strukturu nelze měnit.",
+        "draft": "Rozpracované hodnocení",
+        "submitted": "Hodnoceno {count}×"
+      },
+      "actionSelect": {
+        "empty": "Nepropojeno"
+      },
+      "action": {
+        "title": "Struktura pohovoru",
+        "empty": "Zatím nepřipravena",
+        "open": "Otevřít",
+        "generate": "Připravit s AI",
+        "linkExisting": "Propojit existující strukturu",
+        "selectInterview": "Vyberte strukturu",
+        "link": "Propojit"
       }
     }
   },
@@ -1210,6 +1260,14 @@
       "store": "Publikační místo bylo úspěšně vytvořeno.",
       "update": "Publikační místo bylo úspěšně upraveno.",
       "delete": "Publikační místo bylo úspěšně smazáno."
+    },
+    "interview": {
+      "versionAccepted": "Verze je nyní platnou strukturou pohovoru.",
+      "scorecardSaved": "Hodnoticí arch byl uložen.",
+      "scorecardSubmitted": "Hodnocení bylo odesláno.",
+      "delete": "Struktura pohovoru byla smazána.",
+      "actionLinked": "Struktura byla propojena s akcí pohovoru.",
+      "actionUnlinked": "Struktura už není propojena s akcí pohovoru."
     }
   },
   "modal": {
@@ -1416,6 +1474,54 @@
       "delete": {
         "title": "Smazat publikační místo",
         "text": "Opravdu chcete smazat publikační místo {name}?"
+      }
+    },
+    "interview": {
+      "generate": {
+        "title": "Struktura pohovoru s kandidátem {candidate} pomocí AI",
+        "empty": "Nastavte parametry vpravo a AI připraví strukturu pohovoru: kompetence, sekce, otázky a hodnoticí škály.",
+        "generating": "AI připravuje pohovor…",
+        "generate": "Vygenerovat",
+        "revise": "Upravit",
+        "accept": "Použít tuto verzi",
+        "current": "Platná",
+        "versionOf": "Verze {number} / {total}",
+        "version": "Verze {number}",
+        "history": "Verze",
+        "previousVersion": "Předchozí verze",
+        "nextVersion": "Další verze",
+        "namePlaceholder": "Např. HR kolo",
+        "notePlaceholder": "Např. zaměřit se na vedení lidí a zkušenost s audity.",
+        "messagePlaceholder": "Např. přidej situační otázku na konflikt s klientem.",
+        "messageHint": "Úprava vychází z verze {number}.",
+        "newGeneration": "Nové generování",
+        "ownCore": "Vlastní jádro",
+        "ownCoreHint": "Vlastní jádro: výsledky nebudou srovnatelné s ostatními kandidáty.",
+        "baseHint": "Kompetence a otázky jádra se převezmou beze změny, takže výsledky budou srovnatelné.",
+        "locked": "Tazatelé už tuto strukturu hodnotili, a proto ji nelze měnit. Pro další kolo připravte novou strukturu."
+      },
+      "detail": {
+        "edit": "Upravit s AI",
+        "sameCore": "Stejné jádro jako u {count} dalších",
+        "ownCore": "Vlastní jádro",
+        "coreHint": "Výsledky pohovorů se stejným jádrem jsou srovnatelné.",
+        "tabs": {
+          "structure": "Struktura",
+          "scorecard": "Můj arch",
+          "result": "Výsledek"
+        },
+        "saveDraft": "Uložit koncept",
+        "submit": "Odeslat hodnocení",
+        "scorecardSubmitted": "Vaše hodnocení je odeslané a nelze ho měnit.",
+        "resultHidden": "Výsledky a archy ostatních uvidíte po odeslání svého hodnocení.",
+        "submitConfirm": {
+          "title": "Odeslat hodnocení",
+          "text": "Odeslané hodnocení už nelze změnit. Opravdu ho chcete odeslat?"
+        },
+        "deleteConfirm": {
+          "title": "Smazat strukturu pohovoru",
+          "text": "Opravdu chcete smazat strukturu pohovoru {name} včetně verzí a hodnoticích archů?"
+        }
       }
     }
   },

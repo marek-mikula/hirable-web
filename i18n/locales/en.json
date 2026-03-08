@@ -194,7 +194,8 @@
         },
         "share": "Sharing with hiring managers",
         "evaluations": "Evaluations (filled/all)",
-        "evaluationByUsers": "Evaluation by users"
+        "evaluationByUsers": "Evaluation by users",
+        "interviews": "Interview structures"
       },
       "kanban": {
         "order": "Candidates are sorted by the priority and then by the date of last modification (the most recently modified candidates are sorted at the bottom).",
@@ -462,7 +463,8 @@
         "share": "📤 Share with hiring managers",
         "evaluate": "⭐ Evaluate",
         "requestEvaluation": "🙏 Request evaluation",
-        "move": "↔️ Move to step…"
+        "move": "↔️ Move to step…",
+        "generateInterview": "✨ Prepare an interview with AI"
       },
       "priorities": {
         "0": "None",
@@ -633,6 +635,33 @@
     "publicationChannel": {
       "name": "Name",
       "publications": "Publications"
+    },
+    "interview": {
+      "interviews": "Interviews",
+      "name": "Name",
+      "interviewType": "Interview type",
+      "duration": "Duration",
+      "durationMinutes": "{minutes} min",
+      "action": "Interview action",
+      "baseInterview": "Take over the core",
+      "note": "Note",
+      "message": "Instruction",
+      "competencies": "Competencies",
+      "scored": "Rated",
+      "notScored": "Not rated",
+      "discrepant": "To discuss",
+      "answerNote": "Note to the answer…",
+      "overallNote": "Overall note",
+      "total": "Total score (1–5)",
+      "coverage": "Coverage",
+      "scorecards": "Scorecards",
+      "questionTypes": {
+        "behavioral": "Past behaviour",
+        "situational": "Situational",
+        "knowledge": "Knowledge",
+        "verification": "Verification",
+        "open": "Open"
+      }
     }
   },
   "form": {
@@ -777,6 +806,27 @@
         "limitedByAdvertisement": "Validity limited by the advertisement",
         "copyLink": "Copy link",
         "openLink": "Open"
+      }
+    },
+    "interview": {
+      "list": {
+        "generate": "Prepare an interview",
+        "empty": "No interview structure yet. AI prepares one from the position requirements, documents and history of the candidate.",
+        "locked": "Interviewers have rated it, the structure cannot be changed.",
+        "draft": "My scorecard in progress",
+        "submitted": "Rated {count}×"
+      },
+      "actionSelect": {
+        "empty": "Not linked"
+      },
+      "action": {
+        "title": "Interview structure",
+        "empty": "Not prepared yet",
+        "open": "Open",
+        "generate": "Prepare with AI",
+        "linkExisting": "Link an existing structure",
+        "selectInterview": "Select a structure",
+        "link": "Link"
       }
     }
   },
@@ -1210,6 +1260,14 @@
       "store": "The publication place has been successfully created.",
       "update": "The publication place has been successfully updated.",
       "delete": "The publication place has been successfully deleted."
+    },
+    "interview": {
+      "versionAccepted": "The version is now the current interview structure.",
+      "scorecardSaved": "The scorecard has been saved.",
+      "scorecardSubmitted": "The rating has been submitted.",
+      "delete": "The interview structure has been deleted.",
+      "actionLinked": "The structure has been linked to the interview action.",
+      "actionUnlinked": "The structure is no longer linked to the interview action."
     }
   },
   "modal": {
@@ -1416,6 +1474,54 @@
       "delete": {
         "title": "Delete publication place",
         "text": "Do you really want to delete the publication place {name}?"
+      }
+    },
+    "interview": {
+      "generate": {
+        "title": "Interview structure for {candidate} with AI",
+        "empty": "Set the parameters on the right and AI prepares the structure of the interview: competencies, sections, questions and rating scales.",
+        "generating": "AI is preparing the interview…",
+        "generate": "Generate",
+        "revise": "Revise",
+        "accept": "Use this version",
+        "current": "Current",
+        "versionOf": "Version {number} / {total}",
+        "version": "Version {number}",
+        "history": "Versions",
+        "previousVersion": "Previous version",
+        "nextVersion": "Next version",
+        "namePlaceholder": "E.g. HR round",
+        "notePlaceholder": "E.g. focus on leading people and on the experience with audits.",
+        "messagePlaceholder": "E.g. add a situational question about a conflict with a client.",
+        "messageHint": "The revision is based on version {number}.",
+        "newGeneration": "New generation",
+        "ownCore": "Own core",
+        "ownCoreHint": "Own core: the results will not be comparable with the other candidates.",
+        "baseHint": "The competencies and core questions are copied unchanged, so that the results are comparable.",
+        "locked": "Interviewers have already rated this structure, so it cannot be changed. Prepare a new structure for the next round."
+      },
+      "detail": {
+        "edit": "Edit with AI",
+        "sameCore": "Same core as {count} other",
+        "ownCore": "Own core",
+        "coreHint": "Results of interviews with the same core are comparable.",
+        "tabs": {
+          "structure": "Structure",
+          "scorecard": "My scorecard",
+          "result": "Result"
+        },
+        "saveDraft": "Save draft",
+        "submit": "Submit rating",
+        "scorecardSubmitted": "Your rating has been submitted and cannot be changed.",
+        "resultHidden": "You will see the results and the scorecards of the others after you submit your own rating.",
+        "submitConfirm": {
+          "title": "Submit rating",
+          "text": "A submitted rating cannot be changed. Do you really want to submit it?"
+        },
+        "deleteConfirm": {
+          "title": "Delete interview structure",
+          "text": "Do you really want to delete the interview structure {name} including its versions and scorecards?"
+        }
       }
     }
   },

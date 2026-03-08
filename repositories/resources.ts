@@ -22,6 +22,10 @@ import type {
   ADVERTISEMENT_STATE,
   ADVERTISEMENT_TONE,
   ADVERTISEMENT_VERSION_SOURCE,
+  INTERVIEW_VERSION_SOURCE,
+  INTERVIEW_SECTION_TYPE,
+  INTERVIEW_QUESTION_TYPE,
+  INTERVIEW_SCORECARD_STATE,
   SEARCH_TAB,
   CANDIDATE_SOURCE_TYPE,
 } from '~/types/enums'
@@ -446,6 +450,7 @@ export interface PositionCandidate {
   createdAt: string
   updatedAt: string
   sharesCount: number
+  interviewsCount: number
   step: PositionProcessStep
   candidate: Candidate
   actions: PositionCandidateAction[]
@@ -603,6 +608,114 @@ export interface AdvertisementVersion extends GeneratedAdvertisement {
   tone: ADVERTISEMENT_TONE | null
   length: ADVERTISEMENT_LENGTH | null
   message: string | null
+  user: User | null
+  createdAt: string
+}
+
+export interface InterviewAnchors {
+  low: string
+  mid: string
+  high: string
+}
+
+export interface InterviewQuestion {
+  key: string
+  text: string
+  type: INTERVIEW_QUESTION_TYPE
+  competencyKey: string | null
+  purpose: string
+  probes: string[]
+  anchors: InterviewAnchors | null
+}
+
+export interface InterviewSection {
+  type: INTERVIEW_SECTION_TYPE
+  title: string
+  minutes: number
+  guidance: string
+  questions: InterviewQuestion[]
+}
+
+export interface InterviewCompetency {
+  key: string
+  name: string
+  description: string
+  requirementIds: number[]
+  importance: REQUIREMENT_IMPORTANCE
+}
+
+export interface InterviewStructure {
+  goal: string
+  competencies: InterviewCompetency[]
+  sections: InterviewSection[]
+}
+
+export interface InterviewVersion {
+  id: number
+  source: INTERVIEW_VERSION_SOURCE
+  interviewType: Classifier
+  duration: number
+  message: string | null
+  structure: InterviewStructure
+  coreHash: string
+  baseInterview: { id: number, name: string } | null
+  user: User | null
+  createdAt: string
+}
+
+export interface InterviewAnswer {
+  key: string
+  score: number | null
+  note: string | null
+}
+
+export interface InterviewScorecard {
+  id: number
+  versionId: number
+  note: string | null
+  isSubmitted: boolean
+  submittedAt: string | null
+  answers: InterviewAnswer[]
+  user: User
+  updatedAt: string
+}
+
+export interface InterviewResult {
+  total: number | null
+  coverage: number
+  scorecards: number
+  competencies: { key: string, score: number | null }[]
+  questions: { key: string, score: number | null, isDiscrepant: boolean }[]
+}
+
+export interface Interview {
+  id: number
+  name: string
+  interviewType: Classifier
+  duration: number
+  actionId: number | null
+  isLocked: boolean
+  currentVersionId: number | null
+  coreHash: string | null
+  scorecardsCount: number
+  submittedScorecardsCount: number
+  myScorecardState: INTERVIEW_SCORECARD_STATE
+  user: User | null
+  createdAt: string
+}
+
+export interface InterviewShow extends Interview {
+  currentVersion: InterviewVersion | null
+  sameCoreCount: number
+  result: InterviewResult | null
+  scorecards: InterviewScorecard[] | null
+}
+
+export interface InterviewBase {
+  id: number
+  name: string
+  interviewType: Classifier
+  coreHash: string | null
   user: User | null
   createdAt: string
 }

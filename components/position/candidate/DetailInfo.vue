@@ -56,6 +56,14 @@
       </dl>
     </div>
 
+    <InterviewList
+      v-if="!hideActions && policy.interview.index(positionCandidate, position)"
+      ref="interviewList"
+      :position="position"
+      :position-candidate="positionCandidate"
+      @update="interviewsCount => emit('update-interviews', interviewsCount)"
+    />
+
     <LazyPositionCandidateActionUpdateModal
       v-if="!hideActions"
       ref="positionCandidateActionUpdateModal"
@@ -63,6 +71,7 @@
       :position-candidate="positionCandidate"
       @update="onPositionCandidateActionUpdated"
       @delete="onPositionCandidateActionDeleted"
+      @update-interviews="onInterviewsChanged"
     />
   </div>
 </template>
@@ -71,6 +80,7 @@
 import { SparklesIcon } from '@heroicons/vue/24/outline'
 import type { PositionCandidate, PositionCandidateAction, PositionShow } from '~/repositories/resources'
 import type { PositionCandidateActionUpdateModalExpose } from '~/types/components/position/candidate/action/showModal.types'
+import type { InterviewListExpose } from '~/types/components/interview/list.types'
 
 defineProps<{
   position: PositionShow
@@ -81,9 +91,13 @@ defineProps<{
 
 const emit = defineEmits<{
   (e: 'update-action' | 'delete-action', positionCandidateAction: PositionCandidateAction): void
+  (e: 'update-interviews', interviewsCount: number): void
 }>()
 
+const policy = usePolicy()
+
 const positionCandidateActionUpdateModal = ref<PositionCandidateActionUpdateModalExpose>()
+const interviewList = useTemplateRef<InterviewListExpose>('interviewList')
 
 function onUpdatePositionCandidateAction(positionCandidateAction: PositionCandidateAction): void {
   positionCandidateActionUpdateModal.value!.open(positionCandidateAction.id)
@@ -95,5 +109,9 @@ function onPositionCandidateActionUpdated(positionCandidateAction: PositionCandi
 
 function onPositionCandidateActionDeleted(positionCandidateAction: PositionCandidateAction): void {
   emit('delete-action', positionCandidateAction)
+}
+
+function onInterviewsChanged(): void {
+  void interviewList.value?.reload()
 }
 </script>

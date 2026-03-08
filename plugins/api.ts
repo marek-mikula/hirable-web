@@ -27,6 +27,7 @@ import { PositionCandidateShareRepository } from '~/repositories/positionCandida
 import { PositionCandidateEvaluationRepository } from '~/repositories/positionCandidateEvaluation/PositionCandidateEvaluationRepository'
 import { NoteRepository } from '~/repositories/note/NoteRepository'
 import { AdvertisementRepository } from '~/repositories/advertisement/AdvertisementRepository'
+import { InterviewRepository } from '~/repositories/interview/InterviewRepository'
 import { PublicationChannelRepository } from '~/repositories/publicationChannel/PublicationChannelRepository'
 import { Client } from '~/repositories/Client'
 
@@ -60,6 +61,7 @@ export default defineNuxtPlugin({
       positionCandidateEvaluation: new PositionCandidateEvaluationRepository(client),
       note: new NoteRepository(client),
       advertisement: new AdvertisementRepository(client),
+      interview: new InterviewRepository(client),
       publicationChannel: new PublicationChannelRepository(client),
       processStep: new ProcessStepRepository(client),
       notification: new NotificationRepository(client),

@@ -54,6 +54,7 @@
           :position-candidate="positionCandidate"
           @update-action="onPositionCandidateActionUpdated"
           @delete-action="onPositionCandidateActionDeleted"
+          @update-interviews="onInterviewsUpdated"
         />
       </div>
     </template>
@@ -109,6 +110,12 @@ function onPositionCandidateActionDeleted(positionCandidateAction: PositionCandi
   }
 
   positionCandidate.value!.actions.splice(actionIndex, 1)
+}
+
+function onInterviewsUpdated(interviewsCount: number): void {
+  positionCandidate.value!.interviewsCount = interviewsCount
+
+  emit('update', positionCandidate.value!)
 }
 
 function onCandidateUpdated(newCandidate: CandidateShow): void {

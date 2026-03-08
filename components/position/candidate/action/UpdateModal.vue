@@ -422,6 +422,65 @@
         </div>
 
         <div
+          v-if="actionInterview || canGenerateInterview || linkableInterviewOptions.length > 0"
+          class="p-4 space-y-3"
+        >
+          <div class="flex items-center gap-3">
+            <ChatBubbleLeftRightIcon class="size-5 shrink-0 text-gray-400" />
+            <div class="flex-1 min-w-0 text-sm">
+              <p class="font-medium text-gray-900">
+                {{ $t('component.interview.action.title') }}
+              </p>
+              <p class="truncate text-gray-500">
+                {{ actionInterview?.name ?? $t('component.interview.action.empty') }}
+              </p>
+            </div>
+            <CommonButton
+              v-if="actionInterview"
+              variant="secondary"
+              class="shrink-0"
+              :size="2"
+              :label="$t('component.interview.action.open')"
+              @click="interviewDetailModal!.open(actionInterview.id)"
+            />
+            <CommonButton
+              v-else-if="canGenerateInterview"
+              variant="secondary"
+              class="shrink-0"
+              :size="2"
+              :icon="SparklesIcon"
+              :label="$t('component.interview.action.generate')"
+              @click="interviewGenerateModal!.open(null, action)"
+            />
+          </div>
+
+          <div
+            v-if="!actionInterview && linkableInterviewOptions.length > 0"
+            class="flex items-end gap-2"
+          >
+            <FormSelect
+              v-model="linkedInterviewId"
+              class="flex-1 min-w-0"
+              name="interviewId"
+              :label="$t('component.interview.action.linkExisting')"
+              :empty-label="$t('component.interview.action.selectInterview')"
+              :options="linkableInterviewOptions"
+              :disabled="isLinkingInterview"
+              hide-search
+            />
+            <CommonButton
+              variant="secondary"
+              class="shrink-0"
+              :icon="LinkIcon"
+              :label="$t('component.interview.action.link')"
+              :loading="isLinkingInterview"
+              :disabled="linkedInterviewId === null"
+              @click="linkInterview"
+            />
+          </div>
+        </div>
+
+        <div
           v-if="policy.positionCandidateAction.update(action, positionCandidate, position)"
           class="p-4 flex items-center justify-between space-x-2"
         >
@@ -446,18 +505,45 @@
           </div>
         </div>
       </CommonForm>
+
+      <LazyInterviewDetailModal
+        v-if="interviews !== null"
+        ref="interviewDetailModal"
+        :position="position"
+        :position-candidate="positionCandidate"
+        :interviews="interviews"
+        @update="onInterviewSaved"
+        @edit="onInterviewEdit"
+        @delete="onInterviewDeleted"
+      />
+
+      <LazyInterviewGenerateModal
+        v-if="interviews !== null && policy.interview.store(positionCandidate, position)"
+        ref="interviewGenerateModal"
+        :position="position"
+        :position-candidate="positionCandidate"
+        @saved="onInterviewSaved"
+      />
     </template>
   </CommonModal>
 </template>
 
 <script setup lang="ts">
 import _ from 'lodash'
+import { ChatBubbleLeftRightIcon, LinkIcon, SparklesIcon } from '@heroicons/vue/24/outline'
 import type {
+  Interview,
+  InterviewShow,
   PositionCandidate,
   PositionShow,
   PositionCandidateAction,
 } from '~/repositories/resources'
 import type { PositionCandidateActionUpdateModalExpose } from '~/types/components/position/candidate/action/showModal.types'
+import type { InterviewDetailModalExpose } from '~/types/components/interview/detailModal.types'
+import type { InterviewGenerateModalExpose } from '~/types/components/interview/generateModal.types'
+import type { SelectOption } from '~/types/common'
+import type { SelectValue } from '~/types/components/form/select.types'
+import { upsertInterview } from '~/functions/interview'
 import type { ClassifiersMap } from '~/repositories/classifier/responses'
 import type { ActionUpdateData } from '~/repositories/positionCandidateAction/inputs'
 import type { FormHandler } from '~/types/components/common/form.types'
@@ -472,6 +558,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'update' | 'delete', positionCandidateAction: PositionCandidateAction): void
+  (e: 'update-interviews'): void
 }>()
 
 const { t } = useI18n()
@@ -486,6 +573,9 @@ const loading = ref<boolean>(false)
 const opened = ref<boolean>(false)
 
 const classifiers = ref<ClassifiersMap>({})
+const interviews = ref<Interview[] | null>(null)
+const linkedInterviewId = ref<SelectValue>(null)
+const isLinkingInterview = ref<boolean>(false)
 
 const data = ref<ActionUpdateData>({
   date: null,
@@ -517,6 +607,20 @@ const data = ref<ActionUpdateData>({
   realStartDate: null,
   note: null,
 })
+
+const interviewDetailModal = useTemplateRef<InterviewDetailModalExpose>('interviewDetailModal')
+const interviewGenerateModal = useTemplateRef<InterviewGenerateModalExpose>('interviewGenerateModal')
+
+const actionInterview = computed<Interview | null>(() => interviews.value?.find(interview => interview.actionId === action.value?.id) ?? null)
+
+const linkableInterviewOptions = computed<SelectOption[]>(() => (interviews.value ?? [])
+  .filter(interview => interview.actionId === null && policy.interview.update(interview, props.positionCandidate, props.position))
+  .map(interview => ({
+    value: interview.id,
+    label: [interview.name, interview.interviewType.label, interview.user?.fullName].filter(Boolean).join(' · '),
+  })))
+
+const canGenerateInterview = computed<boolean>(() => interviews.value !== null && policy.interview.store(props.positionCandidate, props.position))
 
 const isFormDisabled = computed<boolean>(() => {
   return !!action.value && !policy.positionCandidateAction.update(
@@ -555,13 +659,16 @@ async function loadData(positionCandidateActionId: number): Promise<void> {
 
     const neededClassifiers = getClassifiersForAction(positionCandidateAction.type)
 
-    let classifiers = {}
+    const [classifiers, interviews] = await Promise.all([
+      neededClassifiers.length > 0
+        ? api.classifier.index(neededClassifiers).then(res => res._data!.data.classifiers)
+        : Promise.resolve({}),
+      positionCandidateAction.type === ACTION_TYPE.INTERVIEW && policy.interview.index(props.positionCandidate, props.position)
+        ? api.interview.index(props.position.id, props.positionCandidate.id).then(res => res._data!.data.interviews)
+        : Promise.resolve(null),
+    ])
 
-    if (neededClassifiers.length > 0) {
-      classifiers = await api.classifier.index(neededClassifiers).then(res => res._data!.data.classifiers)
-    }
-
-    return { positionCandidateAction, classifiers }
+    return { positionCandidateAction, classifiers, interviews }
   })
 
   loading.value = false
@@ -572,6 +679,7 @@ async function loadData(positionCandidateActionId: number): Promise<void> {
 
   action.value = result.result.positionCandidateAction
   classifiers.value = result.result.classifiers
+  interviews.value = result.result.interviews
 
   prepareForm(result.result.positionCandidateAction)
 }
@@ -655,9 +763,46 @@ function close(): void {
   opened.value = false
 }
 
+async function linkInterview(): Promise<void> {
+  const interview = interviews.value!.find(item => item.id === linkedInterviewId.value)!
+
+  isLinkingInterview.value = true
+
+  const result = await handle(() => api.interview.update(props.position.id, props.positionCandidate.id, interview.id, {
+    name: interview.name,
+    actionId: action.value!.id,
+    versionId: interview.currentVersionId,
+  }).then(response => response._data!.data.interview))
+
+  isLinkingInterview.value = false
+
+  if (result.success) {
+    linkedInterviewId.value = null
+    onInterviewSaved(result.result)
+    void toaster.success({ title: 'toast.interview.actionLinked' })
+  }
+}
+
+function onInterviewSaved(interview: InterviewShow): void {
+  interviews.value = upsertInterview(interviews.value ?? [], interview)
+  emit('update-interviews')
+}
+
+function onInterviewEdit(interview: InterviewShow): void {
+  interviewDetailModal.value!.close()
+  interviewGenerateModal.value?.open(interview)
+}
+
+function onInterviewDeleted(interviewId: number): void {
+  interviews.value = (interviews.value ?? []).filter(interview => interview.id !== interviewId)
+  emit('update-interviews')
+}
+
 function clear(): void {
   action.value = null
   classifiers.value = {}
+  interviews.value = null
+  linkedInterviewId.value = null
 
   data.value.date = null
   data.value.timeStart = null

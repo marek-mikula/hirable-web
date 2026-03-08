@@ -47,6 +47,12 @@
           >
             {{ $t('model.positionCandidate.otherActions.evaluate') }}
           </CommonDropdownButton>
+          <CommonDropdownButton
+            v-if="policy.interview.store(props.positionCandidate, props.position)"
+            @click="close(() => emit('generateInterview'))"
+          >
+            {{ $t('model.positionCandidate.otherActions.generateInterview') }}
+          </CommonDropdownButton>
         </template>
         <template
           v-if="policy.positionCandidate.update(props.positionCandidate, props.position)"
@@ -76,7 +82,7 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'createAction', action: ACTION_TYPE): void
-  (e: 'share' | 'evaluate' | 'requestEvaluation' | 'move'): void
+  (e: 'share' | 'evaluate' | 'requestEvaluation' | 'generateInterview' | 'move'): void
 }>()
 
 const policy = usePolicy()
@@ -89,6 +95,7 @@ const showMenu2 = computed<boolean>(() => {
   return policy.positionCandidateShare.store(props.positionCandidate, props.position)
     || policy.positionCandidateEvaluation.request(props.positionCandidate, props.position)
     || policy.positionCandidateEvaluation.store(props.positionCandidate, props.position)
+    || policy.interview.store(props.positionCandidate, props.position)
 })
 
 const allowedActions = computed<ACTION_TYPE[]>(() => {

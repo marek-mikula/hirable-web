@@ -24,6 +24,7 @@ mockNuxtImport('usePolicy', () => () => ({
   positionCandidateAction: { store: () => false },
   positionCandidateEvaluation: { index: () => false, request: () => false, store: () => false },
   positionCandidateShare: { store: () => false },
+  interview: { index: () => false, store: () => false },
 }))
 
 mockNuxtImport('useApi', () => () => ({

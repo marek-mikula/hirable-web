@@ -445,6 +445,14 @@
       </CommonForm>
     </template>
   </CommonModal>
+
+  <InterviewGenerateModal
+    v-if="interviewPositionCandidate"
+    ref="interviewGenerateModal"
+    :position="position"
+    :position-candidate="interviewPositionCandidate"
+    @saved="emit('update-interviews')"
+  />
 </template>
 
 <script setup lang="ts">
@@ -453,6 +461,7 @@ import type { ActionStoreModalExpose } from '~/types/components/position/candida
 import type { PositionCandidate, PositionCandidateAction, PositionShow } from '~/repositories/resources'
 import type { ClassifiersMap } from '~/repositories/classifier/responses'
 import type { ActionStoreData } from '~/repositories/positionCandidateAction/inputs'
+import type { InterviewGenerateModalExpose } from '~/types/components/interview/generateModal.types'
 import { ACTION_TYPE, CLASSIFIER_TYPE, OFFER_STATE, RESPONSE_CODE } from '~/types/enums'
 import { getClassifiersForAction } from '~/functions/action'
 import { getOfferStateOptions } from '~/functions/select'
@@ -463,9 +472,11 @@ const props = defineProps<{
 
 const emit = defineEmits<{
   (e: 'create', actions: PositionCandidateAction[]): void
+  (e: 'update-interviews'): void
 }>()
 
 const toaster = useToaster()
+const policy = usePolicy()
 const api = useApi()
 const moment = useMoment()
 const { user } = useAuth<true>()
@@ -476,6 +487,7 @@ const positionCandidate = ref<PositionCandidate | null>(null)
 const nextPositionCandidates = ref<PositionCandidate[]>([])
 const classifiers = ref<ClassifiersMap>({})
 const showAllCandidates = ref<boolean>(false)
+const interviewPositionCandidate = ref<PositionCandidate | null>(null)
 
 const data = ref<ActionStoreData>({
   type: null,
@@ -509,6 +521,8 @@ const data = ref<ActionStoreData>({
   note: null,
 })
 
+const interviewGenerateModal = useTemplateRef<InterviewGenerateModalExpose>('interviewGenerateModal')
+
 const handler: FormHandler = {
   async onSubmit(): Promise<void> {
     const response = await api.positionCandidateAction.store(
@@ -517,11 +531,17 @@ const handler: FormHandler = {
       data.value,
     )
 
+    const action = response._data!.data.positionCandidateAction
+
     await toaster.success({ title: 'toast.position.candidate.action.store' })
 
-    emit('create', [response._data!.data.positionCandidateAction])
+    emit('create', [action])
 
     close()
+
+    if (action.type === ACTION_TYPE.INTERVIEW && policy.interview.store(positionCandidate.value!, props.position)) {
+      await openInterviewGenerateModal(positionCandidate.value!, action)
+    }
   },
   async onError(response): Promise<boolean> {
     if (response._data!.code === RESPONSE_CODE.ACTION_EXISTS) {
@@ -536,6 +556,14 @@ const handler: FormHandler = {
 
     return false
   },
+}
+
+async function openInterviewGenerateModal(actionPositionCandidate: PositionCandidate, action: PositionCandidateAction): Promise<void> {
+  interviewPositionCandidate.value = { ...actionPositionCandidate, actions: [...actionPositionCandidate.actions, action] }
+
+  await nextTick()
+
+  interviewGenerateModal.value!.open(null, action)
 }
 
 async function loadClassifiers(type: ACTION_TYPE): Promise<void> {
