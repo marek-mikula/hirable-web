@@ -441,7 +441,7 @@
       "isRepeatable": "Opakovatelný",
       "triggersAction": "Spouští akci",
       "steps": {
-        "new": "Nový kandidáti",
+        "new": "Noví kandidáti",
         "screening": "Screening",
         "shortlist": "Shortlist",
         "offer": "Nabídka",
@@ -490,7 +490,10 @@
         "partial": "Částečně",
         "notMet": "Nesplněno",
         "noEvidence": "Bez důkazu"
-      }
+      },
+      "candidate": "Kandidát",
+      "position": "Pozice",
+      "lastActivity": "Poslední aktivita"
     },
     "positionCandidateShare": {
       "creator": "Sdíleno uživatelem"
@@ -840,7 +843,41 @@
       "message": "Vaše přihláška na pozici byla úspěšně odeslána. Děkujeme. Budeme Vás co nevidět kontaktovat."
     },
     "dashboard": {
-      "title": "Přehled"
+      "title": "Přehled",
+      "metrics": {
+        "newCandidates": {
+          "title": "Noví kandidáti",
+          "description": "Čekají na první posouzení na vašich pozicích"
+        },
+        "idleCandidates": {
+          "title": "Opomenutí kandidáti",
+          "description": "Nikdo se jim nevěnoval {days} a více dní"
+        },
+        "overdueEvaluations": {
+          "title": "Kandidáti po termínu hodnocení",
+          "description": "Vámi vyžádaná hodnocení jsou po termínu"
+        },
+        "waitingOffers": {
+          "title": "Kandidáti s nabídkou bez odpovědi",
+          "description": "Kandidáti zatím na nabídku neodpověděli"
+        },
+        "upcomingActions": {
+          "title": "Kandidáti s nadcházející akcí",
+          "description": "Pohovory, úkoly a assessment centra v nejbližším týdnu"
+        },
+        "candidatesToEvaluate": {
+          "title": "Kandidáti k ohodnocení",
+          "description": "Čekají na vaše hodnocení"
+        },
+        "unsubmittedScorecards": {
+          "title": "Kandidáti s neodeslaným archem",
+          "description": "Váš hodnoticí arch je rozpracovaný, ale neodeslaný"
+        },
+        "positionsToApprove": {
+          "title": "Pozice ke schválení",
+          "description": "Čekají na vaše schválení"
+        }
+      }
     },
     "candidate": {
       "title": "Kandidáti",

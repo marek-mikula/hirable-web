@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest'
-import { countActiveKanbanFilters, matchesKanbanFilter, sortPositionCandidates } from '~/functions/kanban'
+import { countActiveKanbanFilters, isPositionCandidateIdle, matchesKanbanFilter, sortPositionCandidates } from '~/functions/kanban'
 import type { PositionCandidate } from '~/repositories/resources'
 import type { KanbanFilter } from '~/types/components/position/kanban/table.types'
-import { HURDLE_RESULT, KANBAN_SORT, POSITION_CANDIDATE_PRIORITY, SCORE_BAND } from '~/types/enums'
+import { HURDLE_RESULT, KANBAN_SORT, POSITION_CANDIDATE_PRIORITY, PROCESS_STEP, SCORE_BAND } from '~/types/enums'
 
 const emptyFilter: KanbanFilter = { search: null, priority: null, scoreBand: null, hurdleResult: null, idleOnly: false }
 
@@ -18,6 +18,7 @@ function positionCandidate(overrides: Partial<PositionCandidate> & { fullName?: 
     createdAt: '2026-11-10T10:00:00+01:00',
     updatedAt: '2026-11-10T10:00:00+01:00',
     candidate: { fullName },
+    step: { step: PROCESS_STEP.SCREENING },
     ...rest,
   } as unknown as PositionCandidate
 }
@@ -69,5 +70,17 @@ describe('countActiveKanbanFilters', () => {
       sort: KANBAN_SORT.NAME,
       hideEmpty: true,
     })).toBe(6)
+  })
+})
+
+describe('isPositionCandidateIdle', () => {
+  it('marks a candidate nobody has worked on for the max idle days as idle', () => {
+    expect(isPositionCandidateIdle(positionCandidate({ idleDays: 2 }))).toBe(true)
+    expect(isPositionCandidateIdle(positionCandidate({ idleDays: 1 }))).toBe(false)
+  })
+
+  it('does not mark placed and rejected candidates as idle', () => {
+    expect(isPositionCandidateIdle(positionCandidate({ idleDays: 5, step: { step: PROCESS_STEP.PLACEMENT } } as Partial<PositionCandidate>))).toBe(false)
+    expect(isPositionCandidateIdle(positionCandidate({ idleDays: 5, step: { step: PROCESS_STEP.REJECTED } } as Partial<PositionCandidate>))).toBe(false)
   })
 })

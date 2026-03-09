@@ -102,7 +102,7 @@
           class="truncate"
         />
         <span
-          v-if="positionCandidate.idleDays >= positionCandidateConfig.maxIdleDays"
+          v-if="isPositionCandidateIdle(positionCandidate)"
           class="inline-block bg-red-500 size-2 rounded-full shrink-0 animate-ping"
         />
         <span
@@ -247,6 +247,7 @@ import { ArrowsPointingOutIcon, ChatBubbleLeftRightIcon, ShareIcon, StarIcon } f
 import type { ACTION_TYPE } from '~/types/enums'
 import { EVALUATION_STATE, POSITION_CANDIDATE_PRIORITY } from '~/types/enums'
 import { positionCandidateConfig } from '~/config/positionCandidate'
+import { isPositionCandidateIdle } from '~/functions/kanban'
 
 const props = defineProps<{
   position: PositionShow

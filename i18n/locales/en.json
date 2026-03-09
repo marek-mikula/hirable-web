@@ -490,7 +490,10 @@
         "partial": "Partially met",
         "notMet": "Not met",
         "noEvidence": "No evidence"
-      }
+      },
+      "candidate": "Candidate",
+      "position": "Position",
+      "lastActivity": "Last activity"
     },
     "positionCandidateShare": {
       "creator": "Shared by user"
@@ -840,7 +843,41 @@
       "message": "Your application has been successfully submitted. Thank you. We will contact you shortly."
     },
     "dashboard": {
-      "title": "Dashboard"
+      "title": "Dashboard",
+      "metrics": {
+        "newCandidates": {
+          "title": "New candidates",
+          "description": "Waiting for the first review on your positions"
+        },
+        "idleCandidates": {
+          "title": "Idle candidates",
+          "description": "Nobody has worked on them for {days} days or more"
+        },
+        "overdueEvaluations": {
+          "title": "Candidates with an overdue evaluation",
+          "description": "Evaluations you requested are past the deadline"
+        },
+        "waitingOffers": {
+          "title": "Candidates with an unanswered offer",
+          "description": "Candidates have not responded to the offer yet"
+        },
+        "upcomingActions": {
+          "title": "Candidates with an upcoming action",
+          "description": "Interviews, tasks and assessment centers in the coming week"
+        },
+        "candidatesToEvaluate": {
+          "title": "Candidates to evaluate",
+          "description": "Waiting for your evaluation"
+        },
+        "unsubmittedScorecards": {
+          "title": "Candidates with an unsubmitted scorecard",
+          "description": "Your scorecard is started but not submitted yet"
+        },
+        "positionsToApprove": {
+          "title": "Positions to approve",
+          "description": "Waiting for your approval"
+        }
+      }
     },
     "candidate": {
       "title": "Candidates",

@@ -28,6 +28,8 @@ import type {
   INTERVIEW_SCORECARD_STATE,
   SEARCH_TAB,
   CANDIDATE_SOURCE_TYPE,
+  DASHBOARD_METRIC,
+  DASHBOARD_SUBJECT,
 } from '~/types/enums'
 
 export interface PaginationMeta {
@@ -469,6 +471,7 @@ export interface PositionCandidateList {
   priority: POSITION_CANDIDATE_PRIORITY
   createdAt: string
   updatedAt: string
+  candidate: Candidate
   position: Position
   step: PositionProcessStep
 }
@@ -803,4 +806,19 @@ export interface SearchHits {
   [SEARCH_TAB.ADVERTISEMENTS]: AdvertisementSearchHit
   [SEARCH_TAB.USERS]: UserSearchHit
   [SEARCH_TAB.CONTACTS]: CompanyContactSearchHit
+}
+
+export interface PositionBrief {
+  id: number
+  name: string
+  department: string | null
+  state: POSITION_STATE
+  approveUntil: string | null
+  createdAt: string
+}
+
+export interface DashboardMetric {
+  metric: DASHBOARD_METRIC
+  subject: DASHBOARD_SUBJECT
+  count: number
 }

@@ -29,6 +29,7 @@ import { NoteRepository } from '~/repositories/note/NoteRepository'
 import { AdvertisementRepository } from '~/repositories/advertisement/AdvertisementRepository'
 import { InterviewRepository } from '~/repositories/interview/InterviewRepository'
 import { PublicationChannelRepository } from '~/repositories/publicationChannel/PublicationChannelRepository'
+import { DashboardRepository } from '~/repositories/dashboard/DashboardRepository'
 import { Client } from '~/repositories/Client'
 
 export default defineNuxtPlugin({
@@ -49,6 +50,7 @@ export default defineNuxtPlugin({
       grid: new GridRepository(client),
       gridSetting: new GridSettingRepository(client),
       candidate: new CandidateRepository(client),
+      dashboard: new DashboardRepository(client),
       classifier: new ClassifierRepository(client),
       position: new PositionRepository(client),
       positionSuggest: new PositionSuggestRepository(client),
