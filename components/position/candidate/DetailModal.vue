@@ -55,6 +55,7 @@
           @update-action="onPositionCandidateActionUpdated"
           @delete-action="onPositionCandidateActionDeleted"
           @update-interviews="onInterviewsUpdated"
+          @retry-score="onScoreRetried"
         />
       </div>
     </template>
@@ -116,6 +117,12 @@ function onInterviewsUpdated(interviewsCount: number): void {
   positionCandidate.value!.interviewsCount = interviewsCount
 
   emit('update', positionCandidate.value!)
+}
+
+function onScoreRetried(newPositionCandidate: PositionCandidate): void {
+  positionCandidate.value = newPositionCandidate
+
+  emit('update', newPositionCandidate)
 }
 
 function onCandidateUpdated(newCandidate: CandidateShow): void {

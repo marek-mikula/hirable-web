@@ -36,6 +36,7 @@
             v-if="positionCandidate.isScoreCalculated"
             :position-candidate="positionCandidate"
           />
+          <PositionCandidateScoreFailedBadge v-else-if="positionCandidate.scoreFailedAt" />
           <SparklesIcon
             v-tooltip="$t('common.ai.use')"
             class="shrink-0 size-5"
@@ -45,6 +46,13 @@
           <PositionCandidateScoreInfo
             v-if="positionCandidate.isScoreCalculated"
             :position-candidate="positionCandidate"
+          />
+          <PositionCandidateScoreFailed
+            v-else-if="positionCandidate.scoreFailedAt"
+            :position="position"
+            :position-candidate="positionCandidate"
+            :disable-retry="disableEdit"
+            @retry="newPositionCandidate => emit('retry-score', newPositionCandidate)"
           />
           <p
             v-else
@@ -92,6 +100,7 @@ defineProps<{
 const emit = defineEmits<{
   (e: 'update-action' | 'delete-action', positionCandidateAction: PositionCandidateAction): void
   (e: 'update-interviews', interviewsCount: number): void
+  (e: 'retry-score', positionCandidate: PositionCandidate): void
 }>()
 
 const policy = usePolicy()

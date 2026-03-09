@@ -54,4 +54,19 @@ describe('position candidate detail info', () => {
     expect(wrapper.text()).toContain('5 years of PHP')
     expect(wrapper.text()).not.toContain('The AI score is not available yet.')
   })
+
+  it('shows the failure of the AI evaluation', async () => {
+    const wrapper = await mountSuspended(DetailInfo, {
+      props: {
+        position: { id: 1 } as PositionShow,
+        positionCandidate: { ...positionCandidate(null), scoreFailedAt: '2026-11-15T10:00:00+01:00' },
+        hideActions: true,
+        disableEdit: true,
+      },
+    })
+
+    expect(wrapper.text()).toContain('AI evaluation failed')
+    expect(wrapper.text()).toContain('The AI evaluation of the candidate failed.')
+    expect(wrapper.text()).not.toContain('The AI score is not available yet.')
+  })
 })

@@ -38,6 +38,9 @@ class ErrorHandler {
     else if (e.response._data.code === RESPONSE_CODE.UNAUTHENTICATED) {
       await this.handleUnauthenticated()
     }
+    else if (e.response._data.code === RESPONSE_CODE.AI_SERVICE_FAILED) {
+      await this.handleAIServiceFailed()
+    }
     else {
       await this.handleOtherError()
     }
@@ -87,6 +90,12 @@ class ErrorHandler {
 
   private async handleOtherError(): Promise<void> {
     await useToaster().commonError()
+  }
+
+  private async handleAIServiceFailed(): Promise<void> {
+    await useToaster().error({
+      title: 'toast.common.aiServiceFailed',
+    })
   }
 
   private async handleTooManyAttempts(): Promise<void> {

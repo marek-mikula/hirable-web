@@ -29,6 +29,7 @@ import type { NoteRepositoryInterface } from '~/repositories/note/NoteRepository
 import type { AdvertisementRepositoryInterface } from '~/repositories/advertisement/AdvertisementRepositoryInterface'
 import type { InterviewRepositoryInterface } from '~/repositories/interview/InterviewRepositoryInterface'
 import type { PublicationChannelRepositoryInterface } from '~/repositories/publicationChannel/PublicationChannelRepositoryInterface'
+import type { VerificationRepositoryInterface } from '~/repositories/verification/VerificationRepositoryInterface'
 
 export interface ApiInterface {
   application: ApplicationRepositoryInterface
@@ -62,4 +63,5 @@ export interface ApiInterface {
   notification: NotificationRepositoryInterface
   user: UserRepositoryInterface
   file: FileRepositoryInterface
+  verification: VerificationRepositoryInterface
 }

@@ -279,6 +279,13 @@
         "portfolio": "Portfolio",
         "birthDate": "Datum narození",
         "experience": "Zkušenosti"
+      },
+      "experience": {
+        "position": "Pozice",
+        "employer": "Zaměstnavatel",
+        "from": "Od",
+        "to": "Do",
+        "description": "Popis"
       }
     },
     "candidateSource": {
@@ -493,7 +500,8 @@
       },
       "candidate": "Kandidát",
       "position": "Pozice",
-      "lastActivity": "Poslední aktivita"
+      "lastActivity": "Poslední aktivita",
+      "scoreFailed": "AI hodnocení selhalo"
     },
     "positionCandidateShare": {
       "creator": "Sdíleno uživatelem"
@@ -707,6 +715,9 @@
       "advertisementPublication": {
         "labelRequired": "Místo je použité vícekrát, odlište ho popiskem.",
         "validity": "Nevyplněná platnost publikačního místa se řídí platností inzerátu. Platnost místa nesmí přesáhnout platnost inzerátu."
+      },
+      "candidate": {
+        "cv": "Pokud nahrajete nový životopis, starý se přesune do ostatních souborů."
       }
     },
     "help": {
@@ -778,11 +789,21 @@
       "score": {
         "info": "Hodnocení vychází z hodnoticích kritérií pozice. Je orientační a nemá sloužit k plné evaluaci kandidáta.",
         "pending": "AI hodnocení zatím není k dispozici. Počítá se, nebo pozice nemá hodnoticí kritéria.",
-        "verify": "Ověřit na pohovoru"
+        "verify": "Ověřit na pohovoru",
+        "failed": "AI hodnocení kandidáta selhalo. Můžete ho spustit znovu.",
+        "retry": "Zopakovat AI hodnocení"
       },
       "duplicates": {
         "title": "Možné duplicity tohoto kandidáta",
         "merge": "Sloučit do tohoto kandidáta"
+      },
+      "evaluations": {
+        "empty": "Kandidát zatím nemá žádná hodnocení.",
+        "filledAt": "Ohodnoceno {date}"
+      },
+      "experience": {
+        "empty": "Kandidát nemá vyplněné žádné zkušenosti.",
+        "add": "Přidat zkušenost"
       }
     },
     "position": {
@@ -831,6 +852,11 @@
         "selectInterview": "Vyberte strukturu",
         "link": "Propojit"
       }
+    },
+    "verification": {
+      "title": "E-mailová adresa není ověřená",
+      "description": "Otevřete ověřovací odkaz, který jsme poslali na {email}. Dokud adresu neověříte, nebudete se moci přihlásit.",
+      "resend": "Poslat nový odkaz"
     }
   },
   "page": {
@@ -1134,6 +1160,13 @@
         "title": "Upravit inzerát"
       },
       "title": "Inzeráty"
+    },
+    "verifyEmail": {
+      "title": "Ověření e-mailu",
+      "success": "Vaše e-mailová adresa byla ověřena.",
+      "invalid": "Ověřovací odkaz je neplatný nebo vypršel. Přihlaste se a nechte si poslat nový.",
+      "login": "Přejít na přihlášení",
+      "continue": "Pokračovat do aplikace"
     }
   },
   "toast": {
@@ -1187,7 +1220,8 @@
         },
         "priority": "Priorita kandidáta byla úspěšně upravena.",
         "jobSeatsFilled": "Kandidáta nelze přesunout do kroku umístění, všechna pracovní místa pozice jsou již obsazena. Nejdříve navyšte počet pracovních míst pozice.",
-        "store": "Kandidát byl přiřazen na pozici."
+        "store": "Kandidát byl přiřazen na pozici.",
+        "retryScore": "AI hodnocení kandidáta bylo znovu spuštěno."
       },
       "processStep": {
         "delete": "Procesní krok pozice byl úspěšně odebrán.",
@@ -1213,7 +1247,8 @@
         "tooManyFiles": "Soubor {name} se nepodařilo nahrát. Maximální počet souborů je {max}.",
         "fileTooBig": "Soubor {name} se nepodařilo nahrát. Maximální velikost souboru je {max}."
       },
-      "copiedToClipboard": "Zkopírováno do schránky!"
+      "copiedToClipboard": "Zkopírováno do schránky!",
+      "aiServiceFailed": "Službě AI se nepodařilo požadavek zpracovat. Zkuste to prosím znovu."
     },
     "registerRequest": {
       "success": "Úspěšně jsme Vám zaslali registrační odkaz.",
@@ -1245,7 +1280,8 @@
         "success": "Jazyková nastavení byla úspěšně aktualizována."
       },
       "personal": {
-        "success": "Osobní nastavení bylo úspěšně aktualizováno."
+        "success": "Osobní nastavení bylo úspěšně aktualizováno.",
+        "emailChanged": "Váš profil byl upraven. Na novou e-mailovou adresu jsme poslali ověřovací odkaz."
       },
       "password": {
         "success": "Heslo bylo úspěšně změněno.",
@@ -1305,6 +1341,10 @@
       "delete": "Struktura pohovoru byla smazána.",
       "actionLinked": "Struktura byla propojena s akcí pohovoru.",
       "actionUnlinked": "Struktura už není propojena s akcí pohovoru."
+    },
+    "verification": {
+      "resent": "Nový ověřovací odkaz byl odeslán.",
+      "alreadyRequested": "Ověřovací odkaz byl odeslán nedávno. Zkontrolujte prosím svou schránku nebo to zkuste později."
     }
   },
   "modal": {

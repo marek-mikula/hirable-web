@@ -30,6 +30,7 @@ import { AdvertisementRepository } from '~/repositories/advertisement/Advertisem
 import { InterviewRepository } from '~/repositories/interview/InterviewRepository'
 import { PublicationChannelRepository } from '~/repositories/publicationChannel/PublicationChannelRepository'
 import { DashboardRepository } from '~/repositories/dashboard/DashboardRepository'
+import { VerificationRepository } from '~/repositories/verification/VerificationRepository'
 import { Client } from '~/repositories/Client'
 
 export default defineNuxtPlugin({
@@ -69,6 +70,7 @@ export default defineNuxtPlugin({
       notification: new NotificationRepository(client),
       user: new UserRepository(client),
       file: new FileRepository(client),
+      verification: new VerificationRepository(client),
     }
 
     return {

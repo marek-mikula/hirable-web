@@ -5,6 +5,11 @@
     class="space-y-5"
     :handler="handler"
   >
+    <VerificationResendAlert
+      v-if="unverifiedEmail"
+      :email="unverifiedEmail"
+    />
+
     <FormInput
       v-model="data.email"
       type="email"
@@ -70,6 +75,8 @@ const data = ref({
   rememberMe: false,
 })
 
+const unverifiedEmail = ref<string | null>(null)
+
 const handler: FormHandler = {
   async onSubmit(): Promise<void> {
     const response = await api.auth.login(data.value)
@@ -105,6 +112,8 @@ const handler: FormHandler = {
     }
 
     if (response._data!.code === RESPONSE_CODE.EMAIL_VERIFICATION_NEEDED) {
+      unverifiedEmail.value = data.value.email
+
       await toaster.error({
         title: 'toast.login.verificationNeeded',
       })

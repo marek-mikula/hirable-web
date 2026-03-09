@@ -52,7 +52,6 @@ export default withNuxt(
     name: 'hirable/i18n-placeholders',
     files: [
       'components/dataGrid/FilterModal.vue',
-      'pages/candidates/[[]id]/evaluation.vue',
       'pages/components.vue',
     ],
     rules: {

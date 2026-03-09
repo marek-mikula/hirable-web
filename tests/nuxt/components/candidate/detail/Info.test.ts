@@ -43,4 +43,22 @@ describe('candidate detail info', () => {
     expect(sections.element.parentElement).toBe(wrapper.element)
     expect(sections.text()).toContain('Jan')
   })
+
+  it('renders an empty state of the experience', async () => {
+    const wrapper = await mountSuspended(Info, {
+      props: { candidate },
+    })
+
+    expect(wrapper.text()).toContain('The candidate has no experience filled in.')
+  })
+
+  it('renders the experience of the candidate', async () => {
+    const wrapper = await mountSuspended(Info, {
+      props: { candidate: { ...candidate, experience: [{ position: 'Developer', employer: 'Acme', from: null, to: null, description: null }] } },
+    })
+
+    expect(wrapper.text()).toContain('Developer')
+    expect(wrapper.text()).toContain('@Acme')
+    expect(wrapper.text()).not.toContain('The candidate has no experience filled in.')
+  })
 })

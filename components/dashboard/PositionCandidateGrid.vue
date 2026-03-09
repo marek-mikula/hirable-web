@@ -21,6 +21,7 @@
         v-if="item.isScoreCalculated"
         :position-candidate="item"
       />
+      <PositionCandidateScoreFailedBadge v-else-if="item.scoreFailedAt" />
       <span v-else>-</span>
     </template>
 

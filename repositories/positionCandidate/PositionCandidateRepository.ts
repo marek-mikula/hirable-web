@@ -2,6 +2,7 @@ import { Repository } from '~/repositories/Repository'
 import type { PositionCandidateRepositoryInterface } from '~/repositories/positionCandidate/PositionCandidateRepositoryInterface'
 import type {
   IndexResponse,
+  RetryScoreResponse,
   SetPriorityResponse,
   SetStepResponse,
   ShowResponse,
@@ -39,5 +40,9 @@ export class PositionCandidateRepository extends Repository implements PositionC
         priority,
       },
     })
+  }
+
+  public async retryScore(positionId: number, id: number) {
+    return this.client.post<'json', RetryScoreResponse>(`/api/positions/${positionId}/candidates/${id}/retry-score`)
   }
 }

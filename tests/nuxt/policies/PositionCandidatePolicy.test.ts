@@ -70,4 +70,16 @@ describe('position candidate policy', () => {
     canUpdatePosition.value = false
     expect(policy.store(position())).toBe(false)
   })
+
+  it('allows retrying only a failed AI evaluation of a candidate the user can update', () => {
+    const failedPositionCandidate: PositionCandidate = { ...positionCandidate(), scoreFailedAt: '2026-11-15T10:00:00+01:00' }
+
+    canUpdatePosition.value = true
+    expect(policy.retryScore(failedPositionCandidate, position())).toBe(true)
+    expect(policy.retryScore({ ...positionCandidate(), scoreFailedAt: null }, position())).toBe(false)
+    expect(policy.retryScore(failedPositionCandidate, position(POSITION_STATE.CLOSED))).toBe(false)
+
+    canUpdatePosition.value = false
+    expect(policy.retryScore(failedPositionCandidate, position())).toBe(false)
+  })
 })

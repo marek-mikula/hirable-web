@@ -12,6 +12,12 @@
     </div>
 
     <div class="px-4 py-3 grid grid-cols-1 sm:grid-cols-6 gap-4">
+      <VerificationResendAlert
+        v-if="!user.isEmailVerified"
+        class="sm:col-span-6"
+        :email="user.email"
+      />
+
       <FormInput
         v-model="data.firstname"
         class="sm:col-span-3"
@@ -110,11 +116,13 @@ const handler: FormHandler = {
       ...data.value,
     })
 
+    const isEmailChanged = response._data!.data.user.email.toLowerCase() !== user.value.email.toLowerCase()
+
     // update user model reference
     setUser(response._data!.data.user)
 
     await toaster.success({
-      title: 'toast.profile.personal.success',
+      title: isEmailChanged ? 'toast.profile.personal.emailChanged' : 'toast.profile.personal.success',
     })
   },
 }

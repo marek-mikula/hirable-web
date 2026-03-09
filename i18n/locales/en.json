@@ -81,7 +81,7 @@
       }
     },
     "table": {
-      "actions": "Akce",
+      "actions": "Actions",
       "loadingData": "Loading data",
       "empty": "No data",
       "noData": "No data found. Try to change the filter or search query.",
@@ -279,6 +279,13 @@
         "portfolio": "Portfolio",
         "birthDate": "Date of birth",
         "experience": "Experience"
+      },
+      "experience": {
+        "position": "Position",
+        "employer": "Employer",
+        "from": "From",
+        "to": "To",
+        "description": "Description"
       }
     },
     "candidateSource": {
@@ -493,7 +500,8 @@
       },
       "candidate": "Candidate",
       "position": "Position",
-      "lastActivity": "Last activity"
+      "lastActivity": "Last activity",
+      "scoreFailed": "AI evaluation failed"
     },
     "positionCandidateShare": {
       "creator": "Shared by user"
@@ -707,6 +715,9 @@
       "advertisementPublication": {
         "labelRequired": "The place is used more than once, distinguish it with a label.",
         "validity": "An empty validity of a publication place follows the advertisement validity. It must not exceed the advertisement validity."
+      },
+      "candidate": {
+        "cv": "If you upload a new resume, the old one is moved to other files."
       }
     },
     "help": {
@@ -778,11 +789,21 @@
       "score": {
         "info": "The score is based on the evaluation requirements of the position. It is indicative and is not intended to serve as a full evaluation of the candidate.",
         "pending": "The AI score is not available yet. It is being calculated, or the position has no evaluation requirements.",
-        "verify": "Verify in an interview"
+        "verify": "Verify in an interview",
+        "failed": "The AI evaluation of the candidate failed. You can try it again.",
+        "retry": "Retry AI evaluation"
       },
       "duplicates": {
         "title": "Possible duplicates of this candidate",
         "merge": "Merge into this candidate"
+      },
+      "evaluations": {
+        "empty": "The candidate has no evaluations yet.",
+        "filledAt": "Evaluated on {date}"
+      },
+      "experience": {
+        "empty": "The candidate has no experience filled in.",
+        "add": "Add experience"
       }
     },
     "position": {
@@ -831,6 +852,11 @@
         "selectInterview": "Select a structure",
         "link": "Link"
       }
+    },
+    "verification": {
+      "title": "E-mail address not verified",
+      "description": "Open the verification link we sent to {email}. You cannot log in until the address is verified.",
+      "resend": "Send a new link"
     }
   },
   "page": {
@@ -1069,7 +1095,7 @@
     "company": {
       "title": "Company",
       "information": {
-        "title": "Informace",
+        "title": "Information",
         "basic": {
           "title": "Basic information"
         }
@@ -1134,6 +1160,13 @@
         "title": "Edit advertisement"
       },
       "title": "Advertisements"
+    },
+    "verifyEmail": {
+      "title": "E-mail verification",
+      "success": "Your e-mail address has been verified.",
+      "invalid": "The verification link is invalid or has expired. Log in to send a new one.",
+      "login": "Go to login",
+      "continue": "Continue to the application"
     }
   },
   "toast": {
@@ -1187,7 +1220,8 @@
         },
         "priority": "Candidate priority has been successfully updated.",
         "jobSeatsFilled": "The candidate cannot be moved to the placement step, all job seats of the position are already filled. Increase the number of job seats of the position first.",
-        "store": "The candidate has been assigned to the position."
+        "store": "The candidate has been assigned to the position.",
+        "retryScore": "The AI evaluation of the candidate has been started again."
       },
       "processStep": {
         "delete": "Position process step successfully removed.",
@@ -1213,7 +1247,8 @@
         "tooManyFiles": "File {name} could not have been uploaded. The maximum number of files is {max}.",
         "fileTooBig": "File {name} could not have been uploaded. The maximum size of a file is {max}."
       },
-      "copiedToClipboard": "Copied to clipboard!"
+      "copiedToClipboard": "Copied to clipboard!",
+      "aiServiceFailed": "The AI service failed to process the request. Please try again."
     },
     "registerRequest": {
       "success": "We have successfully sent you a registration link.",
@@ -1245,7 +1280,8 @@
         "success": "Language settings has been successfully updated."
       },
       "personal": {
-        "success": "Personal settings has been successfully updated."
+        "success": "Personal settings has been successfully updated.",
+        "emailChanged": "Your profile has been updated. We sent a verification link to your new e-mail address."
       },
       "password": {
         "success": "Password has been successfully changed.",
@@ -1305,6 +1341,10 @@
       "delete": "The interview structure has been deleted.",
       "actionLinked": "The structure has been linked to the interview action.",
       "actionUnlinked": "The structure is no longer linked to the interview action."
+    },
+    "verification": {
+      "resent": "A new verification link has been sent.",
+      "alreadyRequested": "A verification link has been sent recently. Please check your inbox or try again later."
     }
   },
   "modal": {
@@ -1386,7 +1426,7 @@
         "title": "Approval history"
       },
       "edit": {
-        "title": "Upravit pozici",
+        "title": "Edit position",
         "requirementsInfo": "Adding a requirement or changing its text or category starts a new AI evaluation of all candidates of the position."
       },
       "cancelApproval": {

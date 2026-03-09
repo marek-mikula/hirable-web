@@ -1,3 +1,5 @@
+import type { CandidateExperience } from '~/repositories/resources'
+
 export type UpdateKey
   = 'firstname'
     | 'lastname'
@@ -10,6 +12,7 @@ export type UpdateKey
     | 'github'
     | 'portfolio'
     | 'birthDate'
+    | 'experience'
     | 'tags'
     | 'cv'
     | 'otherFiles'
@@ -28,6 +31,7 @@ export type UpdateData = {
   github: string | null
   portfolio: string | null
   birthDate: string | null
+  experience: CandidateExperience[]
   tags: string[]
   cv: File | null
   otherFiles: File[]

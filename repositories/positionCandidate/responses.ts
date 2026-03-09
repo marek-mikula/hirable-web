@@ -21,3 +21,7 @@ export type SetStepResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
 export type SetPriorityResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
   positionCandidate: PositionCandidate
 }>
+
+export type RetryScoreResponse = JsonResponse<RESPONSE_CODE.SUCCESS, {
+  positionCandidate: PositionCandidate
+}>

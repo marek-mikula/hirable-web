@@ -94,6 +94,7 @@ export interface AuthUser {
   postfix: string | null
   phone: string | null
   email: string
+  isEmailVerified: boolean
 }
 
 export interface User {
@@ -135,16 +136,18 @@ export interface Candidate {
   github: string | null
   portfolio: string | null
   birthDate: string | null
-  experience: {
-    position: string
-    employer: string
-    from: string | null
-    to: string | null
-    description: string | null
-  }[]
+  experience: CandidateExperience[]
   tags: string[]
   createdAt: string
   updatedAt: string
+}
+
+export interface CandidateExperience {
+  position: string
+  employer: string | null
+  from: string | null
+  to: string | null
+  description: string | null
 }
 
 export interface CandidateShow extends Candidate {
@@ -446,6 +449,7 @@ export interface PositionCandidate {
   scoreCoverage: number | null
   hurdleResult: HURDLE_RESULT | null
   isScoreCalculated: boolean
+  scoreFailedAt: string | null
   score: PositionCandidateScore | null
   idleDays: number
   priority: POSITION_CANDIDATE_PRIORITY
@@ -468,6 +472,7 @@ export interface PositionCandidateList {
   scoreCoverage: number | null
   hurdleResult: HURDLE_RESULT | null
   isScoreCalculated: boolean
+  scoreFailedAt: string | null
   priority: POSITION_CANDIDATE_PRIORITY
   createdAt: string
   updatedAt: string
@@ -582,6 +587,11 @@ export interface PositionCandidateEvaluation {
 export interface PositionCandidateEvaluationShow extends PositionCandidateEvaluation {
   creator: User
   user: User
+}
+
+export interface PositionCandidateEvaluationList extends PositionCandidateEvaluationShow {
+  positionId: number
+  position: PositionBrief
 }
 
 export interface Note {

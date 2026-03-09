@@ -148,6 +148,12 @@
             />
           </template>
 
+          <CandidateFormExperience
+            v-else-if="internalSection === CANDIDATE_SECTION.EXPERIENCE"
+            v-model="data.experience"
+            :first-error="firstError"
+          />
+
           <template v-else-if="internalSection === CANDIDATE_SECTION.OTHER">
             <FormTags
               v-model="data.tags"
@@ -163,7 +169,7 @@
               v-model="data.cv"
               name="cv"
               :label="$t('model.candidate.cv')"
-              :hint="'Pokud nahrajete nový životopis, starý se přesune do ostatních souborů.'"
+              :hint="$t('form.hint.candidate.cv')"
               :error="firstError('cv')"
               :formats="candidateConfig.files.cv.extensions"
               :max-size="candidateConfig.files.cv.maxSize"
@@ -240,6 +246,7 @@ const data = ref<UpdateData>({
   github: null,
   portfolio: null,
   birthDate: null,
+  experience: [],
   tags: [],
   cv: null,
   otherFiles: [],
@@ -273,6 +280,7 @@ function clearForm(): void {
   data.value.github = null
   data.value.portfolio = null
   data.value.birthDate = null
+  data.value.experience = []
   data.value.tags = []
 }
 
@@ -308,7 +316,13 @@ function prepareForm(section: CANDIDATE_SECTION): void {
       'portfolio',
     ]
   }
-  else if (section === CANDIDATE_SECTION.OTHER) {
+  else if (section === CANDIDATE_SECTION.EXPERIENCE) {
+    data.value.experience = props.candidate.experience.map(experience => ({ ...experience }))
+    data.value.keys = [
+      'experience',
+    ]
+  }
+  else {
     data.value.tags = props.candidate.tags
     data.value.keys = [
       'tags',

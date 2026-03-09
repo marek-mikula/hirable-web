@@ -111,7 +111,6 @@ export const useLayoutNotificationCard = () => {
     }
 
     if ([
-      NOTIFICATION_TYPE.POSITION_CANDIDATE_EVALUATION_CANCELED,
       NOTIFICATION_TYPE.POSITION_OPENED,
       NOTIFICATION_TYPE.POSITION_CLOSED,
       NOTIFICATION_TYPE.POSITION_CANCELED,
@@ -141,6 +140,7 @@ export const useLayoutNotificationCard = () => {
     }
 
     if ([
+      NOTIFICATION_TYPE.CANDIDATE_CREATION_SUCCEEDED,
       NOTIFICATION_TYPE.CANDIDATE_CREATION_ATTACHED,
     ].includes(notification.type)) {
       const {

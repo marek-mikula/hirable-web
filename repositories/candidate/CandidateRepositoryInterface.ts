@@ -1,6 +1,7 @@
 import type { Response } from '~/types/request'
 import type {
   DuplicateIndexResponse,
+  EvaluationIndexResponse,
   IndexResponse,
   MergeResponse,
   PositionIndexResponse,
@@ -17,6 +18,7 @@ export interface CandidateRepositoryInterface {
   update(id: number, data: FormData): Promise<Response<'json', UpdateResponse>>
   store(data: FormData): Promise<Response<'json', StoreResponse>>
   positionIndex(id: number, gridQuery: GridQueryString): Promise<Response<'json', PositionIndexResponse>>
+  evaluationIndex(id: number): Promise<Response<'json', EvaluationIndexResponse>>
   duplicateIndex(id: number): Promise<Response<'json', DuplicateIndexResponse>>
   merge(id: number, data: MergeData): Promise<Response<'json', MergeResponse>>
 }

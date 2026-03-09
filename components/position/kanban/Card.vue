@@ -35,6 +35,7 @@
         v-if="showScorePopover"
         :position-candidate="positionCandidate"
       />
+      <LazyPositionCandidateScoreFailedBadge v-else-if="positionCandidate.scoreFailedAt" />
 
       <!-- drag handle button -->
       <CommonButton

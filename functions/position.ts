@@ -1,6 +1,7 @@
 import type { RouteLocationRaw } from 'vue-router'
 import type {
   AuthUser,
+  PositionBrief,
   PositionCandidateList,
   PositionRequirement,
   PositionShow,
@@ -31,7 +32,9 @@ export function getAfterOpenedStates(): POSITION_STATE[] {
   ]
 }
 
-export function getCandidatePositionLink(positionCandidate: PositionCandidateList): RouteLocationRaw {
+export function getCandidatePositionLink(
+  positionCandidate: Pick<PositionCandidateList, 'id' | 'positionId'> & { position: Pick<PositionBrief, 'state'> },
+): RouteLocationRaw {
   if (!getAfterOpenedStates().includes(positionCandidate.position.state)) {
     return `/positions/${positionCandidate.positionId}`
   }

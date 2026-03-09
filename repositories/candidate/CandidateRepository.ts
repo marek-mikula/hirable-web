@@ -2,6 +2,7 @@ import { Repository } from '~/repositories/Repository'
 import type { CandidateRepositoryInterface } from '~/repositories/candidate/CandidateRepositoryInterface'
 import type {
   DuplicateIndexResponse,
+  EvaluationIndexResponse,
   IndexResponse,
   MergeResponse,
   PositionIndexResponse,
@@ -31,6 +32,10 @@ export class CandidateRepository extends Repository implements CandidateReposito
 
   public async positionIndex(id: number, gridQuery: GridQueryString) {
     return this.client.get<'json', PositionIndexResponse>(`/api/candidates/${id}/positions`, { query: gridQuery })
+  }
+
+  public async evaluationIndex(id: number) {
+    return this.client.get<'json', EvaluationIndexResponse>(`/api/candidates/${id}/evaluations`)
   }
 
   public async duplicateIndex(id: number) {

@@ -50,4 +50,20 @@ describe('useLayoutNotificationCard', () => {
 
     expect(getRoute(attached)).toBe('/candidates/9')
   })
+
+  it('routes the candidate creation succeeded notification to the candidate detail', () => {
+    const { getRoute } = useLayoutNotificationCard()
+
+    const succeeded: Notification = { id: 1, type: NOTIFICATION_TYPE.CANDIDATE_CREATION_SUCCEEDED, data: { candidateId: 9, candidateName: 'Jan Novák' }, readAt: null, createdAt: new Date().toISOString() }
+
+    expect(getRoute(succeeded)).toBe('/candidates/9')
+  })
+
+  it('routes the canceled evaluation notification to the candidates of the position', () => {
+    const { getRoute } = useLayoutNotificationCard()
+
+    const canceled: Notification = { id: 1, type: NOTIFICATION_TYPE.POSITION_CANDIDATE_EVALUATION_CANCELED, data: { positionId: 7 }, readAt: null, createdAt: new Date().toISOString() }
+
+    expect(getRoute(canceled)).toBe('/positions/7/candidates')
+  })
 })

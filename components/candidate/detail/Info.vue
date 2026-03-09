@@ -84,9 +84,19 @@
             <h2 class="flex-1 min-w-0 truncate font-semibold text-gray-900">
               {{ $t('model.candidate.sections.experience') }}
             </h2>
+            <CommonButton
+              v-if="policy.candidate.update(candidate) && !disableEdit"
+              v-tooltip="$t('common.action.edit')"
+              variant="blank"
+              class="shrink-0"
+              :size="1"
+              :icon="PencilIcon"
+              @click="editSectionModal = CANDIDATE_SECTION.EXPERIENCE"
+            />
           </div>
           <template v-if="true">
             <ul
+              v-if="candidate.experience.length > 0"
               role="list"
               class="p-3 space-y-3"
             >
@@ -130,6 +140,12 @@
                 </p>
               </li>
             </ul>
+            <p
+              v-else
+              class="p-3 text-sm text-gray-500"
+            >
+              {{ $t('component.candidate.experience.empty') }}
+            </p>
           </template>
         </dl>
       </div>

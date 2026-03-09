@@ -43,6 +43,14 @@ export class PositionCandidatePolicy {
     return usePolicy().position.update(position)
   }
 
+  public retryScore(positionCandidate: PositionCandidate, position: PositionShow): boolean {
+    if (positionCandidate.scoreFailedAt === null) {
+      return false
+    }
+
+    return this.update(positionCandidate, position)
+  }
+
   public setPriority(positionCandidate: PositionCandidate, position: PositionShow): boolean {
     const { user } = useAuth()
 
