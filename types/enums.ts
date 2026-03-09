@@ -60,9 +60,27 @@ export enum GRID {
   COMPANY_INVITATION = 'companyInvitation',
   COMPANY_CONTACT = 'companyContact',
   COMPANY_USER = 'companyUser',
+  DASHBOARD_POSITION = 'dashboardPosition',
+  DASHBOARD_POSITION_CANDIDATE = 'dashboardPositionCandidate',
   POSITION = 'position',
   POSITION_ADVERTISEMENT = 'positionAdvertisement',
   PUBLICATION_CHANNEL = 'publicationChannel',
+}
+
+export enum DASHBOARD_METRIC {
+  NEW_CANDIDATES = 'newCandidates',
+  IDLE_CANDIDATES = 'idleCandidates',
+  OVERDUE_EVALUATIONS = 'overdueEvaluations',
+  WAITING_OFFERS = 'waitingOffers',
+  UPCOMING_ACTIONS = 'upcomingActions',
+  CANDIDATES_TO_EVALUATE = 'candidatesToEvaluate',
+  UNSUBMITTED_SCORECARDS = 'unsubmittedScorecards',
+  POSITIONS_TO_APPROVE = 'positionsToApprove',
+}
+
+export enum DASHBOARD_SUBJECT {
+  POSITION_CANDIDATE = 'positionCandidate',
+  POSITION = 'position',
 }
 
 export enum ORDER {

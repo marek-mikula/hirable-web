@@ -54,7 +54,6 @@ export default withNuxt(
       'components/dataGrid/FilterModal.vue',
       'pages/candidates/[[]id]/evaluation.vue',
       'pages/components.vue',
-      'pages/index.vue',
     ],
     rules: {
       '@intlify/vue-i18n/no-raw-text': 'off',

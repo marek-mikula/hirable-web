@@ -8,6 +8,7 @@ import type { SearchRepositoryInterface } from '~/repositories/search/SearchRepo
 import type { GridRepositoryInterface } from '~/repositories/grid/GridRepositoryInterface'
 import type { GridSettingRepositoryInterface } from '~/repositories/grid/GridSettingRepositoryInterface'
 import type { CandidateRepositoryInterface } from '~/repositories/candidate/CandidateRepositoryInterface'
+import type { DashboardRepositoryInterface } from '~/repositories/dashboard/DashboardRepositoryInterface'
 import type { ClassifierRepositoryInterface } from '~/repositories/classifier/ClassifierRepositoryInterface'
 import type { PositionSuggestRepositoryInterface } from '~/repositories/positionSuggest/PositionSuggestRepositoryInterface'
 import type { PositionRepositoryInterface } from '~/repositories/position/PositionRepositoryInterface'
@@ -42,6 +43,7 @@ export interface ApiInterface {
   grid: GridRepositoryInterface
   gridSetting: GridSettingRepositoryInterface
   candidate: CandidateRepositoryInterface
+  dashboard: DashboardRepositoryInterface
   classifier: ClassifierRepositoryInterface
   position: PositionRepositoryInterface
   positionSuggest: PositionSuggestRepositoryInterface
