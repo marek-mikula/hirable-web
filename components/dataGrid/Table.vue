@@ -4,12 +4,6 @@
       v-if="gridLoading"
       class="space-y-2"
     >
-      <!--      <div class="flex items-center space-x-2"> -->
-      <!--        <div class="h-[32px] animate-pulse bg-gray-100 rounded-md w-[10%]"></div> -->
-      <!--        <div class="h-[32px] animate-pulse bg-gray-100 rounded-md flex-1"></div> -->
-      <!--      </div> -->
-      <!--      <div class="h-[300px] animate-pulse bg-gray-100 rounded-md"></div> -->
-
       <div class="flex items-center space-x-2">
         <div class="h-[32px] animate-pulse bg-gray-100 border border-gray-200 rounded-md w-[10%]" />
         <div class="h-[32px] animate-pulse bg-gray-100 border border-gray-200 rounded-md flex-1" />
@@ -63,27 +57,11 @@
       v-else-if="grid"
       class="space-y-2"
     >
-      <!-- filter, search and actions -->
+      <!-- search and actions -->
       <div
-        v-if="grid.allowFilter || grid.allowSearch || $slots.actions"
+        v-if="grid.allowSearch || $slots.actions"
         class="flex items-center space-x-2"
       >
-        <!-- filter button to show modal -->
-        <CommonIndicator
-          v-if="grid.allowFilter"
-          variant="primary"
-          :number="5"
-        >
-          <CommonButton
-            variant="secondary"
-            class="flex items-center space-x-1"
-            :disabled="dataLoading"
-            :label="$t('modal.grid.filter.title')"
-            :icon="FunnelIcon"
-            @click="filterModalOpened = true"
-          />
-        </CommonIndicator>
-
         <!-- search bar with only one-way binding -->
         <FormInput
           v-if="grid.allowSearch"
@@ -397,14 +375,6 @@
         @close="settingsModalOpened = false"
         @update="onSettingsUpdated"
       />
-
-      <!-- filter modal -->
-      <LazyDataGridFilterModal
-        v-if="grid.allowFilter"
-        :grid="grid"
-        :open="filterModalOpened"
-        @close="filterModalOpened = false"
-      />
     </div>
 
     <CommonError v-else />
@@ -418,7 +388,6 @@ import {
   ArrowDownIcon,
   ArrowUpIcon,
   Cog6ToothIcon,
-  FunnelIcon,
   MagnifyingGlassIcon,
   MinusIcon,
 } from '@heroicons/vue/24/outline'
@@ -470,7 +439,6 @@ const action = ref<string | null>(null)
 
 // modal windows
 const settingsModalOpened = ref<boolean>(false)
-const filterModalOpened = ref<boolean>(false)
 
 const hasRowLinks = computed<boolean>(() => typeof props.clicker !== 'undefined')
 const visibleColumns = computed<GridColumn[]>(() => grid.value?.columns.filter(column => column.enabled) ?? [])

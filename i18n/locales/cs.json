@@ -1395,10 +1395,6 @@
         "stickyFooterHint": "V případě zaškrtnutí se bude patička tabulky posouvat při skrolování obsahu.",
         "perPage": "Počet výsledků na stránku",
         "resetDefault": "Obnovit výchozí"
-      },
-      "filter": {
-        "title": "Filtr",
-        "reset": "Resetovat"
       }
     },
     "fileDelete": {
@@ -1611,10 +1607,6 @@
       "creationMissingAttributes": {
         "title": "Přidání kandidáta selhano - chybějící data",
         "message": "Při přidávání kandidáta ze souboru {fileName} došlo k chybě. Z nahraného souboru nelze extrahovat potřebná data."
-      },
-      "creationDuplicity": {
-        "title": "Přidání kandidáta selhano - kandidát již existuje",
-        "message": "Při přidávání kandidáta ze souboru {fileName} došlo k chybě. Kandidát již existuje."
       },
       "creationAttached": {
         "title": "Životopis připojen k existujícímu kandidátovi",

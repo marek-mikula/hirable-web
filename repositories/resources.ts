@@ -210,7 +210,6 @@ export interface Grid {
   keyAttribute: string
   allowSearch: boolean
   allowSettings: boolean
-  allowFilter: boolean
   columns: GridColumn[]
   actions: GridAction[]
   perPage: number

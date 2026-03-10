@@ -9,81 +9,14 @@
           class="aspect-16/9 object-cover rounded-md w-full"
         >
 
-        <!-- background image with logo and title -->
-        <template v-if="true">
-          <div
-            v-if="false"
-            class="relative"
-          >
-            <img
-              src="https://media.istockphoto.com/id/1481370371/photo/portrait-of-enthusiastic-hispanic-young-woman-working-on-computer-in-a-modern-bright-office.jpg?s=612x612&w=0&k=20&c=8kNce9Ruc9F2KXvnwf0stWQXCwwQTBCrW8efrqhUIa4="
-              alt="Position image"
-              class="aspect-16/9 object-cover rounded-md w-full"
-            >
-
-            <a
-              v-if="tokenInfo.position.companyWebsite"
-              :href="tokenInfo.position.companyWebsite!"
-              target="_blank"
-            >
-              <img
-                src="https://images.seeklogo.com/logo-png/37/1/mcdonalds-logo-png_seeklogo-370359.png"
-                alt="Company logo"
-                class="aspect-1/1 object-cover rounded-md h-10 absolute left-3 bottom-3"
-              >
-            </a>
-
-            <img
-              v-else
-              src="https://images.seeklogo.com/logo-png/37/1/mcdonalds-logo-png_seeklogo-370359.png"
-              alt="Company logo"
-              class="aspect-1/1 object-cover rounded-md h-10 absolute left-3 bottom-3"
-            >
-          </div>
-
-          <div>
-            <h1 class="font-semibold text-xl">
-              {{ title }}
-            </h1>
-            <p class="mt-0.5 text-gray-600 text-sm">
-              {{ tokenInfo.position.companyName }}
-            </p>
-          </div>
-        </template>
-
-        <!-- logo with title -->
-        <template v-else>
-          <div class="flex space-x-2">
-            <a
-              v-if="tokenInfo.position.companyWebsite"
-              :href="tokenInfo.position.companyWebsite!"
-              target="_blank"
-              class="shrink-0"
-            >
-              <img
-                src="https://images.seeklogo.com/logo-png/37/1/mcdonalds-logo-png_seeklogo-370359.png"
-                alt="Company logo"
-                class="aspect-1/1 object-cover rounded-md h-10"
-              >
-            </a>
-
-            <img
-              v-else
-              src="https://images.seeklogo.com/logo-png/37/1/mcdonalds-logo-png_seeklogo-370359.png"
-              alt="Company logo"
-              class="aspect-1/1 object-cover rounded-md h-10 shrink-0"
-            >
-
-            <div>
-              <h1 class="font-semibold text-xl">
-                {{ title }}
-              </h1>
-              <p class="mt-0.5 text-gray-600 text-sm">
-                {{ tokenInfo.position.companyName }}
-              </p>
-            </div>
-          </div>
-        </template>
+        <div>
+          <h1 class="font-semibold text-xl">
+            {{ title }}
+          </h1>
+          <p class="mt-0.5 text-gray-600 text-sm">
+            {{ tokenInfo.position.companyName }}
+          </p>
+        </div>
 
         <!-- welcome message -->
         <p class="text-sm">

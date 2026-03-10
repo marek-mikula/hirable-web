@@ -107,11 +107,9 @@ const mergedActions = computed<FileAction[]>(() => {
 const supportPreview = computed<boolean>(() => {
   return [
     'application/pdf',
-    // 'image/jpeg', // todo handle preview
-    // 'image/png', // todo handle preview
-    // 'image/gif', // todo handle preview
-    // 'video/mp4', // todo handle preview
-    // 'text/plain' todo handle preview
+    'image/jpeg',
+    'image/png',
+    'image/webp',
   ].includes(props.file.mime)
 })
 

@@ -16,7 +16,6 @@ export enum ROLE {
 
 export enum RESPONSE_CODE {
   SUCCESS = 'SUCCESS',
-  CREATED = 'CREATED',
   CLIENT_ERROR = 'CLIENT_ERROR',
   TOKEN_MISMATCH = 'TOKEN_MISMATCH',
   EMAIL_VERIFICATION_NEEDED = 'EMAIL_VERIFICATION_NEEDED',
@@ -195,7 +194,6 @@ export enum NOTIFICATION_TYPE {
   APPLICATION_ACCEPTED = 'application:accepted',
   CANDIDATE_CREATION_FAILED = 'candidate:creationFailed',
   CANDIDATE_CREATION_MISSING_ATTRIBUTES = 'candidate:creationMissingAttributes',
-  CANDIDATE_CREATION_DUPLICITY = 'candidate:creationDuplicity',
   CANDIDATE_CREATION_ATTACHED = 'candidate:creationAttached',
   CANDIDATE_CREATION_SUCCEEDED = 'candidate:creationSucceeded',
   NOTE_MENTIONED = 'note:mentioned',

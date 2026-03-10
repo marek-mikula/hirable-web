@@ -1395,10 +1395,6 @@
         "stickyFooterHint": "If checked, the footer of the table will move when the content is scrolled.",
         "perPage": "Number of results per page",
         "resetDefault": "Reset default"
-      },
-      "filter": {
-        "title": "Filter",
-        "reset": "Reset"
       }
     },
     "fileDelete": {
@@ -1611,10 +1607,6 @@
       "creationMissingAttributes": {
         "title": "Candidate addition failed - missing data",
         "message": "An error occurred while adding candidate from file {fileName}. The required data could not be extracted from the uploaded file."
-      },
-      "creationDuplicity": {
-        "title": "Candidate addition failed - candidate already exists",
-        "message": "An error occurred while adding candidate from file {fileName}. Candidate already exists."
       },
       "creationAttached": {
         "title": "CV attached to an existing candidate",
