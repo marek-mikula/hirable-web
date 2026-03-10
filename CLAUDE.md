@@ -24,7 +24,7 @@ fetched data in place. TypeScript is pinned to `~6.0` because `typescript-eslint
 ## Commands
 
 ```bash
-npm run dev          # dev server (localhost:3000), also via `docker compose up` (Dockerfile runs `npm run dev`)
+npm run dev          # dev server (localhost:3000), also via `docker compose up` (Dockerfile target `dev`)
 npm run build        # production build
 npm run lint         # ESLint: code quality, formatting (stylistic), type-aware rules, i18n checks
 npm run lint:fix
@@ -40,7 +40,8 @@ whole suite (`npm run test`) only when a larger set is really needed.
 Git hooks (`simple-git-hooks`, installed by `npm install`): pre-commit runs `eslint --fix` on staged files
 (`lint-staged`), pre-push runs tests and knip. After changing hooks in `package.json`, run `npm run prepare`.
 
-Runtime config of a production build is overridden at runtime only by `NUXT_`-prefixed env variables
+The `production` target of the `Dockerfile` builds with `APP_ENV=production` and runs `node .output/server/index.mjs`
+(`docker build --target production -t hirable-web .`). Runtime config of a production build is overridden at runtime only by `NUXT_`-prefixed env variables
 (e.g. `NUXT_API_SERVER_BASE_URL`, `NUXT_PUBLIC_API_BASE_URL`).
 
 Env (`.env.example`): `API_BASE_URL` is the API URL from the browser. `API_SERVER_BASE_URL` is the API URL from the
