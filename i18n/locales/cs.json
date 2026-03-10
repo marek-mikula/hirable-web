@@ -360,7 +360,7 @@
       "files": "Soubory",
       "organisationSkills": "Organizační dovednosti",
       "teamSkills": "Týmová spolupráce",
-      "timeManagement": "Time management",
+      "timeManagement": "Řízení času",
       "communicationSkills": "Komunikační schopnosti",
       "leadership": "Vedení lidí",
       "languageSkills": "Jazykové dovednosti",
@@ -937,7 +937,7 @@
         "fillFromFile": "Vyplnit ze souboru",
         "placeholder": {
           "description": "Popište hlavní odpovědnosti, náplň práce, tým a pracovní prostředí.",
-          "hardSkills": "Popište ostatní tvrdé dovednoti, certifikace, programovací jazyky, absolvované kurzy, apod."
+          "hardSkills": "Popište ostatní tvrdé dovednosti, certifikace, programovací jazyky, absolvované kurzy, apod."
         },
         "sendForApproval": "Odeslat ke schválení",
         "cancelApproval": "Zrušit schvalování",
@@ -1048,7 +1048,7 @@
         "externName": "Veřejný název",
         "department": "Oddělení",
         "description": "Popis",
-        "hardSkills": "Hard skills",
+        "hardSkills": "Tvrdé dovednosti",
         "note": "Poznámka",
         "address": "Adresa",
         "tags": "Klíčová slova",
