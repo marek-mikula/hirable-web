@@ -97,7 +97,7 @@ import type { InterviewGenerateModalExpose } from '~/types/components/interview/
 import type { InterviewDetailModalExpose } from '~/types/components/interview/detailModal.types'
 import type { InterviewListExpose } from '~/types/components/interview/list.types'
 import { INTERVIEW_SCORECARD_STATE } from '~/types/enums'
-import { upsertInterview } from '~/functions/interview'
+import { hasUnsubmittedScorecard, upsertInterview } from '~/functions/interview'
 
 const props = defineProps<{
   position: PositionShow
@@ -130,11 +130,11 @@ async function loadInterviews(): Promise<void> {
 }
 
 function onSaved(interview: InterviewShow): void {
-  const interviewsCount = interviews.value.length
+  const previousInterviews = interviews.value
 
-  interviews.value = upsertInterview(interviews.value, interview)
+  interviews.value = upsertInterview(previousInterviews, interview)
 
-  if (interviews.value.length !== interviewsCount) {
+  if (interviews.value.length !== previousInterviews.length || hasUnsubmittedScorecard(interviews.value) !== hasUnsubmittedScorecard(previousInterviews)) {
     emit('update', interviews.value.length)
   }
 }

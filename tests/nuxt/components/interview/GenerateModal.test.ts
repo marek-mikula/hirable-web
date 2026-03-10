@@ -107,6 +107,10 @@ function previewVersions(wrapper: VueWrapper): InterviewVersion[] {
   return wrapper.findComponent({ name: 'InterviewGeneratePreview' }).props('versions') as InterviewVersion[]
 }
 
+function previewText(wrapper: VueWrapper): string {
+  return wrapper.findComponent({ name: 'InterviewGeneratePreview' }).text()
+}
+
 describe('interview generate modal', () => {
   afterEach(() => {
     vi.clearAllMocks()
@@ -177,6 +181,21 @@ describe('interview generate modal', () => {
 
     expect(update).toHaveBeenCalledWith(3, 5, 4, { name: 'HR round', actionId: null, versionId: 2 })
     expect(wrapper.findComponent({ name: 'InterviewGeneratePreview' }).props('currentVersionId')).toBe(2)
+  })
+
+  it('warns that a revision changes the taken-over core', async () => {
+    versions.mockResolvedValueOnce({ _data: { data: { interviewVersions: [{ ...makeVersion(1), baseInterview: { id: 8, name: 'Other' } }] } } })
+    storeVersion.mockResolvedValueOnce({ _data: { data: { interviewVersion: { ...makeVersion(2, INTERVIEW_VERSION_SOURCE.REVISED), coreHash: 'changed' } } } })
+
+    const wrapper = await mountModal()
+    await open(wrapper, makeInterview())
+
+    expect(previewText(wrapper)).not.toContain('This version changes the shared core')
+
+    await submit(wrapper, 'Replace the core questions')
+
+    expect(wrapper.findComponent({ name: 'InterviewGeneratePreview' }).props('index')).toBe(1)
+    expect(previewText(wrapper)).toContain('This version changes the shared core')
   })
 
   it('offers no generation for a locked interview', async () => {

@@ -24,7 +24,7 @@ mockNuxtImport('usePolicy', () => () => ({
   positionCandidateAction: { store: () => false },
   positionCandidateEvaluation: { index: () => false, request: () => false, store: () => false },
   positionCandidateShare: { store: () => false },
-  interview: { index: () => false, store: () => false },
+  interview: { index: () => true, store: () => false },
 }))
 
 mockNuxtImport('useApi', () => () => ({
@@ -33,7 +33,7 @@ mockNuxtImport('useApi', () => () => ({
   },
 }))
 
-function positionCandidate(id: number): PositionCandidate {
+function positionCandidate(id: number, overrides: Partial<PositionCandidate> = {}): PositionCandidate {
   return {
     id,
     positionId: 1,
@@ -44,14 +44,17 @@ function positionCandidate(id: number): PositionCandidate {
     actions: [],
     evaluations: [],
     sources: [],
+    interviewsCount: 0,
+    hasUnsubmittedScorecard: false,
+    ...overrides,
   } as unknown as PositionCandidate
 }
 
-async function mountCard(id: number, route: string, selectable = false): Promise<VueWrapper> {
+async function mountCard(id: number, route: string, selectable = false, overrides: Partial<PositionCandidate> = {}): Promise<VueWrapper> {
   const wrapper = await mountSuspended(Card, {
     props: {
       position: { id: 1, name: 'Developer' } as PositionShow,
-      positionCandidate: positionCandidate(id),
+      positionCandidate: positionCandidate(id, overrides),
       disabled: false,
       selectable,
       selected: false,
@@ -61,6 +64,10 @@ async function mountCard(id: number, route: string, selectable = false): Promise
   await flushPromises()
 
   return wrapper
+}
+
+function getInterviewsButtonVariant(wrapper: VueWrapper): unknown {
+  return wrapper.findAllComponents({ name: 'CommonButton' }).find(button => button.props('label') === 2)?.props('variant')
 }
 
 function findDetailModal(wrapper: VueWrapper): VueWrapper {
@@ -103,5 +110,17 @@ describe('position kanban card', () => {
     await wrapper.find('input[type="checkbox"]').setValue(true)
 
     expect(wrapper.emitted('event')).toEqual([[{ event: 'positionCandidateSelectionToggled', id: 3 }]])
+  })
+
+  it('highlights the interviews of a candidate with an unsubmitted scorecard of the user', async () => {
+    const wrapper = await mountCard(3, '/positions/1/candidates', false, { interviewsCount: 2, hasUnsubmittedScorecard: true })
+
+    expect(getInterviewsButtonVariant(wrapper)).toBe('primary')
+  })
+
+  it('shows the interviews of a candidate without an unsubmitted scorecard as secondary', async () => {
+    const wrapper = await mountCard(3, '/positions/1/candidates', false, { interviewsCount: 2 })
+
+    expect(getInterviewsButtonVariant(wrapper)).toBe('secondary')
   })
 })

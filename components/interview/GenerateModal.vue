@@ -14,6 +14,7 @@
           class="lg:flex-1 lg:min-w-0 lg:overflow-hidden"
           :versions="versions"
           :current-version-id="interview?.currentVersionId ?? null"
+          :bases="bases"
           :requirements="position.requirements"
           :locked="isLocked"
           :loading="isLoading || isGenerating"

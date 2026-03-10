@@ -1,13 +1,14 @@
 import type {
   Interview,
   InterviewAnswer,
+  InterviewBase,
   InterviewQuestion,
   InterviewScorecard,
   InterviewStructure,
   InterviewVersion,
   PositionCandidateAction,
 } from '~/repositories/resources'
-import { ACTION_TYPE, INTERVIEW_VERSION_SOURCE } from '~/types/enums'
+import { ACTION_TYPE, INTERVIEW_SCORECARD_STATE, INTERVIEW_VERSION_SOURCE } from '~/types/enums'
 
 export function getInterviewVersionLabel(version: InterviewVersion, translate: (key: string, named: Record<string, unknown>) => string): string {
   if (version.source === INTERVIEW_VERSION_SOURCE.REVISED) {
@@ -49,4 +50,16 @@ export function upsertInterview(interviews: Interview[], interview: Interview): 
   return interviews.some(item => item.id === interview.id)
     ? interviews.map(item => item.id === interview.id ? interview : item)
     : [...interviews, interview]
+}
+
+export function hasUnsubmittedScorecard(interviews: Interview[]): boolean {
+  return interviews.some(interview => interview.myScorecardState === INTERVIEW_SCORECARD_STATE.DRAFT)
+}
+
+export function changesSharedCore(version: InterviewVersion, currentVersion: InterviewVersion | null, bases: InterviewBase[]): boolean {
+  if (currentVersion === null || version.coreHash === currentVersion.coreHash) {
+    return false
+  }
+
+  return currentVersion.baseInterview !== null || bases.some(base => base.coreHash === currentVersion.coreHash)
 }

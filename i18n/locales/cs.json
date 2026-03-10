@@ -195,7 +195,8 @@
         "share": "Sdílení s hiring manažery",
         "evaluations": "Hodnocení (vyplněné/všechny)",
         "evaluationByUsers": "Hodnocení uživateli",
-        "interviews": "Struktury pohovorů"
+        "interviews": "Struktury pohovorů",
+        "unsubmittedScorecard": "Struktury pohovorů: máte neodeslaný hodnoticí arch"
       },
       "kanban": {
         "order": "Kandidáti se řadí dle priority a následně dle data poslední úpravy (naposled upravení kandidáti se řadí naspod).",
@@ -658,6 +659,7 @@
       "note": "Poznámka",
       "message": "Pokyn",
       "competencies": "Kompetence",
+      "removedRequirement": "odstraněné kritérium",
       "scored": "Hodnotí se",
       "notScored": "Nehodnoceno",
       "discrepant": "K diskusi",
@@ -1571,6 +1573,7 @@
         "ownCore": "Vlastní jádro",
         "ownCoreHint": "Vlastní jádro: výsledky nebudou srovnatelné s ostatními kandidáty.",
         "baseHint": "Kompetence a otázky jádra se převezmou beze změny, takže výsledky budou srovnatelné.",
+        "sharedCoreChanged": "Tato verze mění sdílené jádro pohovoru. Výsledky už nebudou srovnatelné s ostatními kandidáty.",
         "locked": "Tazatelé už tuto strukturu hodnotili, a proto ji nelze měnit. Pro další kolo připravte novou strukturu."
       },
       "detail": {

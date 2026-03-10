@@ -54,12 +54,22 @@
         {{ $t('modal.interview.generate.generating') }}
       </div>
 
-      <InterviewStructure
+      <div
         v-else-if="version"
-        class="mx-auto max-w-4xl"
-        :structure="version.structure"
-        :requirements="requirements"
-      />
+        class="mx-auto max-w-4xl space-y-4"
+      >
+        <CommonAlert
+          v-if="isSharedCoreChanged && !locked"
+          variant="warning"
+          :title="$t('modal.interview.generate.sharedCoreChanged')"
+          static
+        />
+
+        <InterviewStructure
+          :structure="version.structure"
+          :requirements="requirements"
+        />
+      </div>
 
       <div
         v-else
@@ -76,11 +86,13 @@
 
 <script setup lang="ts">
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon, SparklesIcon } from '@heroicons/vue/24/outline'
-import type { InterviewVersion, PositionRequirement } from '~/repositories/resources'
+import type { InterviewBase, InterviewVersion, PositionRequirement } from '~/repositories/resources'
+import { changesSharedCore } from '~/functions/interview'
 
 const props = defineProps<{
   versions: InterviewVersion[]
   currentVersionId: number | null
+  bases: InterviewBase[]
   requirements: PositionRequirement[]
   locked: boolean
   loading: boolean
@@ -93,4 +105,10 @@ const emit = defineEmits<{
 const index = defineModel<number>('index', { required: true })
 
 const version = computed<InterviewVersion | null>(() => props.versions[index.value] ?? null)
+
+const isSharedCoreChanged = computed<boolean>(() => {
+  const currentVersion = props.versions.find(item => item.id === props.currentVersionId) ?? null
+
+  return version.value !== null && changesSharedCore(version.value, currentVersion, props.bases)
+})
 </script>

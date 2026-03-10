@@ -190,6 +190,8 @@ const props = withDefaults(defineProps<{
   disabled: false,
 })
 
+const { t } = useI18n()
+
 const answers = defineModel<InterviewAnswer[]>('answers', { default: () => [] })
 
 function isScoredSection(section: InterviewSection): boolean {
@@ -205,7 +207,7 @@ function getCompetencyScore(key: string): number | null | undefined {
 }
 
 function getRequirementTexts(requirementIds: number[]): string[] {
-  return props.requirements.filter(requirement => requirementIds.includes(requirement.id)).map(requirement => requirement.text)
+  return requirementIds.map(requirementId => props.requirements.find(requirement => requirement.id === requirementId)?.text ?? t('model.interview.removedRequirement'))
 }
 
 function getQuestionResult(key: string): InterviewResult['questions'][number] | null {

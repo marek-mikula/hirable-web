@@ -37,6 +37,14 @@ describe('interview structure', () => {
     expect(wrapper.findAll('dl')).toHaveLength(1)
   })
 
+  it('labels requirements that no longer exist on the position as removed', async () => {
+    const wrapper = await mountSuspended(Structure, {
+      props: { structure: { ...structure, competencies: [{ ...structure.competencies[0]!, requirementIds: [9, 10] }] }, requirements: [{ id: 9, text: 'Team leading', category: 'softSkills', mandatory: false, importance: 3 }] as never },
+    })
+
+    expect(wrapper.text()).toContain('Team leading · removed requirement')
+  })
+
   it('rates only scored questions in the scorecard', async () => {
     const answers: InterviewAnswer[] = [{ key: 'q1', score: null, note: null }, { key: 'q2', score: null, note: null }]
 

@@ -456,6 +456,7 @@ export interface PositionCandidate {
   updatedAt: string
   sharesCount: number
   interviewsCount: number
+  hasUnsubmittedScorecard: boolean
   step: PositionProcessStep
   candidate: Candidate
   actions: PositionCandidateAction[]

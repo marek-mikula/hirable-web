@@ -195,7 +195,8 @@
         "share": "Sharing with hiring managers",
         "evaluations": "Evaluations (filled/all)",
         "evaluationByUsers": "Evaluation by users",
-        "interviews": "Interview structures"
+        "interviews": "Interview structures",
+        "unsubmittedScorecard": "Interview structures: you have an unsubmitted scorecard"
       },
       "kanban": {
         "order": "Candidates are sorted by the priority and then by the date of last modification (the most recently modified candidates are sorted at the bottom).",
@@ -658,6 +659,7 @@
       "note": "Note",
       "message": "Instruction",
       "competencies": "Competencies",
+      "removedRequirement": "removed requirement",
       "scored": "Rated",
       "notScored": "Not rated",
       "discrepant": "To discuss",
@@ -1571,6 +1573,7 @@
         "ownCore": "Own core",
         "ownCoreHint": "Own core: the results will not be comparable with the other candidates.",
         "baseHint": "The competencies and core questions are copied unchanged, so that the results are comparable.",
+        "sharedCoreChanged": "This version changes the shared core of the interview. Its results will no longer be comparable with the other candidates.",
         "locked": "Interviewers have already rated this structure, so it cannot be changed. Prepare a new structure for the next round."
       },
       "detail": {

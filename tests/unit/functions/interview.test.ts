@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
-import type { Interview, InterviewScorecard, InterviewStructure, InterviewVersion, PositionCandidateAction } from '~/repositories/resources'
-import { formatInterviewScore, getInterviewQuestions, getInterviewVersionLabel, getLinkableInterviewActions, toScorecardAnswers, upsertInterview } from '~/functions/interview'
-import { ACTION_TYPE, INTERVIEW_QUESTION_TYPE, INTERVIEW_SECTION_TYPE, INTERVIEW_VERSION_SOURCE, REQUIREMENT_IMPORTANCE } from '~/types/enums'
+import type { Interview, InterviewBase, InterviewScorecard, InterviewStructure, InterviewVersion, PositionCandidateAction } from '~/repositories/resources'
+import { changesSharedCore, formatInterviewScore, getInterviewQuestions, getInterviewVersionLabel, getLinkableInterviewActions, hasUnsubmittedScorecard, toScorecardAnswers, upsertInterview } from '~/functions/interview'
+import { ACTION_TYPE, INTERVIEW_QUESTION_TYPE, INTERVIEW_SCORECARD_STATE, INTERVIEW_SECTION_TYPE, INTERVIEW_VERSION_SOURCE, REQUIREMENT_IMPORTANCE } from '~/types/enums'
 
 const structure: InterviewStructure = {
   goal: 'Goal',
@@ -90,5 +90,23 @@ describe('interview functions', () => {
 
     expect(upsertInterview(interviews, { id: 2, name: 'Renamed' } as Interview).map(interview => interview.name)).toEqual(['First', 'Renamed'])
     expect(upsertInterview(interviews, { id: 3, name: 'Third' } as Interview).map(interview => interview.name)).toEqual(['First', 'Second', 'Third'])
+  })
+
+  it('detects an unsubmitted scorecard of the user', () => {
+    expect(hasUnsubmittedScorecard([{ myScorecardState: INTERVIEW_SCORECARD_STATE.SUBMITTED }, { myScorecardState: INTERVIEW_SCORECARD_STATE.DRAFT }] as Interview[])).toBe(true)
+    expect(hasUnsubmittedScorecard([{ myScorecardState: INTERVIEW_SCORECARD_STATE.SUBMITTED }, { myScorecardState: INTERVIEW_SCORECARD_STATE.NONE }] as Interview[])).toBe(false)
+  })
+
+  it('detects a version that changes the shared core of the current version', () => {
+    const takenOver = version({ id: 1, coreHash: 'shared', baseInterview: { id: 8, name: 'Other' } })
+    const own = version({ id: 1, coreHash: 'shared' })
+    const changed = version({ id: 2, coreHash: 'changed', source: INTERVIEW_VERSION_SOURCE.REVISED })
+    const bases = [{ id: 8, coreHash: 'shared' }] as InterviewBase[]
+
+    expect(changesSharedCore(changed, takenOver, [])).toBe(true)
+    expect(changesSharedCore(changed, own, bases)).toBe(true)
+    expect(changesSharedCore(changed, own, [])).toBe(false)
+    expect(changesSharedCore(version({ id: 2, coreHash: 'shared' }), takenOver, bases)).toBe(false)
+    expect(changesSharedCore(changed, null, bases)).toBe(false)
   })
 })

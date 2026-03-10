@@ -147,8 +147,8 @@
 
         <CommonButton
           v-if="positionCandidate.interviewsCount > 0 && policy.interview.index(positionCandidate, position)"
-          v-tooltip="$t('tooltip.position.candidate.interviews')"
-          variant="secondary"
+          v-tooltip="$t(positionCandidate.hasUnsubmittedScorecard ? 'tooltip.position.candidate.unsubmittedScorecard' : 'tooltip.position.candidate.interviews')"
+          :variant="positionCandidate.hasUnsubmittedScorecard ? 'primary' : 'secondary'"
           :size="1"
           :icon="ChatBubbleLeftRightIcon"
           :label="positionCandidate.interviewsCount"
