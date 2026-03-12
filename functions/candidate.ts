@@ -27,7 +27,7 @@ export function getMergeAttributeValue(candidate: Candidate, attribute: MergeAtt
 
   if (attribute === 'experience') {
     return candidate.experience.length > 0
-      ? candidate.experience.map(experience => `${experience.position} (${experience.employer})`).join(', ')
+      ? candidate.experience.map(experience => experience.employer ? `${experience.position} (${experience.employer})` : experience.position).join(', ')
       : null
   }
 

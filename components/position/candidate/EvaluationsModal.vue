@@ -116,7 +116,7 @@ async function fetchData(): Promise<void> {
 
   const result = await handle<PositionCandidateEvaluationShow[]>(() => api.positionCandidateEvaluation.index(
     props.position.id,
-    props.positionCandidate.candidate.id,
+    props.positionCandidate.id,
   ).then(res => res._data!.data.positionCandidateEvaluations))
 
   loading.value = false

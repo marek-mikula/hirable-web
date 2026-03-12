@@ -69,6 +69,9 @@ describe('getMergeAttributeValue', () => {
     expect(getMergeAttributeValue(candidate({
       experience: [{ position: 'Developer', employer: 'Acme', from: null, to: null, description: null }],
     }), 'experience')).toBe('Developer (Acme)')
+    expect(getMergeAttributeValue(candidate({
+      experience: [{ position: 'Developer', employer: null, from: null, to: null, description: null }],
+    }), 'experience')).toBe('Developer')
     expect(getMergeAttributeValue(candidate(), 'experience')).toBeNull()
   })
 
