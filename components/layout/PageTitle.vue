@@ -5,11 +5,11 @@
     <div class="md:flex md:items-center md:justify-between">
       <!-- page title with possible icon -->
       <div class="min-w-0 flex-1">
-        <h2 class="text-2xl font-medium text-gray-900 flex items-center space-x-2">
+        <h2 class="flex items-center gap-2.5 text-title font-semibold text-content">
           <component
             :is="icon"
             v-if="icon"
-            class="size-6 shrink-0"
+            class="size-6 shrink-0 text-muted"
           />
           <span
             v-if="title"
@@ -21,7 +21,7 @@
         </h2>
         <p
           v-if="subtitle"
-          class="mt-1 text-sm text-gray-500"
+          class="mt-1 text-sm text-muted"
         >
           {{ subtitle }}
         </p>
@@ -30,7 +30,7 @@
       <!-- page title actions -->
       <div
         v-if="$slots.actions"
-        class="mt-3 flex md:mt-0 md:ml-3 space-x-2 empty:hidden"
+        class="mt-3 flex flex-wrap gap-2 empty:hidden md:mt-0 md:ml-5"
       >
         <slot name="actions" />
       </div>

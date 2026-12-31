@@ -62,18 +62,18 @@ Temporary file, deleted in the last commit. An item is ticked only when it is re
 
 ## 3. Shell
 
-- [ ] `app.vue`
-- [ ] `components/dataGrid/Pagination.vue`
-- [ ] `components/dataGrid/SettingsModal.vue`
-- [ ] `components/dataGrid/Table.vue`
-- [ ] `components/layout/LanguageDropdown.vue`
-- [ ] `components/layout/PageTitle.vue`
-- [ ] `components/layout/ProfileDropdown.vue`
-- [ ] `components/layout/notification/Card.vue`
-- [ ] `components/layout/notification/Panel.vue`
-- [ ] `error.vue`
-- [ ] `layouts/app.vue`
-- [ ] `layouts/default.vue`
+- [x] `app.vue`
+- [x] `components/dataGrid/Pagination.vue`
+- [x] `components/dataGrid/SettingsModal.vue`
+- [x] `components/dataGrid/Table.vue`
+- [x] `components/layout/LanguageDropdown.vue`
+- [x] `components/layout/PageTitle.vue`
+- [x] `components/layout/ProfileDropdown.vue`
+- [x] `components/layout/notification/Card.vue`
+- [x] `components/layout/notification/Panel.vue`
+- [x] `error.vue`
+- [x] `layouts/app.vue`
+- [x] `layouts/default.vue`
 
 ## 4. Pipeline
 

@@ -19,7 +19,7 @@
         >
           <component
             :is="icon"
-            class="size-4.5 text-subtle"
+            :class="['text-subtle', compact ? 'size-4' : 'size-4.5']"
           />
         </div>
 
@@ -41,7 +41,8 @@
           :class="[
             'field-control block w-full',
             error ? 'field-control-error' : '',
-            icon ? 'pl-10' : '',
+            icon ? 'pl-9' : '',
+            compact ? 'field-control-sm' : '',
           ]"
           @change="onChange"
           @input="onInput"
@@ -89,6 +90,7 @@ const props = withDefaults(defineProps<{
   step?: number
   placeholder?: string
   hint?: string
+  compact?: boolean
   help?: TooltipBinding
   error?: string | null
   required?: boolean

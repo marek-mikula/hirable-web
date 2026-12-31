@@ -18,7 +18,7 @@
         leave-from="opacity-100"
         leave-to="opacity-0"
       >
-        <div class="fixed inset-0 bg-gray-900/80 backdrop-blur-xs" />
+        <div class="fixed inset-0 bg-scrim/70 backdrop-blur-xs" />
       </TransitionChild>
 
       <div class="fixed inset-0 flex justify-end">
@@ -47,18 +47,19 @@
               <div class="absolute right-full top-0 flex w-16 justify-center pt-5">
                 <button
                   type="button"
-                  class="-m-2.5 p-2.5"
+                  class="-mt-2.5 flex size-11 items-center justify-center rounded-control text-content hover:bg-raised"
+                  :aria-label="$t('common.action.close')"
                   @click="toggleNotificationPanel(false)"
                 >
-                  <XMarkIcon class="h-6 w-6 text-on-solid" />
+                  <XMarkIcon class="size-6" />
                 </button>
               </div>
             </TransitionChild>
 
-            <div class="flex grow h-full flex-col overflow-y-scroll bg-white shadow-xl">
-              <div class="p-4 border-b border-gray-200 sticky top-0 bg-white z-20">
-                <h2 class="text-base font-semibold text-gray-900 flex items-center space-x-2">
-                  <BellIcon class="size-5 shrink-0" />
+            <div class="flex grow h-full flex-col overflow-y-auto border-l border-strong bg-panel shadow-dialog">
+              <div class="sticky top-0 z-20 border-b border-line bg-panel px-4 py-3.5">
+                <h2 class="text-base font-semibold text-content flex items-center space-x-2">
+                  <BellIcon class="size-4.5 shrink-0 text-muted" />
 
                   <span class="flex-1 min-w-0 truncate">
                     {{ $t('layout.notifications.title') }}
@@ -67,7 +68,7 @@
                   <button
                     v-tooltip="$t('tooltip.layout.markAllAsRead')"
                     type="button"
-                    class="text-gray-500 hover:text-primary-600 shrink-0 disabled:opacity-75 disabled:cursor-not-allowed"
+                    class="touch-target -my-3 flex shrink-0 items-center justify-center text-muted hover:text-content disabled:cursor-not-allowed disabled:bg-transparent disabled:text-subtle lg:my-0"
                     :disabled="isLoading || markingAllAsRead || !canMarkAllRead"
                     @click="markAllRead"
                   >
@@ -85,7 +86,7 @@
 
               <div
                 ref="scrollContainer"
-                class="p-4 relative flex-1 space-y-1"
+                class="relative flex-1 space-y-2 p-4"
               >
                 <template v-if="notifications.length > 0">
                   <LayoutNotificationCard
@@ -98,14 +99,14 @@
 
                 <div
                   v-if="isLoading"
-                  class="p-3 border border-gray-200 rounded-md flex items-center justify-center"
+                  class="flex items-center justify-center p-3"
                 >
                   <CommonSpinner variant="primary" />
                 </div>
 
                 <div
                   v-else-if="notifications.length === 0"
-                  class="p-3 border border-gray-200 rounded-md flex items-center justify-center text-sm text-gray-500"
+                  class="flex items-center justify-center rounded-section border border-dashed border-strong p-6 text-sm text-muted"
                 >
                   {{ $t('layout.notifications.empty') }}
                 </div>

@@ -1,6 +1,6 @@
 <template>
   <NuxtLoadingIndicator
-    class="bg-primary-500"
+    class="bg-accent"
     :color="''"
     :throttle="100"
     :height="3"
