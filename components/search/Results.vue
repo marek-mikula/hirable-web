@@ -37,7 +37,7 @@
       v-if="results"
       class="flex flex-col items-center gap-2"
     >
-      <p class="text-xs text-gray-500">
+      <p class="text-xs text-muted">
         {{ $t('page.search.shown', { shown: results.data.length, total: results.meta.total }) }}
       </p>
       <CommonButton

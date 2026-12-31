@@ -1,6 +1,6 @@
 <template>
   <div class="overflow-hidden rounded-section border border-line bg-surface">
-    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0 flex items-center gap-2">
+    <div class="border-t border-line flex min-h-13 items-center gap-2 px-4.5 pt-2 pb-1 first:border-t-0 lg:min-h-0 lg:pt-4 lg:pb-2">
       <CommonSectionTitle
         class="flex-1"
         :title="$t('model.interview.interviews')"

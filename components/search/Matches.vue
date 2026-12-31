@@ -6,12 +6,12 @@
     <div
       v-for="(match, index) in visibleMatches"
       :key="index"
-      class="flex items-start gap-2 rounded-md bg-gray-50 px-2 py-1.5 text-xs"
+      class="flex items-start gap-2 rounded-control bg-raised px-2 py-1.5 text-xs"
     >
-      <span class="shrink-0 rounded-sm bg-white px-1.5 py-0.5 font-medium text-gray-600 ring-1 ring-gray-200 ring-inset">
+      <span class="shrink-0 rounded-full bg-surface px-2 py-0.5 font-medium text-muted">
         {{ $t(`page.search.fields.${match.field}`) }}
       </span>
-      <p class="min-w-0 py-0.5 text-gray-600 line-clamp-2 break-words">
+      <p class="min-w-0 py-0.5 text-muted line-clamp-2 break-words">
         <SearchHighlight
           :text="match.text"
           :query="query"
@@ -20,7 +20,7 @@
     </div>
     <p
       v-if="hiddenCount > 0"
-      class="px-2 text-xs font-medium text-gray-400"
+      class="px-2 text-xs font-medium text-subtle"
     >
       {{ $t('page.search.moreMatches', { count: hiddenCount }) }}
     </p>

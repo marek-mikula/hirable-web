@@ -1,7 +1,7 @@
 <template>
   <NuxtLink
     :to="to"
-    class="group flex gap-3 rounded-lg bg-white p-3 ring-1 ring-gray-200 transition hover:shadow-sm hover:ring-primary-300 lg:gap-4 lg:p-4"
+    class="group flex gap-3 rounded-card border border-line bg-surface p-3 transition hover:border-field lg:gap-4 lg:p-4"
   >
     <div class="shrink-0">
       <slot name="media" />
@@ -10,7 +10,7 @@
     <div class="min-w-0 flex-1 space-y-2">
       <div class="space-y-1">
         <div class="flex flex-wrap items-center gap-2">
-          <h3 class="text-sm font-semibold text-gray-900 group-hover:text-primary-600">
+          <h3 class="text-sm font-semibold text-content group-hover:text-accent">
             <SearchHighlight
               :text="title"
               :query="query"
@@ -21,7 +21,7 @@
 
         <div
           v-if="$slots.meta"
-          class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-gray-500"
+          class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted"
         >
           <slot name="meta" />
         </div>
@@ -35,7 +35,7 @@
       />
     </div>
 
-    <ChevronRightIcon class="size-5 shrink-0 self-center text-gray-300 transition group-hover:translate-x-0.5 group-hover:text-primary-500" />
+    <ChevronRightIcon class="size-5 shrink-0 self-center text-subtle transition group-hover:translate-x-0.5 group-hover:text-accent" />
   </NuxtLink>
 </template>
 

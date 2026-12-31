@@ -22,18 +22,18 @@
           <template #after>
             <div class="mt-1 flex flex-col sm:mt-0 sm:flex-row sm:flex-wrap sm:space-x-4">
               <div class="mt-2 flex items-center text-sm">
-                <AtSymbolIcon class="mr-1.5 size-5 shrink-0 text-gray-400" />
+                <AtSymbolIcon class="mr-1.5 size-5 shrink-0 text-subtle" />
                 <CommonClipboard :value="candidate.email" />
               </div>
               <div class="mt-2 flex items-center text-sm">
-                <PhoneIcon class="mr-1.5 size-5 shrink-0 text-gray-400" />
+                <PhoneIcon class="mr-1.5 size-5 shrink-0 text-subtle" />
                 <CommonClipboard :value="candidate.phone" />
               </div>
               <div
                 v-if="candidate.linkedinUsername"
                 class="mt-2 flex items-center text-sm"
               >
-                <IconLinkedIn class="mr-1.5 size-4 shrink-0 text-gray-400" />
+                <IconLinkedIn class="mr-1.5 size-4 shrink-0 text-subtle" />
                 <CommonClipboard
                   :value="candidate.linkedin!"
                   :label="candidate.linkedinUsername"

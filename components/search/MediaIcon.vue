@@ -1,5 +1,5 @@
 <template>
-  <div class="flex size-10 items-center justify-center rounded-lg bg-primary-50 text-primary-600 ring-1 ring-primary-100 ring-inset">
+  <div class="flex size-10 items-center justify-center rounded-control bg-raised text-muted">
     <component
       :is="icon"
       class="size-5"

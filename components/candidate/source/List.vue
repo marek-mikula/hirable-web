@@ -1,7 +1,7 @@
 <template>
   <div class="overflow-hidden rounded-section border border-line bg-surface">
     <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
-      <h2 class="font-semibold text-content">
+      <h2 class="text-section font-semibold text-content">
         {{ $t('model.candidateSource.title') }}
       </h2>
     </div>
@@ -24,6 +24,7 @@
         <CommonLink
           v-if="source.position && !hidePosition"
           :to="`/positions/${source.position.id}`"
+          class="touch-area"
         >
           {{ source.position.name }}
         </CommonLink>

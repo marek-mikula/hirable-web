@@ -1,11 +1,11 @@
 <template>
-  <div class="divide-y divide-gray-200 border border-gray-200 rounded-md bg-white shadow-xs overflow-hidden">
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold leading-7 text-gray-900">
-        {{ $t('page.company.settings.positionProcess.title') }}
-      </h2>
+  <div class="overflow-hidden rounded-section border border-line bg-surface">
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :title="$t('page.company.settings.positionProcess.title')"
+      />
     </div>
-    <div class="px-4 py-3 grid grid-cols-1 sm:grid-cols-6 gap-4">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-1 sm:grid-cols-6 gap-4">
       <div class="sm:col-span-6 space-y-2">
         <CommonAlert
           variant="info"
@@ -37,7 +37,19 @@
           </template>
 
           <template #triggersActionSlot="{ item }">
-            {{ item.triggersAction ? $t(`model.positionCandidateAction.types.${item.triggersAction}`) : '-' }}
+            <span
+              v-if="item.triggersAction"
+              class="inline-flex items-center gap-1.5"
+            >
+              <component
+                :is="positionCandidateActionIcons[item.triggersAction]"
+                class="size-4 shrink-0 text-muted"
+              />
+              {{ $t(`model.positionCandidateAction.types.${item.triggersAction}`) }}
+            </span>
+            <template v-else>
+              -
+            </template>
           </template>
 
           <template #isRepeatableSlot="{ item }">
@@ -60,7 +72,7 @@
         </CommonTable>
       </div>
     </div>
-    <div class="px-4 py-3 text-right">
+    <div class="px-4.5 pb-4.5 text-right">
       <CommonButton
         :label="$t('common.action.add')"
         @click="storeModalOpened = true"
@@ -81,6 +93,7 @@
 </template>
 
 <script setup lang="ts">
+import { positionCandidateActionIcons } from '~/config/icons'
 import { TrashIcon } from '@heroicons/vue/24/outline'
 import type { Company, ProcessStep } from '~/repositories/resources'
 

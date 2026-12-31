@@ -2,7 +2,7 @@
   <div class="h-full flex flex-col">
     <div
       v-if="version"
-      class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-gray-200 bg-gray-50"
+      class="px-4 py-3 flex flex-wrap items-center justify-between gap-2 border-b border-line"
     >
       <div class="flex items-center gap-1">
         <CommonButton
@@ -13,7 +13,7 @@
           :disabled="loading || index === 0"
           @click="index--"
         />
-        <span class="px-1 text-sm font-medium text-gray-700">
+        <span class="px-1 text-sm font-medium text-muted">
           {{ $t('modal.advertisement.generate.versionOf', { number: index + 1, total: versions.length }) }}
         </span>
         <CommonButton
@@ -39,7 +39,7 @@
     <div class="flex-1 min-h-0 overflow-y-auto p-4">
       <div
         v-if="loading"
-        class="h-full min-h-48 flex flex-col items-center justify-center gap-3 text-sm text-gray-500"
+        class="h-full min-h-48 flex flex-col items-center justify-center gap-3 text-sm text-muted"
       >
         <CommonSpinner
           variant="primary"
@@ -52,7 +52,7 @@
         v-else-if="version"
         class="mx-auto max-w-3xl space-y-3"
       >
-        <h2 class="text-xl font-semibold text-gray-900">
+        <h2 class="text-lg font-semibold text-content">
           {{ version.title ?? $t('modal.advertisement.generate.noTitle') }}
         </h2>
         <CommonRichText :html="version.content" />
@@ -60,9 +60,9 @@
 
       <div
         v-else
-        class="h-full min-h-48 flex flex-col items-center justify-center gap-3 text-center text-sm text-gray-500"
+        class="h-full min-h-48 flex flex-col items-center justify-center gap-3 text-center text-sm text-muted"
       >
-        <SparklesIcon class="size-10 text-gray-300" />
+        <SparklesIcon class="size-10 text-subtle" />
         <p class="max-w-sm">
           {{ $t('modal.advertisement.generate.empty') }}
         </p>

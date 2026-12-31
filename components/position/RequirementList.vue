@@ -1,14 +1,14 @@
 <template>
   <ul
     v-if="requirements.length > 0"
-    class="divide-y divide-gray-200"
+    class="divide-y divide-line"
   >
     <li
       v-for="requirement in requirements"
       :key="requirement.id"
-      class="p-3 flex flex-wrap items-center gap-2 text-sm"
+      class="px-4.5 py-2.5 flex flex-wrap items-center gap-2 text-sm"
     >
-      <span class="flex-1 min-w-0 text-gray-900">
+      <span class="flex-1 min-w-0 text-content">
         {{ requirement.text }}
       </span>
       <CommonBadge
@@ -28,7 +28,7 @@
   </ul>
   <p
     v-else
-    class="p-3 text-sm text-gray-500"
+    class="px-4.5 pt-1 pb-4 text-sm text-muted"
   >
     {{ $t('component.position.requirements.empty') }}
   </p>

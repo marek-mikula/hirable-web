@@ -3,12 +3,12 @@
     <span
       v-for="item in visibleItems"
       :key="item"
-      :class="['inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-xs ring-1 ring-inset', variant === 'primary' ? 'bg-primary-50 text-primary-700 ring-primary-100' : 'bg-gray-50 text-gray-600 ring-gray-200']"
+      :class="['inline-flex items-center gap-1 rounded-control px-1.5 py-0.5 text-xs', variant === 'primary' ? 'bg-accent-surface text-accent' : 'bg-raised text-muted']"
     >
       <component
         :is="icon"
         v-if="icon"
-        :class="['size-3.5 shrink-0', variant === 'primary' ? 'text-primary-400' : 'text-gray-400']"
+        :class="['size-3.5 shrink-0', variant === 'primary' ? 'text-accent' : 'text-subtle']"
       />
       <SearchHighlight
         :text="item"
@@ -17,7 +17,7 @@
     </span>
     <span
       v-if="hiddenCount > 0"
-      class="px-1 text-xs font-medium text-gray-400"
+      class="px-1 text-xs font-medium text-subtle"
     >
       {{ $t('page.search.more', { count: hiddenCount }) }}
     </span>

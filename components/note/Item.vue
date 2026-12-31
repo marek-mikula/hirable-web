@@ -1,5 +1,5 @@
 <template>
-  <div class="p-3 space-y-2">
+  <div class="px-4.5 py-3 space-y-2">
     <div class="flex items-center gap-2">
       <UserAvatar
         :full-name="note.user.fullName"
@@ -8,12 +8,12 @@
       />
 
       <div class="flex-1 min-w-0 text-xs">
-        <p class="truncate font-semibold text-gray-900">
+        <p class="truncate font-semibold text-content">
           {{ note.user.label }}
         </p>
         <p
           v-tooltip="$formatter.datetime(note.createdAt)"
-          class="text-gray-500"
+          class="text-muted"
         >
           {{ $formatter.fromNow(note.createdAt) }}
         </p>
@@ -54,7 +54,7 @@
     />
 
     <template v-else>
-      <p class="text-sm text-gray-700 whitespace-pre-line break-words">
+      <p class="text-sm text-muted whitespace-pre-line break-words">
         {{ note.content }}
       </p>
 

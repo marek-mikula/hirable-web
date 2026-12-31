@@ -1,5 +1,5 @@
 <template>
-  <nav class="flex space-x-2 overflow-x-auto scrollbar-hidden">
+  <nav class="flex w-fit max-w-full gap-1 overflow-x-auto rounded-control border border-line bg-canvas p-1 scrollbar-hidden">
     <template
       v-for="item in tabs"
       :key="item.tab"
@@ -8,22 +8,22 @@
         v-if="item.count > 0"
         :to="{ path: '/search', query: { q: query, tab: item.tab } }"
         replace
-        :class="['inline-flex shrink-0 items-center gap-x-2 rounded-md py-1.5 px-3 text-sm font-medium ring-1 ring-inset transition', activeTab === item.tab ? 'bg-primary-50 text-primary-600 ring-primary-200' : 'bg-white text-gray-600 ring-gray-300 hover:text-primary-600']"
+        :class="['inline-flex min-h-11 shrink-0 items-center gap-1.75 rounded-lg px-3.5 py-1.75 text-sm font-medium transition lg:min-h-0', activeTab === item.tab ? 'bg-raised text-content' : 'text-muted hover:text-content']"
       >
         <component
           :is="item.icon"
-          class="size-5"
+          class="size-4"
         />
         <span>{{ $t(`page.search.tabs.${item.tab}`) }}</span>
-        <span class="font-semibold text-primary-600">{{ formatCount(item.count) }}</span>
+        <span class="font-semibold text-accent">{{ formatCount(item.count) }}</span>
       </NuxtLink>
       <span
         v-else
-        class="inline-flex shrink-0 items-center gap-x-2 rounded-md py-1.5 px-3 text-sm font-medium ring-1 ring-gray-200 ring-inset bg-gray-50 text-gray-400 cursor-default"
+        class="inline-flex min-h-11 shrink-0 items-center gap-1.75 rounded-lg px-3.5 py-1.75 text-sm font-medium cursor-default text-subtle lg:min-h-0"
       >
         <component
           :is="item.icon"
-          class="size-5"
+          class="size-4"
         />
         <span>{{ $t(`page.search.tabs.${item.tab}`) }}</span>
         <span class="font-semibold">0</span>

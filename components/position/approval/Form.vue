@@ -3,9 +3,9 @@
     id="position-approval-form"
     v-slot="{ isLoading, firstError }"
     :handler="handler"
-    class="divide-y divide-gray-200 border border-gray-200 rounded-md bg-white shadow-xs"
+    class="overflow-hidden rounded-section border border-strong bg-surface shadow-overlay lg:border-line lg:shadow-none"
   >
-    <div class="p-3 space-y-3">
+    <div class="space-y-3 px-4.5 pt-4.5 pb-3">
       <FormTextarea
         v-model="data.note"
         name="note"
@@ -15,7 +15,7 @@
       />
     </div>
 
-    <div class="p-3 flex items-center justify-between space-x-2">
+    <div class="px-4.5 pb-4.5 flex items-center justify-between space-x-2">
       <CommonButton
         type="submit"
         value="reject"

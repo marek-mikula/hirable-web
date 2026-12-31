@@ -2,16 +2,16 @@
   <CommonForm
     id="company-info-form"
     v-slot="{ isLoading, firstError }"
-    class="divide-y divide-gray-200 border border-gray-200 rounded-md bg-white shadow-xs overflow-hidden"
+    class="overflow-hidden rounded-section border border-line bg-surface"
     :handler="handler"
   >
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold leading-7 text-gray-900">
-        {{ $t('page.company.information.basic.title') }}
-      </h2>
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :title="$t('page.company.information.basic.title')"
+      />
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-1 sm:grid-cols-6 gap-4">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-1 sm:grid-cols-6 gap-4">
       <FormInput
         v-model="data.name"
         class="sm:col-span-3"
@@ -63,7 +63,7 @@
 
     <div
       v-if="!isDisabled"
-      class="px-4 py-3 text-right"
+      class="px-4.5 pb-4.5 text-right"
     >
       <CommonButton
         type="submit"

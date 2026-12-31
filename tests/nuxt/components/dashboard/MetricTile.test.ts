@@ -23,18 +23,18 @@ describe('dashboard metric tile', () => {
   it('highlights a metric with items', async () => {
     const wrapper = await mountTile(DASHBOARD_METRIC.NEW_CANDIDATES, 2)
 
-    expect(wrapper.find('.tabular-nums').classes()).toContain('text-gray-900')
+    expect(wrapper.find('.tabular-nums').classes()).toContain('text-content')
   })
 
   it('alerts on an attention metric with items', async () => {
     const wrapper = await mountTile(DASHBOARD_METRIC.OVERDUE_EVALUATIONS, 1)
 
-    expect(wrapper.find('.tabular-nums').classes()).toContain('text-red-600')
+    expect(wrapper.find('.tabular-nums').classes()).toContain('text-danger')
   })
 
   it('mutes a metric without any item', async () => {
     const wrapper = await mountTile(DASHBOARD_METRIC.OVERDUE_EVALUATIONS, 0)
 
-    expect(wrapper.find('.tabular-nums').classes()).toContain('text-gray-400')
+    expect(wrapper.find('.tabular-nums').classes()).toContain('text-subtle')
   })
 })
