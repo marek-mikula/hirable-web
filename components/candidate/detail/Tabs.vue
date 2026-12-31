@@ -4,7 +4,7 @@
       v-for="item in tabs"
       :key="item.tab"
       :to="item.route"
-      :class="['inline-flex min-h-11 shrink-0 items-center gap-1.75 rounded-lg px-3.5 py-1.75 text-sm font-medium lg:min-h-0', tab === item.tab ? 'bg-raised text-content' : 'text-muted hover:text-content']"
+      :class="['inline-flex min-h-11 shrink-0 items-center gap-1.75 rounded-item px-3.5 py-1.75 text-sm font-medium lg:min-h-0', tab === item.tab ? 'bg-raised text-content' : 'text-muted hover:text-content']"
     >
       <component
         :is="item.icon"

@@ -14,7 +14,7 @@ The backend is a separate Laravel repository (`../api`). Authentication is Larav
 
 Stack: Nuxt 4 (SSR, Vite) + Vue 3 `<script setup lang="ts">`, TypeScript 6, Tailwind CSS 4 (`@tailwindcss/vite`,
 `@tailwindcss/forms`), `@headlessui/vue`, `@heroicons/vue`, `@nuxtjs/i18n` 10 (en, cs), `ofetch`, lodash, moment,
-`@popperjs/core`, `sortablejs` (drag & drop through the `useSortable` composable), `@cssninja/nuxt-toaster`. Node 26 LTS (Docker; Nuxt requires
+`@fontsource-variable/figtree` (self-hosted font), `@popperjs/core`, `sortablejs` (drag & drop through the `useSortable` composable), `@cssninja/nuxt-toaster`. Node 26 LTS (Docker; Nuxt requires
 `^22.22 || ^24.15 || >=26`). Tests: Vitest + `@nuxt/test-utils`.
 
 The project keeps the Nuxt 3 root directory structure (no `app/` directory), which Nuxt 4 detects automatically.
@@ -202,10 +202,21 @@ Do not pick a pattern only because most existing code uses it.
   `i18n/locales/cs.json` (ESLint checks missing keys in either). The top-level keys are `common`, `error`, `tooltip`, `model`, `form`, `layout`, `component`,
   `page`, `toast`, `modal`, `notification`. Toast titles are passed as translation keys. Locale strategy is
   `no_prefix` with the `_locale` cookie.
-- **Tailwind 4**: the theme is in `assets/css/tailwind.css` (`@theme`, `primary-*` palette). Use utility classes and
-  responsive `lg:` variants, following existing components. Respect the z-index scale in `README.md` (table loader
-  10, table head 20, badges 30, navbar 40, sidebars 50, modals 100, dropdowns/selects/tooltips 125, toasts 150).
-- Icons come from `@heroicons/vue/24/outline`. Tooltips use the `v-tooltip` directive.
+- **Design ("Harbor")**: dark only, no light mode, no `dark:` variants. All colours, radii, shadows and text sizes are
+  semantic tokens in `@theme` in `assets/css/tailwind.css`. Use only them (`bg-surface`, `text-muted`, `border-line`,
+  `rounded-control`, ...), never palette classes (`gray-*`, `red-*`), `bg-white` or hex values. Layers go `canvas` →
+  `panel` → `surface` → `raised`, floating elements use `overlay` with `border-strong`. `primary` is a fill with
+  `text-on-solid`, `accent` is for text, icons and focus. Status colours are text on a 15% tint (`bg-danger/15
+  text-danger`), always together with an icon or text. `bg-paper` (white) is only for user content (file previews and uploaded images).
+- **CSS utilities** (`assets/css/tailwind.css`): `field-control` (+ `-sm`, `-error`) for inputs, `floating-panel` for
+  menus, `touch-target` (element at least 44px on mobile) and `touch-area` (44px tap area without changing the size).
+  Focus is a global outline, do not style it per component.
+- Section headings use `<CommonSectionTitle :title :icon>`, field errors and hints `<FormMessage :error :hint>`.
+- **Tailwind 4**: use utility classes and responsive `lg:` variants, following existing components. Respect the z-index
+  scale in `README.md` (table loader 10, table head 20, badges 30, navbar 40, sidebars 50, modals 100,
+  dropdowns/selects/tooltips 125, toasts 150).
+- Icons come from `@heroicons/vue/24/outline`. Icons of sections, candidate actions and priorities are mapped in
+  `config/icons.ts`. No emoji in the UI or translations (except the 💙 in the footer). Tooltips use the `v-tooltip` directive.
 
 ## Git
 

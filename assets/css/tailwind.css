@@ -59,50 +59,6 @@
     --shadow-dialog: 0 24px 80px rgb(0 0 0 / 0.7);
 }
 
-/* TEMPORARY: old colour names mapped to dark values, removed in the cleanup phase */
-@theme {
-    --color-white: var(--color-surface);
-    --color-gray-50: var(--color-raised);
-    --color-gray-100: var(--color-raised);
-    --color-gray-200: var(--color-line);
-    --color-gray-300: var(--color-strong);
-    --color-gray-400: var(--color-subtle);
-    --color-gray-500: var(--color-muted);
-    --color-gray-600: var(--color-muted);
-    --color-gray-700: var(--color-muted);
-    --color-gray-800: var(--color-content);
-    --color-gray-900: var(--color-content);
-    --color-primary-50: var(--color-accent-surface);
-    --color-primary-100: var(--color-accent-surface);
-    --color-primary-200: var(--color-strong);
-    --color-primary-300: var(--color-accent);
-    --color-primary-400: var(--color-accent);
-    --color-primary-500: var(--color-accent);
-    --color-primary-600: var(--color-accent);
-    --color-primary-700: var(--color-accent);
-    --color-red-50: var(--color-raised);
-    --color-red-300: var(--color-danger);
-    --color-red-400: var(--color-danger);
-    --color-red-500: var(--color-danger-solid);
-    --color-red-600: var(--color-danger-solid);
-    --color-red-700: var(--color-danger);
-    --color-red-900: var(--color-danger);
-    --color-green-50: var(--color-raised);
-    --color-green-600: var(--color-success);
-    --color-green-700: var(--color-success);
-    --color-blue-50: var(--color-raised);
-    --color-blue-700: var(--color-info);
-    --color-yellow-50: var(--color-raised);
-    --color-yellow-500: var(--color-warning);
-    --color-yellow-800: var(--color-warning);
-    --color-amber-50: var(--color-raised);
-    --color-amber-200: var(--color-warning);
-    --color-amber-600: var(--color-warning);
-    --color-amber-700: var(--color-warning);
-    --color-amber-800: var(--color-content);
-    --color-amber-900: var(--color-warning);
-}
-
 @layer base {
     *,
     ::before,
@@ -242,6 +198,22 @@
 }
 
 /* menus, option lists and popovers rendered above the page */
+@utility touch-area {
+    position: relative;
+
+    @media (width < 64rem) {
+        &::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: max(100%, 2.75rem);
+            height: 2.75rem;
+            translate: -50% -50%;
+        }
+    }
+}
+
 @utility floating-panel {
     border: 1px solid var(--color-strong);
     border-radius: var(--radius-section);

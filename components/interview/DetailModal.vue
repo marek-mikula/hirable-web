@@ -76,7 +76,7 @@
             :key="tab"
             type="button"
             :class="[
-              'min-h-11 shrink-0 rounded-lg px-3.5 py-1.75 text-sm font-medium lg:min-h-0',
+              'min-h-11 shrink-0 rounded-item px-3.5 py-1.75 text-sm font-medium lg:min-h-0',
               tab === activeTab ? 'bg-raised text-content' : 'text-muted hover:text-content',
             ]"
             @click="activeTab = tab"

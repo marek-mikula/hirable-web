@@ -8,7 +8,7 @@
         v-if="item.count > 0"
         :to="{ path: '/search', query: { q: query, tab: item.tab } }"
         replace
-        :class="['inline-flex min-h-11 shrink-0 items-center gap-1.75 rounded-lg px-3.5 py-1.75 text-sm font-medium transition lg:min-h-0', activeTab === item.tab ? 'bg-raised text-content' : 'text-muted hover:text-content']"
+        :class="['inline-flex min-h-11 shrink-0 items-center gap-1.75 rounded-item px-3.5 py-1.75 text-sm font-medium transition lg:min-h-0', activeTab === item.tab ? 'bg-raised text-content' : 'text-muted hover:text-content']"
       >
         <component
           :is="item.icon"
@@ -19,7 +19,7 @@
       </NuxtLink>
       <span
         v-else
-        class="inline-flex min-h-11 shrink-0 items-center gap-1.75 rounded-lg px-3.5 py-1.75 text-sm font-medium cursor-default text-subtle lg:min-h-0"
+        class="inline-flex min-h-11 shrink-0 items-center gap-1.75 rounded-item px-3.5 py-1.75 text-sm font-medium cursor-default text-subtle lg:min-h-0"
       >
         <component
           :is="item.icon"

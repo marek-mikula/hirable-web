@@ -7,7 +7,7 @@
     <div
       v-if="showTimer"
       :class="[
-        'absolute left-0 bottom-0 right-0 h-0.5 rounded-sm',
+        'absolute left-0 bottom-0 right-0 h-0.5 rounded-full',
         progressColor,
       ]"
       :style="progressStyle"

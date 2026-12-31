@@ -6,7 +6,7 @@
           v-if="tokenInfo.advertisement?.imageUrl"
           :src="tokenInfo.advertisement.imageUrl"
           :alt="title"
-          class="aspect-16/9 object-cover rounded-control w-full"
+          class="aspect-16/9 w-full rounded-control bg-paper object-cover"
         >
 
         <div>

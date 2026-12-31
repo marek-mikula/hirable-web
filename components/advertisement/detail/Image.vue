@@ -15,7 +15,7 @@
         v-else-if="imageUrl"
         :src="imageUrl"
         :alt="alt"
-        class="max-h-80 w-full object-contain"
+        class="max-h-80 w-full bg-paper object-contain"
       >
     </div>
   </div>

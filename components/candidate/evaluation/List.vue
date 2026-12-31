@@ -11,7 +11,10 @@
     >
       <template #actions>
         <div class="shrink-0 flex flex-col items-end text-sm">
-          <CommonLink :to="getEvaluationPositionLink(evaluation)">
+          <CommonLink
+            class="touch-area"
+            :to="getEvaluationPositionLink(evaluation)"
+          >
             {{ evaluation.position.name }}
           </CommonLink>
           <small
