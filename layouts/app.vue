@@ -50,7 +50,7 @@
                     class="-m-2.5 p-2.5"
                     @click="menuShown = false"
                   >
-                    <XMarkIcon class="h-6 w-6 text-white" />
+                    <XMarkIcon class="h-6 w-6 text-on-solid" />
                   </button>
                 </div>
               </TransitionChild>
@@ -59,12 +59,7 @@
                 <div class="h-full bg-white divide-y divide-gray-200">
                   <!-- top menu badge with low budget logo -->
                   <div class="h-14 p-3">
-                    <div class="rounded-md flex items-center space-x-2">
-                      <div class="size-8 rounded-md border border-gray-200 flex items-center justify-center">
-                        <span>🪑</span>
-                      </div>
-                      <span class="font-medium">{{ appName }}</span>
-                    </div>
+                    <CommonLogo class="text-base" />
                   </div>
 
                   <!-- main menu -->
@@ -193,12 +188,7 @@
     <div class="hidden lg:flex shrink-0 w-[250px] h-full flex-col bg-white border-r border-gray-200 shadow-xs">
       <!-- left-side menu header -->
       <div class="shrink-0 h-14 border-b border-gray-200 flex items-center justify-between p-3 lg:p-4">
-        <div class="rounded-md flex items-center space-x-2">
-          <div class="size-8 rounded-md border border-gray-200 flex items-center justify-center">
-            <span>🪑</span>
-          </div>
-          <span>{{ appName }}</span>
-        </div>
+        <CommonLogo class="text-base" />
       </div>
 
       <div class="flex-1 min-h-0 overflow-y-auto p-3 lg:p-4">

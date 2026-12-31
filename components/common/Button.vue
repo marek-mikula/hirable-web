@@ -124,16 +124,16 @@ const classList = computed<string>(() => {
 
   switch (props.variant) {
     case 'primary':
-      items.push('shadow-xs bg-primary-600 text-white hover:bg-primary-500 focus-visible:outline-primary-600')
+      items.push('shadow-xs bg-primary text-on-solid hover:bg-primary-hover focus-visible:outline-primary-600')
       break
     case 'secondary':
       items.push('shadow-xs bg-white text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus-visible:outline-gray-600')
       break
     case 'danger':
-      items.push('shadow-xs bg-red-600 text-white hover:bg-red-500 focus-visible:outline-red-600')
+      items.push('shadow-xs bg-red-600 text-on-solid hover:bg-red-500 focus-visible:outline-red-600')
       break
     case 'success':
-      items.push('shadow-xs bg-green-600 text-white hover:bg-green-500 focus-visible:outline-green-600')
+      items.push('shadow-xs bg-green-600 text-on-solid hover:bg-green-500 focus-visible:outline-green-600')
       break
     case 'blank':
       items.push('text-gray-900 hover:text-gray-500 focus-visible:outline-gray-600')

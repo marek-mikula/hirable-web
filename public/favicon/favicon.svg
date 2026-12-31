@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="-18.05 -24.30 36.10 36.10">
+<defs>
+<linearGradient id="chair-top" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#e6e0ff">
+</stop>
+<stop offset="1" stop-color="#b9acff">
+</stop>
+</linearGradient>
+<linearGradient id="chair-front" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#a08fff">
+</stop>
+<stop offset="1" stop-color="#6d56f0">
+</stop>
+</linearGradient>
+<linearGradient id="chair-side" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#5140c4">
+</stop>
+<stop offset="1" stop-color="#32267f">
+</stop>
+</linearGradient>
+<linearGradient id="chair-cush" x1="0" y1="0" x2="0.6" y2="1">
+<stop offset="0" stop-color="#ffffff">
+</stop>
+<stop offset="1" stop-color="#dcd4ff">
+</stop>
+</linearGradient>
+</defs>
+<path d="M-1.91 1.10 L0.00 2.20 L0.00 -6.80 L-1.91 -7.90 Z" fill="url(#chair-side)" stroke="url(#chair-side)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M1.91 1.10 L0.00 2.20 L0.00 -6.80 L1.91 -7.90 Z" fill="url(#chair-front)" stroke="url(#chair-front)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M0.00 -9.00 L1.91 -7.90 L0.00 -6.80 L-1.91 -7.90 Z" fill="url(#chair-top)" stroke="url(#chair-top)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M5.72 5.50 L7.62 6.60 L7.62 -2.40 L5.72 -3.50 Z" fill="url(#chair-side)" stroke="url(#chair-side)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M9.53 5.50 L7.62 6.60 L7.62 -2.40 L9.53 -3.50 Z" fill="url(#chair-front)" stroke="url(#chair-front)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M7.62 -4.60 L9.53 -3.50 L7.62 -2.40 L5.72 -3.50 Z" fill="url(#chair-top)" stroke="url(#chair-top)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M-9.53 5.50 L-7.62 6.60 L-7.62 -2.40 L-9.53 -3.50 Z" fill="url(#chair-side)" stroke="url(#chair-side)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M-5.72 5.50 L-7.62 6.60 L-7.62 -2.40 L-5.72 -3.50 Z" fill="url(#chair-front)" stroke="url(#chair-front)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M-7.62 -4.60 L-5.72 -3.50 L-7.62 -2.40 L-9.53 -3.50 Z" fill="url(#chair-top)" stroke="url(#chair-top)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M-1.91 9.90 L0.00 11.00 L0.00 2.00 L-1.91 0.90 Z" fill="url(#chair-side)" stroke="url(#chair-side)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M1.91 9.90 L0.00 11.00 L0.00 2.00 L1.91 0.90 Z" fill="url(#chair-front)" stroke="url(#chair-front)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M0.00 -0.20 L1.91 0.90 L0.00 2.00 L-1.91 0.90 Z" fill="url(#chair-top)" stroke="url(#chair-top)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M-9.53 -3.50 L0.00 2.00 L0.00 -0.20 L-9.53 -5.70 Z" fill="url(#chair-side)" stroke="url(#chair-side)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M9.53 -3.50 L0.00 2.00 L0.00 -0.20 L9.53 -5.70 Z" fill="url(#chair-front)" stroke="url(#chair-front)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M0.00 -11.20 L9.53 -5.70 L0.00 -0.20 L-9.53 -5.70 Z" fill="url(#chair-top)" stroke="url(#chair-top)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M-6.50 -4.75 L-0.00 -1.00 L-0.00 -2.10 L-6.50 -5.85 Z" fill="url(#chair-side)" stroke="url(#chair-side)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M8.14 -5.70 L-0.00 -1.00 L-0.00 -2.10 L8.14 -6.80 Z" fill="url(#chair-front)" stroke="url(#chair-front)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M1.65 -10.55 L8.14 -6.80 L-0.00 -2.10 L-6.50 -5.85 Z" fill="url(#chair-cush)" stroke="url(#chair-cush)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M-9.53 -5.70 L-7.62 -4.60 L-7.62 -16.90 L-9.53 -18.00 Z" fill="url(#chair-side)" stroke="url(#chair-side)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M1.91 -10.10 L-7.62 -4.60 L-7.62 -16.90 L1.91 -22.40 Z" fill="url(#chair-front)" stroke="url(#chair-front)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+<path d="M0.00 -23.50 L1.91 -22.40 L-7.62 -16.90 L-9.53 -18.00 Z" fill="url(#chair-top)" stroke="url(#chair-top)" stroke-width="0.7" stroke-linejoin="round">
+</path>
+</svg>

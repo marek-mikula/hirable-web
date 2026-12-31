@@ -50,7 +50,7 @@
                   class="-m-2.5 p-2.5"
                   @click="toggleNotificationPanel(false)"
                 >
-                  <XMarkIcon class="h-6 w-6 text-white" />
+                  <XMarkIcon class="h-6 w-6 text-on-solid" />
                 </button>
               </div>
             </TransitionChild>

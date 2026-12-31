@@ -45,7 +45,7 @@ const createTooltipElement = (id: string, options: TooltipOptions) => {
     'py-2',
     'text-xs',
     'font-medium',
-    'text-white',
+    'text-on-solid',
     'bg-gray-900',
     'rounded-md',
     'shadow-xs',

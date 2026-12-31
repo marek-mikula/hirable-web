@@ -1,6 +1,170 @@
 @import "tailwindcss";
 
+@plugin "@tailwindcss/forms";
+
+@theme {
+    --font-sans: "Figtree Variable", ui-sans-serif, system-ui, sans-serif;
+
+    --text-2xs: 0.6875rem;
+    --text-2xs--line-height: 1rem;
+    --text-control: 0.8125rem;
+    --text-control--line-height: 1.125rem;
+    --text-section: 0.9375rem;
+    --text-section--line-height: 1.375rem;
+    --text-title: 1.5rem;
+    --text-title--line-height: 1.25;
+    --text-title--letter-spacing: -0.01em;
+
+    --color-canvas: #0a101c;
+    --color-panel: #111a2b;
+    --color-surface: #18233a;
+    --color-raised: #213050;
+    --color-overlay: #1d2a45;
+
+    --color-line: #202c44;
+    --color-strong: #31405f;
+    --color-field: #5f7197;
+
+    --color-content: #edf3fd;
+    --color-muted: #b1bfd8;
+    --color-subtle: #94a4c2;
+
+    --color-primary: #6d56f0;
+    --color-primary-hover: #5a45d6;
+    --color-on-solid: #ffffff;
+    --color-accent: #bdb0ff;
+    --color-accent-surface: #31296b;
+
+    --color-success: #7fe3b0;
+    --color-success-solid: #17683f;
+    --color-success-solid-hover: #115131;
+    --color-info: #93d4ff;
+    --color-warning: #ffd070;
+    --color-danger: #ffa8a3;
+    --color-danger-solid: #b52a35;
+    --color-danger-solid-hover: #97212b;
+
+    --color-scrim: #04070d;
+    --color-paper: #ffffff;
+
+    --radius-item: 0.5625rem;
+    --radius-control: 0.6875rem;
+    --radius-card: 0.875rem;
+    --radius-section: 1rem;
+    --radius-panel: 1.125rem;
+    --radius-dialog: 1.25rem;
+
+    --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+    --shadow-overlay: 0 12px 32px rgb(0 0 0 / 0.6);
+    --shadow-dialog: 0 24px 80px rgb(0 0 0 / 0.7);
+}
+
+/* TEMPORARY: old colour names mapped to dark values, removed in the cleanup phase */
+@theme {
+    --color-white: var(--color-surface);
+    --color-gray-50: var(--color-raised);
+    --color-gray-100: var(--color-raised);
+    --color-gray-200: var(--color-line);
+    --color-gray-300: var(--color-strong);
+    --color-gray-400: var(--color-subtle);
+    --color-gray-500: var(--color-muted);
+    --color-gray-600: var(--color-muted);
+    --color-gray-700: var(--color-muted);
+    --color-gray-800: var(--color-content);
+    --color-gray-900: var(--color-content);
+    --color-primary-50: var(--color-accent-surface);
+    --color-primary-100: var(--color-accent-surface);
+    --color-primary-200: var(--color-strong);
+    --color-primary-300: var(--color-accent);
+    --color-primary-400: var(--color-accent);
+    --color-primary-500: var(--color-accent);
+    --color-primary-600: var(--color-accent);
+    --color-primary-700: var(--color-accent);
+    --color-red-50: var(--color-raised);
+    --color-red-300: var(--color-danger);
+    --color-red-400: var(--color-danger);
+    --color-red-500: var(--color-danger-solid);
+    --color-red-600: var(--color-danger-solid);
+    --color-red-700: var(--color-danger);
+    --color-red-900: var(--color-danger);
+    --color-green-50: var(--color-raised);
+    --color-green-600: var(--color-success);
+    --color-green-700: var(--color-success);
+    --color-blue-50: var(--color-raised);
+    --color-blue-700: var(--color-info);
+    --color-yellow-50: var(--color-raised);
+    --color-yellow-500: var(--color-warning);
+    --color-yellow-800: var(--color-warning);
+    --color-amber-50: var(--color-raised);
+    --color-amber-200: var(--color-warning);
+    --color-amber-600: var(--color-warning);
+    --color-amber-700: var(--color-warning);
+    --color-amber-800: var(--color-content);
+    --color-amber-900: var(--color-warning);
+}
+
 @layer base {
+    *,
+    ::before,
+    ::after {
+        border-color: var(--color-line);
+    }
+
+    html {
+        color-scheme: dark;
+        background-color: var(--color-canvas);
+        color: var(--color-content);
+        scrollbar-color: var(--color-strong) transparent;
+    }
+
+    :focus-visible {
+        outline: 2px solid var(--color-accent);
+        outline-offset: 2px;
+    }
+
+    ::placeholder {
+        color: var(--color-subtle);
+        opacity: 1;
+    }
+
+    ::selection {
+        background-color: var(--color-primary);
+        color: var(--color-on-solid);
+    }
+
+    input:-webkit-autofill,
+    input:-webkit-autofill:hover,
+    input:-webkit-autofill:focus,
+    textarea:-webkit-autofill,
+    select:-webkit-autofill {
+        -webkit-text-fill-color: var(--color-content);
+        caret-color: var(--color-content);
+        box-shadow: inset 0 0 0 100vmax var(--color-surface);
+    }
+
+    /* the forms plugin hardcodes white backgrounds and icon colours for a light theme */
+    input:not([type="checkbox"], [type="radio"], [type="range"]),
+    [type="checkbox"]:not(:checked),
+    [type="radio"]:not(:checked),
+    textarea,
+    select {
+        border-color: var(--color-field);
+        background-color: var(--color-surface);
+    }
+
+    select {
+        background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23b1bfd8' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+    }
+
+    [type="checkbox"]:checked {
+        background-image: url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='%230a101c' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");
+    }
+
+    option {
+        background-color: var(--color-overlay);
+        color: var(--color-content);
+    }
+
     button:not(:disabled),
     [role="button"]:not(:disabled) {
         cursor: pointer;
@@ -11,20 +175,65 @@
     body.is-sorting [data-popover] {
         display: none;
     }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        ::before,
+        ::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
 }
 
-@theme {
-    --color-primary-50: #edf9ff;
-    --color-primary-100: #d6efff;
-    --color-primary-200: #b5e5ff;
-    --color-primary-300: #83d7ff;
-    --color-primary-400: #48bfff;
-    --color-primary-500: #1e9dff;
-    --color-primary-600: #067eff;
-    --color-primary-700: #0069fe;
-    --color-primary-800: #0851c5;
-    --color-primary-900: #0d479b;
-    --color-primary-950: #0e2c5d;
+/* text-like form control: inputs, textareas, selects and buttons that look like them */
+@utility field-control {
+    border: 1px solid var(--color-field);
+    border-radius: var(--radius-control);
+    background-color: var(--color-surface);
+    color: var(--color-content);
+    font-size: var(--text-sm);
+    line-height: 1.25rem;
+
+    @media (width < 64rem) {
+        min-height: 2.75rem;
+        font-size: 1rem;
+    }
+
+    &:focus,
+    &:focus-within {
+        border-color: var(--color-accent);
+        outline: none;
+        box-shadow: 0 0 0 3px --alpha(var(--color-accent) / 30%);
+    }
+
+    &:disabled {
+        border-color: var(--color-strong);
+        color: var(--color-subtle);
+        cursor: not-allowed;
+        opacity: 1;
+    }
 }
 
-@plugin "@tailwindcss/forms"
+@utility field-control-error {
+    border-color: var(--color-danger);
+}
+
+/* 44px touch target on layouts without the desktop sidebar */
+@utility touch-target {
+    @media (width < 64rem) {
+        min-width: 2.75rem;
+        min-height: 2.75rem;
+    }
+}
+
+/* menus, option lists and popovers rendered above the page */
+@utility floating-panel {
+    border: 1px solid var(--color-strong);
+    border-radius: var(--radius-section);
+    background-color: var(--color-overlay);
+    color: var(--color-content);
+    box-shadow: var(--shadow-overlay);
+}

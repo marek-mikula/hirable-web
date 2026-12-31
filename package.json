@@ -18,6 +18,7 @@
   },
   "dependencies": {
     "@cssninja/nuxt-toaster": "^0.5.0",
+    "@fontsource-variable/figtree": "^6.0.1",
     "@headlessui/vue": "^1.7.23",
     "@heroicons/vue": "^2.2.0",
     "@nuxtjs/i18n": "^10.6.0",
