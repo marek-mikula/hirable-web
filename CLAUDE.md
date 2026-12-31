@@ -205,7 +205,7 @@ Do not pick a pattern only because most existing code uses it.
 - **Design ("Harbor")**: dark only, no light mode, no `dark:` variants. All colours, radii, shadows and text sizes are
   semantic tokens in `@theme` in `assets/css/tailwind.css`. Use only them (`bg-surface`, `text-muted`, `border-line`,
   `rounded-control`, ...), never palette classes (`gray-*`, `red-*`), `bg-white` or hex values. Layers go `canvas` →
-  `panel` → `surface` → `raised`, floating elements use `overlay` with `border-strong`. `primary` is a fill with
+  `panel` → `surface` → `raised`, inputs are recessed (`canvas` background, never the colour of the card), floating elements use `overlay` with `border-strong`. `primary` is a fill with
   `text-on-solid`, `accent` is for text, icons and focus. Status colours are text on a 15% tint (`bg-danger/15
   text-danger`), always together with an icon or text. `bg-paper` (white) is only for user content (file previews and uploaded images).
 - **CSS utilities** (`assets/css/tailwind.css`): `field-control` (+ `-sm`, `-error`) for inputs, `floating-panel` for

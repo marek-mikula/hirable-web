@@ -14,7 +14,7 @@
       <button
         type="button"
         :class="[
-          'h-36 w-full rounded-section border border-dashed bg-surface hover:bg-raised disabled:cursor-not-allowed',
+          'h-36 w-full rounded-section border border-dashed bg-canvas hover:bg-raised disabled:cursor-not-allowed',
           dragging ? 'bg-raised outline-2 outline-accent' : '',
           error ? 'border-danger' : 'border-field',
         ]"
