@@ -9,7 +9,7 @@
       class="block"
     />
 
-    <div :class="[icon ? 'relative rounded-md' : '']">
+    <div :class="[icon ? 'relative' : '']">
       <!-- icon -->
       <div
         v-if="icon"
@@ -17,7 +17,7 @@
       >
         <component
           :is="icon"
-          class="size-5 text-gray-400"
+          class="size-4.5 text-subtle"
         />
       </div>
 
@@ -33,8 +33,8 @@
         :required="required"
         :disabled="disabled"
         :class="[
-          'block w-full rounded-md border-0 py-1.5 shadow-xs ring-1 ring-inset focus:ring-2 focus:ring-inset text-sm disabled:opacity-75 disabled:cursor-not-allowed',
-          error ? 'text-red-900 placeholder:text-red-300 ring-red-300 focus:ring-red-600' : 'text-gray-900 placeholder:text-gray-400 ring-gray-300 focus:ring-primary-600',
+          'field-control block w-full',
+          error ? 'field-control-error' : '',
           icon ? 'pl-10' : '',
         ]"
         type="text"
@@ -44,33 +44,22 @@
       >
     </div>
 
-    <!-- error container -->
-    <p
-      v-if="error"
-      class="text-xs text-red-400"
-    >
-      {{ error }}
-    </p>
-
-    <!-- hint container -->
-    <p
-      v-else-if="hint"
-      class="text-xs text-gray-400"
-    >
-      {{ hint }}
-    </p>
+    <FormMessage
+      :error="error"
+      :hint="hint"
+    />
 
     <Teleport to="body">
       <ul
         v-if="opened"
         ref="listElement"
-        class="absolute z-[125] mt-1 max-h-60 overflow-auto rounded-md bg-white p-1 text-base border border-gray-200 shadow-xs focus:outline-hidden sm:text-sm"
+        class="floating-panel absolute z-[125] mt-1 max-h-60 overflow-auto p-1.25 text-sm focus:outline-hidden"
         tabindex="-1"
         role="listbox"
       >
         <li
           v-if="loading"
-          class="text-gray-900 py-1.5 px-2 text-sm"
+          class="px-2.5 py-2 text-control text-muted"
         >
           <CommonLoader />
         </li>
@@ -79,7 +68,7 @@
           <li
             v-for="(option, index) in options"
             :key="index"
-            class="group/option block text-sm text-gray-900 relative cursor-pointer select-none py-1.5 px-2 pr-7 rounded-md hover:bg-gray-50"
+            class="group/option relative block cursor-pointer select-none rounded-item px-2.5 py-3.25 pr-7 text-control text-muted hover:bg-raised hover:text-content lg:py-2"
             role="option"
             @click="handleClick(option)"
           >
@@ -89,7 +78,7 @@
 
         <!-- empty state -->
         <template v-else>
-          <li class="text-gray-900 py-1.5 px-2 text-sm">
+          <li class="px-2.5 py-2 text-control text-muted">
             {{ $t('form.suggest.noSuggestions') }}
           </li>
         </template>

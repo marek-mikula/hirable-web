@@ -1,5 +1,5 @@
 <template>
-  <div :class="['rounded-md p-2 sm:p-3 ring-1 ring-inset', colors.container]">
+  <div :class="['rounded-control border px-3 py-2.5', colors.container]">
     <div class="flex">
       <div
         v-if="icon"
@@ -7,14 +7,14 @@
       >
         <component
           :is="icon"
-          :class="['size-5', colors.icon]"
+          :class="['mt-0.5 size-4', colors.text]"
         />
       </div>
-      <div :class="['space-y-1 sm:space-y-2', icon ? 'ml-3' : '']">
+      <div :class="['min-w-0 space-y-1', icon ? 'ml-2.5' : '']">
         <!-- alert title -->
         <h3
           v-if="title"
-          :class="['text-sm font-medium', colors.title]"
+          :class="['text-sm font-medium', colors.text]"
         >
           {{ title }}
         </h3>
@@ -22,7 +22,7 @@
         <!-- alert description -->
         <div
           v-if="$slots['description']"
-          :class="['text-sm', colors.description]"
+          class="text-control text-content"
         >
           <slot name="description" />
         </div>
@@ -36,7 +36,7 @@
             v-for="(action, index) in actions"
             :key="index"
             type="button"
-            :class="['rounded-md px-2 py-1 text-sm font-medium focus:outline-hidden focus:ring-2 focus:ring-offset-2', colors.button]"
+            :class="['touch-target rounded-control px-2.5 py-1 text-control font-medium', colors.button]"
             @click="triggerAction(action)"
           >
             <CommonLoader v-if="action.loading" />
@@ -51,13 +51,14 @@
         v-if="! static"
         class="ml-auto pl-3"
       >
-        <div class="-mx-1 -my-1 flex">
+        <div class="-my-3 -mr-2 flex lg:-my-0.5 lg:-mr-1">
           <button
             type="button"
-            :class="['inline-flex rounded-md p-1 focus:outline-hidden focus:ring-2 focus:ring-offset-2', colors.closeBtn]"
+            class="touch-target inline-flex items-center justify-center rounded-item p-1 text-muted hover:bg-raised hover:text-content"
+            :aria-label="$t('common.action.close')"
             @click="remove"
           >
-            <XMarkIcon class="size-5" />
+            <XMarkIcon class="size-4" />
           </button>
         </div>
       </div>
@@ -101,44 +102,29 @@ const icon = computed<AnyComponent | null>(() => ({
 
 const colors = computed<Record<string, string>>(() => ({
   success: {
-    container: 'bg-green-50 ring-green-200',
-    icon: 'text-green-400',
-    title: 'text-green-700',
-    description: 'text-green-600',
-    closeBtn: 'bg-green-50 text-green-500 hover:bg-green-100 focus:ring-green-600 focus:ring-offset-green-50',
-    button: 'bg-green-100 text-green-800 hover:bg-green-200 focus:ring-green-600 focus:ring-offset-green-50',
+    container: 'border-success/30 bg-success/10',
+    text: 'text-success',
+    button: 'bg-success/15 text-success hover:bg-success/25',
   },
   info: {
-    container: 'bg-blue-50 ring-blue-200',
-    icon: 'text-blue-400',
-    title: 'text-blue-700',
-    description: 'text-blue-600',
-    closeBtn: 'bg-blue-50 text-blue-500 hover:bg-blue-100 focus:ring-blue-600 focus:ring-offset-blue-50',
-    button: 'bg-blue-100 text-blue-800 hover:bg-blue-200 focus:ring-blue-600 focus:ring-offset-blue-50',
+    container: 'border-info/30 bg-info/10',
+    text: 'text-info',
+    button: 'bg-info/15 text-info hover:bg-info/25',
   },
   warning: {
-    container: 'bg-yellow-50 ring-yellow-200',
-    icon: 'text-yellow-400',
-    title: 'text-yellow-700',
-    description: 'text-yellow-600',
-    closeBtn: 'bg-yellow-50 text-yellow-500 hover:bg-yellow-100 focus:ring-yellow-600 focus:ring-offset-yellow-50',
-    button: 'bg-yellow-100 text-yellow-800 hover:bg-yellow-200 focus:ring-yellow-600 focus:ring-offset-yellow-50',
+    container: 'border-warning/30 bg-warning/10',
+    text: 'text-warning',
+    button: 'bg-warning/15 text-warning hover:bg-warning/25',
   },
   danger: {
-    container: 'bg-red-50 ring-red-200',
-    icon: 'text-red-400',
-    title: 'text-red-700',
-    description: 'text-red-600',
-    closeBtn: 'bg-red-50 text-red-500 hover:bg-red-100 focus:ring-red-600 focus:ring-offset-red-50',
-    button: 'bg-red-100 text-red-800 hover:bg-red-200 focus:ring-red-600 focus:ring-offset-red-50',
+    container: 'border-danger/30 bg-danger/10',
+    text: 'text-danger',
+    button: 'bg-danger/15 text-danger hover:bg-danger/25',
   },
   secondary: {
-    container: 'bg-gray-50 ring-gray-200',
-    icon: 'text-gray-400',
-    title: 'text-gray-700',
-    description: 'text-gray-600',
-    closeBtn: 'bg-gray-50 text-gray-500 hover:bg-gray-100 focus:ring-gray-600 focus:ring-offset-gray-50',
-    button: 'bg-gray-100 text-gray-800 hover:bg-gray-200 focus:ring-gray-600 focus:ring-offset-gray-50',
+    container: 'border-strong bg-surface',
+    text: 'text-muted',
+    button: 'bg-raised text-content hover:bg-strong',
   },
 }[props.variant]))
 

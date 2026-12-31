@@ -10,12 +10,12 @@
     />
 
     <div>
-      <div class="flex rounded-md shadow-xs">
+      <div class="flex">
         <button
           type="button"
           :class="[
-            'shrink-0 whitespace-nowrap -mr-px rounded-l-md px-2.5 py-1.5 text-sm ring-1 ring-inset hover:bg-gray-50 disabled:opacity-75 disabled:cursor-not-allowed',
-            error ? 'text-red-900 ring-red-300 focus-visible:outline-0 focus:ring-2 focus:ring-inset focus:ring-red-600' : 'text-gray-900 ring-gray-300',
+            'field-control -mr-px shrink-0 whitespace-nowrap rounded-r-none font-medium not-disabled:hover:bg-raised',
+            error ? 'field-control-error' : '',
           ]"
           :disabled="disabled"
           @click="onClick"
@@ -25,8 +25,8 @@
 
         <p
           :class="[
-            'grow py-1.5 px-3 ring-1 overflow-hidden ring-inset rounded-r-md flex items-center justify-between text-sm',
-            error ? 'text-red-900 ring-red-300' : 'ring-gray-300',
+            'field-control flex grow items-center justify-between overflow-hidden rounded-l-none',
+            error ? 'field-control-error' : '',
           ]"
         >
           <span
@@ -39,13 +39,13 @@
             v-if="model"
             class="flex items-center"
           >
-            <span :class="['ml-3 whitespace-nowrap', error ? 'text-red-400' : 'text-gray-400']">
+            <span class="ml-3 whitespace-nowrap text-subtle">
               {{ formatBytes(model.size) }}
             </span>
             <button
               v-tooltip="$t('common.action.remove')"
               type="button"
-              class="ml-3 shrink-0 font-medium text-gray-900 hover:text-primary-600"
+              class="touch-target -my-3 ml-1.5 flex shrink-0 items-center justify-center text-muted hover:text-content lg:my-0 lg:ml-3"
               @click="removeFile"
             >
               <XMarkIcon class="size-4" />
@@ -67,21 +67,10 @@
       >
     </div>
 
-    <!-- error container -->
-    <p
-      v-if="error"
-      class="text-xs text-red-400"
-    >
-      {{ error }}
-    </p>
-
-    <!-- hint container -->
-    <p
-      v-else-if="hint"
-      class="text-xs text-gray-400"
-    >
-      {{ hint }}
-    </p>
+    <FormMessage
+      :error="error"
+      :hint="hint"
+    />
   </div>
 </template>
 

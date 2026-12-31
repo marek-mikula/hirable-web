@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    :class="['w-full text-left rounded-md flex gap-x-1 block p-2 text-sm', active ? 'text-primary-600 bg-gray-50' : 'text-gray-700 hover:text-primary-600 hover:bg-gray-50']"
+    :class="['flex min-h-11 w-full items-center gap-2 rounded-item px-2.5 py-2 text-left text-control lg:min-h-0', active ? 'bg-raised text-content' : 'text-muted hover:bg-raised hover:text-content']"
     role="menuitem"
     tabindex="-1"
     @click="(event) => emit('click', event)"

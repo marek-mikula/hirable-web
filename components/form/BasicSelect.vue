@@ -17,8 +17,8 @@
       :required="required"
       :disabled="disabled"
       :class="[
-        'block w-full rounded-md border-0 py-1.5 pl-3 pr-8 ring-1 ring-inset focus:ring-2 text-sm',
-        error ? 'text-red-900 ring-red-300 focus:ring-red-600' : 'text-gray-900 ring-gray-300 focus:ring-primary-600',
+        'field-control block w-full pr-8',
+        error ? 'field-control-error' : '',
       ]"
       @change="onChange"
     >
@@ -37,21 +37,10 @@
       </option>
     </select>
 
-    <!-- error container -->
-    <p
-      v-if="error"
-      class="text-xs text-red-400"
-    >
-      {{ error }}
-    </p>
-
-    <!-- hint container -->
-    <p
-      v-else-if="hint"
-      class="text-xs text-gray-400"
-    >
-      {{ hint }}
-    </p>
+    <FormMessage
+      :error="error"
+      :hint="hint"
+    />
   </div>
 </template>
 

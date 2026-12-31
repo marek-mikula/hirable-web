@@ -9,55 +9,56 @@ Temporary file, deleted in the last commit. An item is ticked only when it is re
 - [x] `nuxt.config.ts` (font, icon, colour scheme)
 - [x] `assets/images/logo.svg`
 - [x] `public/favicon/*`
-- [ ] `directives/tooltip.ts`
+- [x] `directives/tooltip.ts`
 
 ## 2. Primitives
 
-- [ ] `components/common/Alert.vue`
-- [ ] `components/common/AsyncData.vue`
-- [ ] `components/common/Badge.vue`
-- [ ] `components/common/Button.vue`
-- [ ] `components/common/Clipboard.vue`
-- [ ] `components/common/Dropdown.vue`
-- [ ] `components/common/DropdownButton.vue`
-- [ ] `components/common/DropdownMenu.vue`
-- [ ] `components/common/Error.vue`
-- [ ] `components/common/File.vue`
-- [ ] `components/common/FilePreviewModal.vue`
-- [ ] `components/common/Form.vue`
-- [ ] `components/common/Indicator.vue`
-- [ ] `components/common/Link.vue`
-- [ ] `components/common/LinkButton.vue`
-- [ ] `components/common/Loader.vue`
-- [ ] `components/common/LocaleSwitch.vue`
-- [ ] `components/common/Logo.vue`
-- [ ] `components/common/Modal.vue`
-- [ ] `components/common/Popover.vue`
-- [ ] `components/common/RichText.vue`
-- [ ] `components/common/Scale.vue`
-- [ ] `components/common/Spinner.vue`
-- [ ] `components/common/Table.vue`
-- [ ] `components/common/Toast.vue`
-- [ ] `components/common/WrapperButton.vue`
-- [ ] `components/common/modal/Confirm.vue`
-- [ ] `components/form/BasicSelect.vue`
-- [ ] `components/form/Checkbox.vue`
-- [ ] `components/form/Editor.vue`
-- [ ] `components/form/FileUpload.vue`
-- [ ] `components/form/Input.vue`
-- [ ] `components/form/Label.vue`
-- [ ] `components/form/MultiFileUpload.vue`
-- [ ] `components/form/MultiSelect.vue`
-- [ ] `components/form/SearchMultiSelect.vue`
-- [ ] `components/form/SearchSelect.vue`
-- [ ] `components/form/Select.vue`
-- [ ] `components/form/Slider.vue`
-- [ ] `components/form/SuggestInput.vue`
-- [ ] `components/form/Tags.vue`
-- [ ] `components/form/Textarea.vue`
-- [ ] `components/form/Toggle.vue`
+- [x] `components/common/Alert.vue`
+- [x] `components/common/AsyncData.vue`
+- [x] `components/common/Badge.vue`
+- [x] `components/common/Button.vue`
+- [x] `components/common/Clipboard.vue`
+- [x] `components/common/Dropdown.vue`
+- [x] `components/common/DropdownButton.vue`
+- [x] `components/common/DropdownMenu.vue`
+- [x] `components/common/Error.vue`
+- [x] `components/common/File.vue`
+- [x] `components/common/FilePreviewModal.vue`
+- [x] `components/common/Form.vue`
+- [x] `components/common/Indicator.vue`
+- [x] `components/common/Link.vue`
+- [x] `components/common/LinkButton.vue`
+- [x] `components/common/Loader.vue`
+- [x] `components/common/LocaleSwitch.vue`
+- [x] `components/common/Logo.vue`
+- [x] `components/common/Modal.vue`
+- [x] `components/common/Popover.vue`
+- [x] `components/common/RichText.vue`
+- [x] `components/common/Scale.vue`
+- [x] `components/common/Spinner.vue`
+- [x] `components/common/Table.vue`
+- [x] `components/common/Toast.vue`
+- [x] `components/common/WrapperButton.vue`
+- [x] `components/common/modal/Confirm.vue`
+- [x] `components/form/BasicSelect.vue`
+- [x] `components/form/Checkbox.vue`
+- [x] `components/form/Editor.vue`
+- [x] `components/form/FileUpload.vue`
+- [x] `components/form/Input.vue`
+- [x] `components/form/Label.vue`
+- [x] `components/form/Message.vue`
+- [x] `components/form/MultiFileUpload.vue`
+- [x] `components/form/MultiSelect.vue`
+- [x] `components/form/SearchMultiSelect.vue`
+- [x] `components/form/SearchSelect.vue`
+- [x] `components/form/Select.vue`
+- [x] `components/form/Slider.vue`
+- [x] `components/form/SuggestInput.vue`
+- [x] `components/form/Tags.vue`
+- [x] `components/form/Textarea.vue`
+- [x] `components/form/Toggle.vue`
 - [ ] `components/icon/LinkedIn.vue`
-- [ ] `pages/components.vue`
+- [x] `pages/components.vue`
 
 ## 3. Shell
 
@@ -260,7 +261,7 @@ Temporary file, deleted in the last commit. An item is ticked only when it is re
 
 ## Classes built in TypeScript
 
-- [ ] `directives/tooltip.ts`
+- [x] `directives/tooltip.ts`
 
 ## Text
 

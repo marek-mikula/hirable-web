@@ -40,6 +40,25 @@ input[type="number"].number-input-no-arrows {
 [data-popper-placement="top"] [data-popper-arrow] {
     bottom: -3px;
 }
+
+/* the arrow is a rotated square, only its two outer sides get the tooltip border */
+
+[data-popper-placement^="bottom"] .tooltip-arrow {
+    border-width: 1px 0 0 1px;
+}
+
+[data-popper-placement^="right"] .tooltip-arrow {
+    border-width: 0 0 1px 1px;
+}
+
+[data-popper-placement^="left"] .tooltip-arrow {
+    border-width: 1px 1px 0 0;
+}
+
+[data-popper-placement^="top"] .tooltip-arrow {
+    border-width: 0 1px 1px 0;
+}
+
 .rich-text {
     @apply text-sm text-content space-y-2 break-words;
 }

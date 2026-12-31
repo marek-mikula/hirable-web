@@ -1,6 +1,6 @@
 <template>
   <NuxtLink
-    class="text-primary-600 hover:text-primary-500 hover:underline"
+    class="text-accent hover:text-content hover:underline"
     :to="to"
     :href="href"
     :target="target"

@@ -1,19 +1,20 @@
 <template>
-  <span :class="['inline-flex items-center gap-x-0.5 rounded-md px-2 py-1 text-xs font-medium ring-1 ring-inset whitespace-nowrap', colors.container]">
+  <span :class="['inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.25 py-0.75 text-xs font-medium', color]">
     <component
       :is="icon"
       v-if="icon"
-      class="size-3"
+      class="size-3.25 shrink-0"
     />
     {{ label }}
     <button
       v-if="removable"
       type="button"
-      :class="['group relative -mr-1 size-3.5 rounded-xs', colors.button]"
+      class="relative -mr-1 size-3.5 rounded-full hover:bg-raised"
+      :aria-label="$t('common.action.remove')"
       @click="onClick"
     >
-      <XMarkIcon :class="['size-3.5', colors.icon]" />
-      <span class="absolute -inset-1" />
+      <XMarkIcon class="size-3.5" />
+      <span class="absolute -inset-3.75 lg:-inset-1" />
     </button>
   </span>
 </template>
@@ -36,32 +37,12 @@ const emit = defineEmits<{
   (e: 'click', event: MouseEvent): void
 }>()
 
-const colors = computed<Record<string, string>>(() => ({
-  success: {
-    container: 'bg-green-50 text-green-700 ring-green-600/20',
-    button: 'hover:bg-green-600/20',
-    icon: 'stroke-green-700/50 group-hover:stroke-green-700/75',
-  },
-  info: {
-    container: 'bg-blue-50 text-blue-700 ring-blue-700/10',
-    button: 'hover:bg-blue-600/20',
-    icon: 'stroke-blue-700/50 group-hover:stroke-blue-700/75',
-  },
-  warning: {
-    container: 'bg-yellow-50 text-yellow-800 ring-yellow-600/20',
-    button: 'hover:bg-yellow-600/20',
-    icon: 'stroke-yellow-700/50 group-hover:stroke-yellow-700/75',
-  },
-  danger: {
-    container: 'bg-red-50 text-red-700 ring-red-600/10',
-    button: 'hover:bg-red-600/20',
-    icon: 'stroke-red-600/50 group-hover:stroke-red-600/75',
-  },
-  secondary: {
-    container: 'bg-gray-50 text-gray-600 ring-gray-500/10',
-    button: 'hover:bg-gray-500/20',
-    icon: 'stroke-gray-600/50 group-hover:stroke-gray-600/75',
-  },
+const color = computed<string>(() => ({
+  success: 'bg-success/15 text-success',
+  info: 'bg-info/15 text-info',
+  warning: 'bg-warning/15 text-warning',
+  danger: 'bg-danger/15 text-danger',
+  secondary: 'bg-muted/15 text-muted',
 }[props.variant]))
 
 function onClick(e: MouseEvent): void {

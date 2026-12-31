@@ -1,7 +1,7 @@
 <template>
   <button
     type="button"
-    class="text-primary-600 hover:text-primary-500 hover:underline rounded-md focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+    class="rounded-item text-accent hover:text-content hover:underline"
     @click="emit('click', $event)"
   >
     <slot />

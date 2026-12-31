@@ -10,8 +10,8 @@
         :disabled="disabled"
         type="checkbox"
         :class="[
-          'size-4 rounded-sm disabled:opacity-75 disabled:cursor-not-allowed',
-          error ? 'border-red-300 text-red-600 focus:ring-red-600' : 'border-gray-300 text-primary-600 focus:ring-primary-600',
+          'relative size-4 rounded-sm text-accent before:absolute before:-inset-3.5 focus:ring-0 focus:ring-offset-0 disabled:cursor-not-allowed disabled:border-strong lg:before:hidden',
+          error ? 'border-danger' : 'border-field',
         ]"
         @click="onChange"
       >
@@ -29,21 +29,10 @@
         :required="required"
       />
 
-      <!-- error container -->
-      <p
-        v-if="error"
-        class="text-xs text-red-400"
-      >
-        {{ error }}
-      </p>
-
-      <!-- hint container -->
-      <p
-        v-else-if="hint"
-        class="text-xs text-gray-400"
-      >
-        {{ hint }}
-      </p>
+      <FormMessage
+        :error="error"
+        :hint="hint"
+      />
     </div>
   </div>
 </template>

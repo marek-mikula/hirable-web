@@ -20,8 +20,8 @@
         :required="required"
         :disabled="disabled"
         :class="[
-          'block w-full rounded-md border-0 py-1.5 px-3 shadow-xs ring-1 ring-inset focus:ring-2 focus:ring-inset text-sm disabled:opacity-75 disabled:cursor-not-allowed resize-none',
-          error ? 'text-red-900 placeholder:text-red-300 ring-red-300 focus:ring-red-600' : 'text-gray-900 placeholder:text-gray-400 ring-gray-300 focus:ring-primary-600',
+          'field-control block w-full resize-none',
+          error ? 'field-control-error' : '',
           height,
         ]"
         @change="onChange"
@@ -29,27 +29,16 @@
 
       <div
         v-if="maxlength && ! hideCounter"
-        class="text-xs absolute right-1.5 bottom-1.5 rounded-md bg-gray-50 px-1 py-0.5 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10"
+        class="absolute right-2 bottom-2 rounded-full bg-raised px-2 py-0.5 text-2xs font-medium text-muted"
       >
         {{ length }} / {{ maxlength }}
       </div>
     </div>
 
-    <!-- error container -->
-    <p
-      v-if="error"
-      class="text-xs text-red-400"
-    >
-      {{ error }}
-    </p>
-
-    <!-- hint container -->
-    <p
-      v-else-if="hint"
-      class="text-xs text-gray-400"
-    >
-      {{ hint }}
-    </p>
+    <FormMessage
+      :error="error"
+      :hint="hint"
+    />
   </div>
 </template>
 

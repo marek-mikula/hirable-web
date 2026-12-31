@@ -23,12 +23,12 @@
         leave-from="opacity-100"
         leave-to="opacity-0"
       >
-        <div class="fixed inset-0 bg-black/25 backdrop-blur-xs" />
+        <div class="fixed inset-0 bg-scrim/70 backdrop-blur-xs" />
       </TransitionChild>
 
       <!-- modal content -->
       <div class="fixed inset-0 overflow-y-auto">
-        <div class="flex min-h-full items-center justify-center p-4 text-center">
+        <div class="flex min-h-full items-center justify-center p-3 text-center lg:p-4">
           <TransitionChild
             as="template"
             enter="duration-300 ease-out"
@@ -39,7 +39,7 @@
             leave-to="opacity-0 scale-95"
           >
             <DialogPanel
-              :class="['w-full transform rounded-xl bg-white text-left align-middle shadow-xl transition-all divide-y divide-gray-200', dialogClass, {
+              :class="['w-full transform divide-y divide-strong rounded-dialog border border-strong text-left align-middle text-content shadow-dialog transition-all', dialogClass, isCompact ? 'bg-overlay' : 'bg-panel', {
                 'max-w-sm': width === 'sm',
                 'max-w-md': width === 'md',
                 'max-w-xl': width === 'xl',
@@ -50,24 +50,25 @@
               <!-- modal title -->
               <DialogTitle
                 as="h3"
-                class="p-4 text-lg font-medium text-gray-900 flex items-start space-x-2"
+                class="flex items-center gap-2 px-4 py-3.5 text-base font-semibold text-content"
               >
                 <component
                   :is="titleIcon"
                   v-if="titleIcon"
-                  class="size-6 mt-0.5 shrink-0"
+                  class="size-4.5 shrink-0 text-muted"
                 />
-                <span class="flex-1">
+                <span class="min-w-0 flex-1 break-words">
                   {{ title }}
                 </span>
                 <slot name="title-actions" />
                 <button
                   v-if="! hideCloseButton"
                   type="button"
-                  class="shrink-0 mt-0.5 rounded-md bg-white text-gray-400 hover:text-gray-500 focus:outline-hidden focus:ring-2 focus:ring-primary-500 focus:ring-offset-2"
+                  class="touch-target -my-2 -mr-1.5 flex size-8 shrink-0 items-center justify-center rounded-control text-muted hover:bg-raised hover:text-content"
+                  :aria-label="$t('common.action.close')"
                   @click="emit('close')"
                 >
-                  <XMarkIcon class="size-6" />
+                  <XMarkIcon class="size-5" />
                 </button>
               </DialogTitle>
 
@@ -109,7 +110,7 @@ import {
 import { XMarkIcon } from '@heroicons/vue/24/outline'
 import type { AnyComponent } from '~/types/common'
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   title: string
   open: boolean
   titleIcon?: AnyComponent
@@ -124,4 +125,6 @@ withDefaults(defineProps<{
 const emit = defineEmits<{
   (e: 'shown' | 'show' | 'hidden' | 'hide' | 'close'): void
 }>()
+
+const isCompact = computed<boolean>(() => ['sm', 'md'].includes(props.width))
 </script>

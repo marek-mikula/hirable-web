@@ -2,7 +2,7 @@
   <div class="flex items-start">
     <label
       :for="inputId"
-      class="relative inline-flex items-center cursor-pointer"
+      class="touch-target relative inline-flex cursor-pointer items-center justify-center"
     >
       <input
         :id="inputId"
@@ -14,7 +14,7 @@
         class="sr-only peer"
         @change="onChange"
       >
-      <span class="relative w-11 h-6 bg-gray-200 rounded-full peer peer-disabled:opacity-75 peer-disabled:cursor-not-allowed peer-focus:ring-2 peer-focus:ring-primary-600 peer-focus:ring-offset-2 peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-600" />
+      <span class="relative h-6 w-11 rounded-full border border-field bg-canvas after:absolute after:start-0.75 after:top-0.75 after:size-4 after:rounded-full after:bg-muted after:transition-all after:content-[''] peer-checked:border-accent peer-checked:bg-accent peer-checked:after:translate-x-5 peer-checked:after:bg-canvas peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-accent peer-disabled:cursor-not-allowed peer-disabled:opacity-60 rtl:peer-checked:after:-translate-x-5" />
     </label>
 
     <div
@@ -29,21 +29,10 @@
         :required="required"
       />
 
-      <!-- error container -->
-      <p
-        v-if="error"
-        class="text-xs text-red-400"
-      >
-        {{ error }}
-      </p>
-
-      <!-- hint container -->
-      <p
-        v-else-if="hint"
-        class="text-xs text-gray-400"
-      >
-        {{ hint }}
-      </p>
+      <FormMessage
+        :error="error"
+        :hint="hint"
+      />
     </div>
   </div>
 </template>

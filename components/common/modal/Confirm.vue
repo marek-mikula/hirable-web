@@ -11,12 +11,15 @@
         :is="modalConfirmData.text"
         v-if="modalConfirmData.html"
       />
-      <p v-else>
+      <p
+        v-else
+        class="text-sm text-muted"
+      >
         {{ modalConfirmData.text }}
       </p>
     </template>
     <template #foot>
-      <div class="flex items-center justify-between">
+      <div class="flex flex-wrap items-center justify-between gap-2">
         <CommonButton
           variant="secondary"
           :label="modalConfirmData.cancelButtonText ?? $t('common.action.close')"
