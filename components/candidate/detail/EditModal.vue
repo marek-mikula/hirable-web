@@ -11,7 +11,7 @@
         id="candidate-edit-form"
         v-slot="{ isLoading, firstError }"
         :handler="handler"
-        class="divide-y divide-gray-200"
+        class="divide-y divide-strong"
       >
         <div
           v-if="loading"

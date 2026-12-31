@@ -1,15 +1,10 @@
 <template>
   <div
-    :class="['border bg-gray-50 rounded-md flex flex-col divide-y divide-gray-300 shadow-xs', {
-      'border-gray-300': positionCandidate.priority === POSITION_CANDIDATE_PRIORITY.NONE,
-      'shadow-red-200 border-red-200': positionCandidate.priority === POSITION_CANDIDATE_PRIORITY.LOW,
-      'shadow-red-300 border-red-300': positionCandidate.priority === POSITION_CANDIDATE_PRIORITY.HIGH,
-      'shadow-red-400 border-red-400': positionCandidate.priority === POSITION_CANDIDATE_PRIORITY.HIGHEST,
-    }]"
+    class="flex flex-col gap-2.75 rounded-card bg-surface p-3.25 shadow-card"
     :data-id="positionCandidate.id"
   >
     <!-- card header -->
-    <div class="flex items-center py-2 px-2.5 space-x-2">
+    <div class="flex items-center gap-1.5">
       <FormCheckbox
         v-if="selectable"
         :model-value="selected"
@@ -20,22 +15,11 @@
 
       <!-- candidate name -->
       <CommonWrapperButton
-        class="hover:underline text-left truncate text-sm font-semibold flex-1 min-w-0"
+        class="min-h-11 min-w-0 flex-1 truncate text-left text-sm font-semibold hover:underline lg:min-h-0"
         @click="onDetail"
       >
         {{ positionCandidate.candidate.fullName }}
       </CommonWrapperButton>
-
-      <LazyPositionCandidateEvaluationBadge
-        v-if="showEvaluationBadge"
-        :evaluations="positionCandidate.evaluations"
-      />
-
-      <LazyPositionCandidateScorePopover
-        v-if="showScorePopover"
-        :position-candidate="positionCandidate"
-      />
-      <LazyPositionCandidateScoreFailedBadge v-else-if="positionCandidate.scoreFailedAt" />
 
       <!-- drag handle button -->
       <CommonButton
@@ -49,26 +33,43 @@
       />
     </div>
 
+    <!-- evaluation and score -->
+    <div
+      v-if="showEvaluationBadge || showScorePopover || positionCandidate.scoreFailedAt"
+      class="flex flex-wrap items-center gap-1.5"
+    >
+      <LazyPositionCandidateEvaluationBadge
+        v-if="showEvaluationBadge"
+        :evaluations="positionCandidate.evaluations"
+      />
+
+      <LazyPositionCandidateScorePopover
+        v-if="showScorePopover"
+        :position-candidate="positionCandidate"
+      />
+      <LazyPositionCandidateScoreFailedBadge v-else-if="positionCandidate.scoreFailedAt" />
+    </div>
+
     <!-- latest action card if any -->
     <div
       v-if="positionCandidate.actions.length > 0"
-      class="py-2 px-2.5 space-y-2"
+      class="space-y-2"
     >
       <CommonWrapperButton
         v-for="action in positionCandidate.actions.slice(undefined, positionCandidateConfig.maxActionsInKanban)"
         :key="action.id"
-        class="w-full rounded-md"
+        class="w-full rounded-control"
         @click="onUpdatePositionCandidateAction(action)"
       >
         <PositionCandidateActionCard
           :action="action"
-          class="hover:border-gray-400"
+          class="hover:border-field"
         />
       </CommonWrapperButton>
 
       <CommonWrapperButton
         v-if="(positionCandidate.actions.length - positionCandidateConfig.maxActionsInKanban) > 0"
-        class="w-full text-xs text-gray-400 hover:underline"
+        class="min-h-11 w-full text-xs text-subtle hover:text-content hover:underline lg:min-h-0"
         @click="onDetail"
       >
         {{ $t('common.action.showAll') }} (+{{ positionCandidate.actions.length - positionCandidateConfig.maxActionsInKanban }})
@@ -78,49 +79,56 @@
     <!-- evaluation needed from hiring manager -->
     <div
       v-if="myWaitingEvaluation"
-      class="py-2 px-2.5"
     >
       <CommonWrapperButton
-        class="flex items-center space-x-2 w-full py-2 px-2.5 bg-white rounded-md border border-gray-300 hover:border-gray-400"
+        class="flex min-h-11 w-full items-center gap-1.75 rounded-control border border-warning/30 bg-warning/10 px-2.5 py-1.75 text-control font-medium hover:bg-warning/15 lg:min-h-0"
         @click="onEvaluationEvaluate(myWaitingEvaluation)"
       >
-        <span class="block bg-red-500 size-2 rounded-full shrink-0 animate-ping" />
-        <span class="text-sm">
+        <ClockIcon class="size-3.75 shrink-0 text-warning" />
+        <span>
           {{ $t('model.positionCandidate.waitingEvaluation') }}
         </span>
-        <span class="flex-1 min-w-0 truncate text-xs text-gray-400 text-right">
+        <span class="min-w-0 flex-1 truncate text-right text-xs font-normal text-muted">
           {{ $formatter.fromNow(myWaitingEvaluation.createdAt) }}
         </span>
       </CommonWrapperButton>
     </div>
 
     <!-- last update timestamp, score, actions button -->
-    <div class="flex items-center justify-between py-2 px-2.5 space-x-2">
-      <div class="flex-1 min-w-0 flex items-center space-x-2">
+    <div class="flex flex-col gap-2.75">
+      <div class="flex min-w-0 items-center gap-1.75">
         <CandidateSourceBadge
           v-if="positionCandidate.sources.length > 0"
           :source="positionCandidate.sources[0]!"
           class="truncate"
         />
         <span
-          v-if="isPositionCandidateIdle(positionCandidate)"
-          class="inline-block bg-red-500 size-2 rounded-full shrink-0 animate-ping"
-        />
+          v-if="isIdle"
+          class="inline-flex shrink-0 text-danger"
+          role="img"
+          :aria-label="$t('page.position.detail.candidates.kanban.filters.idleOnly', { days: positionCandidateConfig.maxIdleDays })"
+        >
+          <ExclamationCircleIcon class="size-3.5" />
+        </span>
         <span
           v-tooltip="$t('model.common.updatedAt') + ': ' + $formatter.datetime(positionCandidate.updatedAt)"
-          class="truncate text-xs text-gray-400"
+          :class="['truncate text-xs', isIdle ? 'text-danger' : 'text-subtle']"
         >
           {{ $formatter.fromNow(positionCandidate.updatedAt) }}
         </span>
       </div>
 
-      <div class="flex items-center space-x-2 shrink-0">
+      <div class="flex flex-wrap items-center gap-1.25 border-t border-line pt-2.5 empty:hidden">
         <LazyPositionCandidatePriorityDropdown
           v-if="policy.positionCandidate.setPriority(positionCandidate, position)"
           :position="position"
           :position-candidate="positionCandidate"
           :disabled="disabled"
           @update="onPositionCandidateUpdated"
+        />
+        <PositionCandidatePriorityBadge
+          v-else-if="positionCandidate.priority !== POSITION_CANDIDATE_PRIORITY.NONE"
+          :priority="positionCandidate.priority"
         />
 
         <CommonButton
@@ -244,7 +252,7 @@ import type { PositionCandidateShareModalExpose } from '~/types/components/posit
 import type { PositionCandidateEvaluateModalExpose } from '~/types/components/position/candidate/evaluateModal.types'
 import type { PositionCandidateEvaluationsModalExpose } from '~/types/components/position/candidate/evaluationsModal.types'
 import type { InterviewGenerateModalExpose } from '~/types/components/interview/generateModal.types'
-import { ArrowsPointingOutIcon, ChatBubbleLeftRightIcon, ShareIcon, StarIcon } from '@heroicons/vue/24/outline'
+import { ArrowsPointingOutIcon, ChatBubbleLeftRightIcon, ClockIcon, ExclamationCircleIcon, ShareIcon, StarIcon } from '@heroicons/vue/24/outline'
 import type { ACTION_TYPE } from '~/types/enums'
 import { EVALUATION_STATE, POSITION_CANDIDATE_PRIORITY } from '~/types/enums'
 import { positionCandidateConfig } from '~/config/positionCandidate'
@@ -275,6 +283,8 @@ const positionCandidateRequestEvaluationModal = useTemplateRef<PositionCandidate
 const positionCandidateEvaluateModal = useTemplateRef<PositionCandidateEvaluateModalExpose>('positionCandidateEvaluateModal')
 const positionCandidateEvaluationsModal = useTemplateRef<PositionCandidateEvaluationsModalExpose>('positionCandidateEvaluationsModal')
 const interviewGenerateModal = useTemplateRef<InterviewGenerateModalExpose>('interviewGenerateModal')
+
+const isIdle = computed<boolean>(() => isPositionCandidateIdle(props.positionCandidate))
 
 const showEvaluationBadge = computed<boolean>(() => {
   return props.positionCandidate.evaluations.filter(item => item.state === EVALUATION_STATE.FILLED).length > 0

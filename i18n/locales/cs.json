@@ -260,10 +260,10 @@
       "cv": "Životopis",
       "otherFiles": "Ostatní soubory",
       "sections": {
-        "info": "📝 Základní informace",
-        "links": "🔗 Odkazy",
-        "experience": "💪 Zkušenosti",
-        "other": "🗂️ Ostatní"
+        "info": "Základní informace",
+        "links": "Odkazy",
+        "experience": "Zkušenosti",
+        "other": "Ostatní"
       },
       "firstSource": "První zdroj",
       "lastSource": "Poslední zdroj",
@@ -388,26 +388,26 @@
         "canceled": "Zrušená"
       },
       "sections": {
-        "info": "📝 Základní informace",
-        "offer": "💰 Nabídka",
-        "hardSkills": "💪 Tvrdé dovednosti",
+        "info": "Základní informace",
+        "offer": "Nabídka",
+        "hardSkills": "Tvrdé dovednosti",
         "softSkills": {
-          "title": "🤝 Měkké dovednosti",
+          "title": "Měkké dovednosti",
           "subtitle": "Zvolte potřebnou úroveň měkkých dovedností pro výkon příslušné pozice - 0 = nezáleží, 100 = důležité."
         },
         "languageSkills": {
-          "title": "🗣️ Jazykové dovednosti",
+          "title": "Jazykové dovednosti",
           "subtitle": "Pro přidání jazykových dovedností nejdříve vyberte požadovaný jazyk, následně úroveň jazyka, a klikněte na tlačítko \"Přidat\"."
         },
-        "other": "🗂️ Ostatní",
+        "other": "Ostatní",
         "recruitment": {
-          "title": "🎯 Hodnoticí kritéria",
+          "title": "Hodnoticí kritéria",
           "subtitle": "Kritéria, podle kterých AI hodnotí každého kandidáta. Povinná kritéria musí být splněna, důležitost určuje jejich váhu."
         },
-        "roles": "👤 Role",
-        "approval": "👍 Schvalování",
+        "roles": "Role",
+        "approval": "Schvalování",
         "share": {
-          "title": "🔗 Sdílení",
+          "title": "Sdílení",
           "subtitle": "Atributy ovlivňující sdílení informací o pozici mimo systém."
         }
       },
@@ -468,17 +468,17 @@
       "evaluations": "Hodnocení",
       "waitingEvaluation": "Čekající hodnocení",
       "otherActions": {
-        "share": "📤 Sdílet s hiring manažery",
-        "evaluate": "⭐ Ohodnotit",
-        "requestEvaluation": "🙏 Vyžádat hodnocení",
-        "move": "↔️ Přesunout do kroku…",
-        "generateInterview": "✨ Připravit pohovor s AI"
+        "share": "Sdílet s hiring manažery",
+        "evaluate": "Ohodnotit",
+        "requestEvaluation": "Vyžádat hodnocení",
+        "move": "Přesunout do kroku…",
+        "generateInterview": "Připravit pohovor s AI"
       },
       "priorities": {
         "0": "Žádná",
-        "1": "❗ - Nízká",
-        "2": "❗❗ - Střední",
-        "3": "❗❗❗ - Vysoká"
+        "1": "Nízká",
+        "2": "Střední",
+        "3": "Vysoká"
       },
       "scoreCoverage": "Pokrytí důkazy",
       "hurdleResult": "Povinná kritéria",
@@ -552,13 +552,13 @@
         "rejected": "Odmítnuta"
       },
       "types": {
-        "interview": "💬 Pohovor",
-        "task": "✅ Úkol",
-        "assessmentCenter": "🏢 Assessment centrum",
-        "offer": "🤝 Nabídka",
-        "rejection": "❌ Zamítnutí",
-        "custom": "⚙️ Vlastní",
-        "startOfWork": "💼 Nástup do práce"
+        "interview": "Pohovor",
+        "task": "Úkol",
+        "assessmentCenter": "Assessment centrum",
+        "offer": "Nabídka",
+        "rejection": "Zamítnutí",
+        "custom": "Vlastní",
+        "startOfWork": "Nástup do práce"
       }
     },
     "note": {

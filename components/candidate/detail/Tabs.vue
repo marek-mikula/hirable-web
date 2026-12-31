@@ -1,19 +1,19 @@
 <template>
-  <nav class="flex space-x-2 overflow-x-auto scrollbar-hidden">
+  <nav class="flex w-fit max-w-full gap-1 overflow-x-auto rounded-control border border-line bg-canvas p-1 scrollbar-hidden">
     <NuxtLink
       v-for="item in tabs"
       :key="item.tab"
       :to="item.route"
-      :class="['inline-flex items-center gap-x-2 rounded-md py-1.5 px-3 text-sm font-medium ring-1 ring-gray-300 ring-inset', tab === item.tab ? 'bg-primary-50 text-primary-600' : 'bg-white text-gray-500 hover:text-primary-600 ']"
+      :class="['inline-flex min-h-11 shrink-0 items-center gap-1.75 rounded-lg px-3.5 py-1.75 text-sm font-medium lg:min-h-0', tab === item.tab ? 'bg-raised text-content' : 'text-muted hover:text-content']"
     >
       <component
         :is="item.icon"
-        class="size-5"
+        class="size-4"
       />
       <span>{{ $t(item.label) }}</span>
       <span
         v-if="item.count !== null"
-        class="font-semibold text-primary-600"
+        class="font-semibold text-accent"
       >
         {{ item.count }}
       </span>

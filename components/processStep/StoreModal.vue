@@ -10,7 +10,7 @@
         id="process-step-store-form"
         v-slot="{ isLoading, firstError }"
         :handler="handler"
-        class="divide-y divide-gray-200"
+        class="divide-y divide-strong"
       >
         <div class="p-4 space-y-3">
           <FormInput

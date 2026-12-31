@@ -3,7 +3,7 @@
     <div
       v-for="(experience, index) in model"
       :key="index"
-      class="p-3 border border-gray-200 rounded-md space-y-3"
+      class="rounded-card border border-strong bg-raised p-3.5 space-y-3"
     >
       <div class="flex items-start gap-3">
         <FormInput
@@ -21,7 +21,7 @@
           :icon="TrashIcon"
           variant="blank"
           :size="1"
-          class="mt-7 text-gray-400 hover:text-red-600"
+          class="mt-7 text-muted hover:text-danger"
           @click="removeExperience(index)"
         />
       </div>
@@ -64,14 +64,14 @@
 
     <p
       v-if="model.length === 0"
-      class="text-sm text-gray-500"
+      class="text-sm text-muted"
     >
       {{ $t('component.candidate.experience.empty') }}
     </p>
 
     <p
       v-if="firstError('experience')"
-      class="text-xs text-red-400"
+      class="text-control text-danger"
     >
       {{ firstError('experience') }}
     </p>

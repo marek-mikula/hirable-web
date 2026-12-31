@@ -102,7 +102,12 @@
               :option="option"
               :is-selected="isSelected"
             >
-              <span :class="[isSelected(option) ? 'font-medium text-content' : '', 'block']">
+              <span :class="[isSelected(option) ? 'font-medium text-content' : '', 'flex items-center gap-2']">
+                <component
+                  :is="option.icon"
+                  v-if="option.icon"
+                  class="size-4 shrink-0"
+                />
                 {{ translateOption(option) }}
               </span>
             </slot>

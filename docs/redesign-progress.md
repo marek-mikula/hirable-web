@@ -77,45 +77,45 @@ Temporary file, deleted in the last commit. An item is ticked only when it is re
 
 ## 4. Pipeline
 
-- [ ] `components/interview/ActionSelect.vue`
-- [ ] `components/interview/DetailModal.vue`
-- [ ] `components/interview/GenerateModal.vue`
-- [ ] `components/interview/List.vue`
-- [ ] `components/interview/Structure.vue`
-- [ ] `components/interview/generate/History.vue`
-- [ ] `components/interview/generate/Preview.vue`
-- [ ] `components/position/candidate/DetailInfo.vue`
-- [ ] `components/position/candidate/DetailModal.vue`
-- [ ] `components/position/candidate/EvaluateModal.vue`
-- [ ] `components/position/candidate/EvaluationsModal.vue`
-- [ ] `components/position/candidate/RequestEvaluationModal.vue`
-- [ ] `components/position/candidate/ShareModal.vue`
-- [ ] `components/position/candidate/StoreModal.vue`
-- [ ] `components/position/candidate/action/Card.vue`
-- [ ] `components/position/candidate/action/Dropdown.vue`
-- [ ] `components/position/candidate/action/StoreModal.vue`
-- [ ] `components/position/candidate/action/UpdateModal.vue`
-- [ ] `components/position/candidate/evaluation/Badge.vue`
-- [ ] `components/position/candidate/evaluation/Item.vue`
-- [ ] `components/position/candidate/evaluation/State.vue`
-- [ ] `components/position/candidate/priority/Dropdown.vue`
-- [ ] `components/position/candidate/score/Badge.vue`
-- [ ] `components/position/candidate/score/Failed.vue`
-- [ ] `components/position/candidate/score/FailedBadge.vue`
-- [ ] `components/position/candidate/score/Info.vue`
-- [ ] `components/position/candidate/score/Popover.vue`
-- [ ] `components/position/kanban/Card.vue`
-- [ ] `components/position/kanban/Column.vue`
-- [ ] `components/position/kanban/ColumnSettingsDropdown.vue`
-- [ ] `components/position/kanban/FilterModal.vue`
-- [ ] `components/position/kanban/MoveModal.vue`
-- [ ] `components/position/kanban/SettingsDropdown.vue`
-- [ ] `components/position/kanban/Table.vue`
-- [ ] `components/position/processStep/SetOrderModal.vue`
-- [ ] `components/position/processStep/StoreModal.vue`
-- [ ] `components/position/processStep/UpdateModal.vue`
-- [ ] `components/processStep/StoreModal.vue`
-- [ ] `components/processStep/UpdateModal.vue`
+- [x] `components/interview/ActionSelect.vue`
+- [x] `components/interview/DetailModal.vue`
+- [x] `components/interview/GenerateModal.vue`
+- [x] `components/interview/List.vue`
+- [x] `components/interview/Structure.vue`
+- [x] `components/interview/generate/History.vue`
+- [x] `components/interview/generate/Preview.vue`
+- [x] `components/position/candidate/DetailInfo.vue`
+- [x] `components/position/candidate/DetailModal.vue`
+- [x] `components/position/candidate/EvaluateModal.vue`
+- [x] `components/position/candidate/EvaluationsModal.vue`
+- [x] `components/position/candidate/RequestEvaluationModal.vue`
+- [x] `components/position/candidate/ShareModal.vue`
+- [x] `components/position/candidate/StoreModal.vue`
+- [x] `components/position/candidate/action/Card.vue`
+- [x] `components/position/candidate/action/Dropdown.vue`
+- [x] `components/position/candidate/action/StoreModal.vue`
+- [x] `components/position/candidate/action/UpdateModal.vue`
+- [x] `components/position/candidate/evaluation/Badge.vue`
+- [x] `components/position/candidate/evaluation/Item.vue`
+- [x] `components/position/candidate/evaluation/State.vue`
+- [x] `components/position/candidate/priority/Dropdown.vue`
+- [x] `components/position/candidate/score/Badge.vue`
+- [x] `components/position/candidate/score/Failed.vue`
+- [x] `components/position/candidate/score/FailedBadge.vue`
+- [x] `components/position/candidate/score/Info.vue`
+- [x] `components/position/candidate/score/Popover.vue`
+- [x] `components/position/kanban/Card.vue`
+- [x] `components/position/kanban/Column.vue`
+- [x] `components/position/kanban/ColumnSettingsDropdown.vue`
+- [x] `components/position/kanban/FilterModal.vue`
+- [x] `components/position/kanban/MoveModal.vue`
+- [x] `components/position/kanban/SettingsDropdown.vue`
+- [x] `components/position/kanban/Table.vue`
+- [x] `components/position/processStep/SetOrderModal.vue`
+- [x] `components/position/processStep/StoreModal.vue`
+- [x] `components/position/processStep/UpdateModal.vue`
+- [x] `components/processStep/StoreModal.vue`
+- [x] `components/processStep/UpdateModal.vue`
 
 ## 5. Remaining app pages
 
@@ -132,16 +132,16 @@ Temporary file, deleted in the last commit. An item is ticked only when it is re
 - [ ] `components/advertisement/form/Publications.vue`
 - [ ] `components/advertisement/generate/History.vue`
 - [ ] `components/advertisement/generate/Preview.vue`
-- [ ] `components/candidate/DuplicateAlert.vue`
-- [ ] `components/candidate/MergeForm.vue`
-- [ ] `components/candidate/StoreModal.vue`
-- [ ] `components/candidate/detail/EditModal.vue`
-- [ ] `components/candidate/detail/Info.vue`
-- [ ] `components/candidate/detail/Tabs.vue`
-- [ ] `components/candidate/evaluation/List.vue`
-- [ ] `components/candidate/form/Experience.vue`
-- [ ] `components/candidate/source/Badge.vue`
-- [ ] `components/candidate/source/List.vue`
+- [x] `components/candidate/DuplicateAlert.vue`
+- [x] `components/candidate/MergeForm.vue`
+- [x] `components/candidate/StoreModal.vue`
+- [x] `components/candidate/detail/EditModal.vue`
+- [x] `components/candidate/detail/Info.vue`
+- [x] `components/candidate/detail/Tabs.vue`
+- [x] `components/candidate/evaluation/List.vue`
+- [x] `components/candidate/form/Experience.vue`
+- [x] `components/candidate/source/Badge.vue`
+- [x] `components/candidate/source/List.vue`
 - [ ] `components/company/contact/StoreModal.vue`
 - [ ] `components/company/contact/UpdateModal.vue`
 - [ ] `components/company/invitation/StoreModal.vue`
@@ -265,9 +265,9 @@ Temporary file, deleted in the last commit. An item is ticked only when it is re
 
 ## Text
 
-- [ ] `i18n/locales/en.json` (30 emoji keys)
-- [ ] `i18n/locales/cs.json` (30 emoji keys)
-- [ ] `functions/select.ts` (star options)
+- [x] `i18n/locales/en.json` (30 emoji keys)
+- [x] `i18n/locales/cs.json` (30 emoji keys)
+- [x] `functions/select.ts` (star options)
 
 ## Baseline
 

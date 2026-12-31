@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-2">
-    <h3 class="text-sm font-medium text-gray-900">
+    <h3 class="text-sm font-medium text-content">
       {{ $t('modal.interview.generate.history') }}
     </h3>
 
@@ -12,13 +12,13 @@
         <button
           type="button"
           :class="[
-            'w-full rounded-md px-3 py-2 text-left text-sm ring-1 ring-inset disabled:cursor-not-allowed',
-            versionIndex === index ? 'bg-primary-50 ring-primary-300' : 'bg-white ring-gray-200 hover:bg-gray-50',
+            'w-full rounded-control px-3 py-2 border text-left text-sm disabled:cursor-not-allowed',
+            versionIndex === index ? 'border-accent bg-accent-surface' : 'border-strong bg-surface hover:bg-raised',
           ]"
           :disabled="disabled"
           @click="index = versionIndex"
         >
-          <span class="flex items-center justify-between gap-2 font-medium text-gray-900">
+          <span class="flex items-center justify-between gap-2 font-medium text-content">
             {{ $t('modal.interview.generate.version', { number: versionIndex + 1 }) }}
             <CommonBadge
               v-if="version.id === currentVersionId"
@@ -26,12 +26,12 @@
               variant="success"
             />
           </span>
-          <span class="block text-gray-500 line-clamp-2 break-words">
+          <span class="block text-muted line-clamp-2 break-words">
             {{ getInterviewVersionLabel(version, t) }}
           </span>
           <span
             v-if="version.user"
-            class="block text-xs text-gray-400"
+            class="block text-xs text-subtle"
           >
             {{ version.user.fullName }}
           </span>

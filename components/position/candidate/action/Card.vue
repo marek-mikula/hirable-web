@@ -1,23 +1,27 @@
 <template>
-  <div class="text-left w-full py-2 px-2.5 bg-white rounded-md border border-gray-300 space-y-2">
-    <div class="flex items-center space-x-2">
+  <div class="w-full space-y-1 rounded-control border border-strong bg-raised px-2.5 py-2 text-left">
+    <div class="flex items-center gap-1.5">
       <FormCheckbox
         v-if="allowSelect"
         :name="`action-select-${action.id}`"
         @click.stop
         @change="onSelect"
       />
-      <span class="truncate text-sm font-medium flex-1 min-w-0">
+      <component
+        :is="positionCandidateActionIcons[action.type]"
+        class="size-4 shrink-0 text-muted"
+      />
+      <span class="min-w-0 flex-1 truncate text-control font-medium">
         {{ getActionName(action) }}
       </span>
     </div>
     <p
       v-if="details.length > 0"
-      class="text-sm"
+      class="text-xs text-muted"
     >
       {{ details.join(' • ') }}
     </p>
-    <p class="text-xs text-gray-400">
+    <p class="text-xs text-subtle">
       <span v-tooltip="$t('model.common.updatedAt') + ': ' + $formatter.datetime(action.updatedAt)">
         {{ $formatter.fromNow(action.updatedAt) }}
       </span>
@@ -28,6 +32,7 @@
 <script lang="ts" setup>
 import type { PositionCandidateAction } from '~/repositories/resources'
 import { getActionName } from '~/functions/action'
+import { positionCandidateActionIcons } from '~/config/icons'
 import { ACTION_TYPE } from '~/types/enums'
 
 const props = defineProps<{

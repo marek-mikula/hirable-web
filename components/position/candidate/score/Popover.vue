@@ -8,21 +8,21 @@
     </template>
 
     <template #popover>
-      <div class="max-w-md flex-auto overflow-hidden rounded-xl bg-white shadow ring-1 ring-gray-200">
-        <div class="divide-y divide-gray-200">
-          <div class="p-3 text-sm text-gray-900 font-semibold flex items-center space-x-2 bg-gray-100">
+      <div class="floating-panel max-w-md flex-auto overflow-hidden">
+        <div class="divide-y divide-strong">
+          <div class="p-3.5 text-sm text-content font-semibold flex items-center space-x-2 ">
             <span class="flex-1 min-w-0">
               {{ $t('model.positionCandidate.score') }}
             </span>
-            <SparklesIcon class="shrink-0 size-5" />
+            <SparklesIcon class="shrink-0 size-4.5" />
           </div>
           <PositionCandidateScoreInfo
             :position-candidate="positionCandidate"
-            class="p-3"
+            class="p-3.5"
             compact
           />
-          <div class="p-3 text-sm text-gray-500 flex">
-            <InformationCircleIcon class="shrink-0 size-5 mr-1" />
+          <div class="p-3.5 text-sm text-muted flex">
+            <InformationCircleIcon class="shrink-0 size-4.5 mr-1" />
             {{ $t('component.candidate.score.info') }}
           </div>
         </div>

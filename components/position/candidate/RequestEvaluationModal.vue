@@ -3,6 +3,7 @@
     v-if="positionCandidate"
     :open="opened"
     :title="$t('model.positionCandidate.otherActions.requestEvaluation')"
+    :title-icon="positionCandidateOtherActionIcons.requestEvaluation"
     width="xl"
     @close="close"
     @hidden="clear"
@@ -12,7 +13,7 @@
         id="position-candidate-request-evaluation-form"
         v-slot="{ isLoading, firstError }"
         :handler="handler"
-        class="divide-y divide-gray-200"
+        class="divide-y divide-strong"
       >
         <div class="p-4 space-y-3">
           <CommonAlert
@@ -59,6 +60,7 @@
 </template>
 
 <script setup lang="ts">
+import { positionCandidateOtherActionIcons } from '~/config/icons'
 import type { PositionCandidate, PositionCandidateEvaluationShow } from '~/repositories/resources'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { SearchMultiSelectExpose } from '~/types/components/form/searchMultiSelect.types'

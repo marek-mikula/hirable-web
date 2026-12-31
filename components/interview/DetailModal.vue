@@ -46,7 +46,7 @@
         v-else-if="interview && interview.currentVersion"
         class="p-3 lg:p-4 space-y-4"
       >
-        <div class="flex flex-wrap items-center gap-2 text-sm text-gray-600">
+        <div class="flex flex-wrap items-center gap-2 text-sm text-muted">
           <CommonBadge
             :label="interview.interviewType.label"
             variant="secondary"
@@ -70,14 +70,14 @@
           @change="linkAction"
         />
 
-        <div class="flex gap-1 border-b border-gray-200">
+        <div class="flex w-fit max-w-full gap-1 overflow-x-auto rounded-control border border-line bg-canvas p-1">
           <button
             v-for="tab in tabs"
             :key="tab"
             type="button"
             :class="[
-              '-mb-px px-3 py-2 text-sm font-medium border-b-2',
-              tab === activeTab ? 'border-primary-600 text-primary-700' : 'border-transparent text-gray-500 hover:text-gray-700',
+              'min-h-11 shrink-0 rounded-lg px-3.5 py-1.75 text-sm font-medium lg:min-h-0',
+              tab === activeTab ? 'bg-raised text-content' : 'text-muted hover:text-content',
             ]"
             @click="activeTab = tab"
           >
@@ -147,34 +147,34 @@
         >
           <p
             v-if="interview.result === null"
-            class="text-sm text-gray-500"
+            class="text-sm text-muted"
           >
             {{ $t('modal.interview.detail.resultHidden') }}
           </p>
 
           <template v-else>
             <dl class="grid grid-cols-3 gap-3 text-sm">
-              <div class="rounded-md border border-gray-200 p-3">
-                <dt class="text-gray-500">
+              <div class="rounded-card border border-line bg-surface p-3.5">
+                <dt class="text-muted">
                   {{ $t('model.interview.total') }}
                 </dt>
-                <dd class="text-2xl font-semibold text-gray-900">
+                <dd class="text-title font-semibold text-content">
                   {{ formatInterviewScore(interview.result.total) }}
                 </dd>
               </div>
-              <div class="rounded-md border border-gray-200 p-3">
-                <dt class="text-gray-500">
+              <div class="rounded-card border border-line bg-surface p-3.5">
+                <dt class="text-muted">
                   {{ $t('model.interview.coverage') }}
                 </dt>
-                <dd class="text-2xl font-semibold text-gray-900">
+                <dd class="text-title font-semibold text-content">
                   {{ interview.result.coverage }} %
                 </dd>
               </div>
-              <div class="rounded-md border border-gray-200 p-3">
-                <dt class="text-gray-500">
+              <div class="rounded-card border border-line bg-surface p-3.5">
+                <dt class="text-muted">
                   {{ $t('model.interview.scorecards') }}
                 </dt>
-                <dd class="text-2xl font-semibold text-gray-900">
+                <dd class="text-title font-semibold text-content">
                   {{ interview.result.scorecards }}
                 </dd>
               </div>
@@ -189,18 +189,18 @@
             <section
               v-for="submittedScorecard in interview.scorecards ?? []"
               :key="submittedScorecard.id"
-              class="rounded-md border border-gray-200 p-3 text-sm space-y-1"
+              class="space-y-1 rounded-card border border-line bg-surface p-3.5 text-sm"
             >
-              <h3 class="font-medium text-gray-900">
+              <h3 class="font-medium text-content">
                 {{ submittedScorecard.user.fullName }}
               </h3>
               <p
                 v-if="submittedScorecard.note"
-                class="text-gray-600 whitespace-pre-line"
+                class="text-muted whitespace-pre-line"
               >
                 {{ submittedScorecard.note }}
               </p>
-              <ul class="text-gray-600">
+              <ul class="text-muted">
                 <li
                   v-for="answer in submittedScorecard.answers.filter(item => item.note)"
                   :key="answer.key"

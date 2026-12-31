@@ -54,7 +54,8 @@ describe('candidate evaluation list', () => {
     })
 
     expect(wrapper.text()).toContain('Filled')
-    expect(wrapper.text()).toContain('⭐⭐⭐')
+    expect(wrapper.find('[role="img"]').attributes('aria-label')).toBe('3/5')
+    expect(wrapper.findAll('[role="img"] svg')).toHaveLength(3)
     expect(wrapper.text()).toContain('Strong communicator')
     expect(wrapper.text()).toContain('Evaluated on')
   })

@@ -72,7 +72,7 @@ const emit = defineEmits<{
 }>()
 
 const spinnerVariant = computed<SpinnerVariant>(() => {
-  return ['secondary', 'blank'].includes(props.variant) ? 'secondary' : 'solid'
+  return ['primary', 'danger', 'success'].includes(props.variant) ? 'solid' : 'secondary'
 })
 
 const iconSize = computed<string>(() => {
@@ -133,6 +133,12 @@ const classList = computed<string>(() => {
       break
     case 'success':
       items.push('border-transparent bg-success-solid text-on-solid hover:bg-success-solid-hover')
+      break
+    case 'dangerOutline':
+      items.push('border-danger/30 text-danger hover:bg-danger/15')
+      break
+    case 'warningOutline':
+      items.push('border-warning/35 text-warning hover:bg-warning/15')
       break
     case 'blank':
       items.push('border-transparent text-muted hover:bg-raised hover:text-content')
