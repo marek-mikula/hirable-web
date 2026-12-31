@@ -2,6 +2,7 @@
   <CommonModal
     :open="opened"
     :title="$t('model.positionCandidate.otherActions.evaluate')"
+    :title-icon="positionCandidateOtherActionIcons.evaluate"
     width="full"
     @close="close"
     @hidden="clear"
@@ -48,7 +49,7 @@
             id="position-candidate-evaluate-form"
             v-slot="{ isLoading, firstError }"
             :handler="handler"
-            class="sticky top-5 bg-white divide-y divide-gray-200 border border-gray-200 shadow-xs rounded-md"
+            class="sticky top-5 bg-surface divide-y divide-line border border-line rounded-control"
           >
             <div class="p-4 space-y-3">
               <FormTextarea
@@ -92,6 +93,7 @@
 </template>
 
 <script setup lang="ts">
+import { positionCandidateOtherActionIcons } from '~/config/icons'
 import type {
   CandidateShow,
   PositionCandidate,

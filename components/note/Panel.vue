@@ -1,9 +1,10 @@
 <template>
-  <div class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200 divide-y divide-gray-200">
-    <div class="p-3 flex items-center gap-2 bg-gray-100">
-      <h2 class="flex-1 min-w-0 truncate font-semibold text-gray-900">
-        {{ $t('model.note.title') }}
-      </h2>
+  <div class="overflow-hidden rounded-section border border-line bg-surface">
+    <div class="border-t border-line flex min-h-13 items-center gap-2 px-4.5 pt-2 pb-1 first:border-t-0 lg:min-h-0 lg:pt-4 lg:pb-2">
+      <CommonSectionTitle
+        class="flex-1"
+        :title="$t('model.note.title')"
+      />
       <CommonBadge
         v-if="notes.length > 0"
         variant="secondary"
@@ -11,7 +12,7 @@
       />
     </div>
 
-    <div class="p-3">
+    <div class="px-4.5 py-1.75">
       <NoteForm
         :notable-type="notableType"
         :notable-id="notableId"
@@ -32,14 +33,14 @@
 
     <p
       v-else-if="notes.length === 0"
-      class="p-4 text-center text-sm text-gray-500"
+      class="p-4 text-center text-sm text-muted"
     >
       {{ $t('component.note.empty') }}
     </p>
 
     <div
       v-else
-      class="divide-y divide-gray-200"
+      class="divide-y divide-line"
     >
       <NoteItem
         v-for="note in notes"

@@ -9,7 +9,7 @@
     <template #content>
       <form
         v-if="data"
-        class="divide-y divide-gray-200"
+        class="divide-y divide-strong"
         @submit.prevent="apply"
       >
         <div class="p-4 space-y-3">

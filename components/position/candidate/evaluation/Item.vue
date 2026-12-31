@@ -1,5 +1,5 @@
 <template>
-  <div class="rounded-md border border-gray-300 divide-y divide-gray-200">
+  <div class="divide-y divide-line rounded-card border border-line bg-surface">
     <div class="px-3 py-2 flex items-center space-x-2">
       <div class="flex-1 min-w-0">
         <div class="flex items-center space-x-2">
@@ -10,7 +10,7 @@
         </div>
         <small
           v-if="evaluation.user.id !== evaluation.creator.id"
-          class="text-xs text-gray-400"
+          class="text-xs text-subtle"
         >
           <span>{{ $t('model.positionCandidateEvaluation.creator') }}</span>:
           <span class="font-medium">{{ evaluation.creator.label }}</span>
@@ -24,14 +24,14 @@
     >
       <div>
         <FormLabel :label="$t('model.positionCandidateEvaluation.stars')" />
-        <div>
-          {{ '⭐'.repeat(evaluation.stars ?? 1) }}
+        <div class="mt-1">
+          <PositionCandidateEvaluationStars :stars="evaluation.stars ?? 1" />
         </div>
       </div>
 
       <div>
         <FormLabel :label="$t('model.positionCandidateEvaluation.evaluation')" />
-        <div class="bg-gray-50 rounded-md mt-2 p-2 border border-gray-200 text-sm">
+        <div class="mt-1.5 rounded-control border border-strong bg-raised p-2.5 text-sm">
           {{ evaluation.evaluation }}
         </div>
       </div>

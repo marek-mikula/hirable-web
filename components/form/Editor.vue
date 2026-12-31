@@ -10,20 +10,20 @@
 
     <div
       :class="[
-        'rounded-md shadow-xs ring-1 ring-inset focus-within:ring-2 focus-within:ring-inset',
-        error ? 'ring-red-300 focus-within:ring-red-600' : 'ring-gray-300 focus-within:ring-primary-600',
-        disabled ? 'opacity-75 cursor-not-allowed' : '',
+        'field-control overflow-hidden p-0',
+        error ? 'field-control-error' : '',
+        disabled ? 'cursor-not-allowed border-strong' : '',
       ]"
     >
-      <div class="flex flex-wrap items-center gap-1 border-b border-gray-200 p-1">
+      <div class="flex flex-wrap items-center gap-1 border-b border-strong bg-raised/50 p-1">
         <button
           v-for="tool in tools"
           :key="tool.key"
           v-tooltip="$t(tool.label)"
           type="button"
           :class="[
-            'rounded-md p-1 text-gray-500 hover:bg-gray-100 hover:text-gray-900 disabled:opacity-50 disabled:cursor-not-allowed',
-            tool.isActive() ? 'bg-gray-100 text-primary-600' : '',
+            'touch-target flex items-center justify-center rounded-item p-1 hover:bg-raised hover:text-content disabled:cursor-not-allowed disabled:text-subtle',
+            tool.isActive() ? 'bg-accent-surface text-accent' : 'text-muted',
           ]"
           :disabled="disabled || !editor"
           @click="tool.handler"
@@ -37,7 +37,7 @@
 
       <div
         v-if="linkFormOpened"
-        class="flex items-center gap-2 border-b border-gray-200 p-2"
+        class="flex items-center gap-2 border-b border-strong p-2"
       >
         <input
           ref="linkInput"
@@ -45,7 +45,7 @@
           type="url"
           name="editorLink"
           :placeholder="$t('form.editor.linkPlaceholder')"
-          class="block w-full rounded-md border-0 py-1 shadow-xs ring-1 ring-inset ring-gray-300 focus:ring-2 focus:ring-inset focus:ring-primary-600 text-sm"
+          class="field-control field-control-sm block w-full"
           @keydown.enter.prevent="applyLink"
         >
         <CommonButton
@@ -69,19 +69,10 @@
       />
     </div>
 
-    <p
-      v-if="error"
-      class="text-xs text-red-400"
-    >
-      {{ error }}
-    </p>
-
-    <p
-      v-else-if="hint"
-      class="text-xs text-gray-400"
-    >
-      {{ hint }}
-    </p>
+    <FormMessage
+      :error="error"
+      :hint="hint"
+    />
   </div>
 </template>
 

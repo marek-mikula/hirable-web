@@ -24,32 +24,18 @@ export default defineNuxtConfig({
     head: {
       charset: 'utf-8',
       viewport: 'width=device-width, initial-scale=1',
+      htmlAttrs: {
+        class: 'bg-canvas',
+      },
+      meta: [
+        { name: 'color-scheme', content: 'dark' },
+        { name: 'theme-color', content: '#0a101c' },
+      ],
       link: [
-        {
-          rel: 'icon',
-          href: 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%2210 0 100 100%22><text y=%22.90em%22 font-size=%2290%22>🪑</text></svg>',
-        },
-        // {
-        //     rel: 'apple-touch-icon',
-        //     sizes: '180x180',
-        //     href: '/favicon/apple-touch-icon.png'
-        // },
-        // {
-        //     rel: 'icon',
-        //     type: 'image/png',
-        //     sizes: '32x32',
-        //     href: '/favicon/favicon-32x32.png'
-        // },
-        // {
-        //     rel: 'icon',
-        //     type: 'image/png',
-        //     sizes: '16x16',
-        //     href: '/favicon/favicon-16x16.png'
-        // },
-        // {
-        //     rel: 'manifest',
-        //     href: '/favicon/site.webmanifest'
-        // },
+        { rel: 'icon', type: 'image/svg+xml', href: '/favicon/favicon.svg' },
+        { rel: 'icon', type: 'image/x-icon', sizes: '48x48', href: '/favicon/favicon.ico' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/favicon/apple-touch-icon.png' },
+        { rel: 'manifest', href: '/favicon/site.webmanifest' },
       ],
     },
   },

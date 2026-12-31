@@ -16,7 +16,7 @@
         <!-- select for native input validation -->
         <select
           v-model="model"
-          class="absolute block w-full rounded-md border-0 py-1.5 ring-1 ring-inset ring-gray-300 focus:ring-0 focus:ring-primary-600 text-sm"
+          class="absolute inset-0 size-full opacity-0"
           tabindex="-1"
           :required="required"
           :disabled="disabled"
@@ -33,8 +33,8 @@
           :name="name"
           type="button"
           :class="[
-            'relative w-full cursor-default rounded-md bg-white py-1.5 pl-3 pr-8 text-left text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 focus:outline-hidden focus:ring-2 focus:ring-primary-600 text-sm disabled:opacity-75 disabled:cursor-not-allowed',
-            error ? 'text-red-900 ring-red-300 focus:ring-red-600' : 'text-gray-900 ring-gray-300 focus:ring-primary-600',
+            'field-control relative w-full pr-8 text-left',
+            error ? 'field-control-error' : '',
           ]"
           :disabled="disabled"
           @click="toggle"
@@ -46,7 +46,7 @@
 
           <!-- select-like icon -->
           <span class="pointer-events-none absolute inset-y-0 right-0 flex items-center pr-2">
-            <ChevronUpDownIcon :class="[error ? 'text-red-900' : 'text-gray-400', 'size-5']" />
+            <ChevronUpDownIcon :class="[error ? 'text-danger' : 'text-muted', 'size-5']" />
           </span>
         </button>
       </div>
@@ -54,32 +54,21 @@
       <slot name="after" />
     </div>
 
-    <!-- error container -->
-    <p
-      v-if="error"
-      class="text-xs text-red-400"
-    >
-      {{ error }}
-    </p>
-
-    <!-- hint container -->
-    <p
-      v-else-if="hint"
-      class="text-xs text-gray-400"
-    >
-      {{ hint }}
-    </p>
+    <FormMessage
+      :error="error"
+      :hint="hint"
+    />
 
     <teleport to="body">
       <ul
         v-if="opened"
         ref="listElement"
-        class="absolute z-[125] mt-1 max-h-60 w-full overflow-auto rounded-md bg-white p-1 text-base border border-gray-200 shadow-xs focus:outline-hidden sm:text-sm"
+        class="floating-panel absolute z-[125] mt-1 max-h-60 w-full overflow-auto p-1.25 text-sm focus:outline-hidden"
         tabindex="-1"
         role="listbox"
       >
         <!-- search input element -->
-        <li class="sticky -top-1 z-[125]">
+        <li class="sticky -top-1.25 z-[125]">
           <input
             ref="searchElement"
             v-model="search"
@@ -87,17 +76,17 @@
             tabindex="0"
             name="q"
             :placeholder="minQuery ? $t('form.select.searchMin', { n: minQuery }) : $t('form.select.search')"
-            class="block w-[calc(100%+0.5rem)] focus:ring-0 focus:border-gray-200 text-sm py-1.5 px-3 text-gray-700 bg-white border-0 border-b border-gray-200 sticky -top-1 -mt-1 mb-1 -mx-1 z-[125] placeholder-gray-400 focus:outline-hidden"
+            class="sticky -top-1.25 z-[125] -mx-1.25 -mt-1.25 mb-1.25 block min-h-11 w-[calc(100%+0.625rem)] border-0 border-b border-strong bg-overlay px-3.5 py-2 text-base text-content focus:border-accent focus:outline-hidden focus:ring-0 lg:min-h-9 lg:text-control"
           >
         </li>
 
         <!-- create option -->
         <li
           v-if="allowCreate && search"
-          class="group/option text-gray-900 relative cursor-pointer select-none py-1.5 px-2 pr-7 rounded-md hover:bg-gray-50"
+          class="group/option relative cursor-pointer select-none rounded-item px-2.5 py-3.25 pr-7 text-control text-muted hover:bg-raised hover:text-content lg:py-2"
           @click="handleCreate"
         >
-          <span class="block text-sm">
+          <span class="block">
             {{ $t('form.select.create', { item: search }) }}
           </span>
           <span class="absolute inset-y-0 right-0 flex items-center pr-2">
@@ -107,7 +96,7 @@
 
         <li
           v-if="loading"
-          class="text-gray-900 py-1.5 px-2 text-sm"
+          class="px-2.5 py-2 text-control text-muted"
         >
           <CommonLoader />
         </li>
@@ -116,7 +105,7 @@
           <li
             v-for="option in options"
             :key="option.value"
-            class="group/option text-gray-900 relative cursor-pointer select-none py-1.5 px-2 pr-7 rounded-md hover:bg-gray-50"
+            class="group/option relative cursor-pointer select-none rounded-item px-2.5 py-3.25 pr-7 text-control text-muted hover:bg-raised hover:text-content lg:py-2"
             role="option"
             @click="handleClick(option)"
           >
@@ -125,7 +114,7 @@
               :option="option"
               :is-selected="isSelected"
             >
-              <span :class="[isSelected(option) ? 'font-semibold' : '', 'block text-sm']">
+              <span :class="[isSelected(option) ? 'font-medium text-content' : '', 'block']">
                 {{ translateOption(option) }}
               </span>
             </slot>
@@ -133,7 +122,7 @@
             <!-- selected checkmark -->
             <span
               v-show="isSelected(option)"
-              class="text-primary-600 absolute inset-y-0 right-0 flex items-center pr-2"
+              class="text-accent absolute inset-y-0 right-0 flex items-center pr-2"
             >
               <CheckIcon class="size-5" />
             </span>
@@ -144,13 +133,13 @@
         <template v-else>
           <li
             v-if="search && (! minQuery || search.length >= minQuery)"
-            class="text-gray-900 py-1.5 px-2 text-sm"
+            class="px-2.5 py-2 text-control text-muted"
           >
             {{ $t('form.select.noOptionsQuery', { q: search }) }}
           </li>
           <li
             v-else
-            class="text-gray-900 py-1.5 px-2 text-sm"
+            class="px-2.5 py-2 text-control text-muted"
           >
             {{ $t('form.select.noOptions') }}
           </li>

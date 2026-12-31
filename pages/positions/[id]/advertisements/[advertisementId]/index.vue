@@ -10,13 +10,13 @@
     />
 
     <div class="col-span-1 flex flex-col gap-3 lg:gap-4 min-w-0">
-      <div class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200">
-        <div class="p-3 bg-gray-100 border-b border-gray-200">
-          <h2 class="font-semibold text-gray-900">
+      <div class="overflow-hidden rounded-section border border-line bg-surface">
+        <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+          <h2 class="text-section font-semibold text-content">
             {{ $t('model.advertisement.sections.publications') }}
           </h2>
         </div>
-        <div class="p-3 text-sm text-gray-700">
+        <div class="px-4.5 pt-1 pb-4 text-sm text-muted">
           <AdvertisementPublicationList
             :advertisement-validity="advertisement"
             :publications="advertisement.publications"

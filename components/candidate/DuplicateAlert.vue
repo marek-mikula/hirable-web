@@ -1,12 +1,12 @@
 <template>
   <div
     v-if="duplicates.length > 0"
-    class="rounded-md border border-yellow-300 bg-yellow-50 p-3 space-y-2"
+    class="rounded-control border border-warning/30 bg-warning/10 p-3 space-y-2"
   >
-    <p class="text-sm font-medium text-yellow-800">
+    <p class="text-sm font-medium text-warning">
       {{ $t('component.candidate.duplicates.title') }}
     </p>
-    <ul class="divide-y divide-yellow-200">
+    <ul class="divide-y divide-warning/30">
       <li
         v-for="duplicate in duplicates"
         :key="duplicate.id"
@@ -16,7 +16,7 @@
           <CommonLink :to="`/candidates/${duplicate.id}`">
             {{ duplicate.fullName }}
           </CommonLink>
-          <p class="truncate text-xs text-gray-500">
+          <p class="truncate text-xs text-muted">
             {{ duplicate.email }} · {{ duplicate.phone }}
           </p>
         </div>

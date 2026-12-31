@@ -11,7 +11,7 @@
       >
         <NuxtLink
           :to="item.to"
-          :class="[isRoute(item.route) ? 'bg-primary-50 text-primary-600' : 'text-gray-700 hover:text-primary-600', 'group flex items-center gap-x-2 rounded-md p-2 text-sm font-medium focus-visible:outline-0 focus-visible:ring focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary-600']"
+          :class="[isRoute(item.route) ? 'bg-accent-surface text-accent' : 'text-muted hover:text-accent', 'group flex min-h-11 items-center gap-x-2 rounded-control p-2 text-sm font-medium lg:min-h-0']"
         >
           <component
             :is="item.icon"

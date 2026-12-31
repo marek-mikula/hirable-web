@@ -7,22 +7,25 @@
       v-for="evaluation in evaluations"
       :key="evaluation.id"
       :evaluation="evaluation"
-      class="bg-white"
+      class="bg-surface"
     >
       <template #actions>
         <div class="shrink-0 flex flex-col items-end text-sm">
-          <CommonLink :to="getEvaluationPositionLink(evaluation)">
+          <CommonLink
+            class="touch-area"
+            :to="getEvaluationPositionLink(evaluation)"
+          >
             {{ evaluation.position.name }}
           </CommonLink>
           <small
             v-if="evaluation.state === EVALUATION_STATE.FILLED"
-            class="text-xs text-gray-400"
+            class="text-xs text-subtle"
           >
             {{ $t('component.candidate.evaluations.filledAt', { date: $formatter.date(evaluation.updatedAt) }) }}
           </small>
           <small
             v-else-if="evaluation.fillUntil"
-            class="text-xs text-gray-400"
+            class="text-xs text-subtle"
           >
             {{ $t('model.positionCandidateEvaluation.fillUntil') }}: {{ $formatter.date(evaluation.fillUntil) }}
           </small>
@@ -32,7 +35,7 @@
   </div>
   <p
     v-else
-    class="p-4 text-center text-sm text-gray-500 bg-white rounded-md border border-gray-200"
+    class="rounded-section border border-dashed border-strong px-4 py-8 text-center text-sm text-muted"
   >
     {{ $t('component.candidate.evaluations.empty') }}
   </p>

@@ -12,7 +12,7 @@
     </template>
 
     <template #list="{ close }">
-      <CommonDropdownMenu>
+      <CommonDropdownMenu width="w-60">
         <template
           v-if="showMenu1"
           #menu1
@@ -22,6 +22,10 @@
             :key="action"
             @click="close(() => emit('createAction', action))"
           >
+            <component
+              :is="positionCandidateActionIcons[action]"
+              class="size-4 shrink-0"
+            />
             {{ $t(`model.positionCandidateAction.types.${action}`) }}
           </CommonDropdownButton>
         </template>
@@ -33,24 +37,40 @@
             v-if="policy.positionCandidateShare.store(props.positionCandidate, props.position)"
             @click="close(() => emit('share'))"
           >
+            <component
+              :is="positionCandidateOtherActionIcons.share"
+              class="size-4 shrink-0"
+            />
             {{ $t('model.positionCandidate.otherActions.share') }}
           </CommonDropdownButton>
           <CommonDropdownButton
             v-if="policy.positionCandidateEvaluation.request(props.positionCandidate, props.position)"
             @click="close(() => emit('requestEvaluation'))"
           >
+            <component
+              :is="positionCandidateOtherActionIcons.requestEvaluation"
+              class="size-4 shrink-0"
+            />
             {{ $t('model.positionCandidate.otherActions.requestEvaluation') }}
           </CommonDropdownButton>
           <CommonDropdownButton
             v-if="policy.positionCandidateEvaluation.store(props.positionCandidate, props.position)"
             @click="close(() => emit('evaluate'))"
           >
+            <component
+              :is="positionCandidateOtherActionIcons.evaluate"
+              class="size-4 shrink-0"
+            />
             {{ $t('model.positionCandidate.otherActions.evaluate') }}
           </CommonDropdownButton>
           <CommonDropdownButton
             v-if="policy.interview.store(props.positionCandidate, props.position)"
             @click="close(() => emit('generateInterview'))"
           >
+            <component
+              :is="positionCandidateOtherActionIcons.generateInterview"
+              class="size-4 shrink-0"
+            />
             {{ $t('model.positionCandidate.otherActions.generateInterview') }}
           </CommonDropdownButton>
         </template>
@@ -59,6 +79,10 @@
           #menu3
         >
           <CommonDropdownButton @click="close(() => emit('move'))">
+            <component
+              :is="positionCandidateOtherActionIcons.move"
+              class="size-4 shrink-0"
+            />
             {{ $t('model.positionCandidate.otherActions.move') }}
           </CommonDropdownButton>
         </template>
@@ -69,6 +93,7 @@
 
 <script setup lang="ts">
 import { BoltIcon } from '@heroicons/vue/24/outline'
+import { positionCandidateActionIcons, positionCandidateOtherActionIcons } from '~/config/icons'
 import { ACTION_TYPE } from '~/types/enums'
 import { getEnumValues } from '~/functions/common'
 import { isActionAllowedInStep } from '~/functions/action'

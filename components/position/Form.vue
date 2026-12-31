@@ -2,16 +2,17 @@
   <CommonForm
     id="position-form"
     v-slot="{ isLoading, firstError }"
-    class="divide-y divide-gray-200 border border-gray-200 rounded-md bg-white shadow-xs overflow-hidden"
+    class="overflow-hidden rounded-section border border-line bg-surface"
     :handler="handler"
   >
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.position.sections.info') }}
-      </h2>
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :icon="positionSectionIcons.info"
+        :title="$t('model.position.sections.info')"
+      />
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-6 lg:gap-4 gap-3">
       <FormInput
         v-model="data.name"
         class="col-span-6"
@@ -119,13 +120,14 @@
       />
     </div>
 
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.position.sections.roles') }}
-      </h2>
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :icon="positionSectionIcons.roles"
+        :title="$t('model.position.sections.roles')"
+      />
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-6 lg:gap-4 gap-3">
       <FormSearchMultiSelect
         ref="hiringManagersSelect"
         v-model="data.hiringManagers"
@@ -151,13 +153,14 @@
       />
     </div>
 
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.position.sections.approval') }}
-      </h2>
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :icon="positionSectionIcons.approval"
+        :title="$t('model.position.sections.approval')"
+      />
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-6 lg:gap-4 gap-3">
       <FormSearchMultiSelect
         ref="approversSelect"
         v-model="data.approvers"
@@ -223,13 +226,14 @@
       />
     </div>
 
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.position.sections.offer') }}
-      </h2>
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :icon="positionSectionIcons.offer"
+        :title="$t('model.position.sections.offer')"
+      />
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-6 lg:gap-4 gap-3">
       <FormCheckbox
         v-model="salarySpan"
         class="col-span-6"
@@ -342,13 +346,14 @@
       />
     </div>
 
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.position.sections.hardSkills') }}
-      </h2>
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :icon="positionSectionIcons.hardSkills"
+        :title="$t('model.position.sections.hardSkills')"
+      />
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-6 lg:gap-4 gap-3">
       <FormSelect
         v-model="data.minEducationLevel"
         class="col-span-6 md:col-span-3"
@@ -406,16 +411,17 @@
       />
     </div>
 
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.position.sections.softSkills.title') }}
-      </h2>
-      <p class="mt-1 text-sm text-gray-500">
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :icon="positionSectionIcons.softSkills"
+        :title="$t('model.position.sections.softSkills.title')"
+      />
+      <p class="mt-1 text-sm text-muted">
         {{ $t('model.position.sections.softSkills.subtitle') }}
       </p>
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-6 lg:gap-4 gap-3">
       <FormSlider
         v-model="data.organisationSkills"
         class="col-span-6"
@@ -472,16 +478,17 @@
       />
     </div>
 
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.position.sections.languageSkills.title') }}
-      </h2>
-      <p class="mt-1 text-sm text-gray-500">
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :icon="positionSectionIcons.languageSkills"
+        :title="$t('model.position.sections.languageSkills.title')"
+      />
+      <p class="mt-1 text-sm text-muted">
         {{ $t('model.position.sections.languageSkills.subtitle') }}
       </p>
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-6 lg:gap-4 gap-3">
       <FormSelect
         ref="languageSelect"
         v-model="language"
@@ -530,16 +537,17 @@
       </div>
     </div>
 
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.position.sections.recruitment.title') }}
-      </h2>
-      <p class="mt-1 text-sm text-gray-500">
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :icon="positionSectionIcons.recruitment"
+        :title="$t('model.position.sections.recruitment.title')"
+      />
+      <p class="mt-1 text-sm text-muted">
         {{ $t('model.position.sections.recruitment.subtitle') }}
       </p>
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-6 lg:gap-4 gap-3">
       <PositionFormRequirements
         v-model="data.requirements"
         class="col-span-6"
@@ -549,16 +557,17 @@
       />
     </div>
 
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.position.sections.share.title') }}
-      </h2>
-      <p class="mt-1 text-sm text-gray-500">
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :icon="positionSectionIcons.share"
+        :title="$t('model.position.sections.share.title')"
+      />
+      <p class="mt-1 text-sm text-muted">
         {{ $t('model.position.sections.share.subtitle') }}
       </p>
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-6 lg:gap-4 gap-3">
       <FormInput
         v-model="data.externName"
         class="col-span-6"
@@ -599,13 +608,14 @@
       />
     </div>
 
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.position.sections.other') }}
-      </h2>
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :icon="positionSectionIcons.other"
+        :title="$t('model.position.sections.other')"
+      />
     </div>
 
-    <div class="px-4 py-3 grid grid-cols-6 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-6 lg:gap-4 gap-3">
       <FormTags
         v-model="data.tags"
         class="col-span-6"
@@ -656,7 +666,7 @@
     </div>
 
     <!-- form buttons -->
-    <div class="px-4 py-3 flex items-center justify-end space-x-2">
+    <div class="px-4.5 pb-4.5 flex items-center justify-end space-x-2">
       <!-- save button -->
       <CommonButton
         v-if="formButtons.includes('save')"
@@ -708,6 +718,7 @@
 </template>
 
 <script setup lang="ts">
+import { positionSectionIcons } from '~/config/icons'
 import _ from 'lodash'
 import type { SelectOption } from '~/types/common'
 import type { FormHandler } from '~/types/components/common/form.types'

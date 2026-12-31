@@ -1,4 +1,4 @@
-export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'success' | 'blank'
+export type ButtonVariant = 'primary' | 'secondary' | 'danger' | 'success' | 'blank' | 'dangerOutline' | 'warningOutline'
 
 export type ButtonType = 'submit' | 'button'
 

@@ -260,10 +260,10 @@
       "cv": "Resume",
       "otherFiles": "Other files",
       "sections": {
-        "info": "📝 Basic information",
-        "links": "🔗 Links",
-        "experience": "💪 Experience",
-        "other": "🗂️ Other"
+        "info": "Basic information",
+        "links": "Links",
+        "experience": "Experience",
+        "other": "Other"
       },
       "firstSource": "First source",
       "lastSource": "Last source",
@@ -388,26 +388,26 @@
         "canceled": "Canceled"
       },
       "sections": {
-        "info": "📝 Basic information",
-        "offer": "💰 Offer",
-        "hardSkills": "💪 Hard skills",
+        "info": "Basic information",
+        "offer": "Offer",
+        "hardSkills": "Hard skills",
         "softSkills": {
-          "title": "🤝 Soft skills",
+          "title": "Soft skills",
           "subtitle": "Select the level of soft skills needed to perform the position - 0 = it doesn't matter at all, 100 = it is very important."
         },
         "languageSkills": {
-          "title": "🗣️ Language skills",
+          "title": "Language skills",
           "subtitle": "To add language skills, first select the desired language, then the language level, and click the \"Add\" button."
         },
-        "other": "🗂️ Other",
+        "other": "Other",
         "recruitment": {
-          "title": "🎯 Evaluation requirements",
+          "title": "Evaluation requirements",
           "subtitle": "Requirements the AI evaluates every candidate against. Mandatory requirements must be met, importance sets their weight."
         },
-        "roles": "👤 Roles",
-        "approval": "👍 Approval",
+        "roles": "Roles",
+        "approval": "Approval",
         "share": {
-          "title": "🔗 Sharing",
+          "title": "Sharing",
           "subtitle": "Attributes affecting sharing of position information outside the system."
         }
       },
@@ -468,17 +468,17 @@
       "evaluations": "Evaluations",
       "waitingEvaluation": "Waiting evaluation",
       "otherActions": {
-        "share": "📤 Share with hiring managers",
-        "evaluate": "⭐ Evaluate",
-        "requestEvaluation": "🙏 Request evaluation",
-        "move": "↔️ Move to step…",
-        "generateInterview": "✨ Prepare an interview with AI"
+        "share": "Share with hiring managers",
+        "evaluate": "Evaluate",
+        "requestEvaluation": "Request evaluation",
+        "move": "Move to step…",
+        "generateInterview": "Prepare an interview with AI"
       },
       "priorities": {
         "0": "None",
-        "1": "❗ - Low",
-        "2": "❗❗ - Medium",
-        "3": "❗❗❗ - High"
+        "1": "Low",
+        "2": "Medium",
+        "3": "High"
       },
       "scoreCoverage": "Coverage by evidence",
       "hurdleResult": "Mandatory requirements",
@@ -552,13 +552,13 @@
         "rejected": "Rejected"
       },
       "types": {
-        "interview": "💬 Interview",
-        "task": "✅ Task",
-        "assessmentCenter": "🏢 Assessment center",
-        "offer": "🤝 Offer",
-        "rejection": "❌ Rejection",
-        "custom": "⚙️ Custom",
-        "startOfWork": "💼 Start of work"
+        "interview": "Interview",
+        "task": "Task",
+        "assessmentCenter": "Assessment center",
+        "offer": "Offer",
+        "rejection": "Rejection",
+        "custom": "Custom",
+        "startOfWork": "Start of work"
       }
     },
     "note": {

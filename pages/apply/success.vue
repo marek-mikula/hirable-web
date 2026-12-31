@@ -19,7 +19,7 @@ const { t } = useI18n()
 useHead({
   title: () => t('page.applySuccess.title'),
   bodyAttrs: {
-    class: 'bg-gray-50',
+    class: 'bg-canvas',
   },
 })
 </script>

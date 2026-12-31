@@ -15,7 +15,7 @@ describe('position statistics funnel', () => {
       },
     })
 
-    const widths = wrapper.findAll('li .bg-primary-500').map(bar => bar.attributes('style'))
+    const widths = wrapper.findAll('li .bg-accent').map(bar => bar.attributes('style'))
 
     expect(widths).toEqual(['width: 100%;', 'width: 50%;', 'width: 0%;'])
     expect(wrapper.text()).toContain('50 %')
@@ -28,6 +28,6 @@ describe('position statistics funnel', () => {
       },
     })
 
-    expect(wrapper.find('li .bg-primary-500').attributes('style')).toBe('width: 0%;')
+    expect(wrapper.find('li .bg-accent').attributes('style')).toBe('width: 0%;')
   })
 })

@@ -1,14 +1,14 @@
 <template>
-  <div class="mx-auto max-w-screen-xl space-y-5 p-5">
-    <h1 class="text-3xl text-center font-bold tracking-tight text-gray-900">
+  <div class="mx-auto my-2.5 max-w-screen-xl space-y-5 rounded-panel border border-line bg-panel p-5">
+    <h1 class="text-center text-title font-semibold text-content">
       Components gallery
     </h1>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Buttons
     </h2>
 
-    <div class="flex items-center space-x-2">
+    <div class="flex flex-wrap items-center gap-2">
       <CommonButton
         :size="1"
         variant="primary"
@@ -46,7 +46,7 @@
       />
     </div>
 
-    <div class="flex items-center space-x-2">
+    <div class="flex flex-wrap items-center gap-2">
       <CommonButton
         :size="2"
         variant="primary"
@@ -84,7 +84,7 @@
       />
     </div>
 
-    <div class="flex items-center space-x-2">
+    <div class="flex flex-wrap items-center gap-2">
       <CommonButton
         :size="3"
         variant="primary"
@@ -122,7 +122,7 @@
       />
     </div>
 
-    <div class="flex items-center space-x-2">
+    <div class="flex flex-wrap items-center gap-2">
       <CommonButton
         :size="4"
         variant="primary"
@@ -160,7 +160,7 @@
       />
     </div>
 
-    <div class="flex items-center space-x-2">
+    <div class="flex flex-wrap items-center gap-2">
       <CommonButton
         :size="5"
         variant="primary"
@@ -198,7 +198,7 @@
       />
     </div>
 
-    <div class="flex items-center space-x-2">
+    <div class="flex flex-wrap items-center gap-2">
       <CommonButton
         variant="primary"
         label="Test"
@@ -226,7 +226,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Clipboard copy
     </h2>
 
@@ -238,7 +238,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Alerts
     </h2>
 
@@ -279,7 +279,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Loader
     </h2>
 
@@ -288,11 +288,11 @@
       <CommonLoader label="Custom loading text" />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Spinner
     </h2>
 
-    <div class="space-x-1 flex items-start">
+    <div class="flex flex-wrap items-start gap-4">
       <CommonSpinner
         variant="primary"
         size="size-10"
@@ -311,11 +311,11 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Indicator
     </h2>
 
-    <div class="space-x-1 flex items-start">
+    <div class="flex flex-wrap items-start gap-4">
       <CommonIndicator
         :number="0"
         variant="success"
@@ -377,7 +377,7 @@
       </CommonIndicator>
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Multiple file input
     </h2>
 
@@ -388,7 +388,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Single file input
     </h2>
 
@@ -414,7 +414,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Simple text input
     </h2>
 
@@ -445,7 +445,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Simple text area
     </h2>
 
@@ -476,7 +476,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Select
     </h2>
 
@@ -505,7 +505,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Multiple select
     </h2>
 
@@ -529,7 +529,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Search select
     </h2>
 
@@ -547,7 +547,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Suggest input
     </h2>
 
@@ -559,7 +559,7 @@
       />
     </div>
 
-    <h2 class="text-2xl font-bold tracking-tight text-gray-900">
+    <h2 class="text-base font-semibold text-content">
       Scale
     </h2>
 

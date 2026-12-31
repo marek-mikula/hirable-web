@@ -1,1 +1,1 @@
-export type SpinnerVariant = 'primary' | 'secondary' | 'danger' | 'success'
+export type SpinnerVariant = 'primary' | 'secondary' | 'danger' | 'success' | 'solid'

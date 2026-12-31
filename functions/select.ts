@@ -1,3 +1,4 @@
+import { StarIcon } from '@heroicons/vue/24/outline'
 import type { SelectOption } from '~/types/common'
 import {
   ACTION_TYPE,
@@ -5,6 +6,7 @@ import {
   LANGUAGE,
   OFFER_STATE,
 } from '~/types/enums'
+import { positionCandidateActionIcons } from '~/config/icons'
 import { getEnumValues } from '~/functions/common'
 import { isActionTriggerable } from '~/functions/action'
 
@@ -28,6 +30,7 @@ export function getActionOptions(): SelectOption<ACTION_TYPE>[] {
   return getEnumValues(ACTION_TYPE).map(action => ({
     value: action,
     label: `model.positionCandidateAction.types.${action}`,
+    icon: positionCandidateActionIcons[action],
     translate: true,
   }))
 }
@@ -47,6 +50,7 @@ export function getOfferStateOptions(): SelectOption<OFFER_STATE>[] {
 export function getStarsOptions(): SelectOption<number>[] {
   return [1, 2, 3, 4, 5].map(star => ({
     value: star,
-    label: star + ' ' + '⭐'.repeat(star),
+    label: String(star),
+    icon: StarIcon,
   }))
 }

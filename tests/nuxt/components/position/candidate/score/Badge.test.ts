@@ -11,11 +11,11 @@ function mountBadge(totalScore: number, hurdleResult: HURDLE_RESULT, hideTooltip
 
 describe('position candidate score badge', () => {
   it.each([
-    [85, HURDLE_RESULT.PASSED, 'Strong fit · 85', 'text-green-700'],
-    [65, HURDLE_RESULT.UNVERIFIED, 'Good fit · 65', 'text-blue-700'],
-    [45, HURDLE_RESULT.PASSED, 'Partial fit · 45', 'text-yellow-800'],
-    [20, HURDLE_RESULT.PASSED, 'Weak fit · 20', 'text-red-700'],
-    [90, HURDLE_RESULT.FAILED, 'Strong fit · 90', 'text-red-700'],
+    [85, HURDLE_RESULT.PASSED, 'Strong fit · 85', 'text-success'],
+    [65, HURDLE_RESULT.UNVERIFIED, 'Good fit · 65', 'text-info'],
+    [45, HURDLE_RESULT.PASSED, 'Partial fit · 45', 'text-warning'],
+    [20, HURDLE_RESULT.PASSED, 'Weak fit · 20', 'text-danger'],
+    [90, HURDLE_RESULT.FAILED, 'Strong fit · 90', 'text-danger'],
   ])('shows score %i with hurdle %s', async (totalScore, hurdleResult, label, colorClass) => {
     const wrapper = await mountBadge(totalScore, hurdleResult)
 

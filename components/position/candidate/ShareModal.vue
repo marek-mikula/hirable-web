@@ -3,6 +3,7 @@
     v-if="positionCandidate"
     :open="opened"
     :title="$t('model.positionCandidate.otherActions.share')"
+    :title-icon="positionCandidateOtherActionIcons.share"
     width="xl"
     @close="close"
     @hidden="clear"
@@ -21,7 +22,7 @@
 
       <div
         v-else
-        class="divide-y divide-gray-200"
+        class="divide-y divide-strong"
       >
         <CommonForm
           id="position-candidate-share-form"
@@ -54,13 +55,13 @@
           <div
             v-for="share in shares"
             :key="share.id"
-            class="px-3 py-2 rounded-md border border-gray-300 flex items-center space-x-2"
+            class="px-3 py-2 rounded-control border border-strong flex items-center space-x-2"
           >
             <div class="flex-1 min-w-0">
               <p class="text-sm font-medium">
                 {{ share.user.label }}
               </p>
-              <small class="text-xs text-gray-400">
+              <small class="text-xs text-subtle">
                 <span>{{ $t('model.positionCandidateShare.creator') }}</span>:
                 <span class="font-medium">{{ share.creator.label }}</span>
               </small>
@@ -82,6 +83,7 @@
 </template>
 
 <script setup lang="ts">
+import { positionCandidateOtherActionIcons } from '~/config/icons'
 import type { PositionCandidate, PositionCandidateShare } from '~/repositories/resources'
 import type { PositionCandidateShareModalExpose } from '~/types/components/position/candidate/shareModal.types'
 import type { FormHandler } from '~/types/components/common/form.types'

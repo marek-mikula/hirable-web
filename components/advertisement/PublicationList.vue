@@ -1,26 +1,26 @@
 <template>
   <ul
     v-if="publications.length > 0"
-    class="divide-y divide-gray-200 border border-gray-200 rounded-md"
+    class="divide-y divide-line border border-line rounded-control"
   >
     <li
       v-for="publication in publications"
       :key="publication.id"
       class="p-2 space-y-1"
     >
-      <p class="font-medium text-gray-900">
+      <p class="font-medium text-content">
         {{ publication.channel.name }}<template v-if="publication.label">
           · {{ publication.label }}
         </template>
       </p>
-      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-500">
+      <p class="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-muted">
         <span class="inline-flex items-center gap-1">
           <CalendarDaysIcon class="size-4 shrink-0" />
           <AdvertisementValidityRange :validity="getValidity(publication)" />
         </span>
         <span
           v-if="getValidity(publication).isLimitedByAdvertisement"
-          class="inline-flex items-center gap-1 text-amber-600"
+          class="inline-flex items-center gap-1 text-warning"
         >
           <ExclamationTriangleIcon class="size-4 shrink-0" />
           {{ $t('component.advertisement.publications.limitedByAdvertisement') }}

@@ -11,9 +11,9 @@
         id="position-kanban-set-process-step-order-form"
         v-slot="{ isLoading }"
         :handler="handler"
-        class="divide-y divide-gray-200"
+        class="divide-y divide-strong"
       >
-        <div class="divide-y divide-gray-200">
+        <div class="divide-y divide-strong">
           <div class="p-4 space-y-3">
             <div class="space-y-2">
               <FormLabel
@@ -29,9 +29,9 @@
                 <li
                   v-for="step in order"
                   :key="step.id"
-                  class="border border-gray-200 rounded-md bg-gray-50 py-1 px-2 flex items-center space-x-2"
+                  class="flex min-h-11 items-center space-x-2 rounded-control border border-strong bg-surface px-2.5 py-1 lg:min-h-9"
                 >
-                  <ArrowsPointingOutIcon class="shrink-0 size-5 drag-handle cursor-move" />
+                  <ArrowsPointingOutIcon class="size-4.5 shrink-0 text-muted drag-handle cursor-move" />
                   <span class="flex-1 text-sm">
                     {{ getProcessStepLabel(step) }}
                   </span>

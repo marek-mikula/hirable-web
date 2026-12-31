@@ -46,6 +46,7 @@
 
     <div>
       <CommonButton
+        :size="5"
         class="w-full"
         type="submit"
         :label="$t('page.login.signIn')"

@@ -2,9 +2,9 @@
   <div class="space-y-3">
     <div
       v-if="model.length > 0"
-      class="border border-gray-200 rounded-md divide-y divide-gray-200 bg-white"
+      class="border border-line rounded-control divide-y divide-line bg-surface"
     >
-      <div class="hidden lg:grid grid-cols-[1.5rem_minmax(0,1fr)_12.5rem_7rem_4.5rem_2rem] gap-3 px-3 py-2 bg-gray-50 rounded-t-md text-xs font-medium text-gray-500">
+      <div class="hidden lg:grid grid-cols-[1.5rem_minmax(0,1fr)_12.5rem_7rem_4.5rem_2rem] gap-3 px-3 py-2 rounded-t-control bg-raised text-xs font-medium text-muted">
         <span>#</span>
         <span>{{ $t('model.positionRequirement.text') }}</span>
         <span>{{ $t('model.positionRequirement.category') }}</span>
@@ -17,7 +17,7 @@
         :key="index"
         class="grid grid-cols-2 lg:grid-cols-[1.5rem_minmax(0,1fr)_12.5rem_7rem_4.5rem_2rem] gap-3 items-center px-3 py-2"
       >
-        <span class="hidden lg:block text-sm text-gray-400">
+        <span class="hidden lg:block text-sm text-subtle">
           {{ index + 1 }}.
         </span>
 
@@ -68,7 +68,7 @@
             :icon="TrashIcon"
             variant="blank"
             :size="1"
-            class="text-gray-400 hover:text-red-600"
+            class="text-muted hover:text-danger"
             @click="removeRequirement(index)"
           />
         </div>
@@ -77,14 +77,14 @@
 
     <p
       v-else
-      class="text-sm text-gray-500"
+      class="text-sm text-muted"
     >
       {{ $t('component.position.requirements.empty') }}
     </p>
 
     <p
       v-if="firstError('requirements')"
-      class="text-xs text-red-400"
+      class="text-control text-danger"
     >
       {{ firstError('requirements') }}
     </p>

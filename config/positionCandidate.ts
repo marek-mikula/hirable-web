@@ -1,7 +1,7 @@
 export const positionCandidateConfig = {
 
-  // maximum number of idle days after which a red pulsing
-  // dot shows up in the kanban
+  // maximum number of idle days after which an idle
+  // icon shows up in the kanban
   maxIdleDays: 2,
 
   // maximum number of actions showing in kanban board
@@ -13,7 +13,7 @@ export const positionCandidateConfig = {
 
   // number of pixels the kanban board scrolls horizontally with
   // the scroll buttons (width of a column and the gap between columns)
-  kanbanScrollStep: 358,
+  kanbanScrollStep: 312,
 
   // minimum AI score (fit) of each score band, lower scores are weak
   scoreBands: {

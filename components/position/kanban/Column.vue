@@ -1,29 +1,29 @@
 <template>
-  <div :class="['shrink-0 max-h-[calc(100dvh-17rem)] min-h-80 flex flex-col border border-gray-200 rounded-md overflow-hidden shadow-xs', collapsed ? 'w-12' : 'w-[350px]']">
+  <div :class="['flex max-h-[calc(100dvh-18rem)] min-h-80 shrink-0 flex-col overflow-hidden rounded-section border border-line bg-canvas lg:border-transparent', collapsed ? 'w-13 lg:w-11' : 'w-75']">
     <!-- kanban column header -->
-    <div :class="['shrink-0 flex items-center py-2 px-2.5 bg-gray-100 border-gray-200', collapsed ? 'flex-col gap-y-2' : 'border-b space-x-2']">
+    <div :class="['flex shrink-0 items-center gap-1.5 pt-2.5', collapsed ? 'flex-col px-0' : 'px-3 pb-2.25']">
       <CommonButton
         v-tooltip="$t(collapsed ? 'common.action.expand' : 'common.action.collapse')"
-        variant="secondary"
+        variant="blank"
         :size="1"
         :icon="collapsed ? ChevronDoubleRightIcon : ChevronDoubleLeftIcon"
         @click="emit('toggleCollapse')"
       />
 
       <!-- kanban column title -->
-      <h2 :class="['min-w-0 text-base font-medium flex items-center', collapsed ? '[writing-mode:vertical-rl] gap-y-1' : 'flex-1 space-x-1']">
+      <h2 :class="['flex min-w-0 items-center text-sm font-semibold', collapsed ? '[writing-mode:vertical-rl] gap-y-1' : 'flex-1 gap-1.5']">
         <span class="truncate">
           {{ getProcessStepLabel(kanbanStep.step) }}
         </span>
         <span
           v-if="kanbanStep.count > 0 && kanbanStep.positionCandidates.length < kanbanStep.count"
-          class="shrink-0"
+          class="shrink-0 text-control font-normal text-subtle"
         >
           ({{ kanbanStep.positionCandidates.length }}/{{ kanbanStep.count }})
         </span>
         <span
           v-else-if="kanbanStep.positionCandidates.length > 0"
-          class="shrink-0"
+          class="shrink-0 text-control font-normal text-subtle"
         >
           ({{ kanbanStep.positionCandidates.length }})
         </span>
@@ -47,10 +47,10 @@
     </div>
 
     <!-- kanban column body -->
-    <div :class="['relative flex flex-col flex-1 min-h-0 overflow-y-auto', collapsed ? 'bg-gray-100' : 'p-2.5']">
+    <div :class="['relative flex flex-col flex-1 min-h-0 overflow-y-auto', collapsed ? '' : 'px-2.5 pb-2.5']">
       <div
         ref="candidateList"
-        class="flex-1 min-h-0 flex-col space-y-2.5"
+        class="min-h-0 flex-1 flex-col space-y-2.25"
         :data-id="kanbanStep.step.id"
       >
         <PositionKanbanCard

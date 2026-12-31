@@ -72,23 +72,16 @@ const emit = defineEmits<{
 }>()
 
 const spinnerVariant = computed<SpinnerVariant>(() => {
-  const map: Record<ButtonVariant, SpinnerVariant> = {
-    primary: 'primary',
-    secondary: 'secondary',
-    danger: 'danger',
-    success: 'success',
-    blank: 'secondary',
-  }
-  return map[props.variant]
+  return ['primary', 'danger', 'success'].includes(props.variant) ? 'solid' : 'secondary'
 })
 
 const iconSize = computed<string>(() => {
   return {
-    1: 'size-4',
-    2: 'size-5',
-    3: 'size-5',
-    4: 'size-5',
-    5: 'size-5',
+    1: 'size-3.5',
+    2: 'size-4',
+    3: 'size-4',
+    4: 'size-4.5',
+    5: 'size-4.5',
   }[props.size]
 })
 
@@ -96,47 +89,59 @@ const classList = computed<string>(() => {
   const symmetrical = props.icon && !props.label
 
   const items = [
-    'flex items-center justify-center space-x-1 whitespace-nowrap font-medium focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 disabled:opacity-75 disabled:cursor-not-allowed',
+    'touch-target flex items-center justify-center gap-1.5 whitespace-nowrap rounded-control border font-medium transition-colors disabled:cursor-not-allowed',
   ]
 
   switch (props.size) {
     case 1:
-      items.push('rounded-sm text-xs')
-      items.push(symmetrical ? 'p-1' : 'px-2 py-1')
+      items.push('h-6 text-xs')
+      items.push(symmetrical ? 'w-6' : 'px-2.25')
       break
     case 2:
-      items.push('rounded-sm text-sm')
-      items.push(symmetrical ? 'p-1' : 'px-2 py-1')
+      items.push('h-7 text-control')
+      items.push(symmetrical ? 'w-7' : 'px-2.5')
       break
     case 3:
-      items.push('rounded-md text-sm')
-      items.push(symmetrical ? 'p-1.5' : 'px-2.5 py-1.5')
+      items.push('h-8 text-control')
+      items.push(symmetrical ? 'w-8' : 'px-3')
       break
     case 4:
-      items.push('rounded-md text-sm')
-      items.push(symmetrical ? 'p-2' : 'px-3 py-2')
+      items.push('h-9 text-sm')
+      items.push(symmetrical ? 'w-9' : 'px-3.5')
       break
     case 5:
-      items.push('rounded-md text-sm')
-      items.push(symmetrical ? 'p-2.5' : 'px-3.5 py-2.5')
+      items.push('h-10 text-sm')
+      items.push(symmetrical ? 'w-10' : 'px-4')
       break
+  }
+
+  if (props.disabled && !props.loading) {
+    items.push(props.variant === 'blank' ? 'border-transparent text-subtle' : 'border-strong bg-raised text-subtle')
+
+    return items.join(' ')
   }
 
   switch (props.variant) {
     case 'primary':
-      items.push('shadow-xs bg-primary-600 text-white hover:bg-primary-500 focus-visible:outline-primary-600')
+      items.push('border-transparent bg-primary text-on-solid hover:bg-primary-hover')
       break
     case 'secondary':
-      items.push('shadow-xs bg-white text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus-visible:outline-gray-600')
+      items.push('border-strong bg-surface text-content hover:bg-raised')
       break
     case 'danger':
-      items.push('shadow-xs bg-red-600 text-white hover:bg-red-500 focus-visible:outline-red-600')
+      items.push('border-transparent bg-danger-solid text-on-solid hover:bg-danger-solid-hover')
       break
     case 'success':
-      items.push('shadow-xs bg-green-600 text-white hover:bg-green-500 focus-visible:outline-green-600')
+      items.push('border-transparent bg-success-solid text-on-solid hover:bg-success-solid-hover')
+      break
+    case 'dangerOutline':
+      items.push('border-danger/30 text-danger hover:bg-danger/15')
+      break
+    case 'warningOutline':
+      items.push('border-warning/35 text-warning hover:bg-warning/15')
       break
     case 'blank':
-      items.push('text-gray-900 hover:text-gray-500 focus-visible:outline-gray-600')
+      items.push('border-transparent text-muted hover:bg-raised hover:text-content')
       break
   }
 

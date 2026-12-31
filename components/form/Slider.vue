@@ -12,7 +12,7 @@
 
     <div class="flex items-center">
       <!-- left label -->
-      <span class="mr-2 text-sm text-gray-900">
+      <span class="mr-2 text-sm text-content">
         {{ unit ? `${model}&nbsp;${unit}` : model }}
       </span>
 
@@ -27,31 +27,20 @@
         :max="max"
         :step="step"
         type="range"
-        class="h-1 w-full cursor-pointer appearance-none rounded-md bg-gray-200 accent-primary-600 disabled:cursor-not-allowed disabled:accent-gray-500"
+        class="h-11 w-full cursor-pointer accent-accent disabled:cursor-not-allowed disabled:accent-field lg:h-6"
         @input="onInput"
       >
 
       <!-- right label -->
-      <span class="ml-2 text-sm text-gray-900">
+      <span class="ml-2 text-sm text-content">
         {{ unit ? `${max}&nbsp;${unit}` : max }}
       </span>
     </div>
 
-    <!-- error container -->
-    <p
-      v-if="error"
-      class="text-xs text-red-400"
-    >
-      {{ error }}
-    </p>
-
-    <!-- hint container -->
-    <p
-      v-else-if="hint"
-      class="text-xs text-gray-400"
-    >
-      {{ hint }}
-    </p>
+    <FormMessage
+      :error="error"
+      :hint="hint"
+    />
   </div>
 </template>
 

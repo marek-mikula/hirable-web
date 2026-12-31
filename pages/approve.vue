@@ -47,7 +47,7 @@ useHead({
   },
   title: () => t('page.position.approve.title'),
   bodyAttrs: {
-    class: 'bg-gray-50',
+    class: 'bg-canvas',
   },
 })
 

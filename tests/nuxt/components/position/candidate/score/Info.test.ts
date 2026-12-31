@@ -44,9 +44,9 @@ describe('position candidate score info', () => {
   it('colors verdicts by their result', async () => {
     const wrapper = await mountSuspended(Info, { props: { positionCandidate } })
 
-    const verdictBadges = wrapper.findAll('li span.ring-1').filter(badge => ['Met', 'No evidence'].includes(badge.text()))
+    const verdictBadges = wrapper.findAll('li span.rounded-full').filter(badge => ['Met', 'No evidence'].includes(badge.text()))
 
-    expect(verdictBadges.map(badge => [badge.text(), badge.classes().includes('text-green-700'), badge.classes().includes('text-gray-600')])).toEqual([
+    expect(verdictBadges.map(badge => [badge.text(), badge.classes().includes('text-success'), badge.classes().includes('text-muted')])).toEqual([
       ['Met', true, false],
       ['No evidence', false, true],
     ])

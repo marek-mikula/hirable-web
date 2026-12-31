@@ -22,7 +22,7 @@ describe('search tabs', () => {
     expect(links).toHaveLength(2)
     expect(links[0]!.attributes('href')).toBe('/search?q=novak&tab=candidates')
     expect(links[0]!.text()).toContain('999+')
-    expect(links[1]!.classes()).toContain('bg-primary-50')
+    expect(links[1]!.classes()).toContain('bg-raised')
     expect(wrapper.findAll('span.cursor-default')).toHaveLength(1)
   })
 })

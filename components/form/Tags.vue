@@ -14,7 +14,7 @@
       <!-- input for native validation -->
       <input
         type="text"
-        class="absolute block w-full rounded-md border-0 py-1.5 ring-1 ring-inset ring-gray-300 focus:ring-0 focus:ring-primary-600 text-sm opacity-0"
+        class="absolute inset-0 size-full opacity-0"
         tabindex="-1"
         :value="underlyingValue"
         :name="name"
@@ -27,8 +27,8 @@
         ref="buttonElement"
         type="button"
         :class="[
-          'flex items-center space-x-1 relative w-full cursor-default rounded-md bg-white py-1.5 px-3 text-left text-gray-900 shadow-xs ring-1 ring-inset ring-gray-300 focus:outline-hidden focus:ring-2 focus:ring-primary-600 text-sm disabled:opacity-75 disabled:cursor-not-allowed',
-          error ? 'text-red-900 ring-red-300 focus:ring-red-600' : 'text-gray-900 ring-gray-300 focus:ring-primary-600',
+          'field-control relative flex w-full items-center gap-1.5 text-left',
+          error ? 'field-control-error' : '',
         ]"
         :disabled="disabled"
         @click="open"
@@ -40,16 +40,16 @@
             <span
               v-for="(item, index) in model"
               :key="index"
-              class="mt-1 ml-1 inline-flex items-center gap-x-0.5 rounded-md bg-gray-50 px-2 py-0.5 text-xs font-medium text-gray-600 inset-ring inset-ring-gray-500/10 whitespace-nowrap"
+              class="mt-1 ml-1 inline-flex items-center gap-x-1 whitespace-nowrap rounded-full bg-raised px-2.5 py-0.5 text-xs font-medium text-content"
             >
               {{ item }}
               <button
                 v-tooltip="$t('common.action.remove')"
                 type="button"
-                class="group relative -mr-1 size-3.5 rounded-xs hover:bg-gray-500/20"
+                class="relative -mr-1 size-3.5 rounded-full text-muted hover:text-content"
                 @click.prevent="onRemove(index)"
               >
-                <XMarkIcon class="size-3.5 stroke-gray-600/50 group-hover:stroke-gray-600/75" />
+                <XMarkIcon class="size-3.5" />
                 <span class="absolute -inset-1" />
               </button>
             </span>
@@ -59,7 +59,7 @@
               v-model="tag"
               name="tag-input"
               type="text"
-              class="mt-1 ml-1 p-0 border-0 ring-0 text-sm disabled:opacity-75 disabled:cursor-not-allowed"
+              class="mt-1 ml-1 border-0 bg-transparent p-0 text-base ring-0 focus:ring-0 disabled:cursor-not-allowed lg:text-sm"
               :placeholder="$t('form.tags.placeholder')"
               :minlength="minlength"
               :maxlength="maxlength"
@@ -88,7 +88,7 @@
             <span
               v-for="(item, index) in model"
               :key="index"
-              class="inline-flex items-center rounded-md bg-gray-50 px-2 py-0.5 text-xs font-medium text-gray-600 inset-ring inset-ring-gray-500/10 whitespace-nowrap"
+              class="inline-flex items-center whitespace-nowrap rounded-full bg-raised px-2.5 py-0.5 text-xs font-medium text-content"
             >
               {{ item }}
             </span>
@@ -98,7 +98,7 @@
           <span
             v-if="model.length > 1"
             v-tooltip="model.join(', ')"
-            class="px-1.5 rounded-md bg-gray-50 font-medium text-gray-600 ring-1 ring-gray-500/10 ring-inset"
+            class="rounded-full bg-raised px-2 text-xs font-medium text-muted"
           >
             {{ model.length }}
           </span>
@@ -106,21 +106,10 @@
       </button>
     </div>
 
-    <!-- error container -->
-    <p
-      v-if="error"
-      class="text-xs text-red-400"
-    >
-      {{ error }}
-    </p>
-
-    <!-- hint container -->
-    <p
-      v-else-if="hint"
-      class="text-xs text-gray-400"
-    >
-      {{ hint }}
-    </p>
+    <FormMessage
+      :error="error"
+      :hint="hint"
+    />
   </div>
 </template>
 

@@ -41,7 +41,7 @@
 
     <div class="flex flex-wrap items-center justify-between gap-2">
       <CommonWrapperButton
-        class="inline-flex items-center gap-1 text-sm text-gray-500 hover:text-primary-600"
+        class="touch-area inline-flex items-center gap-1 text-sm text-muted hover:text-accent"
         @click="optionsOpened = !optionsOpened"
       >
         <BellIcon class="size-4" />

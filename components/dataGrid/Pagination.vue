@@ -13,15 +13,15 @@
       />
     </div>
     <div class="hidden sm:flex sm:flex-1 sm:items-center sm:justify-between">
-      <nav class="isolate inline-flex -space-x-px rounded-md shadow-xs">
+      <nav class="inline-flex gap-1.5">
         <!-- back button -->
         <button
           :disabled="pagination.currentPage === 1"
           type="button"
-          class="relative inline-flex items-center rounded-l-md p-1.5 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0"
+          class="touch-target relative inline-flex size-8 items-center justify-center rounded-control border border-strong bg-surface text-muted hover:bg-raised hover:text-content disabled:cursor-not-allowed disabled:bg-transparent disabled:text-subtle"
           @click="onPreviousPage"
         >
-          <ChevronLeftIcon class="size-5" />
+          <ChevronLeftIcon class="size-4" />
         </button>
 
         <template
@@ -30,7 +30,7 @@
         >
           <span
             v-if="page === null"
-            class="relative inline-flex items-center py-1.5 px-3 text-sm font-semibold text-gray-700 ring-1 ring-inset ring-gray-300 focus:outline-offset-0"
+            class="inline-flex h-8 items-center px-1.5 text-control text-muted"
           >
             ...
           </span>
@@ -38,8 +38,8 @@
             v-else
             type="button"
             :class="[
-              'relative items-center py-1.5 px-3 text-sm font-semibold focus:z-20',
-              page === pagination.currentPage ? 'z-10 bg-primary-600 text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600' : 'text-gray-900 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:outline-offset-0',
+              'touch-target h-8 min-w-8 rounded-control border px-2 text-control font-medium',
+              page === pagination.currentPage ? 'border-transparent bg-primary text-on-solid' : 'border-strong bg-surface text-content hover:bg-raised',
             ]"
             @click="onChangePage(page)"
           >
@@ -51,10 +51,10 @@
         <button
           :disabled="pagination.currentPage === pagination.lastPage"
           type="button"
-          class="relative inline-flex items-center rounded-r-md p-1.5 text-gray-400 ring-1 ring-inset ring-gray-300 hover:bg-gray-50 focus:z-20 focus:outline-offset-0"
+          class="touch-target relative inline-flex size-8 items-center justify-center rounded-control border border-strong bg-surface text-muted hover:bg-raised hover:text-content disabled:cursor-not-allowed disabled:bg-transparent disabled:text-subtle"
           @click="onNextPage"
         >
-          <ChevronRightIcon class="size-5" />
+          <ChevronRightIcon class="size-4" />
         </button>
       </nav>
     </div>

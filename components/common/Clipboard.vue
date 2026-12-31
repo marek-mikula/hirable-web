@@ -2,7 +2,7 @@
   <button
     v-tooltip="$t('tooltip.common.clipboard')"
     type="button"
-    class="hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+    class="touch-area rounded-item hover:underline"
     @click="handleClick"
   >
     {{ label ?? value }}

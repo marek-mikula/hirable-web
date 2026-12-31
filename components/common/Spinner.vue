@@ -1,7 +1,7 @@
 <template>
   <div role="status">
     <svg
-      :class="['text-gray-200 animate-spin', size, colorClass]"
+      :class="['text-field/40 animate-spin', size, colorClass]"
       viewBox="0 0 100 101"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -32,13 +32,15 @@ const props = withDefaults(defineProps<{
 const colorClass = computed<string>(() => {
   switch (props.variant) {
     case 'primary':
-      return 'fill-primary-600'
+      return 'fill-accent'
     case 'secondary':
-      return 'fill-gray-600'
+      return 'fill-muted'
     case 'danger':
-      return 'fill-red-600'
+      return 'fill-danger'
     case 'success':
-      return 'fill-green-600'
+      return 'fill-success'
+    case 'solid':
+      return 'fill-on-solid'
   }
 })
 </script>

@@ -5,22 +5,22 @@
       class="space-y-2"
     >
       <div class="flex items-center space-x-2">
-        <div class="h-[32px] animate-pulse bg-gray-100 border border-gray-200 rounded-md w-[10%]" />
-        <div class="h-[32px] animate-pulse bg-gray-100 border border-gray-200 rounded-md flex-1" />
+        <div class="h-8 animate-pulse rounded-control bg-raised w-[10%]" />
+        <div class="h-8 animate-pulse rounded-control bg-raised flex-1" />
       </div>
-      <div class="border border-gray-300 rounded-md overflow-hidden">
-        <div class="max-h-[560px] relative overflow-scroll">
+      <div class="overflow-hidden rounded-section border border-line bg-surface">
+        <div class="max-h-[560px] relative overflow-auto">
           <table class="min-w-full table-fixed border-spacing-0 border-separate">
             <thead>
               <tr>
                 <th
                   v-for="n in 10"
                   :key="n"
-                  :class="['shadow-xs relative bg-gray-100 border-gray-300 border-b truncate px-4 py-2 text-left text-sm font-semibold text-gray-900', {
+                  :class="['relative truncate border-b border-line bg-raised px-3.5 py-2.5 text-left text-xs font-medium text-muted', {
                     'border-r': n < 10,
                   }]"
                 >
-                  <div class="flex items-center space-x-2 w-32 h-6 bg-gray-50 animate-pulse rounded-md" />
+                  <div class="flex items-center space-x-2 h-4 w-32 animate-pulse rounded-full bg-strong" />
                 </th>
               </tr>
             </thead>
@@ -29,25 +29,25 @@
                 <td
                   v-for="n in 10"
                   :key="n"
-                  class="border-gray-300 truncate px-4 py-2 text-sm text-gray-900"
+                  class="truncate border-line px-3.5 py-3.25 text-sm text-content"
                 >
-                  <div class="h-6 w-full bg-gray-100 animate-pulse rounded-md" />
+                  <div class="h-4 w-full animate-pulse rounded-full bg-raised" />
                 </td>
               </tr>
             </tbody>
           </table>
         </div>
-        <div class="p-4 py-3 border-t border-gray-300 flex items-center justify-between space-x-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3.5 py-3">
           <div class="flex items-center space-x-2 truncate">
-            <div class="size-8 bg-gray-100 rounded-md border border-gray-200 animate-pulse" />
-            <div class="size-8 bg-gray-100 rounded-md border border-gray-200 animate-pulse" />
+            <div class="size-8 animate-pulse rounded-control bg-raised" />
+            <div class="size-8 animate-pulse rounded-control bg-raised" />
           </div>
-          <div class="border border-gray-200 rounded-md divide-x divide-gray-200 flex items-center">
-            <div class="size-8 bg-gray-100 animate-pulse" />
-            <div class="size-8 bg-gray-100 animate-pulse" />
-            <div class="size-8 bg-gray-100 animate-pulse" />
-            <div class="size-8 bg-gray-100 animate-pulse" />
-            <div class="size-8 bg-gray-100 animate-pulse" />
+          <div class="flex items-center gap-1.5">
+            <div class="size-8 animate-pulse rounded-control bg-raised" />
+            <div class="size-8 animate-pulse rounded-control bg-raised" />
+            <div class="size-8 animate-pulse rounded-control bg-raised" />
+            <div class="size-8 animate-pulse rounded-control bg-raised" />
+            <div class="size-8 animate-pulse rounded-control bg-raised" />
           </div>
         </div>
       </div>
@@ -68,6 +68,7 @@
           type="search"
           name="name"
           class="flex-1"
+          compact
           :model-value="query.searchQuery"
           :icon="MagnifyingGlassIcon"
           :disabled="dataLoading"
@@ -82,9 +83,9 @@
         />
       </div>
 
-      <div class="border border-gray-300 rounded-md overflow-hidden">
+      <div class="overflow-hidden rounded-section border border-line bg-surface">
         <!-- table -->
-        <div class="max-h-[560px] relative overflow-scroll">
+        <div class="max-h-[560px] relative overflow-auto">
           <table class="min-w-full table-fixed border-spacing-0 border-separate">
             <thead
               :class="{
@@ -96,7 +97,7 @@
                 <th
                   v-if="grid.actions.length > 0"
                   data-col="select-all"
-                  class="shadow-xs bg-gray-100 border-gray-300 border-b border-r truncate px-4 py-2 text-left text-sm font-semibold text-gray-900"
+                  class="truncate border-b border-r border-line bg-raised px-3.5 py-2.5 text-left text-xs font-medium text-muted"
                 >
                   <FormCheckbox
                     v-model="selectAll"
@@ -111,7 +112,7 @@
                   v-for="(column, index) in visibleColumns"
                   :key="column.key"
                   :data-col="`column-${column.key}`"
-                  :class="['shadow-xs relative bg-gray-100 border-gray-300 border-b truncate px-4 py-2 text-left text-sm font-semibold text-gray-900', {
+                  :class="['relative truncate border-b border-line bg-raised px-3.5 py-2.5 text-left text-xs font-medium text-muted', {
                     'border-r': index < (visibleColumns.length - 1),
                   }]"
                   :style="grid.allowSettings && column.width !== null ? {
@@ -172,7 +173,7 @@
                     <!-- column width resizer -->
                     <span
                       v-if="grid.allowSettings"
-                      class="absolute rounded-full right-1 top-1 bottom-1 w-[2px] bg-gray-200 hover:bg-gray-500 cursor-col-resize"
+                      class="absolute rounded-full right-1 top-1 bottom-1 w-0.5 bg-strong hover:bg-accent cursor-col-resize"
                       @mousedown="onResizeColumn($event, column)"
                     />
                   </div>
@@ -184,7 +185,7 @@
               <!-- loading overlay -->
               <tr
                 v-if="dataLoading && initialized"
-                class="absolute w-full h-full bg-white/80 z-10 animate-pulse"
+                class="absolute w-full h-full bg-surface/80 z-10 animate-pulse"
               />
 
               <!-- initial loading skeleton -->
@@ -192,9 +193,9 @@
                 <td
                   v-for="n in (visibleColumns.length + (grid.actions.length > 0 ? 1 : 0))"
                   :key="n"
-                  class="border-gray-300 truncate px-4 py-2 text-sm text-gray-900"
+                  class="truncate border-line px-3.5 py-3.25 text-sm text-content"
                 >
-                  <div class="h-6 w-full bg-gray-100 animate-pulse rounded-md" />
+                  <div class="h-4 w-full animate-pulse rounded-full bg-raised" />
                 </td>
               </tr>
 
@@ -202,7 +203,7 @@
               <tr v-else-if="data.length === 0 && initialized">
                 <td
                   :colspan="visibleColumns.length + (grid.actions.length > 0 ? 1 : 0)"
-                  class="truncate px-4 py-2 text-sm text-gray-900"
+                  class="px-3.5 py-10 text-center text-sm text-muted"
                 >
                   {{ $t('common.table.noData') }}
                 </td>
@@ -212,7 +213,7 @@
               <tr
                 v-for="(item, index) in data"
                 :key="_.get(item, grid.keyAttribute)"
-                :class="['hover:bg-gray-50', {
+                :class="['hover:bg-raised', {
                   'hover:cursor-pointer': hasRowLinks,
                 }]"
                 @click.capture="interactiveClickGuard.capture"
@@ -222,7 +223,7 @@
                 <td
                   v-if="grid.actions.length > 0"
                   data-col="select-all"
-                  :class="['border-gray-300 truncate px-4 py-2 text-sm text-gray-900', {
+                  :class="['truncate border-line px-3.5 py-3.25 text-sm text-content', {
                     'border-b': index < (data.length - 1),
                   }]"
                 >
@@ -238,7 +239,7 @@
                   v-for="column in visibleColumns"
                   :key="column.key"
                   :data-col="`column-${column.key}`"
-                  :class="['border-gray-300 truncate px-4 py-2 text-sm text-gray-900', {
+                  :class="['truncate border-line px-3.5 py-3.25 text-sm text-content', {
                     'border-b': index < (data.length - 1),
                   }]"
                   :style="grid.allowSettings && column.width !== null ? {
@@ -267,14 +268,14 @@
               <tr>
                 <td
                   colspan="101"
-                  class="border-t border-gray-300 px-4 py-2 text-sm bg-gray-100"
+                  class="border-t border-line bg-raised px-3.5 py-2 text-sm text-content"
                 >
                   <div class="flex items-center space-x-2">
-                    <div class="bg-white flex items-center ring-1 ring-inset ring-gray-300 rounded-md divide-x divide-gray-300">
+                    <div class="flex items-center divide-x divide-strong rounded-control border border-strong bg-surface">
                       <div class="py-1.5 px-3">
                         {{ $t('common.table.selected', { n: selected.length }) }}
                       </div>
-                      <div class="py-1.5 px-3 font-semibold">
+                      <div class="py-1.5 px-3 font-semibold text-content">
                         {{ selected.length }}
                       </div>
                     </div>
@@ -304,7 +305,7 @@
         </div>
 
         <!-- settings button and pagination -->
-        <div class="p-4 py-3 border-t border-gray-300 flex items-center justify-between space-x-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-line px-3.5 py-3">
           <div class="flex items-center space-x-2 truncate">
             <CommonButton
               v-if="grid.allowSettings"
@@ -325,7 +326,7 @@
 
             <div
               v-if="dataLoading"
-              class="text-sm text-gray-700"
+              class="text-control text-muted"
             >
               <CommonLoader :label="$t('common.table.loadingData')" />
             </div>
@@ -338,20 +339,20 @@
                 keypath="common.table.resultsNumber"
                 tag="p"
                 scope="global"
-                class="text-sm text-gray-700 truncate"
+                class="text-control text-muted truncate"
               >
                 <template #from>
-                  <span class="font-semibold">
+                  <span class="font-semibold text-content">
                     {{ pagination.from }}
                   </span>
                 </template>
                 <template #to>
-                  <span class="font-semibold">
+                  <span class="font-semibold text-content">
                     {{ pagination.to }}
                   </span>
                 </template>
                 <template #total>
-                  <span class="font-semibold">
+                  <span class="font-semibold text-content">
                     {{ pagination.total }}
                   </span>
                 </template>

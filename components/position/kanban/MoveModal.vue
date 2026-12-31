@@ -8,7 +8,7 @@
   >
     <template #content>
       <form
-        class="divide-y divide-gray-200"
+        class="divide-y divide-strong"
         @submit.prevent="submit"
       >
         <div class="p-4 space-y-3">

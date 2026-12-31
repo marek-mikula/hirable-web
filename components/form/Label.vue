@@ -2,7 +2,7 @@
   <label
     v-if="label"
     :for="inputId"
-    class="text-sm font-medium text-gray-900"
+    class="text-control font-medium text-content"
   >
     <span class="inline-flex items-center space-x-1">
       <span>
@@ -16,7 +16,7 @@
       <span
         v-if="required"
         v-tooltip="$t('form.required')"
-        class="font-bold text-red-500"
+        class="font-bold text-danger"
       >*</span>
     </span>
   </label>

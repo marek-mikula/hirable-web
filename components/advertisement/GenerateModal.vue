@@ -17,7 +17,7 @@
           @accept="accept"
         />
 
-        <div class="shrink-0 lg:w-96 border-t lg:border-t-0 lg:border-l border-gray-200 bg-white lg:overflow-y-auto">
+        <div class="shrink-0 lg:w-96 border-t lg:border-t-0 lg:border-l border-line bg-surface lg:overflow-y-auto">
           <CommonForm
             v-if="isGenerateFormShown"
             id="advertisement-generate-form"

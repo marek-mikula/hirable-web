@@ -4,7 +4,7 @@
       <CommonButton
         v-tooltip="$t('page.position.detail.candidates.kanban.columnSettings')"
         variant="blank"
-        :size="2"
+        :size="1"
         :icon="Cog6ToothIcon"
         :disabled="disabled"
         @click="open"
@@ -13,7 +13,7 @@
 
     <template #list="{ close }">
       <div
-        class="w-44 divide-y divide-gray-100 origin-top-right rounded-md bg-white shadow-lg ring-1 ring-gray-200 focus:outline-hidden"
+        class="floating-panel w-44 divide-y divide-strong focus:outline-hidden"
         role="menu"
         tabindex="-1"
       >
@@ -23,7 +23,7 @@
         >
           <button
             type="button"
-            class="text-gray-700 hover:text-primary-600 hover:bg-gray-50 w-full text-left rounded-md flex gap-x-1 text-gray-700 block p-2 text-sm"
+            class="flex min-h-11 w-full items-center gap-2 rounded-item px-2.5 py-2 text-left text-control text-muted hover:bg-raised hover:text-content lg:min-h-0"
             role="menuitem"
             tabindex="-1"
             @click="close(() => emit('updateProcessStep'))"
@@ -34,7 +34,7 @@
           <button
             v-if="!kanbanStep.step.isFixed"
             type="button"
-            class="text-gray-700 hover:text-primary-600 hover:bg-gray-50 w-full text-left rounded-md flex gap-x-1 text-gray-700 block p-2 text-sm"
+            class="flex min-h-11 w-full items-center gap-2 rounded-item px-2.5 py-2 text-left text-control text-muted hover:bg-raised hover:text-content lg:min-h-0"
             role="menuitem"
             tabindex="-1"
             @click="close(() => emit('deleteProcessStep'))"

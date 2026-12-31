@@ -1,22 +1,22 @@
 <template>
-  <div class="flex items-center border border-gray-300 px-3 py-2 rounded-md space-x-3 group">
+  <div class="flex items-center space-x-3 rounded-control border border-strong bg-surface px-3 py-2">
     <div class="shrink-0">
-      <DocumentIcon class="size-5" />
+      <DocumentIcon class="size-4.5 text-muted" />
     </div>
     <p class="flex-1 min-w-0 truncate text-sm">
       {{ file.name }}
     </p>
     <div class="shrink-0 flex items-center space-x-3">
-      <div class="whitespace-nowrap text-sm text-gray-400">
+      <div class="whitespace-nowrap text-control text-subtle">
         {{ formatBytes(file.size) }}
       </div>
-      <div class="shrink-0 flex items-center space-x-2">
+      <div class="-my-2 flex shrink-0 items-center lg:my-0 lg:space-x-2">
         <button
           v-for="action in mergedActions"
           :key="action.key"
           v-tooltip="{ content: translate(action.label), placement: 'top' }"
           type="button"
-          class="shrink-0 font-medium text-gray-900 hover:text-primary-600 disabled:opacity-75 disabled:cursor-not-allowed"
+          class="touch-target flex shrink-0 items-center justify-center text-muted hover:text-content disabled:cursor-not-allowed disabled:text-subtle"
           :disabled="loading !== null"
           @click="triggerAction(action)"
         >

@@ -2,6 +2,7 @@
   <CommonModal
     :open="opened"
     :title="action ? $t(`model.positionCandidateAction.types.${action.type}`) : ''"
+    :title-icon="action ? positionCandidateActionIcons[action.type] : undefined"
     width="2xl"
     @close="close"
     @hidden="clear"
@@ -23,7 +24,7 @@
         id="position-candidate-action-update-form"
         v-slot="{ isLoading, firstError }"
         :handler="handler"
-        class="divide-y divide-gray-200"
+        class="divide-y divide-strong"
       >
         <!-- action fields -->
         <div class="p-4 grid lg:grid-cols-2 gap-3">
@@ -426,12 +427,12 @@
           class="p-4 space-y-3"
         >
           <div class="flex items-center gap-3">
-            <ChatBubbleLeftRightIcon class="size-5 shrink-0 text-gray-400" />
+            <ChatBubbleLeftRightIcon class="size-5 shrink-0 text-subtle" />
             <div class="flex-1 min-w-0 text-sm">
-              <p class="font-medium text-gray-900">
+              <p class="font-medium text-content">
                 {{ $t('component.interview.action.title') }}
               </p>
-              <p class="truncate text-gray-500">
+              <p class="truncate text-muted">
                 {{ actionInterview?.name ?? $t('component.interview.action.empty') }}
               </p>
             </div>
@@ -529,6 +530,7 @@
 </template>
 
 <script setup lang="ts">
+import { positionCandidateActionIcons } from '~/config/icons'
 import _ from 'lodash'
 import { ChatBubbleLeftRightIcon, LinkIcon, SparklesIcon } from '@heroicons/vue/24/outline'
 import type {

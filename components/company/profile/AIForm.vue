@@ -2,15 +2,15 @@
   <CommonForm
     id="company-ai-form"
     v-slot="{ isLoading, firstError }"
-    class="divide-y divide-gray-200 border border-gray-200 rounded-md bg-white shadow-xs overflow-hidden"
+    class="overflow-hidden rounded-section border border-line bg-surface"
     :handler="handler"
   >
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold leading-7 text-gray-900">
-        {{ $t('page.company.settings.ai.title') }}
-      </h2>
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :title="$t('page.company.settings.ai.title')"
+      />
     </div>
-    <div class="px-4 py-3 grid grid-cols-1 sm:grid-cols-6 gap-4">
+    <div class="px-4.5 pt-2 pb-4.5 grid grid-cols-1 sm:grid-cols-6 gap-4">
       <FormSelect
         v-model="data.aiOutputLanguage"
         class="sm:col-span-3"
@@ -23,7 +23,7 @@
         disable-empty
       />
     </div>
-    <div class="px-4 py-3 text-right">
+    <div class="px-4.5 pb-4.5 text-right">
       <CommonButton
         type="submit"
         :label="$t('common.action.save')"

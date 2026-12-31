@@ -1,3 +1,4 @@
+@import "@fontsource-variable/figtree/wght.css";
 @import "tailwind.css";
 
 /* For Webkit-based browsers (Chrome, Safari and Opera) */
@@ -39,16 +40,35 @@ input[type="number"].number-input-no-arrows {
 [data-popper-placement="top"] [data-popper-arrow] {
     bottom: -3px;
 }
+
+/* the arrow is a rotated square, only its two outer sides get the tooltip border */
+
+[data-popper-placement^="bottom"] .tooltip-arrow {
+    border-width: 1px 0 0 1px;
+}
+
+[data-popper-placement^="right"] .tooltip-arrow {
+    border-width: 0 0 1px 1px;
+}
+
+[data-popper-placement^="left"] .tooltip-arrow {
+    border-width: 1px 1px 0 0;
+}
+
+[data-popper-placement^="top"] .tooltip-arrow {
+    border-width: 0 1px 1px 0;
+}
+
 .rich-text {
-    @apply text-sm text-gray-700 space-y-2 break-words;
+    @apply text-sm text-content space-y-2 break-words;
 }
 
 .rich-text h2 {
-    @apply text-lg font-semibold text-gray-900;
+    @apply text-lg font-semibold text-content;
 }
 
 .rich-text h3 {
-    @apply text-base font-semibold text-gray-900;
+    @apply text-base font-semibold text-content;
 }
 
 .rich-text ul {
@@ -60,5 +80,5 @@ input[type="number"].number-input-no-arrows {
 }
 
 .rich-text a {
-    @apply text-primary-600 underline hover:text-primary-700;
+    @apply text-accent underline hover:text-content;
 }

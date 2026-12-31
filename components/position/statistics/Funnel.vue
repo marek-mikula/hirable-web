@@ -6,23 +6,23 @@
         :key="stage.step"
       >
         <div class="flex items-baseline justify-between gap-x-2 text-sm">
-          <span class="font-medium text-gray-900">
+          <span class="font-medium text-content">
             {{ stage.step === PROCESS_STEP.NEW ? $t('page.position.detail.statistics.funnel.candidates') : $t(`model.processStep.steps.${stage.step}`) }}
           </span>
-          <span class="text-gray-700">
+          <span class="text-muted">
             <span class="font-semibold">{{ stage.count }}</span>
             <span
               v-if="stage.conversionRate !== null"
               v-tooltip="$t('page.position.detail.statistics.funnel.conversionTooltip')"
-              class="ml-2 text-xs text-gray-500"
+              class="ml-2 text-xs text-muted"
             >
               {{ stage.conversionRate }} %
             </span>
           </span>
         </div>
-        <div class="mt-1 h-2 rounded-full bg-gray-100">
+        <div class="mt-1 h-2 rounded-full bg-raised">
           <div
-            class="h-2 rounded-full bg-primary-500"
+            class="h-2 rounded-full bg-accent"
             :style="{ width: `${getWidth(stage.count)}%` }"
           />
         </div>

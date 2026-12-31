@@ -1,19 +1,19 @@
 <template>
   <div class="mx-auto max-w-2xl sm:p-3 lg:p-4 space-y-3 lg:space-y-4">
-    <div class="bg-white sm:rounded-md sm:border sm:border-gray-200 overflow-hidden divide-y divide-gray-200 shadow-sm">
+    <div class="bg-panel sm:rounded-dialog sm:border sm:border-line overflow-hidden divide-y divide-line">
       <div class="p-3 lg:p-4 space-y-3 lg:space-y-4">
         <img
           v-if="tokenInfo.advertisement?.imageUrl"
           :src="tokenInfo.advertisement.imageUrl"
           :alt="title"
-          class="aspect-16/9 object-cover rounded-md w-full"
+          class="aspect-16/9 w-full rounded-control bg-paper object-cover"
         >
 
         <div>
-          <h1 class="font-semibold text-xl">
+          <h1 class="text-title font-semibold">
             {{ title }}
           </h1>
-          <p class="mt-0.5 text-gray-600 text-sm">
+          <p class="mt-0.5 text-muted text-sm">
             {{ tokenInfo.position.companyName }}
           </p>
         </div>
@@ -29,9 +29,9 @@
         />
 
         <!-- position detail -->
-        <dl class="grid grid-cols-1 md:grid-cols-2 p-2 gap-2 bg-gray-50 rounded-md border border-gray-200">
+        <dl class="grid grid-cols-1 md:grid-cols-2 gap-2">
           <template v-if="detailShown">
-            <div class="text-sm space-y-1 bg-white rounded-md p-2 border border-gray-200">
+            <div class="space-y-1 rounded-control border border-line bg-surface p-3 text-sm">
               <dd class="font-medium">
                 {{ $t('model.position.workload') }}:
               </dd>
@@ -39,7 +39,7 @@
                 {{ _.map(tokenInfo.position.workloads, 'label').join(', ') }}
               </dt>
             </div>
-            <div class="text-sm space-y-1 bg-white rounded-md p-2 border border-gray-200">
+            <div class="space-y-1 rounded-control border border-line bg-surface p-3 text-sm">
               <dd class="font-medium">
                 {{ $t('model.position.employmentRelationship') }}:
               </dd>
@@ -47,7 +47,7 @@
                 {{ _.map(tokenInfo.position.employmentRelationships, 'label').join(', ') }}
               </dt>
             </div>
-            <div class="text-sm space-y-1 bg-white rounded-md p-2 border border-gray-200">
+            <div class="space-y-1 rounded-control border border-line bg-surface p-3 text-sm">
               <dd class="font-medium">
                 {{ $t('model.position.employmentForm') }}:
               </dd>
@@ -57,7 +57,7 @@
             </div>
             <div
               v-if="tokenInfo.position.salary"
-              class="text-sm space-y-1 bg-white rounded-md p-2 border border-gray-200"
+              class="space-y-1 rounded-control border border-line bg-surface p-3 text-sm"
             >
               <dd class="font-medium">
                 {{ $t('model.position.salary') }}:
@@ -68,7 +68,7 @@
             </div>
             <div
               v-if="tokenInfo.position.address"
-              class="md:col-span-2 text-sm space-y-1 bg-white rounded-md p-2 border border-gray-200"
+              class="space-y-1 rounded-control border border-line bg-surface p-3 text-sm md:col-span-2"
             >
               <dd class="font-medium">
                 {{ $t('model.position.address') }}:
@@ -79,7 +79,7 @@
             </div>
             <div
               v-if="tokenInfo.position.benefits.length > 0"
-              class="md:col-span-2 text-sm space-y-1 bg-white rounded-md p-2 border border-gray-200"
+              class="space-y-1 rounded-control border border-line bg-surface p-3 text-sm md:col-span-2"
             >
               <dd class="font-medium">
                 {{ $t('model.position.benefits') }}:
@@ -90,7 +90,7 @@
             </div>
             <div
               v-if="tokenInfo.position.contact"
-              class="md:col-span-2 text-sm space-y-1 bg-white rounded-md p-2 border border-gray-200"
+              class="space-y-1 rounded-control border border-line bg-surface p-3 text-sm md:col-span-2"
             >
               <dd class="font-medium">
                 {{ $t('model.common.contact') }}:
@@ -102,7 +102,7 @@
           </template>
           <div class="md:col-span-2 flex">
             <CommonLinkButton
-              class="text-sm w-full inline-flex items-center justify-center space-x-1"
+              class="touch-area text-sm w-full inline-flex items-center justify-center space-x-1"
               @click="detailShown = !detailShown"
             >
               <ChevronUpIcon
@@ -154,7 +154,7 @@ const title = computed<string>(() => tokenInfo.value.advertisement?.title ?? tok
 useHead({
   title,
   bodyAttrs: {
-    class: 'bg-gray-50',
+    class: 'bg-canvas',
   },
 })
 

@@ -1,20 +1,20 @@
 <template>
   <NuxtLayout name="default">
-    <main class="grid min-h-screen place-items-center bg-white px-6 py-24 sm:py-32 lg:px-8">
-      <div class="text-center">
-        <p class="text-3xl font-semibold text-primary-600">
+    <main class="grid min-h-screen place-items-center px-4 py-12">
+      <div class="w-full max-w-md rounded-dialog border border-line bg-panel px-6 py-10 text-center">
+        <p class="text-base font-semibold text-accent">
           {{ code }}
         </p>
 
-        <h1 class="mt-4 text-5xl font-semibold tracking-tight text-balance text-gray-900 sm:text-7xl">
+        <h1 class="mt-2 text-title font-semibold text-balance break-words text-content">
           {{ title }}
         </h1>
 
-        <p class="mt-6 text-lg font-medium text-pretty text-gray-500 sm:text-xl/8">
+        <p class="mt-3 text-sm text-pretty text-muted">
           {{ message }}
         </p>
 
-        <div class="mt-10 flex items-center justify-center">
+        <div class="mt-6 flex items-center justify-center">
           <CommonButton
             :size="4"
             :label="isLoggedIn ? $t('common.action.home') : $t('common.action.backToLogin')"

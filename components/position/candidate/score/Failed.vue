@@ -1,6 +1,6 @@
 <template>
   <div class="space-y-3">
-    <p class="text-sm text-gray-500">
+    <p class="text-sm text-muted">
       {{ $t('component.candidate.score.failed') }}
     </p>
     <CommonButton

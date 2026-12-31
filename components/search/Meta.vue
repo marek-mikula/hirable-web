@@ -2,7 +2,7 @@
   <span class="inline-flex min-w-0 items-center gap-1">
     <component
       :is="icon"
-      class="size-4 shrink-0 text-gray-400"
+      class="size-4 shrink-0 text-subtle"
     />
     <span class="truncate"><slot /></span>
   </span>

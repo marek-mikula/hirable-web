@@ -2,12 +2,12 @@
   <div class="space-y-3">
     <div
       v-if="model.length > 0"
-      class="border border-gray-200 rounded-md divide-y divide-gray-200 bg-white"
+      class="border border-line rounded-control divide-y divide-line bg-surface"
     >
       <div
         v-for="(publication, index) in model"
         :key="index"
-        class="px-3 py-3 space-y-2"
+        class="px-4.5 py-3 space-y-2"
       >
         <div class="grid grid-cols-2 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)_10rem_10rem_2rem] gap-3 items-start">
           <FormSuggestInput
@@ -58,21 +58,21 @@
               :icon="TrashIcon"
               variant="blank"
               :size="1"
-              class="text-gray-400 hover:text-red-600"
+              class="text-muted hover:text-danger"
               @click="removePublication(index)"
             />
           </div>
         </div>
 
         <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs">
-          <span class="inline-flex items-center gap-1 text-gray-500">
+          <span class="inline-flex items-center gap-1 text-muted">
             <CalendarDaysIcon class="size-4 shrink-0" />
             <AdvertisementValidityRange :validity="getValidity(publication)" />
           </span>
 
           <span
             v-if="getValidity(publication).isLimitedByAdvertisement"
-            class="inline-flex items-center gap-1 text-amber-600"
+            class="inline-flex items-center gap-1 text-warning"
           >
             <ExclamationTriangleIcon class="size-4 shrink-0" />
             {{ $t('component.advertisement.publications.limitedByAdvertisement') }}
@@ -88,19 +88,19 @@
 
     <p
       v-else
-      class="text-sm text-gray-500"
+      class="text-sm text-muted"
     >
       {{ $t('component.advertisement.publications.empty') }}
     </p>
 
     <p
       v-if="firstError('publications')"
-      class="text-xs text-red-400"
+      class="text-control text-danger"
     >
       {{ firstError('publications') }}
     </p>
 
-    <p class="text-xs text-gray-400">
+    <p class="text-xs text-subtle">
       {{ $t('form.hint.advertisementPublication.validity') }}
     </p>
 

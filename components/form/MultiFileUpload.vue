@@ -14,9 +14,9 @@
       <button
         type="button"
         :class="[
-          'w-full h-36 border-0 rounded-md hover:bg-gray-50 outline-hidden focus:ring-2 focus:ring-inset disabled:opacity-75 disabled:cursor-not-allowed',
-          dragging ? 'ring-2' : 'ring-1',
-          error ? 'ring-red-300 focus:ring-red-600' : 'ring-gray-300 focus:ring-primary-600',
+          'h-36 w-full rounded-section border border-dashed bg-canvas hover:bg-raised disabled:cursor-not-allowed',
+          dragging ? 'bg-raised outline-2 outline-accent' : '',
+          error ? 'border-danger' : 'border-field',
         ]"
         :disabled="disabled"
         @click="onClick"
@@ -26,23 +26,23 @@
         @dragover.prevent
       >
         <span :class="['space-y-2 block flex flex-col items-center justify-center', dragging ? 'pointer-events-none' : '']">
-          <DocumentDuplicateIcon class="h-8 w-8 text-gray-300" />
-          <span class="text-xs text-gray-500">
+          <DocumentDuplicateIcon class="size-6 text-muted" />
+          <span class="text-control text-muted">
             {{ $t('form.fileUpload.clickOrDrag') }}
           </span>
           <span
             v-if="formats.length > 0 || maxSize"
-            class="text-xs text-gray-500 space-x-1"
+            class="space-x-1 text-xs text-muted"
           >
             <span
               v-if="formats.length > 0"
-              class="inline-flex items-center rounded-md bg-gray-50 px-1.5 py-0.5 text-xs text-gray-400 ring-1 ring-inset ring-gray-500/10"
+              class="inline-flex items-center rounded-full bg-raised px-2 py-0.5 text-xs text-muted"
             >
               {{ formats.map(format => format.toUpperCase()).join(', ') }}
             </span>
             <span
               v-if="maxSize"
-              class="inline-flex items-center rounded-md bg-gray-50 px-1.5 py-0.5 text-xs text-gray-400 ring-1 ring-inset ring-gray-500/10"
+              class="inline-flex items-center rounded-full bg-raised px-2 py-0.5 text-xs text-muted"
             >
               {{ formatBytes(maxSize) }}
             </span>
@@ -68,33 +68,22 @@
       <!-- file counter -->
       <div
         v-if="maxFiles && ! hideCounter"
-        class="text-xs absolute right-1.5 bottom-1.5 rounded-md bg-gray-50 px-1 py-0.5 text-xs font-medium text-gray-600 ring-1 ring-inset ring-gray-500/10"
+        class="absolute right-2 bottom-2 rounded-full bg-raised px-2 py-0.5 text-2xs font-medium text-muted"
       >
         {{ model.length }} / {{ maxFiles }}
       </div>
     </div>
 
-    <!-- error container -->
-    <p
-      v-if="error"
-      class="text-xs text-red-400"
-    >
-      {{ error }}
-    </p>
-
-    <!-- hint container -->
-    <p
-      v-else-if="hint"
-      class="text-xs text-gray-400"
-    >
-      {{ hint }}
-    </p>
+    <FormMessage
+      :error="error"
+      :hint="hint"
+    />
 
     <!-- list of selected files -->
     <ul
       v-if="model.length > 0"
       role="list"
-      class="divide-y divide-gray-100 rounded-md border border-gray-200"
+      class="divide-y divide-line rounded-card border border-strong bg-surface"
     >
       <li
         v-for="(file, index) in model"
@@ -107,7 +96,7 @@
             <span class="truncate font-medium">
               {{ index + 1 }}. {{ file.name }}
             </span>
-            <span class="shrink-0 text-gray-400">
+            <span class="shrink-0 text-subtle">
               {{ formatBytes(file.size) }}
             </span>
           </div>
@@ -115,7 +104,7 @@
         <button
           v-tooltip="$t('common.action.remove')"
           type="button"
-          class="ml-4 shrink-0 font-medium text-gray-900 hover:text-primary-600"
+          class="touch-target flex shrink-0 items-center justify-center text-muted hover:text-content lg:ml-4"
           @click="removeFile(index)"
         >
           <XMarkIcon class="size-4" />

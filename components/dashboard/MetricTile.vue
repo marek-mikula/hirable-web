@@ -1,24 +1,24 @@
 <template>
   <NuxtLink
     :to="`/dashboard/${metric.metric}`"
-    class="group flex flex-col rounded-lg border border-gray-200 bg-white p-5 shadow-xs transition hover:border-gray-300 hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+    class="group flex flex-col rounded-card border border-line bg-surface p-4 transition hover:border-field"
   >
     <div class="flex items-center gap-x-3">
-      <span :class="['flex size-9 shrink-0 items-center justify-center rounded-lg', toneClasses.icon]">
+      <span :class="['shrink-0', toneClasses.icon]">
         <component
           :is="getDashboardMetricIcon(metric.metric)"
           class="size-5"
         />
       </span>
-      <span class="min-w-0 flex-1 text-sm leading-snug text-gray-500">
+      <span class="min-w-0 flex-1 text-sm leading-snug font-semibold text-content">
         {{ $t(`page.dashboard.metrics.${metric.metric}.title`) }}
       </span>
-      <ChevronRightIcon class="size-4 shrink-0 text-gray-300 transition group-hover:translate-x-0.5 group-hover:text-gray-500" />
+      <ChevronRightIcon class="size-4 shrink-0 text-subtle transition group-hover:translate-x-0.5 group-hover:text-muted" />
     </div>
-    <div :class="['mt-4 text-5xl font-semibold tracking-tight tabular-nums', toneClasses.count]">
+    <div :class="['mt-3 text-title font-semibold tabular-nums', toneClasses.count]">
       {{ metric.count }}
     </div>
-    <p class="mt-2 text-xs text-gray-400">
+    <p class="mt-1 text-xs text-muted">
       {{ $t(`page.dashboard.metrics.${metric.metric}.description`, { days: positionCandidateConfig.maxIdleDays }) }}
     </p>
   </NuxtLink>
@@ -36,13 +36,13 @@ const props = defineProps<{
 
 const toneClasses = computed<{ icon: string, count: string }>(() => {
   if (props.metric.count === 0) {
-    return { icon: 'bg-gray-100 text-gray-400', count: 'text-gray-400' }
+    return { icon: 'text-muted', count: 'text-subtle' }
   }
 
   if (isDashboardMetricAlert(props.metric.metric)) {
-    return { icon: 'bg-red-50 text-red-600', count: 'text-red-600' }
+    return { icon: 'text-danger', count: 'text-danger' }
   }
 
-  return { icon: 'bg-primary-50 text-primary-600', count: 'text-gray-900' }
+  return { icon: 'text-muted', count: 'text-content' }
 })
 </script>

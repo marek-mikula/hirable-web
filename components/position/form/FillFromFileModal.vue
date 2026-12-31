@@ -12,7 +12,7 @@
         id="position-fill-from-file-form"
         v-slot="{ isLoading, firstError }"
         :handler="handler"
-        class="divide-y divide-gray-200"
+        class="divide-y divide-strong"
       >
         <div class="p-4 space-y-3">
           <FormFileUpload

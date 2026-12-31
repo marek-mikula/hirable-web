@@ -20,7 +20,7 @@
           leave-from="opacity-100"
           leave-to="opacity-0"
         >
-          <div class="fixed inset-0 bg-gray-900/80 backdrop-blur-xs" />
+          <div class="fixed inset-0 bg-scrim/70 backdrop-blur-xs" />
         </TransitionChild>
 
         <div class="fixed inset-0 flex">
@@ -33,7 +33,7 @@
             leave-from="translate-x-0"
             leave-to="-translate-x-full"
           >
-            <DialogPanel class="relative mr-16 flex w-full max-w-xs flex-1">
+            <DialogPanel class="relative mr-16 flex w-full max-w-xs flex-1 border-r border-strong">
               <!-- close button to close sidebar -->
               <TransitionChild
                 as="template"
@@ -47,24 +47,20 @@
                 <div class="absolute left-full top-0 flex w-16 justify-center pt-5">
                   <button
                     type="button"
-                    class="-m-2.5 p-2.5"
+                    class="-mt-2.5 flex size-11 items-center justify-center rounded-control text-content hover:bg-raised"
+                    :aria-label="$t('common.action.close')"
                     @click="menuShown = false"
                   >
-                    <XMarkIcon class="h-6 w-6 text-white" />
+                    <XMarkIcon class="size-6" />
                   </button>
                 </div>
               </TransitionChild>
 
               <div class="w-full h-screen overflow-y-auto">
-                <div class="h-full bg-white divide-y divide-gray-200">
+                <div class="min-h-full divide-y divide-line bg-canvas">
                   <!-- top menu badge with low budget logo -->
-                  <div class="h-14 p-3">
-                    <div class="rounded-md flex items-center space-x-2">
-                      <div class="size-8 rounded-md border border-gray-200 flex items-center justify-center">
-                        <span>🪑</span>
-                      </div>
-                      <span class="font-medium">{{ appName }}</span>
-                    </div>
+                  <div class="flex h-16 items-center px-5">
+                    <CommonLogo class="text-base" />
                   </div>
 
                   <!-- main menu -->
@@ -72,15 +68,15 @@
                     <nav class="flex flex-1 flex-col">
                       <ul
                         role="list"
-                        class="flex flex-1 flex-col gap-y-3"
+                        class="flex flex-1 flex-col gap-y-4"
                       >
-                        <li class="space-y-2">
-                          <div class="text-xs/6 text-gray-500 font-medium">
+                        <li class="space-y-1">
+                          <div class="px-2.75 text-xs/6 font-medium text-subtle">
                             {{ $t('layout.menu.main') }}
                           </div>
                           <ul
                             role="list"
-                            class="space-y-1"
+                            class="space-y-0.5"
                           >
                             <li
                               v-for="item in navigation"
@@ -88,11 +84,11 @@
                             >
                               <NuxtLink
                                 :to="item.to"
-                                :class="[isRoute(item.route, { startsWith: item.startsWith }) ? 'bg-primary-50 text-primary-600' : 'text-gray-700 hover:text-primary-600', 'group flex items-center gap-x-3 rounded-md p-2 text-sm font-medium']"
+                                :class="[isRoute(item.route, { startsWith: item.startsWith }) ? 'bg-accent-surface text-content [&>svg]:text-accent' : 'text-muted hover:bg-surface hover:text-content', 'group flex min-h-11 items-center gap-x-2.5 rounded-control px-2.75 py-2 text-sm font-medium lg:min-h-0']"
                               >
                                 <component
                                   :is="item.icon"
-                                  class="size-6 shrink-0"
+                                  class="size-4.5 shrink-0"
                                 />
                                 {{ $t(item.name) }}
                               </NuxtLink>
@@ -101,14 +97,14 @@
                         </li>
                         <li
                           v-if="createNavigation.length > 0"
-                          class="space-y-2"
+                          class="space-y-1"
                         >
-                          <div class="text-xs/6 text-gray-500 font-medium">
+                          <div class="px-2.75 text-xs/6 font-medium text-subtle">
                             {{ $t('layout.menu.create.title') }}
                           </div>
                           <ul
                             role="list"
-                            class="space-y-1"
+                            class="space-y-0.5"
                           >
                             <li
                               v-for="item in createNavigation"
@@ -116,24 +112,24 @@
                             >
                               <NuxtLink
                                 :to="item.to"
-                                class="group flex items-center gap-x-3 rounded-md p-2 text-sm font-medium text-gray-700 hover:text-primary-600"
+                                class="group flex min-h-11 items-center gap-x-2.5 rounded-control px-2.75 py-2 text-sm font-medium lg:min-h-0 text-muted hover:bg-surface hover:text-content"
                               >
                                 <component
                                   :is="item.icon"
-                                  class="size-6 shrink-0"
+                                  class="size-4.5 shrink-0"
                                 />
                                 {{ $t(item.name) }}
                               </NuxtLink>
                             </li>
                           </ul>
                         </li>
-                        <li class="space-y-2">
-                          <div class="text-xs/6 text-gray-500 font-medium">
+                        <li class="space-y-1">
+                          <div class="px-2.75 text-xs/6 font-medium text-subtle">
                             {{ $t('layout.menu.settings') }}
                           </div>
                           <ul
                             role="list"
-                            class="space-y-1"
+                            class="space-y-0.5"
                           >
                             <li
                               v-for="item in settingNavigation"
@@ -141,11 +137,11 @@
                             >
                               <NuxtLink
                                 :to="item.to"
-                                :class="[isRoute(item.route, { startsWith: item.startsWith }) ? 'bg-primary-50 text-primary-600' : 'text-gray-700 hover:text-primary-600', 'group flex items-center gap-x-3 rounded-md p-2 text-sm font-medium']"
+                                :class="[isRoute(item.route, { startsWith: item.startsWith }) ? 'bg-accent-surface text-content [&>svg]:text-accent' : 'text-muted hover:bg-surface hover:text-content', 'group flex min-h-11 items-center gap-x-2.5 rounded-control px-2.75 py-2 text-sm font-medium lg:min-h-0']"
                               >
                                 <component
                                   :is="item.icon"
-                                  class="size-6 shrink-0"
+                                  class="size-4.5 shrink-0"
                                 />
                                 {{ $t(item.name) }}
                               </NuxtLink>
@@ -166,11 +162,11 @@
                     >
                       <button
                         type="submit"
-                        class="text-gray-700 hover:text-primary-600 group flex items-center gap-x-3 rounded-md p-2 text-sm font-medium"
+                        class="group flex min-h-11 items-center gap-x-2.5 rounded-control px-2.75 py-2 text-sm font-medium lg:min-h-0 w-full text-muted hover:bg-surface hover:text-content"
                         role="menuitem"
                         tabindex="-1"
                       >
-                        <ArrowLeftStartOnRectangleIcon class="text-gray-400 group-hover:text-primary-600 h-6 w-6 shrink-0" />
+                        <ArrowLeftStartOnRectangleIcon class="size-4.5 shrink-0" />
                         {{ $t('layout.menu.logout') }}
                       </button>
                     </form>
@@ -190,24 +186,19 @@
     />
 
     <!-- left-side menu -->
-    <div class="hidden lg:flex shrink-0 w-[250px] h-full flex-col bg-white border-r border-gray-200 shadow-xs">
+    <div class="hidden h-full w-61 shrink-0 flex-col lg:flex">
       <!-- left-side menu header -->
-      <div class="shrink-0 h-14 border-b border-gray-200 flex items-center justify-between p-3 lg:p-4">
-        <div class="rounded-md flex items-center space-x-2">
-          <div class="size-8 rounded-md border border-gray-200 flex items-center justify-center">
-            <span>🪑</span>
-          </div>
-          <span>{{ appName }}</span>
-        </div>
+      <div class="flex h-16 shrink-0 items-center px-5.5">
+        <CommonLogo class="text-base" />
       </div>
 
-      <div class="flex-1 min-h-0 overflow-y-auto p-3 lg:p-4">
+      <div class="flex-1 min-h-0 overflow-y-auto px-3 pt-1 pb-3">
         <ul
           role="list"
-          class="flex flex-1 flex-col gap-y-3"
+          class="flex flex-1 flex-col gap-y-4"
         >
-          <li class="space-y-2">
-            <div class="text-xs/6 text-gray-500 font-medium">
+          <li class="space-y-1">
+            <div class="px-2.75 text-xs/6 font-medium text-subtle">
               {{ $t('layout.menu.main') }}
             </div>
             <ul
@@ -220,11 +211,11 @@
               >
                 <NuxtLink
                   :to="item.to"
-                  :class="[isRoute(item.route, { startsWith: item.startsWith }) ? 'bg-primary-50 text-primary-600' : 'text-gray-700 hover:text-primary-600 hover:bg-gray-50', 'group flex items-center gap-x-3 rounded-md p-2 text-sm font-medium']"
+                  :class="[isRoute(item.route, { startsWith: item.startsWith }) ? 'bg-accent-surface text-content [&>svg]:text-accent' : 'text-muted hover:bg-surface hover:text-content', 'group flex min-h-11 items-center gap-x-2.5 rounded-control px-2.75 py-2 text-sm font-medium lg:min-h-0']"
                 >
                   <component
                     :is="item.icon"
-                    class="size-6 shrink-0"
+                    class="size-4.5 shrink-0"
                   />
                   {{ $t(item.name) }}
                 </NuxtLink>
@@ -233,9 +224,9 @@
           </li>
           <li
             v-if="createNavigation.length > 0"
-            class="space-y-2"
+            class="space-y-1"
           >
-            <div class="text-xs/6 text-gray-500 font-medium">
+            <div class="px-2.75 text-xs/6 font-medium text-subtle">
               {{ $t('layout.menu.create.title') }}
             </div>
             <ul
@@ -248,19 +239,19 @@
               >
                 <NuxtLink
                   :to="item.to"
-                  class="group flex items-center gap-x-3 rounded-md p-2 text-sm font-medium text-gray-700 hover:text-primary-600 hover:bg-gray-50"
+                  class="group flex min-h-11 items-center gap-x-2.5 rounded-control px-2.75 py-2 text-sm font-medium lg:min-h-0 text-muted hover:bg-surface hover:text-content"
                 >
                   <component
                     :is="item.icon"
-                    class="size-6 shrink-0"
+                    class="size-4.5 shrink-0"
                   />
                   {{ $t(item.name) }}
                 </NuxtLink>
               </li>
             </ul>
           </li>
-          <li class="space-y-2">
-            <div class="text-xs/6 text-gray-500 font-medium">
+          <li class="space-y-1">
+            <div class="px-2.75 text-xs/6 font-medium text-subtle">
               {{ $t('layout.menu.settings') }}
             </div>
             <ul
@@ -273,11 +264,11 @@
               >
                 <NuxtLink
                   :to="item.to"
-                  :class="[isRoute(item.route, { startsWith: item.startsWith }) ? 'bg-primary-50 text-primary-600' : 'text-gray-700 hover:text-primary-600 hover:bg-gray-50', 'group flex items-center gap-x-3 rounded-md p-2 text-sm font-medium']"
+                  :class="[isRoute(item.route, { startsWith: item.startsWith }) ? 'bg-accent-surface text-content [&>svg]:text-accent' : 'text-muted hover:bg-surface hover:text-content', 'group flex min-h-11 items-center gap-x-2.5 rounded-control px-2.75 py-2 text-sm font-medium lg:min-h-0']"
                 >
                   <component
                     :is="item.icon"
-                    class="size-6 shrink-0"
+                    class="size-4.5 shrink-0"
                   />
                   {{ $t(item.name) }}
                 </NuxtLink>
@@ -288,49 +279,49 @@
       </div>
 
       <!-- left-side menu footer -->
-      <div class="shrink-0 h-14 border-t border-gray-200 flex items-center justify-center text-gray-500 text-xs">
+      <div class="shrink-0 px-5.5 py-4 text-xs text-subtle">
         &copy; {{ getYear() }} {{ appName }}, {{ $t('layout.menu.footer') }}
       </div>
     </div>
 
     <!-- right-side content -->
-    <div class="flex-1 min-w-0 h-full overflow-y-auto flex flex-col bg-white">
+    <div class="flex min-w-0 flex-1 flex-col overflow-y-auto lg:my-2.5 lg:mr-2.5 lg:rounded-panel lg:border lg:border-line lg:bg-panel">
       <!-- application navbar - search, language, notifications -->
-      <div class="z-40 shrink-0 h-14 p-3 lg:p-4 sticky top-0 bg-white border-b border-gray-200 flex items-center gap-x-2 shadow-xs">
+      <div class="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-2 border-b border-line bg-canvas px-3 lg:h-13 lg:bg-panel lg:px-5">
         <!-- button to open sidebar -->
         <button
           type="button"
-          class="p-2 text-gray-700 ring-1 ring-inset ring-gray-200 hover:text-primary-600 hover:bg-gray-50 rounded-md lg:hidden"
+          class="touch-target flex items-center justify-center rounded-control border border-strong bg-surface text-content hover:bg-raised lg:size-8 lg:hidden"
           @click="menuShown = true"
         >
           <Bars4Icon class="size-5" />
         </button>
 
-        <div class="flex flex-1 gap-x-2 self-stretch">
+        <div class="flex min-w-0 flex-1 items-center justify-between gap-x-2">
           <!-- search form -->
           <form
             id="search-form"
-            class="relative flex flex-1 items-center space-x-2"
+            class="relative flex min-w-0 flex-1 items-center lg:max-w-90"
             action="#"
             method="GET"
             @submit.prevent="search"
           >
-            <div class="w-full flex rounded-md">
+            <div class="flex w-full">
               <input
                 id="search"
                 v-model="query"
                 type="search"
                 name="search"
-                class="block w-full rounded-md sm:rounded-none sm:rounded-l-md border-0 py-2 text-gray-900 ring-1 ring-inset ring-gray-200 placeholder:text-gray-400 focus:ring-1 focus:ring-inset focus:ring-gray-200 text-sm"
+                class="field-control field-control-sm block w-full focus:z-10 sm:rounded-r-none"
                 :placeholder="$t('layout.navbar.search.placeholder')"
                 :minlength="searchConfig.minQueryLength"
                 required
               >
               <button
                 type="submit"
-                class="relative -ml-px hidden sm:inline-flex items-center rounded-r-md p-2 text-sm text-gray-900 ring-1 ring-inset ring-gray-200 hover:bg-gray-50 hover:text-primary-600"
+                class="touch-target relative -ml-px hidden items-center justify-center rounded-r-control border border-field bg-surface px-2.25 text-muted hover:bg-raised hover:text-content sm:inline-flex"
               >
-                <MagnifyingGlassIcon class="size-5" />
+                <MagnifyingGlassIcon class="size-5 lg:size-4" />
               </button>
             </div>
           </form>
@@ -344,10 +335,10 @@
               <button
                 v-tooltip="$t('tooltip.layout.notifications')"
                 type="button"
-                class="relative p-2 text-gray-700 ring-1 ring-inset ring-gray-200 hover:text-primary-600 hover:bg-gray-50 rounded-md"
+                class="relative touch-target flex items-center justify-center rounded-control border border-strong bg-surface text-content hover:bg-raised lg:size-8"
                 @click="toggleNotificationPanel(true)"
               >
-                <BellIcon class="size-5" />
+                <BellIcon class="size-5 lg:size-4" />
               </button>
             </CommonIndicator>
 
@@ -358,7 +349,7 @@
         </div>
       </div>
 
-      <div class="p-3 lg:p-4 space-y-3 lg:space-y-4">
+      <div class="space-y-3.5 px-3.5 py-4.5 lg:space-y-4 lg:p-5">
         <!-- page title teleport destination - title, actions, etc. -->
         <div id="page-title" />
 
@@ -390,12 +381,6 @@ import {
   MegaphoneIcon,
 } from '@heroicons/vue/24/outline'
 import { searchConfig } from '~/config/search'
-
-useHead({
-  bodyAttrs: {
-    class: 'bg-gray-50',
-  },
-})
 
 const { toggleNotificationPanel } = useLayoutNotificationPanel()
 const { startPoll, endPoll } = usePoll()

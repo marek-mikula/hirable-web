@@ -1,25 +1,25 @@
 <template>
-  <div class="border border-gray-300 rounded-md overflow-hidden">
-    <div class="overflow-scroll">
+  <div class="overflow-hidden rounded-section border border-line bg-surface">
+    <div class="overflow-auto">
       <table class="min-w-full border-spacing-0 border-separate">
-        <thead class="bg-gray-50 sticky top-0">
+        <thead class="sticky top-0 bg-raised">
           <tr>
             <th
               v-for="column in columns"
               :key="column.key"
               scope="col"
-              class="py-2 px-4 text-left text-sm font-semibold text-gray-900 whitespace-nowrap border-b border-gray-300"
+              class="whitespace-nowrap border-b border-line px-3.5 py-3 text-left text-xs font-medium text-muted"
             >
               {{ column.label }}
             </th>
           </tr>
         </thead>
-        <tbody class="bg-white">
+        <tbody>
           <template v-if="loading">
             <tr>
               <td
                 :colspan="columns.length"
-                class="py-2 px-4 text-sm font-medium whitespace-nowrap text-gray-500 border-gray-300"
+                class="whitespace-nowrap px-3.5 py-3.25 text-sm text-muted"
               >
                 <CommonLoader />
               </td>
@@ -29,14 +29,14 @@
             <tr
               v-for="(item, index) in items"
               :key="keyAttribute ? _.get(item, keyAttribute) : index"
-              :class="['hover:bg-gray-50', {
+              :class="['hover:bg-raised', {
                 'hover:cursor-pointer': clickable,
               }]"
             >
               <td
                 v-for="column in columns"
                 :key="column.key"
-                :class="['py-2 px-4 text-sm font-medium whitespace-nowrap text-gray-900 border-gray-300', {
+                :class="['whitespace-nowrap border-line px-3.5 py-3.25 text-sm text-content', {
                   'border-b': index < (items.length - 1),
                 }]"
                 @click="(event) => onRowClick(event, item)"
@@ -54,7 +54,7 @@
             <tr>
               <td
                 :colspan="columns.length"
-                class="py-2 px-4 text-sm font-medium whitespace-nowrap text-gray-500 border-gray-300"
+                class="whitespace-nowrap px-3.5 py-3.25 text-sm text-muted"
               >
                 <slot name="empty">
                   {{ $t('common.table.empty') }}

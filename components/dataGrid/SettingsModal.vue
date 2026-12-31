@@ -11,9 +11,9 @@
         id="grid-settings-form"
         v-slot="{ isLoading, firstError }"
         :handler="handler"
-        class="divide-y divide-gray-200"
+        class="divide-y divide-line"
       >
-        <div class="divide-y divide-gray-200">
+        <div class="divide-y divide-line">
           <div class="p-4 space-y-2">
             <FormLabel
               class="block"
@@ -28,9 +28,9 @@
               <li
                 v-for="column in data.columns"
                 :key="column.key"
-                class="border border-gray-200 rounded-md bg-gray-50 py-1 px-2 flex items-center space-x-2"
+                class="flex min-h-11 items-center space-x-2 rounded-control border border-strong bg-surface px-2.5 py-1 lg:min-h-9"
               >
-                <ArrowsPointingOutIcon class="shrink-0 size-5 drag-handle cursor-move" />
+                <ArrowsPointingOutIcon class="shrink-0 size-4.5 text-muted drag-handle cursor-move" />
                 <span class="flex-1 text-sm">
                   {{ $t(column.label) }}
                 </span>
@@ -81,7 +81,7 @@
           </div>
         </div>
 
-        <div class="p-4 flex items-center justify-between space-x-2">
+        <div class="flex flex-wrap items-center justify-between gap-2 p-4">
           <div class="flex items-center space-x-2">
             <CommonButton
               variant="secondary"

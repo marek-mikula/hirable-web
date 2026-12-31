@@ -18,34 +18,40 @@
       static
     />
 
-    <div class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200">
-      <div class="p-3 grid grid-cols-3 gap-3 bg-gray-100 text-sm font-semibold text-gray-900">
+    <div class="overflow-hidden rounded-section border border-line bg-surface">
+      <div class="px-4.5 py-2.5 grid grid-cols-3 gap-3 bg-raised text-sm font-semibold text-content">
         <span>{{ $t('page.candidate.merge.attribute') }}</span>
-        <CommonLink :to="`/candidates/${candidate.id}`">
+        <CommonLink
+          class="touch-area"
+          :to="`/candidates/${candidate.id}`"
+        >
           {{ candidate.fullName }}
         </CommonLink>
-        <CommonLink :to="`/candidates/${mergedCandidate.id}`">
+        <CommonLink
+          class="touch-area"
+          :to="`/candidates/${mergedCandidate.id}`"
+        >
           {{ mergedCandidate.fullName }}
         </CommonLink>
       </div>
-      <p class="p-3 text-sm text-gray-500 border-t border-gray-200">
+      <p class="px-4.5 py-2.5 text-sm text-muted border-t border-line">
         {{ differingAttributes.length > 0
           ? $t('page.candidate.merge.chooseAttributes', { candidate: candidate.fullName })
           : $t('page.candidate.merge.noDifferences') }}
       </p>
-      <dl class="divide-y divide-gray-200 border-t border-gray-200">
+      <dl class="divide-y divide-line border-t border-line">
         <div
           v-for="attribute in mergeAttributes"
           :key="attribute"
-          class="p-3 grid grid-cols-3 gap-3 items-center text-sm"
+          class="px-4.5 py-2.5 grid grid-cols-3 gap-3 items-center text-sm"
         >
-          <dt class="font-medium text-gray-900">
+          <dt class="font-medium text-content">
             {{ $t(`model.candidate.mergeAttributes.${attribute}`) }}
           </dt>
-          <dd class="text-gray-700 break-words">
+          <dd class="text-muted wrap-anywhere">
             {{ formatValue(candidate, attribute) }}
           </dd>
-          <dd class="text-gray-700 break-words">
+          <dd class="text-muted wrap-anywhere">
             <FormCheckbox
               v-if="differingAttributes.includes(attribute)"
               :model-value="mergedAttributes.includes(attribute)"
@@ -61,27 +67,27 @@
       </dl>
     </div>
 
-    <div class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200">
-      <div class="p-3 bg-gray-100">
-        <h2 class="font-semibold text-gray-900">
+    <div class="overflow-hidden rounded-section border border-line bg-surface">
+      <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+        <h2 class="text-section font-semibold text-content">
           {{ $t('page.candidate.merge.moved', { candidate: candidate.fullName }) }}
         </h2>
       </div>
-      <dl class="divide-y divide-gray-200">
+      <dl class="divide-y divide-line">
         <div
           v-for="item in movedItems"
           :key="item.label"
-          class="p-3 grid grid-cols-3 gap-3 text-sm"
+          class="px-4.5 py-2.5 grid grid-cols-3 gap-3 text-sm"
         >
-          <dt class="font-medium text-gray-900">
+          <dt class="font-medium text-content">
             {{ $t(item.label) }}
           </dt>
-          <dd class="col-span-2 text-gray-700">
+          <dd class="col-span-2 text-muted">
             {{ item.count }}
           </dd>
         </div>
       </dl>
-      <p class="p-3 text-sm text-gray-500 border-t border-gray-200">
+      <p class="px-4.5 py-2.5 text-sm text-muted border-t border-line">
         {{ $t('page.candidate.merge.sharedPositions') }}
       </p>
     </div>

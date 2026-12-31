@@ -16,7 +16,7 @@
         <iframe
           v-else-if="url"
           :src="url"
-          class="w-full h-full"
+          class="h-full w-full bg-paper scheme-light"
         />
       </div>
     </template>

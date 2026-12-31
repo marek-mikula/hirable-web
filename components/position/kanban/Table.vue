@@ -1,8 +1,8 @@
 <template>
   <div class="space-y-3 lg:space-y-4">
     <!-- filter, search and settings bar -->
-    <div class="flex items-center justify-between space-x-2">
-      <div class="flex-1 min-w-0 flex items-center space-x-2">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex min-w-full flex-1 items-center gap-2 sm:min-w-0">
         <CommonButton
           v-tooltip="$t('common.action.refresh')"
           variant="secondary"
@@ -14,7 +14,8 @@
           v-model="filter.search"
           type="search"
           name="name"
-          class="w-42"
+          class="min-w-0 flex-1 sm:max-w-50"
+          compact
           :icon="MagnifyingGlassIcon"
           :placeholder="$t('common.table.search')"
           :disabled="loading || dataLoading"
@@ -35,11 +36,12 @@
 
       <div class="flex items-center space-x-2">
         <template v-if="selecting">
-          <span class="text-sm text-gray-500 whitespace-nowrap">
+          <span class="text-sm text-muted whitespace-nowrap">
             {{ $t('page.position.detail.candidates.kanban.selected', { count: selectedPositionCandidateIds.length }) }}
           </span>
           <CommonButton
             variant="primary"
+            :icon="positionCandidateOtherActionIcons.move"
             :label="$t('model.positionCandidate.otherActions.move')"
             :disabled="selectedPositionCandidateIds.length === 0 || loading"
             @click="moveSelectedPositionCandidates"
@@ -60,7 +62,7 @@
         />
         <QuestionMarkCircleIcon
           v-tooltip="$t('tooltip.position.kanban.order')"
-          class="size-5"
+          class="size-4.5 text-muted"
         />
         <CommonButton
           v-if="showAddCandidatesButton"
@@ -81,26 +83,26 @@
     <!-- columns -->
     <CommonAsyncData :async-data="asyncData">
       <template #initial>
-        <div class="overflow-x-auto flex flex-nowrap gap-2 scrollbar-hidden">
+        <div class="scrollbar-hidden flex flex-nowrap gap-3 overflow-x-auto">
           <div
             v-for="n in 5"
             :key="n"
-            class="shrink-0 md:w-[350px] flex flex-col border border-gray-200 rounded-md overflow-hidden shadow-xs"
+            class="flex w-75 shrink-0 flex-col gap-2.25 rounded-section bg-canvas p-2.5"
           >
-            <div class="flex items-center p-2 bg-gray-50 border-b border-gray-200 space-x-2">
-              <div class="h-[16px] animate-pulse bg-gray-100 rounded-md w-full" />
+            <div class="flex items-center px-1 py-1.5">
+              <div class="h-4 w-full animate-pulse rounded-full bg-raised" />
             </div>
-            <div class="p-2 relative flex flex-col flex-1 min-h-0 space-y-2">
+            <div class="relative flex min-h-0 flex-1 flex-col gap-2.25">
               <div
                 v-for="placeholderIndex in 7"
                 :key="placeholderIndex"
-                class="border border-gray-200 bg-white rounded-md flex flex-col p-2 space-y-2"
+                class="flex flex-col gap-2.75 rounded-card bg-surface p-3.25"
               >
                 <div class="flex items-center space-x-2">
-                  <div class="h-[16px] animate-pulse bg-gray-100 rounded-md w-full" />
+                  <div class="h-4 w-full animate-pulse rounded-full bg-raised" />
                 </div>
                 <div class="flex items-center justify-between">
-                  <div class="h-[16px] animate-pulse bg-gray-100 rounded-md w-full" />
+                  <div class="h-4 w-full animate-pulse rounded-full bg-raised" />
                 </div>
               </div>
             </div>
@@ -112,35 +114,35 @@
         <div class="relative">
           <div
             v-if="canScrollLeft"
-            class="absolute inset-y-0 left-0 z-10 w-12 flex items-start pt-1.5 pl-1 bg-linear-to-r from-white to-transparent pointer-events-none"
+            class="absolute inset-y-0 left-0 z-10 flex w-12 items-start bg-linear-to-r from-canvas to-transparent pt-2 pl-1 lg:from-panel pointer-events-none"
           >
             <CommonButton
               v-tooltip="$t('common.action.scrollLeft')"
               variant="secondary"
               :size="1"
               :icon="ChevronLeftIcon"
-              class="pointer-events-auto shadow-sm"
+              class="pointer-events-auto shadow-card"
               @click="scrollLeft"
             />
           </div>
 
           <div
             v-if="canScrollRight"
-            class="absolute inset-y-0 right-0 z-10 w-12 flex items-start justify-end pt-1.5 pr-1 bg-linear-to-l from-white to-transparent pointer-events-none"
+            class="absolute inset-y-0 right-0 z-10 flex w-12 items-start justify-end bg-linear-to-l from-canvas to-transparent pt-2 pr-1 lg:from-panel pointer-events-none"
           >
             <CommonButton
               v-tooltip="$t('common.action.scrollRight')"
               variant="secondary"
               :size="1"
               :icon="ChevronRightIcon"
-              class="pointer-events-auto shadow-sm"
+              class="pointer-events-auto shadow-card"
               @click="scrollRight"
             />
           </div>
 
           <div
             ref="columnsContainer"
-            class="overflow-x-auto flex flex-nowrap gap-2 scrollbar-hidden"
+            class="scrollbar-hidden flex flex-nowrap gap-3 overflow-x-auto"
           >
             <PositionKanbanColumn
               v-for="kanbanStep in visibleSteps"
@@ -215,6 +217,7 @@ import type { PositionProcessStepStoreModalExpose } from '~/types/components/pos
 import type { PositionProcessStepSetOrderModalExpose } from '~/types/components/position/processStep/setOrderModal.types'
 import { getProcessStepLabel, isProcessStep } from '~/functions/processStep'
 import { countActiveKanbanFilters, createEmptyKanbanFilter, matchesKanbanFilter, sortPositionCandidates } from '~/functions/kanban'
+import { positionCandidateOtherActionIcons } from '~/config/icons'
 import { positionCandidateConfig } from '~/config/positionCandidate'
 import type { ACTION_TYPE } from '~/types/enums'
 import { KANBAN_SORT, PROCESS_STEP, RESPONSE_CODE } from '~/types/enums'

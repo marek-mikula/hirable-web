@@ -3,6 +3,7 @@
     v-if="data.type && positionCandidate"
     :open="opened"
     :title="$t(`model.positionCandidateAction.types.${data.type}`)"
+    :title-icon="positionCandidateActionIcons[data.type]"
     width="2xl"
     @close="close"
     @hidden="clear"
@@ -12,18 +13,18 @@
         id="position-candidate-action-store-form"
         v-slot="{ isLoading, firstError }"
         :handler="handler"
-        class="divide-y divide-gray-200"
+        class="divide-y divide-strong"
       >
         <!-- candidates card -->
         <div class="p-4 space-y-3 max-h-[300px] overflow-y-auto">
           <div class="flex items-center justify-between">
-            <p class="text-sm text-gray-400">
+            <p class="text-sm text-subtle">
               {{ $t('modal.position.candidate.action.create.candidates') }}
             </p>
             <button
               v-if="nextPositionCandidates.length > 0"
               type="button"
-              class="hover:underline mb-2 text-sm text-gray-400"
+              class="touch-target text-sm text-muted hover:text-content hover:underline"
               @click="showAllCandidates = !showAllCandidates"
             >
               +{{ nextPositionCandidates.length }}
@@ -33,21 +34,21 @@
           <div
             v-for="displayedPositionCandidate in [positionCandidate, ...(showAllCandidates ? nextPositionCandidates : [])]"
             :key="displayedPositionCandidate.id"
-            class="col-span-1 flex rounded-md shadow-xs"
+            class="flex overflow-hidden rounded-control border border-strong bg-surface"
           >
-            <div class="flex w-16 shrink-0 items-center justify-center rounded-l-md bg-gray-200 text-sm font-medium text-gray-900">
+            <div class="flex w-16 shrink-0 items-center justify-center bg-raised text-sm font-medium text-content">
               {{ initials(displayedPositionCandidate.candidate.fullName) }}
             </div>
-            <div class="flex-1 truncate rounded-r-md border-t border-r border-b border-gray-200 bg-white">
+            <div class="flex-1 truncate">
               <div class="flex-1 truncate px-4 py-2 text-sm">
                 <NuxtLink
                   :to="`/candidates/${displayedPositionCandidate.candidate.id}`"
                   target="_blank"
-                  class="font-medium text-gray-900 hover:text-gray-600"
+                  class="font-medium text-content hover:text-accent"
                 >
                   {{ displayedPositionCandidate.candidate.fullName }}
                 </NuxtLink>
-                <p class="text-gray-400">
+                <p class="text-subtle">
                   <CommonClipboard :value="displayedPositionCandidate.candidate.email" /> • <CommonClipboard :value="displayedPositionCandidate.candidate.phone" />
                 </p>
               </div>
@@ -456,6 +457,7 @@
 </template>
 
 <script setup lang="ts">
+import { positionCandidateActionIcons } from '~/config/icons'
 import type { FormHandler } from '~/types/components/common/form.types'
 import type { ActionStoreModalExpose } from '~/types/components/position/candidate/action/storeModal.types'
 import type { PositionCandidate, PositionCandidateAction, PositionShow } from '~/repositories/resources'

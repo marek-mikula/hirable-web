@@ -1,11 +1,11 @@
 <template>
-  <div class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200">
-    <div class="p-3 bg-gray-100 border-b border-gray-200">
-      <h2 class="font-semibold text-gray-900">
+  <div class="overflow-hidden rounded-section border border-line bg-surface">
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <h2 class="text-section font-semibold text-content">
         {{ $t('model.advertisement.image') }}
       </h2>
     </div>
-    <div class="bg-gray-50 flex items-center justify-center min-h-24">
+    <div class="bg-raised flex items-center justify-center min-h-24">
       <CommonSpinner
         v-if="isLoading"
         variant="primary"
@@ -15,7 +15,7 @@
         v-else-if="imageUrl"
         :src="imageUrl"
         :alt="alt"
-        class="max-h-80 w-full object-contain"
+        class="max-h-80 w-full bg-paper object-contain"
       >
     </div>
   </div>

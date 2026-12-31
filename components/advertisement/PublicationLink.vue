@@ -1,5 +1,5 @@
 <template>
-  <span class="inline-flex flex-wrap items-center gap-x-3 gap-y-1 text-gray-500">
+  <span class="inline-flex flex-wrap items-center gap-x-4 gap-y-1 text-muted">
     <span class="inline-flex items-center gap-1">
       <LinkIcon class="size-4 shrink-0" />
       <CommonClipboard
@@ -11,7 +11,7 @@
       :href="link"
       target="_blank"
       rel="noopener noreferrer"
-      class="inline-flex items-center gap-1 hover:underline focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600"
+      class="touch-area inline-flex items-center gap-1 hover:underline"
     >
       <ArrowTopRightOnSquareIcon class="size-4 shrink-0" />
       {{ $t('component.advertisement.publications.openLink') }}

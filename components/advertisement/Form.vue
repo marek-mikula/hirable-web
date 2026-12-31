@@ -3,12 +3,12 @@
     id="advertisement-form"
     v-slot="{ isLoading, firstError }"
     :handler="handler"
-    class="divide-y divide-gray-200 border border-gray-200 rounded-md bg-white shadow-xs overflow-hidden"
+    class="overflow-hidden rounded-section border border-line bg-surface"
   >
-    <div class="px-4 py-3 bg-gray-100 flex items-center gap-2">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t(advertisement ? 'page.advertisement.edit.title' : 'page.advertisement.create.title') }}
-      </h2>
+    <div class="border-t border-line flex min-h-13 items-center gap-2 px-4.5 pt-2 pb-1 first:border-t-0 lg:min-h-0 lg:pt-4 lg:pb-2">
+      <CommonSectionTitle
+        :title="$t(advertisement ? 'page.advertisement.edit.title' : 'page.advertisement.create.title')"
+      />
       <AdvertisementState
         v-if="advertisement"
         :advertisement="advertisement"
@@ -23,7 +23,7 @@
       />
     </div>
 
-    <div class="px-4 py-3 grid lg:grid-cols-2 lg:gap-4 gap-3">
+    <div class="px-4.5 pt-2 pb-4.5 grid lg:grid-cols-2 lg:gap-4 gap-3">
       <FormInput
         v-model="data.title"
         class="lg:col-span-2"
@@ -102,13 +102,13 @@
       />
     </div>
 
-    <div class="px-4 py-3 bg-gray-100">
-      <h2 class="text-base font-semibold text-gray-900">
-        {{ $t('model.advertisement.sections.publications') }}
-      </h2>
+    <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+      <CommonSectionTitle
+        :title="$t('model.advertisement.sections.publications')"
+      />
     </div>
 
-    <div class="px-4 py-3">
+    <div class="px-4.5 pb-4.5">
       <AdvertisementFormPublications
         v-model="data.publications"
         :advertisement-validity="data"
@@ -117,7 +117,7 @@
       />
     </div>
 
-    <div class="px-4 py-3 flex items-center justify-between space-x-2">
+    <div class="px-4.5 pb-4.5 flex items-center justify-between space-x-2">
       <CommonButton
         variant="secondary"
         :label="$t('common.action.back')"

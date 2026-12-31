@@ -18,6 +18,7 @@
 
     <div class="space-y-2">
       <CommonButton
+        :size="5"
         class="w-full"
         type="submit"
         :label="$t('page.registerRequest.requestRegistration')"
@@ -25,6 +26,7 @@
       />
 
       <CommonButton
+        :size="5"
         class="w-full"
         variant="secondary"
         :label="$t('common.action.backToLogin')"

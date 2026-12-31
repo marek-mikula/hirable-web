@@ -12,7 +12,7 @@
   <CommonButton
     v-if="policy.position.cancel(position)"
     v-tooltip="$t('tooltip.position.cancel')"
-    variant="danger"
+    variant="dangerOutline"
     :icon="XMarkIcon"
     :label="$t('page.position.detail.cancel')"
     @click="cancelModal?.open(position)"

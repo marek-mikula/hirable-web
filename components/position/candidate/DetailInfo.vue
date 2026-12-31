@@ -2,36 +2,37 @@
   <div class="space-y-3 lg:space-y-4">
     <div
       v-if="!hideActions"
-      class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200"
+      class="overflow-hidden rounded-section border border-line bg-surface"
     >
-      <dl class="divide-y divide-gray-200">
-        <div class="p-3 bg-gray-100">
-          <h2 class="font-semibold text-gray-900">
+      <dl class="pb-3">
+        <div class="border-t border-line px-4.5 pt-4 pb-2 first:border-t-0">
+          <h2 class="text-section font-semibold text-content">
             {{ $t('model.positionCandidate.actions') }}
           </h2>
         </div>
-        <div class="p-3 space-y-3">
+        <div class="space-y-2 px-4.5 pt-1 pb-1.5">
           <CommonWrapperButton
             v-for="action in positionCandidate.actions"
             :key="action.id"
-            class="w-full rounded-md"
+            class="w-full rounded-control"
             @click="onUpdatePositionCandidateAction(action)"
           >
             <PositionCandidateActionCard
               :action="action"
-              class="hover:border-gray-400"
+              class="hover:border-field"
             />
           </CommonWrapperButton>
         </div>
       </dl>
     </div>
 
-    <div class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200">
-      <dl class="divide-y divide-gray-200">
-        <div class="p-3 flex items-center space-x-2 bg-gray-100">
-          <h2 class="flex-1 min-w-0 truncate font-semibold text-gray-900">
-            {{ $t('model.positionCandidate.score') }}
-          </h2>
+    <div class="overflow-hidden rounded-section border border-line bg-surface">
+      <dl class="pb-3">
+        <div class="border-t border-line flex min-h-13 items-center gap-2 px-4.5 pt-2 pb-1 first:border-t-0 lg:min-h-0 lg:pt-4 lg:pb-2">
+          <CommonSectionTitle
+            class="flex-1"
+            :title="$t('model.positionCandidate.score')"
+          />
           <PositionCandidateScoreBadge
             v-if="positionCandidate.isScoreCalculated"
             :position-candidate="positionCandidate"
@@ -39,10 +40,10 @@
           <PositionCandidateScoreFailedBadge v-else-if="positionCandidate.scoreFailedAt" />
           <SparklesIcon
             v-tooltip="$t('common.ai.use')"
-            class="shrink-0 size-5"
+            class="size-4.5 shrink-0 text-muted"
           />
         </div>
-        <div class="p-3">
+        <div class="px-4.5 pt-1 pb-1.5">
           <PositionCandidateScoreInfo
             v-if="positionCandidate.isScoreCalculated"
             :position-candidate="positionCandidate"
@@ -56,7 +57,7 @@
           />
           <p
             v-else
-            class="text-sm text-gray-500"
+            class="text-sm text-muted"
           >
             {{ $t('component.candidate.score.pending') }}
           </p>

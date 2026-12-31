@@ -1,32 +1,32 @@
 <template>
-  <div class="p-3 border border-gray-200 rounded-md group overflow-hidden">
+  <div class="group overflow-hidden rounded-card border border-line bg-surface p-3">
     <div class="flex items-start space-x-2">
       <!-- trailing icon if any -->
       <div class="shrink-0">
         <InformationCircleIcon
           v-if="variant === 'info'"
-          class="size-6 text-blue-400"
+          class="size-5 text-info"
         />
         <ExclamationTriangleIcon
           v-else-if="variant === 'warning'"
-          class="size-6 text-yellow-400"
+          class="size-5 text-warning"
         />
         <XCircleIcon
           v-else-if="variant === 'danger'"
-          class="size-6 text-red-400"
+          class="size-5 text-danger"
         />
         <CheckCircleIcon
           v-else-if="variant === 'success'"
-          class="size-6 text-green-400"
+          class="size-5 text-success"
         />
       </div>
 
-      <div class="min-w-0 flex-1 pt-0.5 space-y-2">
+      <div class="min-w-0 flex-1 space-y-1.5">
         <!-- notification title -->
-        <p class="flex-1 flex items-center space-x-2 min-w-0 truncate text-sm font-medium text-gray-900">
+        <p class="flex-1 flex items-center space-x-2 min-w-0 truncate text-sm font-medium text-content">
           <span
             v-if="!notification.readAt"
-            class="block size-2 bg-red-600 rounded-full"
+            class="block size-2 shrink-0 rounded-full bg-danger"
           />
           <span class="flex-1 truncate">
             {{ $t(`notification.${key}.title`, notification.data) }}
@@ -34,7 +34,7 @@
         </p>
 
         <!-- notification text -->
-        <p class="text-sm text-gray-500">
+        <p class="text-control text-muted">
           {{ $t(`notification.${key}.message`, notification.data) }}
         </p>
 
@@ -42,18 +42,18 @@
         <div class="flex items-center justify-between space-x-2">
           <span
             v-tooltip="$formatter.datetime(notification.createdAt)"
-            class="text-xs text-gray-500"
+            class="text-xs text-subtle"
           >
             {{ $formatter.fromNow(notification.createdAt) }}
           </span>
 
-          <div class="flex items-center space-x-2">
+          <div class="-my-2.5 flex items-center lg:my-0 lg:gap-2">
             <!-- button to mark notification as read -->
             <button
               v-if="route"
               v-tooltip="$t('common.action.show')"
               type="button"
-              class="group-hover:visible invisible inline-flex rounded-md bg-white text-gray-500 hover:text-primary-600 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:outline-hidden"
+              class="touch-target inline-flex items-center justify-center rounded-item text-muted hover:text-content lg:invisible lg:group-hover:visible"
               @click="navigateToRoute"
             >
               <ArrowTopRightOnSquareIcon class="size-5" />
@@ -64,7 +64,7 @@
               v-if="!notification.readAt"
               v-tooltip="$t('tooltip.layout.markAsRead')"
               type="button"
-              class="group-hover:visible invisible inline-flex rounded-md bg-white text-gray-500 hover:text-primary-600 focus:ring-2 focus:ring-primary-500 focus:ring-offset-2 focus:outline-hidden"
+              class="touch-target inline-flex items-center justify-center rounded-item text-muted hover:text-content lg:invisible lg:group-hover:visible"
               :disabled="isLoading"
               @click="markNotificationAsRead"
             >

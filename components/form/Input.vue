@@ -11,7 +11,7 @@
     />
 
     <div class="space-x-2 flex items-center">
-      <div :class="[icon ? 'relative rounded-md' : '', 'flex-1 min-w-0']">
+      <div :class="[icon ? 'relative' : '', 'flex-1 min-w-0']">
         <!-- icon -->
         <div
           v-if="icon"
@@ -19,7 +19,7 @@
         >
           <component
             :is="icon"
-            class="size-5 text-gray-400"
+            :class="['text-subtle', compact ? 'size-4' : 'size-4.5']"
           />
         </div>
 
@@ -39,9 +39,10 @@
           :required="required"
           :disabled="disabled"
           :class="[
-            'block w-full rounded-md border-0 py-1.5 shadow-xs ring-1 ring-inset focus:ring-2 focus:ring-inset text-sm disabled:opacity-75 disabled:cursor-not-allowed',
-            error ? 'text-red-900 placeholder:text-red-300 ring-red-300 focus:ring-red-600' : 'text-gray-900 placeholder:text-gray-400 ring-gray-300 focus:ring-primary-600',
-            icon ? 'pl-10' : '',
+            'field-control block w-full',
+            error ? 'field-control-error' : '',
+            icon ? 'pl-9' : '',
+            compact ? 'field-control-sm' : '',
           ]"
           @change="onChange"
           @input="onInput"
@@ -51,21 +52,10 @@
       <slot name="after" />
     </div>
 
-    <!-- error container -->
-    <p
-      v-if="error"
-      class="text-xs text-red-400"
-    >
-      {{ error }}
-    </p>
-
-    <!-- hint container -->
-    <p
-      v-else-if="hint"
-      class="text-xs text-gray-400"
-    >
-      {{ hint }}
-    </p>
+    <FormMessage
+      :error="error"
+      :hint="hint"
+    />
   </div>
 </template>
 
@@ -100,6 +90,7 @@ const props = withDefaults(defineProps<{
   step?: number
   placeholder?: string
   hint?: string
+  compact?: boolean
   help?: TooltipBinding
   error?: string | null
   required?: boolean

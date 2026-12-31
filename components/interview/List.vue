@@ -1,9 +1,10 @@
 <template>
-  <div class="overflow-hidden bg-white shadow-xs rounded-md border border-gray-200">
-    <div class="p-3 flex items-center gap-2 bg-gray-100">
-      <h2 class="flex-1 min-w-0 truncate font-semibold text-gray-900">
-        {{ $t('model.interview.interviews') }}
-      </h2>
+  <div class="overflow-hidden rounded-section border border-line bg-surface">
+    <div class="border-t border-line flex min-h-13 items-center gap-2 px-4.5 pt-2 pb-1 first:border-t-0 lg:min-h-0 lg:pt-4 lg:pb-2">
+      <CommonSectionTitle
+        class="flex-1"
+        :title="$t('model.interview.interviews')"
+      />
       <CommonButton
         v-if="policy.interview.store(positionCandidate, position)"
         variant="secondary"
@@ -14,7 +15,7 @@
       />
     </div>
 
-    <div class="p-3">
+    <div class="px-4.5 pt-1 pb-4">
       <div
         v-if="isLoading"
         class="flex justify-center"
@@ -24,7 +25,7 @@
 
       <p
         v-else-if="interviews.length === 0"
-        class="text-sm text-gray-500"
+        class="text-sm text-muted"
       >
         {{ $t('component.interview.list.empty') }}
       </p>
@@ -38,19 +39,19 @@
           :key="interview.id"
         >
           <CommonWrapperButton
-            class="w-full rounded-md"
+            class="w-full rounded-control"
             @click="detailModal!.open(interview.id)"
           >
-            <div class="rounded-md border border-gray-200 hover:border-gray-400 p-3 text-left text-sm space-y-1">
+            <div class="space-y-1 rounded-control border border-strong bg-raised p-3 text-left text-sm hover:border-field">
               <div class="flex items-center gap-2">
-                <span class="flex-1 min-w-0 truncate font-medium text-gray-900">{{ interview.name }}</span>
+                <span class="flex-1 min-w-0 truncate font-medium text-content">{{ interview.name }}</span>
                 <LockClosedIcon
                   v-if="interview.isLocked"
                   v-tooltip="$t('component.interview.list.locked')"
-                  class="size-4 shrink-0 text-gray-400"
+                  class="size-4 shrink-0 text-subtle"
                 />
               </div>
-              <div class="flex flex-wrap items-center gap-2 text-xs text-gray-500">
+              <div class="flex flex-wrap items-center gap-2 text-xs text-muted">
                 <span>{{ interview.interviewType.label }}</span>
                 <span>· {{ $t('model.interview.durationMinutes', { minutes: interview.duration }) }}</span>
                 <CommonBadge

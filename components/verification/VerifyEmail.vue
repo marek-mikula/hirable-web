@@ -13,9 +13,9 @@
     <template v-else>
       <component
         :is="state === 'success' ? CheckCircleIcon : XCircleIcon"
-        :class="['mx-auto size-12', state === 'success' ? 'text-green-500' : 'text-red-500']"
+        :class="['mx-auto size-12', state === 'success' ? 'text-success' : 'text-danger']"
       />
-      <p class="text-sm text-gray-700">
+      <p class="text-sm text-muted">
         {{ $t(state === 'success' ? 'page.verifyEmail.success' : 'page.verifyEmail.invalid') }}
       </p>
       <CommonButton
