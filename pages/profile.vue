@@ -16,11 +16,11 @@
           <div class="flex items-center gap-x-4">
             <UserAvatar size-class="h-10 w-10 sm:h-14 sm:w-14" />
             <div class="space-y-1">
-              <div class="text-base text-sm font-semibold text-gray-900">
+              <div class="text-base text-sm font-semibold text-content">
                 {{ user.fullName }}
               </div>
               <div class="flex items-center space-x-1">
-                <span class="text-sm text-gray-500">{{ user.companyName }}</span>
+                <span class="text-sm text-muted">{{ user.companyName }}</span>
                 <CommonBadge
                   variant="info"
                   :label="$t(`model.company.roles.${user.companyRole}`)"

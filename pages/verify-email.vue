@@ -1,7 +1,7 @@
 <template>
-  <div class="flex h-screen items-center justify-center px-4 py-12 sm:px-6 lg:px-8">
-    <div class="w-full max-w-sm space-y-10">
-      <h2 class="text-center text-2xl font-bold leading-9 tracking-tight text-gray-900">
+  <div class="flex min-h-dvh items-center justify-center p-4 lg:p-8">
+    <div class="w-full max-w-110 space-y-6.5 rounded-dialog border border-line bg-panel px-5 py-7 shadow-dialog sm:p-9">
+      <h2 class="text-center text-title font-semibold text-content">
         {{ $t('page.verifyEmail.title') }}
       </h2>
 

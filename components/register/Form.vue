@@ -91,7 +91,7 @@
       :hint="$t('form.hint.common.url')"
     />
 
-    <p class="text-xs text-gray-500">
+    <p class="text-xs text-muted">
       <i18n-t
         keypath="page.register.gdpr.text"
         tag="span"
@@ -118,6 +118,7 @@
 
     <div class="space-y-2">
       <CommonButton
+        :size="5"
         class="w-full"
         type="submit"
         :label="$t('page.register.submit')"
@@ -125,6 +126,7 @@
       />
 
       <CommonButton
+        :size="5"
         class="w-full"
         variant="secondary"
         :label="$t('common.action.backToLogin')"

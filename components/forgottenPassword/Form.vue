@@ -17,14 +17,15 @@
 
     <div class="space-y-2">
       <CommonButton
+        :size="5"
         class="w-full"
         type="submit"
-        :size="3"
         :label="$t('page.forgottenPassword.submit')"
         :loading="isLoading"
       />
 
       <CommonButton
+        :size="5"
         class="w-full"
         variant="secondary"
         :label="$t('common.action.backToLogin')"

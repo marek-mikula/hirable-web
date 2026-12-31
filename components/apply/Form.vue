@@ -3,7 +3,7 @@
     id="apply-form"
     v-slot="{ isLoading, firstError }"
     :handler="handler"
-    class="divide-y divide-gray-200"
+    class="divide-y divide-line"
   >
     <div class="p-3 lg:p-4 grid grid-cols-2 gap-3 lg:gap-4">
       <FormInput

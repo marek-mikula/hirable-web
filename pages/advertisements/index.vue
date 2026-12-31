@@ -11,7 +11,7 @@
           <PhotoIcon
             v-if="item.hasImage"
             v-tooltip="$t('model.advertisement.hasImage')"
-            class="size-4 shrink-0 text-gray-400"
+            class="size-4 shrink-0 text-subtle"
           />
         </span>
       </template>
